@@ -24,6 +24,8 @@ SCT013 30A/1V akım sensöründen gelen sinyali ADS1115 ara entegresi üzerinden
 
 Görevin başlangıçtaki donanım inceleme, sinyal davranışı ve katsayı arayışı masaüstü prototip üzerinde yürütüldü. Farklı ev yükleri ve bunların kombinasyonları geniş akım aralığında denendi. V1.6 tek fonksiyon kalibrasyon modeli bu ölçüm zinciri için referans olarak kabul edildi. Yeni yük kombinasyonu, 60 W tekrar testi veya uzun süreli masaüstü kullanım doğrulaması gerekmiyor. Gerçek cihaz uygulaması Modül 3 çamaşır makinesi ve Modül 4 bulaşık makinesi görevlerine devredildi. Bu görev, söz konusu modüllere teknik zemin oluşturma amacını yerine getirdiği için kapatılmıştır.
 
+> **Tarihsel içerik uyarısı:** Bu dosyanın aşağıdaki bölümleri 2026-11-22 kapanışından önceki deney planlarını, erken ADS1115 No.1 taslaklarını ve ara durumları korur. Bu bölümlerdeki gelecek zamanlı ifadeler güncel iş emri değildir. Görevin kapanışındaki yetkili ölçüm zinciri ADS1115 No.10 / ESP32D2 / SCT013 30A-1V / A0–A1 ve V1.6 referans modelidir. Yeni PF çalışması MOD2-GRV002'de yürütülür.
+
 ## Tarihsel başlangıç kapsamı
 
 1. ESP32-D ve shield masaüstü düzeneğini imal etmek.
@@ -162,11 +164,9 @@ Bu bölüm mevcut tek-kanal Kod 0 bağlantı ve ayar tanımını kaydeder. İki 
 - Görev kökündeki VERI/ görev genelindeki ham kaynak verilerin ortak alanıdır. Belirli sürüm doğrulamasına ait veri, raporda sürümle açıkça ilişkilendirilir.
 - Bir sürümün test kanıtları başka sürümün sonucu olarak sunulmaz.
 
-## Tamamlanma ölçütü
+## Tamamlanma ölçütü — tarihsel açılış metni
 
-Sinyal davranışı yeterince anlaşılmış, katsayılar ölçüm sonuçlarıyla gerekçelendirilmiş ve test çıktıları bu görev içinde kayıt altına alınmış olmalıdır.
-
-Bu görev henüz tamamlanmış değildir.
+Aşağıdaki tamamlanma ölçütü, görevin ilk açıldığı dönemde kullanılan kapanış koşuludur. **2026-11-22 tarihli üstteki kapanış kararı bu tarihsel metnin önüne geçer:** MOD2-GRV001 kapatılmıştır; V1.6 referans sürüm olarak korunur. Buradaki eski ifade, görevin bugün hâlâ açık olduğu anlamına gelmez.
 
 ## Kullanılan fiziksel ESP
 
