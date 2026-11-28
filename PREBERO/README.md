@@ -23,7 +23,7 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
 2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (hedef klasör adı: MODUL-2-MASAUSTU-GELISTIRME; tarihsel mevcut yol: MODUL-2-AKIM-TESTLERI)
 3. Modül 3 – Çamaşır Makinesi
-4. Modül 4 – Bulaşık Makinesi
+4. Modül 4 – Bulaşık Makinesi (gelecekte değerlendirilecek ürün hedefi; şu an Modül 2 ön geliştirme kolu)
 5. Modül 5 – Ana Pano
 
 ## Kimlik ve adlandırma standardı
@@ -260,6 +260,14 @@ MODUL-X-.../
 
 Amaç, modül fiziksel olarak sökülse veya başka bir ESP'ye taşınsa bile imalat bilgisi, teknik tecrübe, test kanıtı ve son kod sürümü üzerinden yeniden üretilebilir olmasıdır. ESP değişirse fiziksel ESP kimliği ve cihaz adı yeni donanıma göre envanterden atanır; görev ve yazılım sürümü bilgileri ayrı tutulur.
 
+
+## Güncel Modül 2 geliştirme indeksi
+
+Yeni laboratuvar adı ve aktif çalışma alanları: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/README.md). Bu indeks altında [Çamaşır Makinesi / Modül 3 geliştirmesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/CAMASIR-MAKINESI/README.md) ve [Bulaşık Makinesi ön geliştirmesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md) ayrılmıştır.
+
+Kod ve rapor hazırlarken kullanılacak şablonlar:
+- [Kod/YAML başlık şablonu](MODUL-2-MASAUSTU-GELISTIRME/SABLONLAR/KOD-BASLIK-SABLONU.md)
+- [Deney/test raporu şablonu](MODUL-2-MASAUSTU-GELISTIRME/SABLONLAR/DENEY-RAPOR-SABLONU.md)
 
 ## Modül 2 – kalıcı masaüstü geliştirme laboratuvarı
 
