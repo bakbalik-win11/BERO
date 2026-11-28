@@ -90,7 +90,7 @@ GitHub, ZIP'in commit'inden **75 commit ilerideydi**; geride commit yoktu. GitHu
 
 ## 7. Sonraki bakım işleri
 
-1. Depodaki tüm Markdown dosyaları için kapsamlı iç bağlantı taraması ayrı bakım işi olarak tamamlanmalıdır. Bu ADR'de 15 temel yapı belgesi kontrol edilmiştir; 127 Markdown dosyasının tamamı taranmış değildir.
+1. **Tamamlandı:** 140 Markdown dosyasındaki 148 göreli bağlantı GitHub Actions ile tarandı; kopuk yerel dosya/klasör bağlantısı bulunmadı. Harici URL ve başlık (#anchor) doğrulaması bu kontrolün kapsamında değildir.
 2. Osiloskop klasörünün ASCII adla yeniden adlandırılması gerekip gerekmediği, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle kararlaştırılmalıdır. Mevcut dosya yolları topluca değiştirilmeden önce referans taraması yapılmalıdır.
 3. Yeni modül açıldığında modül indeksi, hedef, görev, imalat ve tarihçe bağlantıları birlikte kontrol edilmelidir.
 
@@ -129,7 +129,7 @@ Bu denetim kodun ESPHome derlemesini veya fiziksel donanım davranışını yeni
 
 ### 8.1. Denetim değişiklikleri sonrası son karşılaştırma
 
-Yukarıdaki 77 commit / 121 yol değişikliği, ara denetim anının sayılarıdır. Son bakım düzeltmeleri commit edildikten sonra ZIP başlangıç commit'iyle karşılaştırma tekrarlandı:
+Yukarıdaki 77 commit / 121 yol değişikliği, ara denetim anının sayılarıdır. 8.2 bölümündeki daha yeni sayılar güncel karşılaştırmanın yerine geçer. Son bakım düzeltmeleri commit edildikten sonra ZIP başlangıç commit'iyle karşılaştırma tekrarlandı:
 
 - **Denetim içeriği tamamlandıktan sonraki karşılaştırma hedefi:** `702d276bbdd7306199150cd01934245f9282317a`
 - **Commit farkı:** 93 ileride, 0 geride.
@@ -137,3 +137,41 @@ Yukarıdaki 77 commit / 121 yol değişikliği, ara denetim anının sayılarıd
 - **Ağaç sayımı:** 192 blob; 140 Markdown ve 15 YAML.
 
 Bu son sayılar, denetim sırasında yapılan dokümantasyon düzeltmelerini de içerir. ZIP hâlâ eski başlangıç anlık görüntüsüdür; güncel çalışma kaynağı GitHub main'dir.
+
+
+### 8.2. Son bütünlük kontrolü ve güncel ZIP karşılaştırması
+
+Son dokümantasyon ve otomatik denetim düzeltmeleri sonrasında GitHub `main` yeniden okundu ve ZIP başlangıç commit'iyle karşılaştırıldı.
+
+- **Güncel GitHub main:** `7cbaf444d41e3947d6f45cc68da7094195ce2d08`
+- **ZIP başlangıç commit'i:** `937c76ee3a0df105efdce7bf40dfdb55da391dc4`
+- **Commit farkı:** GitHub 105 commit ileride; ZIP başlangıcından geride commit yok.
+- **Dosya yolu değişikliği:** 126 toplam; 84 yeniden adlandırma/taşıma, 28 ekleme, 12 değiştirme, 2 silme.
+- **Güncel depo ağacı:** 194 dosya; 140 Markdown, 16 YAML (15 ESPHome yapılandırması + 1 GitHub Actions workflow), 1 Python denetim betiği.
+
+#### GitHub Actions bütünlük denetimi
+
+- Workflow: `.github/workflows/repository-integrity.yml`
+- Denetim betiği: `scripts/check_repo_integrity.py`
+- Son çalışma: [Repository integrity — başarılı](https://github.com/bakbalik-win11/BERO/actions/runs/46168861011)
+- Sonuç: 140 Markdown dosyası, 148 göreli bağlantı ve 16 YAML dosyası kontrol edildi; kopuk göreli bağlantı veya YAML sözdizimi hatası bulunmadı.
+
+Bu CI kontrolü yerel Markdown dosya/klasör hedeflerini ve YAML sözdizimini doğrular. Harici URL erişilebilirliği, Markdown başlık (#anchor) hedefleri, ESPHome firmware derlemesi, OTA yükleme veya fiziksel donanım davranışını doğrulamaz.
+
+#### Bu turda giderilen belge tutarsızlıkları
+
+- Modül 4'ün ürün hedefi kimliği ile Modül 2'de devam eden ön geliştirme durumu tüm ana durum belgelerinde aynı hale getirildi.
+- MOD2-GRV001'in kapalı durumu ile eski görev taslağındaki “henüz tamamlanmış değildir” ifadesi arasındaki çelişki giderildi; eski plan bölümleri tarihsel olarak etiketlendi.
+- DS3231 NTP referans YAML dosyasına amaç, bağlantı, beklenen davranış ve test sınırını açıklayan yorum başlığı eklendi; çalıştırılabilir yapılandırma değiştirilmedi.
+- YAML başlık standardı dışındaki tarihsel dosyalara fiziksel ESP kimliği uydurulmadı.
+
+#### Hâlâ açık doğrulamalar
+
+1. Osiloskop klasör adının Unicode normalizasyonu, kullanıcının Mac ortamında gerçek `git clone`, `git pull` ve ZIP açma testiyle doğrulanmalı.
+2. Harici web URL'lerinin erişilebilirliği ve Markdown başlık bağlantıları ayrıca denetlenmeli.
+3. Tarihsel YAML dosyalarında eksik olan fiziksel ESP envanter kimliği ve sabit cihaz adı geçmişe dönük tahmin edilmemeli; yeni sürümlerde doldurulmalı.
+4. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
+5. SSR Faz A PZEM UDP alıcısına ait ham log dosyası GitHub'da bulunamadı; raporda kanıt eksikliği açıkça belirtiliyor.
+6. ESPHome YAML dosyaları derlenmedi ve fiziksel cihazlarda yeniden test edilmedi. CI'nin PASS sonucu yalnızca YAML sözdizimi kontrolüdür.
+
+Bu karşılaştırma, ZIP arşivinin eski başlangıç anlık görüntüsü olduğunu; devam eden çalışma kaynağının GitHub `main` olduğunu teyit eder.
