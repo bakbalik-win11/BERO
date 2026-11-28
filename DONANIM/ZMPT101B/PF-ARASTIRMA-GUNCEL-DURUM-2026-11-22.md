@@ -8,10 +8,10 @@
 ## 1. Bugün depoya eklenen V1.6 kalibrasyon/doğrusallık grafiği
 
 Grafik:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/VERI/V1.6/v1.6-kalibrasyon-ve-dogrusallik.jpg`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/v1.6-kalibrasyon-ve-dogrusallik.jpg`
 
 Açıklama:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/VERI/V1.6/ANALIZ-GRAFIKLERI.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/ANALIZ-GRAFIKLERI.md`
 
 Grafik iki panel içerir:
 1. K(x) kalibrasyon fonksiyonu; x ekseni logaritmiktir. İdeal PF noktaları PF ≥ 0.90 olarak mavi işaretlenmiş, PF=0.76 ve 20.4 W olan düşük PF noktası ayrı turuncu işaretle gösterilmiştir.
@@ -24,14 +24,14 @@ Bu grafik düşük PF noktasının normal yüksek PF kalibrasyon grubuyla aynı 
 ### 100 W akkor + dimmer (2026-11-21)
 
 Rapor:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md`
 
 Seçilmiş kararlı pencerelerde PZEM PF 1.00'dan 0.61'e inerken SCT/PZEM akım oranı yaklaşık 0.921'den 1.507'ye çıkmıştır. Dimmer hem akım dalga biçimini hem akım seviyesini hem de PF'yi birlikte değiştirdiği için bu sonuç PF'nin tek başına nedensel etkisini kanıtlamaz. Dimmer kalibrasyon taraması kapatılmıştır; bu veriler normal kalibrasyon grubuna karıştırılmayacaktır.
 
 ### Tek 8.5 W LED (2026-11-21)
 
 Rapor:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md`
 
 İki gözlem çevriminde PZEM PF yaklaşık 0.66–0.67, PZEM akımı 0.052–0.053 A ve SCT/ADS1115 akımı 0.095–0.096 A olarak kaydedildi. İki çevrimde SCT/PZEM oranı yaklaşık 1.81–1.83 düzeyinde birbirine yakındı. Bu, o tek çalışma noktasında tekrar edilebilir bir fark işaretidir; tek PF seviyesi ve tek yük genel PF-katsayı modeli kurmak için yeterli değildir.
 
@@ -139,7 +139,7 @@ Kullanıcı, PF çalışmasının pratik hedefini netleştirdi: ticari bir multi
 
 İkinci aşamada ZMPT101B gerilim dalgası ve SCT013 akım dalgasından BERO'nun kendi gerçek PF hesabı geliştirilecektir. Uzun vadeli hedef, normal çalışma sırasında PZEM olmadan akım ve PF üretebilmektir. PZEM yalnızca deney ve doğrulama referansı olarak kalır; mutlak ground truth değildir.
 
-**Açılan görev:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md`
+**Açılan görev:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md`
 
 **İlk adım:** Mevcut çamaşır makinesi ve düşük PF kayıtlarını grafiklemek. Ardından zaman hizalı PZEM akım/PF ve EXP verileriyle pratik yük kayıtları toplanacak; grafiklerden basit fonksiyon adayı çıkarılıp ayrı verilerle doğrulanacak. Sonraki aşamada ZMPT101B ve SCT013 örnekleme/zamanlama davranışı incelenecek.
 

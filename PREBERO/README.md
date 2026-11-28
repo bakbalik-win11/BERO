@@ -21,7 +21,7 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 ## Modüller
 
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
-2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (hedef klasör adı: MODUL-2-MASAUSTU-GELISTIRME; tarihsel mevcut yol: MODUL-2-AKIM-TESTLERI)
+2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (klasör: MODUL-2-MASAUSTU-GELISTIRME)
 3. Modül 3 – Çamaşır Makinesi
 4. Modül 4 – Bulaşık Makinesi (gelecekte değerlendirilecek ürün hedefi; şu an Modül 2 ön geliştirme kolu)
 5. Modül 5 – Ana Pano
@@ -279,4 +279,4 @@ Her test raporu **deneyin amacı ve cevaplamak istediği soru; test edilen kod s
 
 Çamaşır makinesi geliştirmesi şu anda Modül 2'de yürütülür ve olgunlaşınca Modül 3 ürününe gelişim raporuyla devredilir. Bulaşık makinesi de şimdilik Modül 2 içinde ayrı bir geliştirme koludur; ürün modül numarası/ürünleşme kararı şimdiden varsayılmaz.
 
-**Klasör geçiş notu:** Yeni laboratuvar klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kabul edilmiştir. Eski MODUL-2-AKIM-TESTLERI yolunda çok sayıda tarihsel bağlantı bulunduğundan dosyalar bu güncellemede taşınmamıştır. Kaynak dosyalar ve mevcut linkler korunur; fiziksel yol taşıma ancak depo genelindeki tüm referanslar birlikte güncellendiğinde yapılır.
+**Klasör geçişi tamamlandı (2026-11-28):** Modül 2'nin tüm görevleri, kod sürümleri, YAML dosyaları, loglar, CSV verileri, raporlar, görseller, imalat kaydı ve tarihçesi `MODUL-2-MASAUSTU-GELISTIRME/` altına taşındı. Görev kimlikleri, sürüm numaraları ve tarihsel dosya adları korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.

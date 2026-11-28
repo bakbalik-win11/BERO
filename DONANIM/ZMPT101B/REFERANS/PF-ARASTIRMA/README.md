@@ -2,7 +2,7 @@
 
 Bu klasör, önceki yapay zekâ değerlendirmelerinden çıkarılan sentezi, genel metodoloji ve kaynak incelemelerini bir arada tutar. **İçerik bağlayıcı tasarım kararı, onaylı uygulama planı veya BERO donanım doğrulaması değildir.** Uygulanması zorunlu değildir; ihtiyaç olursa başvuru için korunur.
 
-Güncel BERO hedefi ve deney sırası MOD2-GRV002 görevinde tutulur: [MOD2-GRV002](../../../../PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md). BERO'ya ait geçmiş PF gözlemleri sensör deneyim kaydında kalır: [PF araştırma durumu ve saha verileri](../../PF-ARASTIRMA-GUNCEL-DURUM-2026-11-22.md).
+Güncel BERO hedefi ve deney sırası MOD2-GRV002 görevinde tutulur: [MOD2-GRV002](../../../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md). BERO'ya ait geçmiş PF gözlemleri sensör deneyim kaydında kalır: [PF araştırma durumu ve saha verileri](../../PF-ARASTIRMA-GUNCEL-DURUM-2026-11-22.md).
 
 ## Genel başvuru
 

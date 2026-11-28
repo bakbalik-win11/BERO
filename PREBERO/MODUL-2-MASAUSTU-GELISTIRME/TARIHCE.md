@@ -26,7 +26,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Kullanıcının paylaştığı fotoğrafta ESP32-D kartının shield üzerine takılı olduğu ve ADS1115 modülünün kablolarla düzeneğe bağlandığı görülüyor. SCT013 sensör fotoğrafta görünmüyor.
 - **Edinilen tecrübe:** Fiziksel yerleşim fotoğrafla belgelenebilir; ancak fotoğraf tek başına ADS1115 pin eşleşmelerini, besleme değerlerini, analog giriş bağlantısını veya sistemin çalıştığını doğrulamaz.
 - **Teknik karar:** Sinyal zinciri SCT013 30A/1V → ADS1115 → ESP32-D olarak kaydedildi. Gerçek pin eşleşmeleri ve elektriksel bağlantılar ayrı ayrı doğrulanmadan şema veya çalışan sistem olarak ilan edilmeyecek.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/IMALAT/IMALAT.md`; `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/IMALAT/IMALAT.md`; `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/GOREV.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – Osiloskopla yüksüz biaslı SCT ölçümü
@@ -35,7 +35,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Vrms değerleri sırasıyla 1.60, 5.39, 5.01, 5.07, 1.05 ve 2.29 mV oldu. Altı ölçümün aritmetik ortalaması 3.4017 mV (yaklaşık 3.40 mV), aralık 1.05–5.39 mV olarak hesaplandı.
 - **Edinilen tecrübe:** Yüksüz biaslı durumda altı Single yakalamasının Vrms değerleri belirgin saçılım gösterdi. 3.40 mV yalnızca bu altı yakalamanın ortalamasıdır; kalıcı gürültü tabanı veya sıfır düzeltme değeri olarak kabul edilmedi.
 - **Teknik karar:** Aynı osiloskop ayarları ve bias bağlantısı korunarak yük kademelerinde de altışar Single ölçüm alınacak. PZEM akımı aynı yük koşulunda kaydedilecek. Akım hesabı, sıfır düzeltmesi veya katsayı kararı bu yüksüz veriyle tek başına verilmeyecek.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUKSUZ-BIAS-2026-11-21.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUKSUZ-BIAS-2026-11-21.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – Bias bağlı osiloskop yük kademeleri
@@ -44,7 +44,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Vrms ortalamaları 42 W için 6.5417 mV, 57 W için 9.2983 mV, 100 W için 16.5700 mV ve 150 W için 22.8383 mV oldu. 100 W ve 150 W kademelerinin beş osiloskop parametresi de tek tek kaydedildi.
 - **Edinilen tecrübe:** Vrms yükle düzenli artış gösterdi. 57 W serisinde 9.71 mV tekil okuma diğer beş değerden ayrıştı; ham veri korunmuştur. Nominal güç hesabı ile yapılan karşılaştırma yaklaşık bir ön kontroldür.
 - **Teknik karar:** Osiloskop yük kademeleri tamamlandı. Bu sonuçlar ADS1115 başarısını kanıtlamaz ve PZEM ile doğrulanmış kalibrasyon değildir. Sıradaki deney aynı SCT/bias/yük koşullarında ADS1115 No. 1 A0-A1 ham diferansiyel gerilim okumasıdır; ilk aşamada RMS, akım katsayısı, sıfır düzeltmesi ve filtre uygulanmayacaktır.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUK-KADEMELERI-BIAS-2026-11-21.md`; `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUK-KADEMELERI-BIAS-2026-11-21.md`; `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/GOREV.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – ADS1115 biaslı/biassız ham okuma deneyi açıldı
@@ -53,7 +53,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Henüz ölçüm yapılmadı. Bu kayıt yalnızca deney planının açıldığını gösterir.
 - **Edinilen tecrübe:** Önceki konuşmada A2-A3 kolunun tek SCT ile biaslı bağlantı gibi yorumlanması yanlıştı. Depodaki görev tanımı ve güncel karar esas alınarak doğru deney düzeni netleştirildi: SCT No. 1 A0-A1 biaslı; SCT No. 2 A2-A3 biassız. Fark, yalnızca bir kolda SCT dönüş ucunun 1,65 V bias orta noktasına bağlanmasıdır.
 - **Teknik karar:** Mevcut çalışan akım ölçüm kodu korunacak. İlk deneyde ham ADS1115 okumaları karşılaştırılacak; RMS/akım dönüşümü, katsayı, sıfır düzeltmesi ve filtre uygulanmayacak. A2/A3 mutlak giriş gerilimleri ve ADS1115 sınırları doğrulanmadan biassız kol bağlanmayacak.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md`; `PREBERO/DURUM.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/GOREV.md`; `PREBERO/DURUM.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – ADS1115 iki kanal denemesi bağlantı sorunu nedeniyle geçersiz
@@ -63,7 +63,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Edinilen tecrübe:** Kayıt geçerli bias/biassız karşılaştırma veya kalibrasyon verisi değildir. Log kök nedeni tek başına açıklamaz.
 - **Teknik karar:** Deney baştan kurulacak. Katsayı çıkarılmayacak. Çalışan tek kanallı V1.1 YAML korunacak. İki kanallı denemenin tam YAML kaynak dosyası logda bulunmadığından tahmin edilerek oluşturulmayacak.
 - **Donanım kimliği:** Bu kurulum ADS1115 No.10 olarak kaydedilecek; görevdeki eski No.1 atıfları bu denemeye uygulanmayacak.
-- **İlgili kayıt:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-BAGLANTI-HATALI-2026-11-21.md`.
+- **İlgili kayıt:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-BAGLANTI-HATALI-2026-11-21.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – Bias katkısını teyit için üçüncü çapraz deney açıldı
@@ -72,7 +72,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Henüz fiziksel ölçüm yapılmadı. İlk iki deneyde biaslı kol sırasıyla A2–A3 ve A0–A1 olduğunda yüksek ortalama da ilgili biaslı kolda görüldü.
 - **Edinilen tecrübe:** İki çapraz gözlem biasın ölçüm sonucunu etkilediği hipotezini destekliyor; üçüncü tekrar aynı örüntünün tekrarlanabilirliğini değerlendirecek. Gürültü azalması henüz tutarlı biçimde gösterilmiş değil.
 - **Teknik karar:** Üçüncü deneyde A0–A1 biassız, A2–A3 biaslı olacak. Bias beslemesi Modül 1'de kalacak; ESP32'den besleme ayrı deney olacak. Aynı SCT'ler, konum/yön, yük, ESP32D2, ADS1115 No.10, YAML ve K=27.59 korunacak.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md`; önceki çapraz deney raporu `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-BIAS-KANAL-CAPRAZ-2026-11-21.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md`; önceki çapraz deney raporu `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-BIAS-KANAL-CAPRAZ-2026-11-21.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – Bias kanal tekrar çapraz deneyi (3. tekrar)
@@ -83,7 +83,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gürültü yorumu:** Üçüncü deneyde CV A0–A1 için %1.871, A2–A3 için %2.138 oldu. Biaslı kol daha değişkendir; biasın gürültüyü azalttığı sonucu çıkarılamaz.
 - **Teknik karar:** K=27.59 korunmuştur; yeni kalibrasyon katsayısı hesaplanmamıştır. Daha geniş akım aralığı için test gereklidir. Üçüncü deneyde fiziksel kablo eşlemesi ayrıca teyit edilmelidir.
 - **Kaynak sınırı:** Ham HA CSV arşivlendi; ayrı ESPHome logu bu veri paketinde sunulmadı.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/LOG/V1.1-BIAS-KANAL-TEKRAR-HA-KAYNAK-2026-11-21.csv`; eşleştirme CSV'si `V1.1/LOG/V1.1-BIAS-KANAL-TEKRAR-PZEM-ESLESTIRME-2026-11-21.csv`; rapor `V1.1/RAPOR/V1.1-BIAS-KANAL-TEKRAR-2026-11-21.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/LOG/V1.1-BIAS-KANAL-TEKRAR-HA-KAYNAK-2026-11-21.csv`; eşleştirme CSV'si `V1.1/LOG/V1.1-BIAS-KANAL-TEKRAR-PZEM-ESLESTIRME-2026-11-21.csv`; rapor `V1.1/RAPOR/V1.1-BIAS-KANAL-TEKRAR-2026-11-21.md`.
 
 
 ### 2026-11-21 – MOD2-GRV001 – Bias çapraz deney serisi nihai tespit
@@ -93,7 +93,7 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Edinilen tecrübe:** İlk iki çaprazlamada bias kanalı değiştiğinde yüksek ortalamanın biaslı kanalı takip etmesi, kanal etkisi ile bias etkisini ayırmaya yardımcı oldu. Üçüncü deneyde A0–A1 biassız / A2–A3 biaslı bağlantısı kullanıcı tarafından teyit edildi.
 - **Teknik karar:** Yaklaşık 0.47 A çalışma noktasında biasın ölçüm sonucuna pozitif katkısı kabul edildi. PZEM ground truth değildir; mutlak doğruluk iddiası yoktur. Gürültü azalması gösterilmemiştir. K=27.59 korunmuştur.
 - **Kapanış:** 100 W bias kanal çapraz deney serisi üç tekrar sonunda tamamlandı ve kapatıldı. ESP32'den bias besleme ve diğer akım bölgeleri ayrı araştırma konularıdır.
-- **İlgili kayıtlar:** Üçüncü deney raporu PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-BIAS-KANAL-TEKRAR-2026-11-21.md; çapraz deney kaydı PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md.
+- **İlgili kayıtlar:** Üçüncü deney raporu PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-BIAS-KANAL-TEKRAR-2026-11-21.md; çapraz deney kaydı PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md.
 
 
 ### 2026-11-21 – Biaslı kanal boşta spike gözlemi
@@ -111,7 +111,7 @@ Kettle 1 sıcaklık koruma modu ve Kettle 2 kaynatma modu ayrı sabit çalışma
 
 ### 2026-11-21 – ESP32 kaynaklı bias ve ortak GND deneyi açıldı
 
-Bias ESP32 3.3 V hattından sağlanacak; ESP32 GND, ADS1115 GND ve bias devresi GND ortaklanacak. Önceki Modül 1 bias deneylerinde bu ortak GND koşulu kullanılmamıştı. Bu nedenle yeni deneyde bias kaynağı ve ortak toprak referansı farkı birlikte not edilecek. Direnç değerleri, fiziksel bağlantı ve bias DC seviyesi henüz teyit edilmedi. K=27.59 ve çalışan YAML korunacak. Deney henüz ölçüm aşamasına geçmedi. Ayrıntı: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ESP32-KAYNAKLI-BIAS-ORTAK-GND-2026-11-21.md`.
+Bias ESP32 3.3 V hattından sağlanacak; ESP32 GND, ADS1115 GND ve bias devresi GND ortaklanacak. Önceki Modül 1 bias deneylerinde bu ortak GND koşulu kullanılmamıştı. Bu nedenle yeni deneyde bias kaynağı ve ortak toprak referansı farkı birlikte not edilecek. Direnç değerleri, fiziksel bağlantı ve bias DC seviyesi henüz teyit edilmedi. K=27.59 ve çalışan YAML korunacak. Deney henüz ölçüm aşamasına geçmedi. Ayrıntı: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ESP32-KAYNAKLI-BIAS-ORTAK-GND-2026-11-21.md`.
 
 ### 2026-11-22 – İki aşamalı katsayı çarpımı önerisi değerlendirildi ve kapatıldı
 
@@ -120,7 +120,7 @@ Bias ESP32 3.3 V hattından sağlanacak; ESP32 GND, ADS1115 GND ve bias devresi 
 - **Edinilen tecrübe:** Bias analog sinyalin ADC giriş referansını/çalışma noktasını etkiler; sabit katsayı çarpımı yalnızca sonucu ölçekler. İki katsayı ancak ayrı fiziksel veya kalibrasyon anlamları ve bağımsız belirleme yöntemleri varsa anlamlıdır.
 - **Teknik karar:** Öneri, biasın yerine geçen yöntem olarak kabul edilmedi ve bu haliyle kapatıldı. K=27.59, YAML, firmware ve bias bağlantısı değiştirilmedi.
 - **Kanıt sınırı:** Fiziksel test yapılmadı; yeni ölçüm, ham log veya kalibrasyon sonucu yoktur. Bu kayıt matematiksel yöntem değerlendirmesidir.
-- **İlgili kayıt:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/KATSAYI-IKI-ASAMALI-CARPIM-DEGERLENDIRMESI-2026-11-22.md`.
+- **İlgili kayıt:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/KATSAYI-IKI-ASAMALI-CARPIM-DEGERLENDIRMESI-2026-11-22.md`.
 
 
 ### 2026-11-22 – İki bölgeli kalibrasyon ve bias kullanmama kararı
@@ -131,7 +131,7 @@ Bias ESP32 3.3 V hattından sağlanacak; ESP32 GND, ADS1115 GND ve bias devresi 
 - **Teknik karar:** Sade analog bağlantı ve iki bölgeli kalibrasyon yaklaşımı izlenecek. K=27.59, çalışan YAML ve firmware şimdilik korunacak. Yeni katsayılar yalnızca ölçümle belirlenecek.
 - **Açık noktalar:** Tam 1,5 A sınırının hangi bölgeye dahil olacağı, bölge seçiminin nasıl yapılacağı ve geçişte çıktı sürekliliği testle/yazılım tasarımıyla belirlenecek.
 - **Kanıt sınırı:** Bu bir tasarım kararıdır; biasın fiziksel olarak söküldüğü veya iki bölgeli kalibrasyonun doğrulandığı anlamına gelmez.
-- **İlgili kayıt:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/IKI-BOLGELI-KALIBRASYON-VE-BIAS-KARARI-2026-11-22.md`.
+- **İlgili kayıt:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/IKI-BOLGELI-KALIBRASYON-VE-BIAS-KARARI-2026-11-22.md`.
 
 
 ### 2026-11-22 – MOD2-GRV001 – Birleşik 42/57/100/150 W kararlı kademe analizi
@@ -141,7 +141,7 @@ Bias ESP32 3.3 V hattından sağlanacak; ESP32 GND, ADS1115 GND ve bias devresi 
 - **Ek gözlem:** 100 W penceresi homojen değil. İlk yaklaşık 230 saniyede A0–A1 ortalaması 0.430886 A (K≈30.13), sonraki bölümde 0.418343 A (K≈30.97); PZEM iki bölümde de yaklaşık 0.470 A. Tüm pencerenin K=30.65 değeri iki alt seviyeyi birleştiriyor.
 - **Edinilen tecrübe:** Kararlı PZEM akımı, A0–A1 ölçümünün pencere boyunca sabit kaldığını garanti etmiyor. 100 W içindeki seviye değişimi ayrıca açıklanmadan tek katsayı yorumuna dahil edilmemeli.
 - **Teknik karar:** Katsayılar ön sonuç olarak tutuldu. Bias ve YAML sürümü birleşik CSV'den kesin doğrulanamadığı için seri biassız/aynı konfigürasyonla doğrulanmış ilan edilmedi. K=27.59 ve mevcut YAML değişmedi; tek ortak düşük bölge katsayısı seçilmedi.
-- **İlgili kayıt:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/150-42-57-100-BIRLESIK-KADEME-ANALIZI-2026-11-22.md`; katsayı geçmişi `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/RAPORLAR/KATSAYI-RAPORU-ADS1115-NO10-SCT013.md`.
+- **İlgili kayıt:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/150-42-57-100-BIRLESIK-KADEME-ANALIZI-2026-11-22.md`; katsayı geçmişi `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/RAPORLAR/KATSAYI-RAPORU-ADS1115-NO10-SCT013.md`.
 
 
 ## 2026-11-22 – İleride PF etkisi araştırması: trimpotlu faz kaydırma düzeneği
@@ -150,7 +150,7 @@ Kullanıcı, mevcut akım kalibrasyonu ve negatif eğimli K fonksiyonu çalışm
 
 Trimpotun gerçek devre topolojisi, oluşturduğu faz kayması ve PF ayar aralığı henüz doğrulanmadı. Gelecekte şema/bağlantı incelenmeli, osiloskopla faz ilişkisi ve dalga şekli gözlenmeli; PZEM gerilim, akım, aktif güç ve PF değerleri SCT/ADS1115 ile birlikte kaydedilmelidir. Faz kaydırma devresi gerçek motorlu yük PF davranışıyla otomatik olarak eşdeğer sayılmayacaktır. Fiziksel deney yapılmadı; sonuç veya PF katsayısı üretilmedi.
 
-Ayrıntılı plan: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ILERIDE-PF-ETKISI-TRIMPOT-DENEY-PLANI.md`.
+Ayrıntılı plan: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ILERIDE-PF-ETKISI-TRIMPOT-DENEY-PLANI.md`.
 
  
 ## 2026-11-22 – İki bölgeli/parçalı kalibrasyon yaklaşımı kapatıldı; V1.6 tek fonksiyon referans alındı
@@ -162,7 +162,7 @@ Yerine, aynı ölçüm zincirinde 0,065–17,52 A aralığındaki karma yük ver
 `K(x) = 26.89 + 5.39 × exp(-x / 0.882)`
 
 V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altını Home Assistant'ta 0.000 A yayımlar. V1.6 doğrulama raporu, seçilmiş kademe sonuçları, 23 kademelik genel grafik ve 1:1 karşılaştırma grafiği için esas kayıttır:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`.
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`.
 
 **Kapanış kararı ve sınırlar**
 - İki bölgeli katsayı yöntemi, V1.6 tek fonksiyon modeliyle ikame edildiği için kapatıldı; eski plan ve deney kayıtları silinmedi.
@@ -192,7 +192,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Edinilen tecrübe:** Yükleri masaüstünde kontrollü ve kombinasyonlu biçimde denemek, gerçek cihazlarda izleme mantığına geçmeden önce ölçüm zinciri ve kalibrasyon yaklaşımını hazırladı.
 - **Teknik karar:** MOD2-GRV001 kapatıldı. 60 W tekrar testi, yeni yük kombinasyonu ve uzun süreli masaüstü gerçek kullanım gözlemi iptal edildi.
 - **Sonraki aşama:** Gerçek kullanım denemeleri Modül 3 çamaşır makinesi ve Modül 4 bulaşık makinesi görevlerinde yapılacak. Bunlar Modül 2'nin açık işleri değildir.
-- **İlgili kayıtlar:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md`; V1.6 YAML ve doğrulama raporu kendi sürüm klasöründedir.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/GOREV.md`; V1.6 YAML ve doğrulama raporu kendi sürüm klasöründedir.
 
 
 ### 2026-11-22 – Modül 2'nin ileri araştırma rolü: dalga biçimi ve PF etkisi
@@ -212,7 +212,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Korunan karar:** MOD2-GRV001 V1.6 ve EXP/K(x) modeli değiştirilmez. Yeni düzeltme ayrı görev/model olarak geliştirilir. PZEM referanstır, mutlak ground truth değildir.
 - **İlk iş:** Mevcut çamaşır makinesi ve düşük PF kayıtlarını grafiklemek. Sonraki adımlar zaman hizalı yeni kayıt, grafiklerden fonksiyon adayı, bağımsız doğrulama, ZMPT101B analog/zamanlama testleri ve BERO PF hesabıdır.
 - **Durum:** Görev ve deney planı açıldı; yeni fiziksel deney yapılmadı, yeni fonksiyon bulunmadı, firmware doğrulanmadı.
-- **Görev kaydı:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md`.
+- **Görev kaydı:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md`.
 
 
 ### 2026-11-27 — MOD2-GRV002 pratik PF yöntemi seçildi
@@ -222,7 +222,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Model kararı:** Gerilim genlik ayarı, PHASE_CORRECTION ve PF'ye bağlı akım düzeltmesi ayrı tutulur. V1.6 korunur; yeni PF etkili model MOD2-GRV002 altında çıkarılır.
 - **Araştırma notlarının rolü:** Diğer yapay zekâların sentezi, genel metodoloji ve dış kaynak notları içeriği korunarak isteğe bağlı başvuruya ayrılır; güncel uygulamayı zorunlu kılmaz.
 - **Güvenlik/kanıt sınırı:** Kart ve korumalı test düzeni gözden geçirilmeden şebeke bağlantısı yapılmaz. Bu kayıt plan kararını gösterir; henüz fiziksel test veya katsayı yoktur.
-- **Ayrıntılı plan:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md`.
+- **Ayrıntılı plan:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md`.
 
 
 ### 2026-11-28 – MOD2-GRV002 – SCT013-030 çıkışını FNIRSI 2D15P DMM ile doğrudan gözlemleme deneyi planlandı
@@ -234,7 +234,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Edinilen yaklaşım:** İlk karakterizasyon doğrudan sensör çıkışında yapılır. Bu ilk deneyde ADC, ESP, bias, harici burden ve yükselteç eklenmez. Sonraki aşamada ADC zincirinin sensörü ne kadar iyi okuduğu ayrıca kıyaslanır.
 - **Kanıt durumu:** Fiziksel deney henüz yapılmadı. Ölçüm, log, ekran görüntüsü veya başarılı/başarısız sonuç yoktur. 0,05 A akım bağımsız ve güvenilir biçimde doğrulanamazsa deney yaklaşık yük gözlemi olarak etiketlenecektir.
 - **Teknik karar:** Deney, MOD2-GRV002'de ZMPT101B/PF adımlarından önce yapılacak ilk kısa kontrol olarak sıralandı. Bu karar MOD2-GRV001 V1.6 modelini veya YAML'ini değiştirmez.
-- **İlgili kayıt:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-2D15P-DMM-SCT013-030-005A-2026-11-28.md`; görev `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md`.
+- **İlgili kayıt:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-2D15P-DMM-SCT013-030-005A-2026-11-28.md`; görev `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md`.
 - **Üretici teknik sayfası:** https://www.fnirsi.com/products/2d15p
 
 
@@ -245,7 +245,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Deney amacı:** UT61E+ gibi bağımsız DMM'nin düşük AC mV seviyesindeki görünürlük, tepki ve yaklaşık seviye doğrusallığını incelemek. 1,68 mV noktası doğruluk garantisi dışında olduğundan yalnızca görünürlük/kararlılık noktasıdır; 3,37 mV ve üzeri noktalar UT61E+ 220 mV AC kademesinin üretici doğruluk başlangıcının üzerindedir.
 - **Sınırlar:** 2D15P'nin DDS ve DMM modlarının eşzamanlı çalıştığı doğrulanmamıştır. Aynı cihazın kaynağıyla kendi DMM girişinin eşzamanlı ölçüm yapabildiği varsayılmaz. 2D15P DDS + bölücü kalibrasyon standardı değildir ve SCT'nin manyetik/primer akım davranışını simüle etmez.
 - **Alternatifler:** FYE050 yüksek minimum çıkış nedeniyle yine zayıflatıcı ister; AD9833 ESP32/SPI otomasyonu için değerlidir ancak modül çıkış genliği devreye bağlıdır; XR2206 kitlerinin özellikleri kart revizyonuna göre değişir. Bunlardan hiçbiri şimdilik satın alınmayacaktır.
-- **İlgili kayıtlar:** [2D15P DMM/SCT/DDS deney planı](GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-2D15P-DMM-SCT013-030-005A-2026-11-28.md); [SG-002 DC deney planı](GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-SG002-DC-ANALOG-SIMULATOR-TESTI-2026-11-28.md); görev kaydı `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md`.
+- **İlgili kayıtlar:** [2D15P DMM/SCT/DDS deney planı](GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-2D15P-DMM-SCT013-030-005A-2026-11-28.md); [SG-002 DC deney planı](GOREVLER/MOD2-GRV002/DENEYLER/FNIRSI-SG002-DC-ANALOG-SIMULATOR-TESTI-2026-11-28.md); görev kaydı `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md`.
 - **Kanıt durumu:** Yalnızca deney planı ve teknik ayrım kaydedildi; fiziksel test, log veya doğrulanmış ölçüm sonucu yoktur.
 
 
@@ -276,8 +276,8 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 
 - **Kullanıcı önerisi:** Aynı PF değerinin dimmerli akkor, düşük akım LED ve motor gibi farklı fiziksel yüklerde farklı akım dalga biçimleriyle oluşabileceği; bu nedenle düzeltmenin yalnız PF sütununa göre kurulamayacağı belirtildi.
 - **Deney değişkenleri:** PF, I_RMS, mümkünse I_peak/crest factor, yük etiketi/türü, dimmer konumu, dalga biçimi gözlemi ve ADC örnekleme kimliği ayrı alanlar olarak kaydedilecek.
-- **Tarihsel kanıt – dimmerli 100 W akkor:** 2026-11-21 kaydında PF 1,00'dan 0,61'e inerken SCT/PZEM oranı 0,921'den 1,507'ye çıktı. Aynı pencerelerde PZEM akımı da 0,463 A'dan 0,338 A'ya değişti; ham dalga/harmonik verisi bulunmadığından PF tek başına neden sayılamaz. Kaynak: PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md.
-- **Tarihsel kanıt – 8,5 W LED:** İki çevrimde PF 0,66–0,67, PZEM akımı 0,052–0,053 A ve SCT akımı 0,095–0,096 A görüldü. Bu nokta düşük akım, LED yükü ve düşük PF'yi birlikte içerir; nüve nonlineerliği tek başına kanıtlanmamıştır. Kaynak: PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md.
+- **Tarihsel kanıt – dimmerli 100 W akkor:** 2026-11-21 kaydında PF 1,00'dan 0,61'e inerken SCT/PZEM oranı 0,921'den 1,507'ye çıktı. Aynı pencerelerde PZEM akımı da 0,463 A'dan 0,338 A'ya değişti; ham dalga/harmonik verisi bulunmadığından PF tek başına neden sayılamaz. Kaynak: PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md.
+- **Tarihsel kanıt – 8,5 W LED:** İki çevrimde PF 0,66–0,67, PZEM akımı 0,052–0,053 A ve SCT akımı 0,095–0,096 A görüldü. Bu nokta düşük akım, LED yükü ve düşük PF'yi birlikte içerir; nüve nonlineerliği tek başına kanıtlanmamıştır. Kaynak: PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md.
 - **Katsayı ayrımı:** K=27.59 eski V1.1 zincirinin baz katsayısıdır; güncel V1.6 modelinin yerine geçen veya tek başına “alt bant katsayısı” olan bir değer gibi kullanılmayacaktır. V1.6 K(x)=26.89+5.39e^(-x/0.882) modeli korunur.
 - **PZEM zamanlaması:** PZEM-REF-WROOM-01 değerleri 5 saniyede bir yayımlar. Her yük/dimmer değişiminden sonra geçiş verisi dışlanacak; ardışık PZEM yayınlarında kararlılık görülünce ortak zaman sınırları olan kararlı pencere açılacaktır. Seyrek PZEM örnekleri interpolasyonla yapay biçimde çoğaltılmayacak.
 - **ADS1115 sınırı:** Mevcut YAML'de ADS1115 860 SPS, ct_clamp 200 ms RMS penceresi ve 1 s yayın vardır; bu Home Assistant akım varlığı ham gerilim-akım örnek dizisi değildir. ADS1115 MUX kanalları eşzamanlı değildir. İki kanalın 860 SPS toplam hızda dönüşümlü okunması halinde kanal başına teorik üst sınır yaklaşık 430 SPS (50 Hz'de 8,6 örnek/periyot) olur; gerçek hız ve Δt ölçülmelidir. Enterpolasyon zaman farkını azaltabilir, fakat kayıp harmonikleri/aliasing'i geri getiremez.
@@ -330,7 +330,7 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 ### 2026-11-28 – MOD2-GRV002 – Birleşik PF Deney Planı V1.0 oluşturuldu
 
 - **Çalışma / karar:** Dağınık PF görüşmeleri, çok değişkenli deney matrisi, veri penceresi kuralları ve gerçek hayat yük sırası tek bir uygulanabilir ana belgede birleştirildi.
-- **Ana plan:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md`.
+- **Ana plan:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md`.
 - **Sıra:** ZMPT101B güvenlik/kart ön kontrolü → SCT ham çıkışı kısa DMM ön gözlemi → sabit dirençli yükte ZMPT gerilim RMS ölçeğini PZEM'e yaklaştırma → PF≈1 SCT kalibrasyonunu koruma → 1/2/3 LED → vantilatör → telefon şarjı → 100 W dimmerli akkor → ham zaman eşlemeli PF/ADC yeterlilik kapısı → ayrı düzeltme modeli ve doğrulama.
 - **Önemli ayrım:** Mevcut ct_clamp RMS ve PZEM PF ile SCT akım sapması incelenebilir; bu, BERO'nun bağımsız PF hesapladığını göstermez. Bağımsız gerçek PF hesabı için ham ve zaman eşlemeli gerilim/akım örnekleri gerekir.
 - **Model koruması:** MOD2-GRV001 V1.6 ve PF≈1 SCT akım kalibrasyonu değiştirilmez. K=27.59 eski V1.1 baz katsayısı olarak adlandırılır; V1.6 K(x) modelinin yerine konmaz.
@@ -344,4 +344,4 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Çamaşır makinesi:** Nihai ürün hedefi Modül 3 – Çamaşır Makinesi olarak adlandırılır; geliştirme şu anda Modül 2'de sürer. Geliştirme tamamlanınca kanıtlar ayrı gelişim raporunda derlenir ve kabul testleriyle ürün yaşamına devredilir.
 - **Bulaşık makinesi:** Modül 2 altında bağımsız geliştirme kolu olarak planlanır. Şimdilik ayrı bir ürün modülü/Modül 4 açıldığı veya fiziksel ürün imal edildiği kabul edilmez.
 - **Kod/rapor standardı:** Modül 2'deki her kodun amacı, donanım bağlantıları ve beklenen davranışı kendi içinde; her raporun amacı, kod sürümü, düzenek, yöntem, log/veri, sonuç, yorum, sınırlama ve kararları açıkça yazılacaktır.
-- **Klasör adı:** Hedef ad MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırıldı. Eski MODUL-2-AKIM-TESTLERI yolu çok sayıda tarihsel referans içerdiğinden bu kayıtta kaynak konum olarak korunur; toplu yol taşıma ayrıca yapılmalıdır.
+- **Klasör taşıma (2026-11-28):** Önceki MODUL-2-AKIM-TESTLERI klasöründeki 89 dosya MODUL-2-MASAUSTU-GELISTIRME altına taşındı. MOD2-GRV001 ve MOD2-GRV002 görevleri, tüm sürümleri, YAML'ları, logları, CSV'leri, raporları, görselleri, imalat kaydı ve tarihçe korundu. Görev kimlikleri ve tarihsel dosya adları değiştirilmedi. Depo içindeki eski yol referansları güncellendi; Markdown bağlantı denetiminde bulunan önceden var olan iki ilgisiz kırık bağlantı ayrıca raporlandı.

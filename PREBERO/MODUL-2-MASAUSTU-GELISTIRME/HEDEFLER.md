@@ -36,7 +36,7 @@ Her test raporu deney amacını, cevaplanacak soruyu, kod sürümünü ve dosyas
 
 ## Klasör ve tarihsel kayıt ilkesi
 
-Bu laboratuvarın hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırılmıştır. Mevcut MODUL-2-AKIM-TESTLERI yolu çok sayıda kod, rapor ve tarihçe bağlantısında geçtiği için tarihsel kaynak yolu olarak şimdilik korunmaktadır. Dosyalar silinmez, yeniden numaralandırılmaz veya içerikleri geriye dönük değiştirilmez. Fiziksel klasör taşıma, depo genelindeki tüm yolların eksiksiz denetlenip tek seferde güncellenmesiyle yapılacaktır.
+Klasör geçişi 2026-11-28 tarihinde tamamlandı. Önceki MODUL-2-MASAUSTU-GELISTIRME altındaki 89 dosya bu MODUL-2-MASAUSTU-GELISTIRME klasörüne taşındı. Görev kimlikleri, kod sürümleri, tarihsel dosya adları, ham CSV'ler, görseller ve raporlar korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi; göreli bağlantılar ayrıca denetlendi.
 
 ## Donanım ve mevcut deney referansları
 
@@ -52,4 +52,4 @@ Bu laboratuvarın hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararla�
 - [MOD2-GRV001 görev geçmişi](GOREVLER/MOD2-GRV001/GOREV.md)
 - [MOD2-GRV002 PF görev kaydı](GOREVLER/MOD2-GRV002/GOREV.md)
 - [MOD2-GRV002 PF deney planı](GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
-- [Güncel PREBERO durumu](../../DURUM.md)
+- [Güncel PREBERO durumu](../DURUM.md)

@@ -211,7 +211,7 @@ MOD2-GRV001/
 Bias bağlı olarak yüksüz, 42 W, 57 W, 100 W ve 150 W kademelerinde altışar Single yakalama alındı. Yük kademelerinin Vrms ortalamaları sırasıyla 42 W: 6.5417 mV, 57 W: 9.2983 mV, 100 W: 16.5700 mV ve 150 W: 22.8383 mV oldu. 100 W ve 150 W için Vrms, Avg, Vp-p, Vmax ve Vmin değerleri ayrı ayrı raporlandı. 42 W ve 57 W için yapılandırılmış olarak yalnızca Vrms değerleri mevcuttur.
 
 Ayrıntılı ham veriler ve nominal beklenti karşılaştırması:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUK-KADEMELERI-BIAS-2026-11-21.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/TESTLER/OSILOSKOP-YUK-KADEMELERI-BIAS-2026-11-21.md`
 
 **Teknik yorum:** Ölçülen Vrms ortalamaları yükle düzenli artmıştır. 220 V ve PF=1 varsayımına dayanan nominal karşılaştırma yalnızca ilk değerlendirmedir; PZEM akımıyla doğrulanmış kalibrasyon sonucu değildir. Osiloskop testi ADS1115 performansını kanıtlamaz.
 
@@ -307,7 +307,7 @@ Kullanıcı bu denemede bağlantı sorunu bulunduğunu bildirdi ve deneyi başta
 - İki kanallı denemede kullanılan tam YAML kaynak dosyası bu logda bulunmuyor. Eksik bilgilerden kod yeniden oluşturulmadı; gerçek YAML temin edildiğinde ayrı sürüm olarak arşivlenecek.
 - Bu fiziksel kurulumdaki ADC, kullanıcı bilgisine göre **ADS1115 No.10**'dur. Bu kayıt No.10 üzerinden izlenecektir.
 
-Ayrıntılı log örnekleri ve yorum: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-BAGLANTI-HATALI-2026-11-21.md`.
+Ayrıntılı log örnekleri ve yorum: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-BAGLANTI-HATALI-2026-11-21.md`.
 
 
 ## 2026-11-21 – İki kanallı V1.1 kaynak kodu arşivlendi
@@ -397,7 +397,7 @@ Bias bağlantısı kanallar arasında değiştirilecek: ikinci deneyde A0–A1 b
 Amaç, biaslı kolun tekrar daha yüksek ölçüm vermesini ve PZEM karşılaştırmasında daha yakın sonuç üretmesini gözleyerek biasın pozitif katkısı hipotezini teyit etmeye çalışmaktır. Yalnızca yüksek ortalama pozitif doğruluk kanıtı sayılmayacak; PZEM karşılaştırması ve kanal istatistikleri birlikte değerlendirilecektir. PZEM referanstır, ground truth değildir.
 
 Deney planı:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/BIAS-KANAL-TEKRAR-CAPRAZ-DENEY-2026-11-21.md`
 
 **Kapanış:** Üçüncü 100 W tekrarın HA verisi analiz edildi. Üç çapraz deneyin tamamında biaslı kanal başarılı bulundu; biaslı kolun ortalaması daha yüksek ve PZEM'e göre MAPE değeri daha düşüktür. Bu çalışma noktası için bias katkısı tespit olarak kaydedildi. Gürültü azalması veya tüm akım aralığı için genelleme yapılmadı.
 
@@ -470,7 +470,7 @@ Yeni deneyde bias ESP32 kartının 3.3 V hattından sağlanacak; ESP32 GND, ADS1
 
 Fiziksel bağlantı, direnç değerleri ve bias DC seviyesi henüz teyit edilmedi. Enerji verilmeden önce bağlantı ve ADS1115 mutlak giriş gerilimleri kontrol edilecek. K=27.59 ve çalışan YAML korunacak. Deney açık; henüz ölçüm sonucu yoktur.
 
-Deney kaydı: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ESP32-KAYNAKLI-BIAS-ORTAK-GND-2026-11-21.md`.
+Deney kaydı: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ESP32-KAYNAKLI-BIAS-ORTAK-GND-2026-11-21.md`.
 
 ## 2026-11-21 – ESP32 bias + ortak GND / Kettle 2
 
@@ -523,7 +523,7 @@ history (25).csv kısa Karma 1 kaydı deney raporuna eklendi. PZEM akımı ve g�
 
 **Kalıcı işletim dersi:** Açıklanamayan çok kanallı salınımda önce ham veri/log ve mevcut ayarlar korunur; sonra kontrollü ESP32 reseti uygulanabilir. Reset sonrası belirti kaybolursa bu müdahale ve gözlem kaydedilir; kök neden bulunduğu iddia edilmez. Belirti tekrarlarsa reset öncesi/sonrası karşılaştırmalı yeni inceleme açılır.
 
-Deney raporu: PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-YAVAS-SALINIM-ARASTIRMASI-2026-11-22.md.
+Deney raporu: PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/ADS1115-IKILI-OKUMA-YAVAS-SALINIM-ARASTIRMASI-2026-11-22.md.
 
 Bu deney kapatılmıştır; MOD2-GRV001 görevinin tamamı kapatılmamıştır.
 
@@ -542,8 +542,8 @@ Kullanıcının sağladığı `history (27).csv` analiz edildi ve 150 W sabit y�
 
 **Sonraki adım:** Aynı sabit yükte yalnız A0–A1, ardından yalnız A2–A3 aktif olacak şekilde ayrı deney kopyalarıyla en az 3'er dakikalık kayıt alınması. Mevcut çalışan iki kanallı YAML korunacak.
 
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/150W-SABIT-YUK-IKILI-KANAL-REFERANS-2026-11-22.md`  
-Özet CSV: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/LOG/150W-SABIT-YUK-IKILI-KANAL-OZET-2026-11-22.csv`  
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/150W-SABIT-YUK-IKILI-KANAL-REFERANS-2026-11-22.md`  
+Özet CSV: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/LOG/150W-SABIT-YUK-IKILI-KANAL-OZET-2026-11-22.csv`  
 Ham kaynak `history (27).csv` bu konuşmadaki ek dosya olarak korunmaktadır; GitHub'a birebir kopyalanmamıştır.
 
 
@@ -557,9 +557,9 @@ Kaynak CSV'de Modül 3 SSR durum geçişleri ve BERO_EVT kayıtları da bulunur.
 
 K=27.59, 860 SPS, 200 ms pencere ve 1 s güncelleme korunmuştur. Filtre veya firmware ayarı değiştirilmedi. Rapor ve A0–A1 tek kanal deney YAML kopyası depoya kaydedildi. Özet CSV de kaydedildi; orijinal 311 satırlık `history (28).csv` konuşma eki olarak korunmaktadır. Depoya orijinal dosyanın birebir kopyası değil, seçilmiş ölçüm/olay alt kümesi ayrıca kaydedilmesi planlanmıştır.
 
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/150W-TEK-KANAL-A0A1-2026-11-22.md`  
-YAML: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A0A1.yaml`  
-Özet CSV: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/LOG/150W-TEK-KANAL-A0A1-OZET-2026-11-22.csv`
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/150W-TEK-KANAL-A0A1-2026-11-22.md`  
+YAML: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A0A1.yaml`  
+Özet CSV: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/LOG/150W-TEK-KANAL-A0A1-OZET-2026-11-22.csv`
 
 
 ## 2026-11-22 – 150 W tek kanal A2–A3 deney YAML'ı hazırlandı
@@ -577,7 +577,7 @@ A0–A1 tek kanal testinden sonra aynı ölçüm ayarlarıyla A2–A3'ü tek ba�
 
 Bu dosya yalnızca hazırlanıp depoya kaydedilmiştir; derleme, cihaza yükleme ve ölçüm henüz doğrulanmamıştır. A0–A1 deneyiyle karşılaştırmada aynı yük, sensör konumu, bias bağlantısı ve kayıt süresi korunmalıdır.
 
-YAML: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A2A3.yaml`
+YAML: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A2A3.yaml`
 
 
 ## 2026-11-22 – 150 W tek kanal A2–A3 deneyi analiz edildi
@@ -592,8 +592,8 @@ A0–A1 tek kanal kaydının CV'si %0.9343; bu A2–A3 tek kanal kaydının CV's
 
 K=27.59, 860 SPS, 200 ms pencere ve 1 s güncelleme korunmuştur. Filtre veya firmware değişikliği yapılmadı.
 
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/150W-TEK-KANAL-A2A3-2026-11-22.md`  
-Özet CSV: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/LOG/150W-TEK-KANAL-A2A3-OZET-2026-11-22.csv`  
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/150W-TEK-KANAL-A2A3-2026-11-22.md`  
+Özet CSV: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/LOG/150W-TEK-KANAL-A2A3-OZET-2026-11-22.csv`  
 Orijinal `history (30).csv` konuşma eki olarak korunur; bu işlemde GitHub'a birebir kopyalanmamıştır.
 
 
@@ -605,7 +605,7 @@ Bias analog sinyalin ADC giriş referans/çalışma noktasını etkiler; sabit �
 
 **Karar:** Bu önerinin matematiksel değerlendirmesi kapatıldı. Fiziksel deney yapılmadı ve yeni ölçüm/log üretilmedi. K=27.59, çalışan YAML, firmware ve mevcut bias bağlantısı değiştirilmedi. Bu kapanış MOD2-GRV001 görevinin tamamlandığı anlamına gelmez.
 
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/KATSAYI-IKI-ASAMALI-CARPIM-DEGERLENDIRMESI-2026-11-22.md`.
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/KATSAYI-IKI-ASAMALI-CARPIM-DEGERLENDIRMESI-2026-11-22.md`.
 
 
 ## 2026-11-22 – İki bölgeli katsayı ve bias kullanmama kararı
@@ -618,7 +618,7 @@ Kullanıcı kararıyla kalibrasyon çalışması iki akım bölgesine ayrılacak
 
 Eski bias deneyleri tarihsel kanıt olarak korunur; yeni tasarım tercihi geçmiş sonuçları silmez. Bu karar MOD2-GRV001 görevinin tamamlandığı anlamına gelmez.
 
-Ayrıntılı karar ve deney planı: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/IKI-BOLGELI-KALIBRASYON-VE-BIAS-KARARI-2026-11-22.md`.
+Ayrıntılı karar ve deney planı: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/IKI-BOLGELI-KALIBRASYON-VE-BIAS-KARARI-2026-11-22.md`.
 
 
 ### 2026-11-22 – Sonraki oturum planı
@@ -635,7 +635,7 @@ Bir sonraki çalışma oturumunda iki bölgesel katsayının **nasıl bulunacağ
 - **Önemli ilk tespit:** Mevcut YAML'de 5 mA altı için sıfır döndüren lambda zaten var. Buna rağmen `unknown` görülmesi, kaynak sensörün NaN/invalid üretmesi veya güncelleme yayınlamaması ihtimalinin incelenmesini gerektiriyor; kök neden henüz bilinmiyor.
 - **Koruma:** V1.1 YAML ve K=27.59 değiştirilmeyecek. Bias eklenmeyecek. Gerekirse ayrı deney sürümü hazırlanacak.
 - **Başarı koşulu:** Geçerli yüksüz örnekleme 0.000 A yayınlamalı; ADS1115/I²C veya ölçüm geçersizliğinde sahte sıfır üretilmemeli.
-- **Ayrıntılı deney planı:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/CT-CLAMP-BOSTA-UNKNOWN-SIFIR-YAYINI-2026-11-22.md`.
+- **Ayrıntılı deney planı:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/CT-CLAMP-BOSTA-UNKNOWN-SIFIR-YAYINI-2026-11-22.md`.
 - **Henüz yapılmayanlar:** Kök neden analizi, yeni YAML, fiziksel/yazılımsal doğrulama ve sonuç raporu.
 
 
@@ -643,8 +643,8 @@ Bir sonraki çalışma oturumunda iki bölgesel katsayının **nasıl bulunacağ
 
 Kullanıcı V1.2 YAML'in derlendiğini ve ESP32D2 üzerinde çalıştığını bildirdi. Home Assistant ekran görüntüsünde BERO Akim Sensoru **0,000 A** gösterdi. Bu, ilk sıfır yayın gözlemidir; uzun süreli test, kontrollü yük testi ve ESP32 kapalıyken unavailable davranışı henüz doğrulanmadı.
 
-YAML: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/V1.2-TEST-A0A1-UNKNOWN-ZERO.yaml`  
-İlk rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
+YAML: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/V1.2-TEST-A0A1-UNKNOWN-ZERO.yaml`  
+İlk rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
 
 **Durum:** V1.2 derlendi ve ilk sıfır yayın gözlemi alındı (kullanıcı bildirimi + ekran görüntüsü). Deneyin diğer kabul kontrolleri açık.
 
@@ -653,8 +653,8 @@ YAML: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/V1.2-TEST-A0A1-UN
 
 Kullanıcının paylaştığı ESPHome 2026.11.0 logunda ESP32D2'nin çevrimiçi olduğu, I²C taramasında ADS1115 0x48'in bulunduğu ve 01:48:12.491–01:48:40.508 arasında BERO Akim Sensoru'nun her saniye 0.000 A yayınladığı doğrulandı.
 
-Log/yorum: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-ESP32-LOG-2026-11-22.md`  
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
+Log/yorum: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-ESP32-LOG-2026-11-22.md`  
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
 
 Kullanıcı tasarım tercihi: Biasın sağlayacağı sınırlı doğruluk artışı ek donanım/karmaşıklığa değmez; yüksüz durumda sıfır görünmelidir. Yeni tasarımda biassız ve basit ölçüm yolu tercih edilir. Yük altı doğruluk ve cihaz/iletişim kesintisi davranışı testleri henüz açık.
 
@@ -665,8 +665,8 @@ Kullanıcı testi yaptığını bildirdi. Paylaşılan ESPHome OTA logunda yüks
 
 Bu kayıt V1.2'nin sıfır/akım geçiş davranışını doğrular; PZEM karşılaştırması olmadığı için mutlak kalibrasyon doğruluğunu kanıtlamaz.
 
-Log: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-YUK-TESTI-2026-11-22.md`  
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
+Log: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-YUK-TESTI-2026-11-22.md`  
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
 
 **Durum:** V1.2 yüksüz-yüklü-yeniden yüksüz işlevsel testi başarılı. Uzun süreli test ve ESP32 kapalıyken unavailable davranışı ayrıca doğrulanacak.
 
@@ -680,7 +680,7 @@ Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNO
 - **Sınır:** Bu kapanışta sayısal gece logu/CSV paylaşılmadı. Sayısal kararlılık, eşik çevresi davranışı veya uzun dönem güvenilirlik metriği eklenmemiştir.
 - **Korunanlar:** V1.2 ve önceki çalışan YAML'ler değiştirilmedi. K=27.59 ve ct_clamp 5 mA alt eşiği korundu.
 - **Durum:** V1.3 20 mA filtre işi kapatıldı. Bu, MOD2-GRV001 görevinin tamamlandığı anlamına gelmez.
-- **Rapor:** `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.3/RAPOR/V1.3-20MA-FILTRE-DERLEME-VE-GECE-GOZLEMI-2026-11-22.md`
+- **Rapor:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.3/RAPOR/V1.3-20MA-FILTRE-DERLEME-VE-GECE-GOZLEMI-2026-11-22.md`
 
 **Önceki aktif çalışma (kapatıldı):** 1,5 A altı/üstü için iki bölgeli katsayı yöntemi V1.6 tek fonksiyon modeliyle ikame edildi. Ayrıntı ve karar: `V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md` ve `DENEYLER/IKI-BOLGELI-KALIBRASYON-VE-BIAS-KARARI-2026-11-22.md`.
 
@@ -709,7 +709,7 @@ Yerine, aynı ölçüm zincirinde 0,065–17,52 A aralığındaki karma yük ver
 `K(x) = 26.89 + 5.39 × exp(-x / 0.882)`
 
 V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altını Home Assistant'ta 0.000 A yayımlar. V1.6 doğrulama raporu, seçilmiş kademe sonuçları, 23 kademelik genel grafik ve 1:1 karşılaştırma grafiği için esas kayıttır:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`.
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`.
 
 **Kapanış kararı ve sınırlar**
 - İki bölgeli katsayı yöntemi, V1.6 tek fonksiyon modeliyle ikame edildiği için kapatıldı; eski plan ve deney kayıtları silinmedi.

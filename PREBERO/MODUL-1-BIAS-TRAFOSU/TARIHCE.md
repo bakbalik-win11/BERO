@@ -60,4 +60,4 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 
 - **Çalışma / karar:** Kullanıcı, Modül 1'in basit yaklaşımını şebeke karakterinde bias girişine gerilim aktarımı olarak netleştirdi. Modül 1'in eski fiziksel yapısı tamamlanmış durumdadır; kapalı kutu içindedir ve bağlantıları soketlidir.
 - **Teknik karar:** Modül 1, mevcut bias gerilimi aktarım donanımı olarak tanımlanacaktır. Masaüstü ESP ile yürütülen sinyal/akım deneyleri Modül 2 kapsamında tutulacaktır. Modül 1'in imalatı yeniden açılmayacak; önceki multimetre ölçümleri mevcut imalat kaydı olarak korunacaktır.
-- **İlgili kayıtlar:** `PREBERO/MODUL-1-BIAS-TRAFOSU/HEDEFLER.md`; `PREBERO/MODUL-1-BIAS-TRAFOSU/IMALAT/IMALAT.md`; `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md`.
+- **İlgili kayıtlar:** `PREBERO/MODUL-1-BIAS-TRAFOSU/HEDEFLER.md`; `PREBERO/MODUL-1-BIAS-TRAFOSU/IMALAT/IMALAT.md`; `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/GOREV.md`.

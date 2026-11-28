@@ -89,7 +89,7 @@ Kullanılmayan/elde olmayan alanlar uydurulmaz; boş bırakılır.
 
 - Çamaşır makinesi uzun pamuklu saha kaydı ve raporu: `PREBERO/MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/RAPOR/MOD3-AKM001-V1.6-UZUN-PAMUKLU-SAHA-TESTI-2026-11-22.md`
 - PF saha gözlemleri, 100 W dimmer ve 8.5 W LED kayıtlarının değerlendirmesi: `DONANIM/ZMPT101B/PF-ARASTIRMA-GUNCEL-DURUM-2026-11-22.md`
-- V1.6 kalibrasyon referansı: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`
+- V1.6 kalibrasyon referansı: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/RAPOR/V1.6-TAM-ARALIK-TEK-FONKSIYON-DOGRULAMA-2026-11-22.md`
 
 Bu kaynaklar ilk grafik için adaydır; ham CSV dosyalarının erişilebilirliği ayrıca kontrol edilir. Raporlarda özetlenen değerler ham veri yerine geçirilmez.
 
@@ -315,8 +315,8 @@ Bu yüzden tek bir PF sütunu SCT hata davranışını açıklamak için yeterli
 Harmonik/THD sütunu yalnızca örnekleme bant genişliği ve analog zincir bu ölçümü destekliyorsa doldurulur. Yeterli örnekleme olmadan harmonik veya crest factor kesin ölçülmüş gibi raporlanmaz.
 
 **Mevcut kayıtların söylediği ve söylemediği:**
-- 2026-11-21 tarihli 100 W dimmer denemesinde PZEM PF 1,00'dan 0,61'e inerken SCT/PZEM akım oranı 0,921'den 1,507'ye çıktı. Ancak PZEM akımı da yaklaşık 0,463 A'dan 0,338 A'ya değişti; ham dalga biçimi/harmonik kaydı bulunmadığından PF, akım seviyesi ve dimmer dalga biçimi etkileri tek başına ayrıştırılamaz. Ayrıntı: PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md.
-- 8,5 W LED tekrarında iki çevrimde PZEM PF 0,66–0,67, PZEM akımı 0,052–0,053 A, SCT akımı 0,095–0,096 A görüldü; SCT/PZEM oranı 1,811–1,827 idi. Bu düşük akım + LED sürücüsü + düşük PF koşulunun birlikte bulunduğu bir gözlemdir; tek başına nüve doğrusal olmaması veya PF nedenselliği kanıtı değildir. Ayrıntı: PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md.
+- 2026-11-21 tarihli 100 W dimmer denemesinde PZEM PF 1,00'dan 0,61'e inerken SCT/PZEM akım oranı 0,921'den 1,507'ye çıktı. Ancak PZEM akımı da yaklaşık 0,463 A'dan 0,338 A'ya değişti; ham dalga biçimi/harmonik kaydı bulunmadığından PF, akım seviyesi ve dimmer dalga biçimi etkileri tek başına ayrıştırılamaz. Ayrıntı: PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/RAPOR/DIMMER-100W-PF-ETKISI-2026-11-21.md.
+- 8,5 W LED tekrarında iki çevrimde PZEM PF 0,66–0,67, PZEM akımı 0,052–0,053 A, SCT akımı 0,095–0,096 A görüldü; SCT/PZEM oranı 1,811–1,827 idi. Bu düşük akım + LED sürücüsü + düşük PF koşulunun birlikte bulunduğu bir gözlemdir; tek başına nüve doğrusal olmaması veya PF nedenselliği kanıtı değildir. Ayrıntı: PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/DENEYLER/8_5W-LED-DUSUK-PF-TEKRAR-2026-11-21.md.
 - Bu iki deney birbirinin yerine geçmez; ayrı yük/akım/dalga biçimi koşulları olarak tutulur.
 
 **Katsayı adlandırma notu:** K=27.59, ADS1115 No.10 / SCT013 30A-1V için eski V1.1 zincirinde kullanılan baz ölçek katsayısıdır; tek başına “güncel alt bant katsayısı” diye adlandırılmaz. Aktif V1.6 referans modeli K(x)=26.89+5.39e^(-x/0.882) biçimindedir. PF araştırması V1.6 modelini değiştirmez; yeni model ayrı görev/sürümde tutulur.

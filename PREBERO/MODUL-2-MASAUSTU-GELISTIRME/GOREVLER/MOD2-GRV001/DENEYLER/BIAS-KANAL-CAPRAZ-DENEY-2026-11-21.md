@@ -31,7 +31,7 @@ Kanal çiftlerinin bağlantı düzeni çaprazlanmıştır. Bias artık A0–A1 �
 
 ## 4. Yazılım ve ölçüm yapılandırması
 Mevcut iki kanallı YAML:  
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/MOD2-GRV001_V1.1_IKI-KANAL-DENEY.yaml`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/MOD2-GRV001_V1.1_IKI-KANAL-DENEY.yaml`
 
 Bu YAML'de iki kanal için ADS1115 diferansiyel okuma, 200 ms ct_clamp penceresi, 1 saniye güncelleme ve mevcut K=27.59 filtresi tanımlıdır. Kod değiştirilmediği için bu deney ham ADC dalga biçimi deneyi olarak adlandırılmaz; mevcut yapılandırmanın ürettiği iki akım kanalının karşılaştırmasıdır.
 

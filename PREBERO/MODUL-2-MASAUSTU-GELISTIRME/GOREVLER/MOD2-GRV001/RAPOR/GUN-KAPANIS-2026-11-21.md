@@ -152,7 +152,7 @@ Kullanıcının paylaştığı Home Assistant zaman grafiği (21:51–21:59, 202
 - **Yorum:** Biaslı kanalın medyanı ve genel ölçüm seviyesi PZEM'in tek akım örneğine biassız kanaldan daha yakındır. Kullanıcının gözlemi doğrultusunda biaslı kanalın ölçüm seviyesi bakımından daha yakın olduğu tespiti kaydedildi. Bununla birlikte spike belirgindir ve standart sapma yüksektir; biasın kararlılığı artırdığı söylenemez.
 - **Karar:** 15 W oturumu kapatıldı. Sonuç düşük akım bölgesinde bias lehine ek gözlemdir; tek deneyden genelleme yapılmaz.
 - K=27.59 ve YAML korunmuştur. PZEM ground truth değildir. SSR fiziksel bağlı değildir; switch olayları fiziksel yük kontrolü sayılmamıştır.
-- Ayrıntılı rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-15W-BIAS-KANAL-TESTI-2026-11-21.md`.
+- Ayrıntılı rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/RAPOR/V1.1-15W-BIAS-KANAL-TESTI-2026-11-21.md`.
 - Ham CSV konuşma ekinde incelendi; GitHub'a ham CSV yüklenmedi.
 
 

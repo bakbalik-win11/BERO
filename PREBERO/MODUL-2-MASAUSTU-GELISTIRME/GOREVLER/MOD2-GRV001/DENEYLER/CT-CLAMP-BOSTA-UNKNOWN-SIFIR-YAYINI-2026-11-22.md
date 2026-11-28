@@ -31,7 +31,7 @@ Bu deneyin amacı ölçüm yapılmadığı hâlde yapay olarak sıfır üretmek 
 ## İncelenecek mevcut YAML davranışı
 
 Kaynak dosya:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A0A1.yaml`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.1/V1.1-TEST-A0A1.yaml`
 
 Mevcut akış:
 1. ADS1115 A0-A1 diferansiyel ölçümünü `ads_sct_a0_a1_raw` dahili sensörüne verir.
@@ -112,7 +112,7 @@ ESPHome `ct_clamp` kaynak kodunda örnekleme penceresi sonunda `num_samples_ == 
 
 Yeni, ayrı YAML oluşturuldu:
 
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/V1.2-TEST-A0A1-UNKNOWN-ZERO.yaml`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/V1.2-TEST-A0A1-UNKNOWN-ZERO.yaml`
 
 - V1.1 ölçüm zinciri, ADS1115 ayarları, 200 ms pencere, 1 s aralık ve K=27.59 korunur.
 - ct_clamp sensörü internal yapılır.
@@ -138,7 +138,7 @@ Kullanıcı V1.2 YAML'in derlendiğini ve ESP32D2 üzerinde çalıştığını b
 
 Bu kayıt V1.2'nin ilk sıfır yayın gözlemidir. Görüntü yaklaşık 01:46:00–01:47:05 aralığını kapsar; gece boyu süreklilik, kontrollü yükte akım üretimi ve ESP32 kapatıldığında unavailable davranışı henüz kanıtlanmamıştır.
 
-Rapor: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
+Rapor: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/RAPOR/V1.2-UNKNOWN-ZERO-ILK-DOGRULAMA-2026-11-22.md`
 
 **Durum:** İlk çalışma/sıfır yayın gözlemi doğrulandı; uzun süreli ve yük/cihaz kesintisi testleri bekliyor.
 
@@ -153,7 +153,7 @@ Kullanıcının paylaştığı ESPHome 2026.11.0 OTA logu:
 
 Bu log, çevrimiçi cihazda periyodik sıfır yayınını doğrular. ADS1115'in I²C taramasında bulunması, analog örneklerin geçerliliğini tek başına kanıtlamaz; template sensör NaN'ı da sıfıra dönüştürmektedir.
 
-Log kaydı: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-ESP32-LOG-2026-11-22.md`
+Log kaydı: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-ESP32-LOG-2026-11-22.md`
 
 ### Kullanıcı tasarım kararı
 
@@ -170,6 +170,6 @@ Kullanıcının test bildirimi ve ESPHome OTA logu ile şu geçiş gözlendi:
 
 Bu kayıt V1.2'nin yüksüz-yüklü-yeniden yüksüz yayın davranışını doğrular. PZEM karşılaştırması olmadığından akımın mutlak doğruluğunu kanıtlamaz.
 
-Log: `PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-YUK-TESTI-2026-11-22.md`
+Log: `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.2/LOG/V1.2-UNKNOWN-ZERO-YUK-TESTI-2026-11-22.md`
 
 **Durum:** Sıfır/akım geçiş testi başarılı. Uzun süreli çalışma ve ESP32 kapalı/bağlantısız testi açık.

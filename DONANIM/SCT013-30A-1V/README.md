@@ -232,7 +232,7 @@ ESPHome ct_clamp kaynak kodu incelendi: örnekleme penceresi başında örnek sa
 Dört adet 0.000500 V ham RMS kaydının kaynağı belirlenemedi. Bu ilk yüksüz log, SCT gürültü tabanı hesabı için yeterli değildir. Yük altında kısa bir kontrol ve ardından kontrollü yüksüz tekrar gerekir.
 
 Ayrıntılı sayım, seçilmiş ham log satırları ve kaynak kodu yorumu:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-ILK-BOS-OLCU-LOG-ANALIZI.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-ILK-BOS-OLCU-LOG-ANALIZI.md`
 
 Durum: Firmware derlenmiş ve cihazda çalışır durumda; DIAG1 ham RMS ölçümü yüksüz testte henüz doğrulanmış bir noise-floor kaydı üretmedi.
 
@@ -251,7 +251,7 @@ Kullanıcının paylaştığı 456 satırlı Home Assistant history CSV'sinde:
 - Etkin bölümde PZEM 0.054 A gösterirken SCT zinciri yaklaşık 0.112 A göstermiştir. PZEM kendi V×I×PF sonuçlarıyla uyumludur; ancak aynı iletken/yük/ölçüm anı koşulları bağımsız olarak kanıtlanmadığından farkın sebebi belirlenememiştir. PZEM 0.030–0.054 A ölçümleri V1.6 kalibrasyon serisinin 0.067 A alt sınırının altındadır; bu CSV ile K(x) değiştirilmemelidir.
 
 Detaylı eşleştirme, hesaplar ve sınırlamalar:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-HISTORY-39-CSV-ANALIZI.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-HISTORY-39-CSV-ANALIZI.md`
 
 Durum: DIAG1 ham RMS veri yolu ve V1.6 yazılım dönüşüm eşleşmesi doğrulandı. Fiziksel akım doğruluğu/PZEM farkı henüz çözülmedi.
 
@@ -265,7 +265,7 @@ history (39)(1).csv'de yüksüz durumda ana akım sensörü 0.000 A; yük etkin 
 Bu karar, mutlak akım doğruluğu, güç/enerji ölçümü veya tüm 30 A ölçüm aralığının kalibrasyonu için başarı beyanı değildir. PZEM ile sayısal amper farkı ayrı çalışma konusudur; DIAG1'in akım var/yok algılama sonucunu başarısız yapmaz. CSV'deki PZEM ham ölçümleri korunur ve ayrı gözlem olarak yorumlanır.
 
 Ayrıntılı analiz ve kullanıcı tarafından netleştirilen kabul ölçütü:
-`PREBERO/MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-HISTORY-39-CSV-ANALIZI.md`
+`PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/V1.6/LOGS/2026-11-22-V1.6-DIAG1-HISTORY-39-CSV-ANALIZI.md`
 
 
 ## 10.7 Üretici karakteristik aralığı ve düşük akımda ölçüm hassasiyeti – 2026-11-22
