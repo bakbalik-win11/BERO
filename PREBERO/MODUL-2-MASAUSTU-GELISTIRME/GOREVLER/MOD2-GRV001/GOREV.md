@@ -729,3 +729,13 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Kapanış kararı:** MOD2-GRV001 tamamlandı ve kapatıldı. 60 W tekrar testi, yeni yük karakteri/kombinasyonu testleri ve uzun süreli masaüstü gerçek kullanım gözlemi yapılmayacak.
 - **Sonraki aşama:** Çamaşır makinesi üzerinde gerçek kullanım Modül 3'te; bulaşık makinesi üzerinde gerçek kullanım Modül 4'te kendi görev ve kayıtlarıyla yürütülecek. Bu çalışmalar MOD2-GRV001'in devamı değil, ayrı modül uygulamalarıdır.
 - **Kapsam sınırı:** Kapanış, V1.6'nın her olası yükte mutlak doğruluğunu veya saha koşullarında önceden kanıtlandığını iddia etmez. Yalnızca masaüstü prototip görevinin belirlenen amacını yerine getirdiğini kaydeder.
+
+
+## Tarihsel klasörler ve yeni kanıtların yeri — 2026-11-28
+
+Bu görev, yeni sürüm klasörü standardı kabul edilmeden önce oluşturulmuş kayıtları da içerir. Görev kökündeki `KOD/`, `LOG/`, `RAPOR/`, `RAPORLAR/` ve `TESTLER/` klasörleri ile sürüm klasörleri dışındaki `V1.6/LOGS/` adı tarihsel dosya düzeninin parçasıdır. Bu klasörlerdeki dosyalar silinmez veya topluca taşınmaz; mevcut yolları tarihsel referans olarak korunur.
+
+- Görev kökündeki eski klasörler, sürüm klasörüne taşınmamış tarihsel kayıtları barındırır. Aynı isimli klasörlerin bulunması tek başına mükerrer veya geçersiz kayıt oldukları anlamına gelmez.
+- V1.0 ve sonrası sürüm kanıtları, mevcut oldukları ölçüde ilgili sürüm klasöründe tutulur. V1.6'nın mevcut analiz kayıtları `V1.6/LOGS/`, raporları `V1.6/RAPOR/`, ham/analiz verisi `VERI/V1.6/` altındadır.
+- Bu görev kapatıldığı için yeni deney veya firmware revizyonu açılmayacaktır. Yeni PF deneyleri MOD2-GRV002'de yürütülür; GRV001'in V1.6 referansı değiştirilmez.
+- Bu görevde tarihsel klasör düzeni nedeniyle yeni kayıt eklenmesi zorunlu olursa önce görev kapsamı ve sürüm ilişkisi belirlenir; yeni sürüm kanıtı eski kök klasörlere gelişigüzel yazılmaz.
