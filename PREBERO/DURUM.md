@@ -56,15 +56,30 @@ Modül 1, Modül 2 masaüstü deney platformunun kullandığı iki ayrı destek/
 
 PZEM-004T V3.0 ve ESP32-WROOM yayıncısından oluşan dış karşılaştırma birimidir. Geçici fiziksel işlev etiketi **PZEM-REF-WROOM-01**'dir. Eski firmware adı `bero-modul3-wroom` tarihsel yazılım adıdır; güncel PREBERO Modül 3 ile aynı kimlik değildir. Modül 2 deneylerinde V/I/P/PF karşılaştırma ve etiket kaynağı olarak kullanılır; kalibrasyon standardı veya mutlak ground truth değildir. Ayrıntı: [Modül 1B kaydı](MODUL-1-DESTEK-REFERANS/MODUL-1B-PZEM-REFERANS.md).
 
-### Modül 2 – Masaüstü Deney ve Altyapı Doğrulama Platformu
+### Modül 2 – Masaüstü Geliştirme Laboratuvarı
 
-Modül 2, Modül 3 ve 4'te kullanılacak ölçüm altyapısının geliştirildiği ve denendiği masaüstü platformdur. Aktif düzenek **MOD2-BENCH-01**: ESP32-D2 + ADS1115 No.10 + SCT013 30 A / 1 V. Deney ihtiyacına göre Modül 1A bias ünitesi ve Modül 1B PZEM dış referans birimi kullanılır.
+**Modül 2 kalıcı ve genel amaçlı geliştirme/deney alanıdır.** Yalnızca akım testlerine ayrılmış değildir. Yeni sensör, ADC, ölçüm yöntemi, PF/ZMPT, haberleşme (UART/RS485/Modbus), ESP32 yazılımı ve ev gözlem sistemi alt çözümleri burada geliştirilebilir. Bir çalışma tamamlanıp ürünleşse bile Modül 2 yeni hedeflerle yaşamaya devam eder.
 
-Akım okuma, sensör/ADC davranışı, kalibrasyon, örnekleme, veri zamanlaması, ham veri toplama ve PF araştırması Modül 2 kapsamındadır. Çamaşır makinesiyle daha önce alınan yaklaşık 78 dakikalık uzun program kaydı da Modül 2 altyapısının gerçek yükte sınanmasıdır. Makine bu deneyde **test yüküdür**; kayıt Modül 3'ün imal edildiği veya bütünleşik Modül 3 sisteminin çalıştığı anlamına gelmez. Eski `MOD3-AKM001` görev kimliği ve rapor yolu tarihsel çapraz referans olarak korunur; teknik sahiplik Modül 2'dir. Ayrıntı: [Modül 2 hedefleri](MODUL-2-AKIM-TESTLERI/HEDEFLER.md), [tarihçesi](MODUL-2-AKIM-TESTLERI/TARIHCE.md) ve [MOD2-GRV002 PF deney planı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md).
+**Şu anki geliştirme kolları:**
+- **Çamaşır makinesi:** Modül 3 ürününün ölçüm ve algılama altyapısı şu anda masaüstü Modül 2'de geliştiriliyor. Eski MOD3-AKM001 görev kimliği ve raporu tarihsel adlarıyla korunur; bu kayıt Modül 3 ürününün tamamlandığını veya imal edildiğini göstermez.
+- **Bulaşık makinesi:** Şimdilik Modül 2 içinde ayrı bir geliştirme çalışma alanıdır. Modül 4 olarak ürünleştirme kararı verilmiş değildir; hedef ve kabul koşulları olgunlaşınca ayrıca değerlendirilecektir.
+- **Genel ölçüm/PF araştırmaları:** MOD2-GRV001 kapalıdır; V1.6 ve kanıtları korunur. MOD2-GRV002 PF ve akım düzeltme araştırması aktif çalışma koludur.
 
-### Modül 3 – Çamaşır Makinesi Nihai Modülü
+**Çalışma ve kayıt standardı:** Modül 2 altında her bağımsız hedefin ayrı çalışma alanı/görev kimliği bulunur. Her kod dosyası kendi başlığında amacını, modül/görev/sürüm/test durumunu, gerçek donanım bağlantılarını ve beklenen davranışı açıklar. Her test raporu da hedefi, test edilen kod sürümünü, donanım/bağlantı düzenini, yöntemi, gözlenen sonucu, log/veri kaynaklarını, yorumunu, sınırlamaları ve kararı belirtir. Başarılı/başarısız/sonuçsuz denemelerin tümü korunur; doğrulanmamış sonuç doğrulanmış diye yazılmaz.
 
-**FİZİKSEL İMALAT YAPILMADI.** Modül 3, Modül 2'de geliştirilen ölçüm altyapısının ileride çamaşır makinesi için ses ve titreşim kanallarıyla bütünleştirileceği nihai hedeftir. Bugüne kadarki çamaşır makinesi akım/PZEM kayıtları Modül 2 platformunun gerçek yük testleridir ve Modül 3 tasarımına girdi bırakır. Eski `MOD3-AKM001` kaydı bu geçmişi izlemek için bağlantılı tutulur; Modül 3 imalatı veya bütünleşik sensör başarısı sayılmaz. Ayrıntı: [hedefler](MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md), [tarihçe](MODUL-3-CAMASIR-MAKINESI/TARIHCE.md), [eski görev izi](MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md).
+**Klasör adı geçişi:** Bu laboratuvarın hedef adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırıldı. Mevcut MODUL-2-AKIM-TESTLERI altındaki tarihsel görev ve kanıt yolları çok sayıda dosyada referans edildiği için bu işlemde topluca taşınmadı. Eski yol şimdilik mevcut kaynak konumudur; yol taşıma, tüm referanslar birlikte denetlenerek ayrı ve kontrollü bir depo değişikliği olarak yapılmalıdır.
+
+Ayrıntılar: [mevcut Modül 2 hedefleri](MODUL-2-AKIM-TESTLERI/HEDEFLER.md), [tarihçe](MODUL-2-AKIM-TESTLERI/TARIHCE.md), [MOD2-GRV002 PF deney planı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md).
+
+### Modül 3 – Çamaşır Makinesi
+
+**GELİŞTİRME AŞAMASINDA — ÜRÜN YAŞAMINA AÇILMADI.**
+
+Modül 3'ün ürün hedefi çamaşır makinesinin elektriksel davranışını; olgunlaşması halinde ses ve titreşim kanallarıyla birlikte izleyerek program/aşama tespiti ve bildirim üretmektir. Ürün şu anda Masaüstü Modül 2 geliştirme laboratuvarında geliştiriliyor. Modül 3 henüz tamamlanmış, bütünleşik veya sahada kullanıma alınmış ürün değildir.
+
+Modül 2'deki geliştirme tamamlandığında kod sürümleri, ham veri kaynakları, loglar, başarılı/başarısız deneyler, yorumlar ve teknik kararlar derlenerek ayrı bir Modül 3 Gelişim Raporu hazırlanacak. Rapor, kaynak deneylere ve özgün dosya yollarına bağlantı verecek; tarihsel kayıtlar taşınarak veya yeniden numaralandırılarak bozulmayacak. Modül 3 ancak kabul kriterleri ve gerçek test sonuçları gözden geçirilip onaylandıktan sonra ürün/saha yaşamına açılacak. Sonraki saha sürümleri, saha testleri ve ürün raporları Modül 3'ün kendi yapısında tutulacak.
+
+Eski MOD3-AKM001 adı, o tarihte kullanılan görev kimliği olarak aynen korunur. Bu görevin gerçek kapsamı ve teknik sahipliği Modül 2 geliştirme geçmişiyle birlikte okunmalıdır; eski kimlik geriye dönük yeniden yazılmaz. Ayrıntılar: [Modül 3 hedefleri](MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md), [tarihçe](MODUL-3-CAMASIR-MAKINESI/TARIHCE.md), [tarihsel görev](MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md).
 
 ### Modül 4 – Bulaşık Makinesi Nihai Modülü
 
@@ -88,4 +103,4 @@ Sensör tecrübesi ve tekrar kullanılabilir küçük kodlar sensörün DONANIM 
 - **2026-11-28:** Donanım kimlikleri ayrıştırıldı: eski imha edilmiş fiziksel Modül 2 ile aktif masaüstü MOD2-BENCH-01 aynı şey değildir; PZEM yayımlayan WROOM ESP'nin de eski `bero-modul3-wroom` firmware adı kalırken bağımsız PZEM-REF-WROOM-01 varlığı olarak yaşadığı kullanıcı tarafından teyit edildi.
 - **2026-11-28:** PF/ZMPT adımlarından önce sensör çıkışını bağımsız gözleme kararı alındı. FNIRSI 2D15P DMM ile SCT013-030'un 0,05 A karşılığı yaklaşık 1,67 mV RMS çıkışının okunabilirliği denenecek. Bu bir deney planıdır; fiziksel ölçüm veya sonuç henüz yoktur.
 
-Ayrıntılı teknik geçmiş Modül 2 [TARIHCE.md](MODUL-2-AKIM-TESTLERI/TARIHCE.md), MOD2-GRV002 [görev kaydı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md) ve ilgili donanım kayıtlarındadır. Oturum sonunda önce ilgili tarihçe/görev kanıtını, sonra bu dosyadaki güncel durum ve sıradaki adımı yenile.
+Ayrıntılı teknik geçmiş ve aktif PF çalışması mevcut kaynak konumunda: Modül 2 [TARIHCE.md](MODUL-2-AKIM-TESTLERI/TARIHCE.md), MOD2-GRV002 [görev kaydı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md). Hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırılmıştır; tarihsel yollar toplu referans denetimi yapılana kadar korunur. Oturum sonunda önce ilgili tarihçe/görev kanıtını, sonra bu dosyadaki güncel durum ve sıradaki adımı yenile.
