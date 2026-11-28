@@ -30,6 +30,6 @@ Geliştirme tamamlandığında Modül 2'deki kod sürümleri, ham veriler, logla
 
 Eski MOD3-AKM001 görev kimliği ve rapor yolu değiştirilmez. Eski kayıt, 2026-11-22 tarihli V1.6 uzun pamuklu program deneyinin tarihsel izidir; ürünleşme onayı değildir.
 
-- [Tarihsel MOD3-AKM001 görev kaydı](../../../../MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md)
-- [Modül 3 hedefleri ve yaşam döngüsü](../../../../MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md)
+- [Tarihsel MOD3-AKM001 görev kaydı](../../../MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md)
+- [Modül 3 hedefleri ve yaşam döngüsü](../../../MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md)
 - [Modül 2 ana indeks](../../README.md)
