@@ -26,6 +26,12 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 4. Modül 4 – Bulaşık Makinesi (gelecekte değerlendirilecek ürün hedefi; şu an Modül 2 ön geliştirme kolu)
 5. Modül 5 – Ana Pano
 
+## Ortak şablonlar ve yeni modül açılışı
+
+Yeni modül ve görevler için ortak başlangıç belgeleri [PREBERO/SABLONLAR](SABLONLAR/README.md) altında tutulur. Modül giriş dosyası, görev tanımı, deney raporu, imalat kaydı, tarihçe ve kod/YAML başlık şablonları buradadır. Modül 2'nin kendi `SABLONLAR/` klasörü modüle özgü şablonları korur.
+
+Yeni modül açarken ortak [modül README şablonu](SABLONLAR/MODUL-README-SABLONU.md) izlenir. Modül kökünde `README.md`, `HEDEFLER.md`, `GOREVLER/`, `IMALAT/` ve `TARIHCE.md` bulunur. Gelecekteki modüller şimdiden boş klasörler halinde açılmaz; ihtiyaç doğduğunda bu standartla oluşturulur.
+
 ## Kimlik ve adlandırma standardı
 
 ### Modül ve görev kimliği
