@@ -477,4 +477,31 @@ Aynı marka/model ve aynı nominal güçteki LED ampullerle 1, 2 ve 3 ampul grup
 
 **Zamanlama notu:** `load_change_timestamp` yük ekleme anını, `pzem_publish_timestamp` ise yeni PZEM değerinin yayınlandığı anı kaydeder. İki damga arasındaki fark tek başına PZEM'in iç ölçüm gecikmesi değildir; sadece olay ile yayın arasındaki gözlenen süreyi verir. Geçiş örnekleri silinmez, `settling` olarak saklanır. `steady` sınıfı, önceden tanımlanmış ardışık PZEM kararlılığı ve BERO kararlılığı sağlandıktan sonra başlar.
 
-**Kanıt durumu:** Bu bölüm deney protokolüdür; 1/2/3 LED ölçümleri henüz yapılmamıştır.
+**Kanıt durumu (2026-11-28 güncellemesi):** Tek LED ve çift LED için kullanıcı tarafından aktarılmış history (51) özetleri artık mevcuttur. Ham CSV bu aktarımda bulunmadığından bağımsız yeniden hesaplama yapılmamıştır. Sonuçlar ve sınırlamalar için [ZMPT/ADS1115 ve LED PF ön sonuçları](../DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md) raporuna bakın. Üçüncü LED basamağı ve diğer yük aileleri henüz beklemektedir.
+
+
+---
+
+## 18. ZMPT/ADS1115 ve tek/çift LED ön sonuçları — 2026-11-28
+
+Kullanıcının sohbet aktarımında history (43), (47), (48), (49), (50) ve (51) kayıtlarına ait sayısal özetler ile ilk ESP32 dahili ADC logu yer almaktadır. Bu özetler ayrı bir deney raporunda saklandı:
+
+[ZMPT/ADS1115 ve LED PF ön sonuçları — 2026-11-28](../DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md)
+
+### 18.1 Güncellenen bulgular
+
+- ZMPT101B + ADS1115 No.10 A3_GND, K=644.8 zincirinin yüksüz (yük akımı 0 A, şebeke mevcut) ve PF≈1 / ~109 W yük özetlerinde PZEM gerilimine yakın sonuç verdiği bildirilmiştir.
+- history (50) tek 8.5 W LED özetinde PZEM PF≈0.66 iken PZEM/ESP SCT akım oranı yaklaşık 0.496 olarak aktarılmıştır.
+- history (51) tek LED → çift LED geçişinde PF medyanı 0.660 → 0.730, PZEM/ESP akım oranı 0.4959 → 0.5990 olarak aktarılmıştır.
+- Bu iki LED noktası PF ile birlikte değişen bir akım düzeltme oranı hipotezini destekler; PF'nin tek başına neden olduğunu kanıtlamaz.
+- history (49) için aktarılan 0.474/0.464 A medyanları ile son formül özetindeki 0.4395/0.4475 A noktaları aynı istatistik/pencere olarak doğrulanmamıştır.
+
+### 18.2 TEST4 kod önerisi kararı
+
+Sohbetin sonunda önerilen V1.7-ADS-A3-TEST4 kodu yüklenmiş, derlenmiş veya donanımda denenmiş değildir. Kodun pf_est değişkeni ZMPT gerilim-akım örneklerinden değil, yalnızca akım seviyesinden türetilmektedir; bu nedenle gerçek PF ölçümü değildir. Önerilen akımdan pf_est eşlemesi çift LED noktasında 0.79 üretirken aktarılan PZEM PF medyanı 0.729'dur. Bu haliyle kod, gözlenen oranı kendi iç hesabıyla yeniden üretememektedir.
+
+**Karar:** TEST4 çalışan sürüm olarak kabul edilmez ve MOD2-GRV001 içine eklenmez. PF/akım düzeltme araştırması MOD2-GRV002 altında sürer. Yeni bir basit ampirik aday, farklı yüklerden veri ve eğitim noktalarından ayrı doğrulama olmadan uygulanmayacaktır.
+
+### 18.3 Kanıt ve devam
+
+Ham history CSV dosyaları sohbet aktarımında ekli değildir. Bu nedenle rapor ikincil kaynak statüsündedir; bağımsız CSV analizi değildir. Ham CSV'ler sağlandığında pencere seçimleri, istatistikler ve PF=1 karşılaştırma noktası yeniden hesaplanmalıdır. Sonraki deneyler: üçüncü LED, vantilatörün sabit hız kademeleri ve telefon şarjı. MOD2-GRV001 V1.6 korunur.
