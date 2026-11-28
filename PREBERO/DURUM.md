@@ -104,3 +104,22 @@ Sensör tecrübesi ve tekrar kullanılabilir küçük kodlar sensörün DONANIM 
 - **2026-11-28:** PF/ZMPT adımlarından önce sensör çıkışını bağımsız gözleme kararı alındı. FNIRSI 2D15P DMM ile SCT013-030'un 0,05 A karşılığı yaklaşık 1,67 mV RMS çıkışının okunabilirliği denenecek. Bu bir deney planıdır; fiziksel ölçüm veya sonuç henüz yoktur.
 
 Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/README.md). Ayrıntılı teknik geçmiş ve aktif PF çalışması yeni laboratuvar klasöründe: Modül 2 [TARIHCE.md](MODUL-2-MASAUSTU-GELISTIRME/TARIHCE.md), MOD2-GRV002 [görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md). Eski klasör yolu kaldırılmış; görev kimlikleri ve tarihsel dosya adları korunarak yeni klasör yapısına taşınmıştır. Oturum sonunda önce ilgili tarihçe/görev kanıtını, sonra bu dosyadaki güncel durum ve sıradaki adımı yenile.
+
+
+## Depo bakım denetimi — 2026-11-28
+
+- Ana klasör mimarisi korundu; MOD2-GRV001 V1.0–V1.6 kodlarına ve MOD2-GRV002 deney planına dokunulmadı.
+- Ortak YAML başlık şablonu yeni sürümlerde fiziksel ESP envanter kimliği ve sabit ESPHome cihaz adını zorunlu alan olarak içerir. Tarihsel YAML'lar geriye dönük değiştirilmez.
+- Modül 3/4 yazılım ve yaşam döngüsü ifadeleri, mevcut depo içeriğiyle tutarlı hale getirildi. Modül 4 ürün hedefidir; fiziksel ürünleştirme ve saha kabulü henüz başlamamıştır.
+- Modül 2 imalat dosyasında ADS1115 No.1 ilk deney taslağı ile No.10 referans ölçüm zinciri ayrıştırıldı.
+- GRV001 eski kök klasörlerinin tarihsel kanıt olduğu ve yeni sürüm kanıtlarının sürüm klasörlerinde tutulacağı belgelendi.
+- V1.6 ham CSV arşiv dosyası doğrulandı: MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv — 1.793 veri satırı.
+
+### Depo denetiminde açık kalanlar
+
+1. 140 Markdown dosyasının tamamı için otomatik göreli bağlantı taraması henüz çalıştırılmadı.
+2. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
+3. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
+4. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
+
+**Aktif teknik çalışma değişmedi:** MOD2-GRV002 açık; ZMPT101B kart ön kontrolü, güvenli gerilim ölçeği deneyi ve ardından planlanan yük serisi bekliyor. Henüz bağımsız BERO PF hesabı veya PF düzeltme modeli doğrulanmış değildir.
