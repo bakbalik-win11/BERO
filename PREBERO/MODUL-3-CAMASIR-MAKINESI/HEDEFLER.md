@@ -14,7 +14,7 @@ Donanım hazırlığı ve kullanım/analiz çalışmaları bu modülün GOREVLER
 ## Ölçüm altyapısı ve ek gözlem kanalları
 
 - **Akım ölçümü:** Modül 2 masaüstü prototipinde geliştirilen SCT013 + ADS1115 + ESP32D2 ölçüm yolu ve V1.6 tek fonksiyon kalibrasyon modeli başlangıç referansıdır. Modül 3'te gerçek çamaşır makinesi üzerinde uygulanacak; saha davranışı bu modülün kendi kayıtlarında gözlemlenecektir.
-- **Mevcut yazılım:** Modül 3 için kaba yazılım taslağı bulunmaktadır; görevler açıldıkça gözden geçirilip sürümlenecektir.
+- **Yazılım durumu:** Depoda Modül 3'e ait kabul edilmiş veya aktif ürün firmware'i tanımlı değildir. 2026-11-22 tarihli MOD3-AKM001 saha çalışmasında Modül 2'nin V1.6 ölçüm yazılımı kullanılmıştır. Eski PZEM-only ESP32-WROOM yapılandırması `DONANIM/PZEM-004T/KOD/` altında arşiv örneğidir; Modül 3 ürün yazılımı veya güncel firmware kabul edilmez. Yeni ürün yazılımı, Modül 2 geliştirmesi kabul ölçütlerini karşıladıktan sonra ayrı görev ve sürümle açılacaktır.
 - **Planlanan ek kanallar:** Akım gözlemine ses ve titreşim verileri eklenecektir. Donanım bağlantısı, sensör seçimi, yazılım entegrasyonu ve aşama sınıflandırma başarısı henüz doğrulanmış değildir.
 - **Hedef:** Çamaşır makinesinin programını ve program aşamalarını akım, ses ve titreşim davranışlarını birlikte değerlendirerek tahmin etmek; uygun aşamalarda bildirim üretmek.
 
