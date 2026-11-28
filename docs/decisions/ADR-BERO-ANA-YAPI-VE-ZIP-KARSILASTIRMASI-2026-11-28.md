@@ -114,11 +114,12 @@ Bu rakamlar dosya yolu karşılaştırmasıdır; 121 farklı dosyanın tamamın�
 - Modül 4'ün ürün hedefi kimliği ile henüz başlamamış fiziksel ürünleştirme ve saha kabulü birbirinden ayrıldı.
 - Modül 2 imalat kaydında ADS1115 No.1 tarihsel deney planı ile GRV001 V1.6 ve GRV002'nin ADS1115 No.10 ölçüm zinciri ayrıştırıldı.
 - GRV001 görev kökündeki eski `KOD/`, `LOG/`, `RAPOR/`, `RAPORLAR/`, `TESTLER/` ve V1.6 `LOGS/` alanlarının tarihsel kayıt olduğu; yeni sürüm kanıtlarının sürüm klasöründe tutulacağı belgelendi.
+- Markdown bağlantı taramasında GitHub kod aramasının döndürdüğü 47 Markdown dosyası incelendi. Bir gerçek kopuk PZEM UDP log bağlantısı bulundu; ham alıcı logunun depoda olmadığını belirtecek şekilde bağlantı kaldırıldı. Aynı taramada bir YAML dosyasındaki C/C++ benzeri kod metni regex tarafından yanlışlıkla bağlantı gibi algılandı; bu iki eşleşme gerçek Markdown bağlantısı değildir.
 - V1.6 raporundaki ham CSV atfı, depoda bulunan `VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv` dosyasına bağlandı. Dosyada 1.793 veri satırı doğrulandı. İlk konuşma ekindeki dosyayla bayt düzeyinde özdeşlik kontrolü yapılmadı.
 
 ### Açık kalan doğrulamalar
 
-1. 140 Markdown dosyasının tamamı için otomatik göreli bağlantı taraması bu denetimde çalıştırılmadı. Ana README'ler ve düzenlenen temel belgeler incelendi; tam depo taraması ayrı bakım işi olarak açık kalır.
+1. GitHub kod aramasının bulduğu 47 Markdown dosyasındaki göreli bağlantılar tarandı; bir kopuk bağlantı düzeltildi. Bu yöntem 140 Markdown dosyasının tamamı üzerinde yerel bir linker çalıştırmakla aynı kapsamda değildir. Tam ağaç taraması hâlâ açık bakım işidir.
 2. Osiloskop klasörünün Unicode normalizasyonu, kullanıcının Mac ortamında gerçek `git clone`, `git pull` ve ZIP açma testiyle doğrulanmadı. Klasör adı bu nedenle değiştirilmedi.
 3. Tarihsel YAML dosyalarının ESP envanter kimliği ve sabit ESPHome adı alanları eksik olabilir. Eski sürümlere geriye dönük kimlik uydurulmayacak; bu alanlar yeni sürümlerde zorunlu olacaktır.
 4. V1.6 raporunda konuşma eki olarak belirtilen PNG'nin depodaki JPG ile aynı görsel olduğu doğrulanmadı; bu eşdeğerlik iddia edilmez.
