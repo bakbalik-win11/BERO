@@ -61,7 +61,7 @@ BeroYamlLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, c
 
 
 def markdown_destinations(text: str):
-    parser = MarkdownIt("gfm-like")
+    parser = MarkdownIt("gfm-like").disable("linkify")
     for token in parser.parse(text):
         if token.type != "inline" or not token.children:
             continue
