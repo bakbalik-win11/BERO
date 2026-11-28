@@ -40,9 +40,9 @@ Ortak donanım ve envanter kayıtları ana depodaki `DONANIM/` ve `ENVANTER/` al
 | ADS1115 modülü | ESP32 shield | Besleme ve I²C bağlantıları | Fotoğrafta kırmızı, siyah, mavi ve yeşil kablolar görülüyor | Pin eşleşmeleri henüz doğrulanmadı; renklerden işlev çıkarılmadı |
 | SCT013 30A/1V | ADS1115 analog giriş | Akım sensörü analog sinyali | Henüz kaydedilmedi | Henüz doğrulanmadı |
 
-## 3.1. Kullanıcı tarafından bildirilen pin yapısı ve ölçüm ayarları
+## 3.1. Tarihsel başlangıç planı: ADS1115 No.1 bağlantı ve ölçüm taslağı
 
-Bu bağlantı/ayar tanımı MOD2-GRV001 çalışmasına aittir. Fiziksel pinlerin ve elektriksel sınırların doğrulanması ayrıca yapılacaktır.
+Bu bölüm, MOD2-GRV001'in ilk aşamasında konuşulan biaslı/biassız karşılaştırma planını korur; **V1.6'nın son kabul edilen ölçüm zinciri değildir**. Bu ilk taslakta ADS1115 No.1 ve iki ayrı SCT kolu planlanmıştı. Gerçekleşmiş V1.6 referans zinciri ESP32D2 + ADS1115 No.10 + SCT013 30A/1V, A0–A1 diferansiyel girişidir. Aşağıdaki No.1 düzeni, ayrıca kanıtlanmadıkça gerçekleşmiş fiziksel kurulum olarak okunmamalıdır.
 
 ### Bağlantılar
 
@@ -97,9 +97,9 @@ ADS1115 girişleri GND − 0.3 V ile VDD + 0.3 V sınırları içinde kalmalıd�
 
 **Kayıt notu:** Yukarıdaki pin ve ayarlar kullanıcı tarafından bildirilen yapılandırmadır. Kabloların fiziksel uçtan uca doğrulaması, A0/A1 mutlak gerilimlerinin sınırlar içinde olduğunun ölçümü ve çalışma logu ayrıca kaydedilecektir.
 
-## 3.2. Bias, sıfır düzeltmesi ve katsayı gerekliliği deneyi – ADS1115 No. 1
+## 3.2. Tarihsel deney planı: bias, sıfır düzeltmesi ve katsayı gerekliliği – ADS1115 No.1
 
-Bu deneyde tek ADS1115 No. 1 ve iki ayrı SCT013 30A/1V kullanılacaktır. İki SCT aynı faz iletkenini ölçecek, ancak sensör çıkışları elektriksel olarak birbirinden ayrı kalacaktır.
+Bu bölüm ilk aşamada tasarlanan karşılaştırma deneyinin planını korur. MOD2-GRV001 kapatılmıştır; bu planın burada bulunması deneyin gerçekleştirildiğini veya No.1 üzerinde doğrulama yapıldığını kanıtlamaz. Aynı deney yeniden gerekli olursa yeni görev kimliğiyle açılır. İlk tasarımda tek ADS1115 No.1 ve iki ayrı SCT013 30A/1V kullanılacaktı. İki SCT aynı faz iletkenini ölçecek, ancak sensör çıkışları elektriksel olarak birbirinden ayrı kalacaktır.
 
 | Sensör | ADS1115 No. 1 giriş çifti | Deney koşulu |
 |---|---|---|
