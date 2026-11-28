@@ -93,3 +93,34 @@ GitHub, ZIP'in commit'inden **75 commit ilerideydi**; geride commit yoktu. GitHu
 1. Depodaki tüm Markdown dosyaları için kapsamlı iç bağlantı taraması ayrı bakım işi olarak tamamlanmalıdır. Bu ADR'de 15 temel yapı belgesi kontrol edilmiştir; 127 Markdown dosyasının tamamı taranmış değildir.
 2. Osiloskop klasörünün ASCII adla yeniden adlandırılması gerekip gerekmediği, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle kararlaştırılmalıdır. Mevcut dosya yolları topluca değiştirilmeden önce referans taraması yapılmalıdır.
 3. Yeni modül açıldığında modül indeksi, hedef, görev, imalat ve tarihçe bağlantıları birlikte kontrol edilmelidir.
+
+
+## 8. Sonraki denetim ve güncel ZIP karşılaştırması — 2026-11-28
+
+Bu ADR ilk yazıldığında karşılaştırma hedefi `7db10ea756207713c06fe49c833fd79db8791be8` idi. Daha sonra yapılan depo düzenleme commit'leri nedeniyle karşılaştırma güncel `main` üzerinde tekrarlandı.
+
+- **ZIP başlangıç commit'i:** `937c76ee3a0df105efdce7bf40dfdb55da391dc4`
+- **Güncel karşılaştırma hedefi:** `e6b20b3037408599ab96aaf7374a35669e1d63e8`
+- **Commit farkı:** GitHub 77 commit ileride; ZIP başlangıcından geride commit yok.
+- **Dosya yolu değişikliği:** 121 toplam; 84 yeniden adlandırma/taşıma, 26 ekleme, 9 değiştirme, 2 silme.
+- **Güncel ağaç:** 192 dosya (blob); 140 Markdown ve 15 YAML dosyası.
+
+Bu rakamlar dosya yolu karşılaştırmasıdır; 121 farklı dosyanın tamamının içeriği bağımsız olarak satır satır yeniden incelendiği anlamına gelmez.
+
+### Denetimde yapılan ek düzeltmeler
+
+- Ortak YAML başlık şablonuna fiziksel ESP envanter kimliği ve sabit ESPHome cihaz adı alanları eklendi. Eski sürüm dosyaları tarihsel kanıtı korumak için geriye dönük değiştirilmedi.
+- Modül 3 ve Modül 4 hedef belgelerindeki belirsiz “kaba yazılım taslağı” ifadeleri, depoda bulunan gerçek firmware/arşiv durumuna göre netleştirildi.
+- Modül 4'ün ürün hedefi kimliği ile henüz başlamamış fiziksel ürünleştirme ve saha kabulü birbirinden ayrıldı.
+- Modül 2 imalat kaydında ADS1115 No.1 tarihsel deney planı ile GRV001 V1.6 ve GRV002'nin ADS1115 No.10 ölçüm zinciri ayrıştırıldı.
+- GRV001 görev kökündeki eski `KOD/`, `LOG/`, `RAPOR/`, `RAPORLAR/`, `TESTLER/` ve V1.6 `LOGS/` alanlarının tarihsel kayıt olduğu; yeni sürüm kanıtlarının sürüm klasöründe tutulacağı belgelendi.
+- V1.6 raporundaki ham CSV atfı, depoda bulunan `VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv` dosyasına bağlandı. Dosyada 1.793 veri satırı doğrulandı. İlk konuşma ekindeki dosyayla bayt düzeyinde özdeşlik kontrolü yapılmadı.
+
+### Açık kalan doğrulamalar
+
+1. 140 Markdown dosyasının tamamı için otomatik göreli bağlantı taraması bu denetimde çalıştırılmadı. Ana README'ler ve düzenlenen temel belgeler incelendi; tam depo taraması ayrı bakım işi olarak açık kalır.
+2. Osiloskop klasörünün Unicode normalizasyonu, kullanıcının Mac ortamında gerçek `git clone`, `git pull` ve ZIP açma testiyle doğrulanmadı. Klasör adı bu nedenle değiştirilmedi.
+3. Tarihsel YAML dosyalarının ESP envanter kimliği ve sabit ESPHome adı alanları eksik olabilir. Eski sürümlere geriye dönük kimlik uydurulmayacak; bu alanlar yeni sürümlerde zorunlu olacaktır.
+4. V1.6 raporunda konuşma eki olarak belirtilen PNG'nin depodaki JPG ile aynı görsel olduğu doğrulanmadı; bu eşdeğerlik iddia edilmez.
+
+Bu denetim kodun ESPHome derlemesini veya fiziksel donanım davranışını yeniden test etmemiştir. Depodaki test durumu, mevcut kayıtların kanıt seviyesiyle sınırlıdır.
