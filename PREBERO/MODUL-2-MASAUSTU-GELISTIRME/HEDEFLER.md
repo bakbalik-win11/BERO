@@ -12,7 +12,7 @@ Modül 2, BERO için ölçüm altyapısının, sensörlerin, ADC'lerin, veri top
 
 ### Bulaşık makinesi – bağımsız geliştirme kolu
 
-Bulaşık makinesi için ilk araştırma ve altyapı geliştirmeleri Modül 2 altında ayrı çalışma alanında yürütülecektir. Bu çalışma henüz Modül 4 ürününün açıldığı veya fiziksel imalatın başladığı anlamına gelmez. Ürün kimliği ve kabul koşulları çözüm olgunlaşınca kararlaştırılır.
+Bulaşık makinesi için ilk araştırma ve altyapı geliştirmeleri Modül 2 altında ayrı çalışma alanında yürütülür. Nihai hedef modül kimliği **Modül 4 – Bulaşık Makinesi** olarak tanımlanmıştır; ancak ürünün teknik kabul koşulları, fiziksel imalatı ve saha görevi henüz başlatılmamıştır. Modül 2'deki ön geliştirme kayıtları Modül 4'e kopyalanmaz; olgunlaşan çözüm kabul ölçütleriyle ayrı bir devir raporunda aktarılır.
 
 ### Genel ölçüm ve haberleşme araştırmaları
 
