@@ -21,7 +21,7 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 ## Modüller
 
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
-2. Modül 2 – Masaüstü 4 Kanal / Akım Testleri
+2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (hedef klasör adı: MODUL-2-MASAUSTU-GELISTIRME; tarihsel mevcut yol: MODUL-2-AKIM-TESTLERI)
 3. Modül 3 – Çamaşır Makinesi
 4. Modül 4 – Bulaşık Makinesi
 5. Modül 5 – Ana Pano
@@ -259,3 +259,16 @@ MODUL-X-.../
 - `TARIHCE.md`: Süreçte ne öğrenildi, hangi teknik kararlar neden alındı?
 
 Amaç, modül fiziksel olarak sökülse veya başka bir ESP'ye taşınsa bile imalat bilgisi, teknik tecrübe, test kanıtı ve son kod sürümü üzerinden yeniden üretilebilir olmasıdır. ESP değişirse fiziksel ESP kimliği ve cihaz adı yeni donanıma göre envanterden atanır; görev ve yazılım sürümü bilgileri ayrı tutulur.
+
+
+## Modül 2 – kalıcı masaüstü geliştirme laboratuvarı
+
+Modül 2, tek bir sensör veya test türüne bağlı olmayan kalıcı geliştirme alanıdır. Akım ölçümü, PF/ZMPT, ADC/sensör denemeleri, ESP32 yazılımı, RS485/Modbus ve cihazlara yönelik algılama çözümleri burada geliştirilebilir. Ürünleşen bir çözüm Modül 3 gibi kendi ürün modülüne geçse de Modül 2 yeni hedeflerle devam eder.
+
+Modül 2'de her bağımsız hedef ayrı çalışma alanı ve görev kimliğiyle izlenir. Her kod/YAML dosyası kendi içinde **amaç ve kapsam; modül/görev/sürüm/test durumu; donanım ve gerçek pin/hat bağlantıları; besleme ve ortak referans; temel parametreler/katsayılar; beklenen gözlenebilir davranış; bilinen sınırlamalar ve doğrulanmamış noktalar** bilgilerini taşır. Kod, dosyayı tek başına açan kişinin ne yaptığını ve hangi donanımda çalışacağını anlayacağı şekilde açıklanır.
+
+Her test raporu **deneyin amacı ve cevaplamak istediği soru; test edilen kod sürümü ve kaynak dosyası; donanım/bağlantı düzeni; yük/koşul ve yöntem; ham log/veri bağlantıları; ölçülen/gözlenen sonuç; hesaplama ve yorum; başarılı/başarısız/sonuçsuz değerlendirmesi; sınırlamalar; alınan karar ve sonraki adım** alanlarını içerir. Log çıktısı varsa temsili gerçek satırlar ve satırların yorumu rapora eklenir. Veri veya log yoksa uydurulmaz; eksiklik açıkça yazılır.
+
+Çamaşır makinesi geliştirmesi şu anda Modül 2'de yürütülür ve olgunlaşınca Modül 3 ürününe gelişim raporuyla devredilir. Bulaşık makinesi de şimdilik Modül 2 içinde ayrı bir geliştirme koludur; ürün modül numarası/ürünleşme kararı şimdiden varsayılmaz.
+
+**Klasör geçiş notu:** Yeni laboratuvar klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kabul edilmiştir. Eski MODUL-2-AKIM-TESTLERI yolunda çok sayıda tarihsel bağlantı bulunduğundan dosyalar bu güncellemede taşınmamıştır. Kaynak dosyalar ve mevcut linkler korunur; fiziksel yol taşıma ancak depo genelindeki tüm referanslar birlikte güncellendiğinde yapılır.
