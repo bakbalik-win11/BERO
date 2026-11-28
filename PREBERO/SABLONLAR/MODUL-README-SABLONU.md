@@ -12,10 +12,10 @@ Durumun dayanağı ve son güncelleme tarihi: [tarih ve ilgili kayıt]
 
 ## Çalışma alanları
 
-- Hedefler: [HEDEFLER.md](HEDEFLER.md)
-- Görevler: [GOREVLER/](GOREVLER/)
-- İmalat ve bağlantılar: [IMALAT/](IMALAT/)
-- Modül tarihçesi: [TARIHCE.md](TARIHCE.md)
+- Hedefler: `HEDEFLER.md`
+- Görevler: `GOREVLER/`
+- İmalat ve bağlantılar: `IMALAT/`
+- Modül tarihçesi: `TARIHCE.md`
 
 ## Görev listesi
 
