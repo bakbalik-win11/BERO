@@ -81,9 +81,9 @@ Modül 2'deki geliştirme tamamlandığında kod sürümleri, ham veri kaynaklar
 
 Eski MOD3-AKM001 adı, o tarihte kullanılan görev kimliği olarak aynen korunur. Bu görevin gerçek kapsamı ve teknik sahipliği Modül 2 geliştirme geçmişiyle birlikte okunmalıdır; eski kimlik geriye dönük yeniden yazılmaz. Ayrıntılar: [Modül 3 hedefleri](MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md), [tarihçe](MODUL-3-CAMASIR-MAKINESI/TARIHCE.md), [tarihsel görev](MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md).
 
-### Modül 4 – Bulaşık Makinesi Nihai Modülü
+### Modül 4 – Bulaşık Makinesi (ürün kararı beklemede)
 
-**FİZİKSEL İMALAT YAPILMADI.** Modül 4, Modül 2'de geliştirilecek ve doğrulanacak ölçüm altyapısının ileride bulaşık makinesine uyarlanacağı nihai hedeftir. Bulaşık makinesiyle Modül 2 kapsamında tamamlanmış saha deneyi bulunduğu varsayılmaz. Modül 3/4 ortak zaman pencereli akım, ses ve titreşim mimarisi taslaktır; imalat öncesi karar kapıları geçilmeden fiziksel modül yapılmayacaktır. Ayrıntı: [hedefler](MODUL-4-BULASIK-MAKINESI/HEDEFLER.md), [tarihçe](MODUL-4-BULASIK-MAKINESI/TARIHCE.md), [ortak mimari](ORTAK-MIMARI/MODUL-3-4-ORTAK-ZAMAN-PENCERELI-VERI-TOPLAMA-MIMARISI.md).
+Bulaşık makinesi şu anda Modül 2 altında ayrı bir ön geliştirme kolu olarak ele alınır. Bu aşamada Modül 4 ürününün açıldığı, fiziksel imalat yapıldığı veya saha doğrulamasının tamamlandığı kabul edilmez. Ürün modül numarası ve kabul kriterleri, geliştirme kanıtları olgunlaştığında ayrıca kararlaştırılacaktır. Ön geliştirme alanı: [Modül 2 / Bulaşık Makinesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md). Önceden hazırlanmış Modül 4 taslak dokümanları tarihsel tasarım girdisi olarak korunur; aktif ürün durumu anlamına gelmez.
 
 ### Modül 5 — Ana pano
 
@@ -103,4 +103,4 @@ Sensör tecrübesi ve tekrar kullanılabilir küçük kodlar sensörün DONANIM 
 - **2026-11-28:** Donanım kimlikleri ayrıştırıldı: eski imha edilmiş fiziksel Modül 2 ile aktif masaüstü MOD2-BENCH-01 aynı şey değildir; PZEM yayımlayan WROOM ESP'nin de eski `bero-modul3-wroom` firmware adı kalırken bağımsız PZEM-REF-WROOM-01 varlığı olarak yaşadığı kullanıcı tarafından teyit edildi.
 - **2026-11-28:** PF/ZMPT adımlarından önce sensör çıkışını bağımsız gözleme kararı alındı. FNIRSI 2D15P DMM ile SCT013-030'un 0,05 A karşılığı yaklaşık 1,67 mV RMS çıkışının okunabilirliği denenecek. Bu bir deney planıdır; fiziksel ölçüm veya sonuç henüz yoktur.
 
-Ayrıntılı teknik geçmiş ve aktif PF çalışması mevcut kaynak konumunda: Modül 2 [TARIHCE.md](MODUL-2-AKIM-TESTLERI/TARIHCE.md), MOD2-GRV002 [görev kaydı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md). Hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırılmıştır; tarihsel yollar toplu referans denetimi yapılana kadar korunur. Oturum sonunda önce ilgili tarihçe/görev kanıtını, sonra bu dosyadaki güncel durum ve sıradaki adımı yenile.
+Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/README.md). Ayrıntılı teknik geçmiş ve aktif PF çalışması mevcut kaynak konumunda: Modül 2 [TARIHCE.md](MODUL-2-AKIM-TESTLERI/TARIHCE.md), MOD2-GRV002 [görev kaydı](MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md). Hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırılmıştır; tarihsel yollar toplu referans denetimi yapılana kadar korunur. Oturum sonunda önce ilgili tarihçe/görev kanıtını, sonra bu dosyadaki güncel durum ve sıradaki adımı yenile.
