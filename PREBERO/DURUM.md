@@ -8,6 +8,8 @@
 - **Satın alma:** Tek planlanan yeni ölçüm cihazı UNI-T UT61E+ sipariş edildi (28.11.2026); teslim ve cihaz kontrolü bekleniyor. AD9833, AD9850, FYE050 veya XR2206 için şu aşamada yeni satın alma yapılmayacak. Mevcut FNIRSI 2D15P DDS, SG-002 DC simülatörü ve SANEC sinyal jeneratörü/lojik analizör mevcut görevleri için kullanılacak; doğrulanmayan işlevler deney öncesi teyit edilecek.
 
 - **Aktif modül/görev:** Modül 2 / MOD2-GRV002 — BERO için pratik PF ölçümü ve PF etkili akım düzeltmesi.
+
+- **Yeni LED verisi (2026-11-28):** history (50) tek 8.5 W LED ve history (51) tek/çift LED özetleri kullanıcı tarafından aktarıldı. history (51) özetinde PZEM PF medyanı 0.660 → 0.730, PZEM/ESP SCT akım oranı 0.4959 → 0.5990 değişiyor. Ham CSV aktarımda bulunmadığından bu sonuçlar ön/ikincil kaynak statüsündedir. Ayrıntı ve TEST4 kod değerlendirmesi: [ZMPT/ADS1115 ve LED PF ön sonuçları](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md). Sohbette önerilen TEST4 kodu uygulanmadı; akımdan türetilen pf_est gerçek PF değildir ve çift LED noktasında tutarsızdır.
 - **Ana PF deney planı:** [MOD2-GRV002 — PF-DENEY-PLANI-V1.0](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md) artık tek uygulama sırasıdır: ZMPT gerilim ölçeğini PZEM'e yaklaştır, PF≈1 SCT kalibrasyonunu koru, 1/2/3 LED → vantilatör → telefon şarjı → dimmerli akkor yükleri dene; PZEM kararlılığı ve veri kalite etiketlerini uygula. BERO bağımsız PF hesabı için ham zaman eşlemeli v[n]/i[n] ve ADC yeterliliği ayrıca doğrulanacak.
 - **MOD2-GRV001:** Kapalı. V1.6 EXP/K(x) modeli ve YAML korunur.
 - **Kullanıcının seçtiği yöntem:** Önce güvenli kart kontrolü ve sabit dirençli yükte ZMPT101B gerilim RMS ölçeğini trimpotla PZEM'e yaklaştır; ardından gerçek yüklerde 1/2/3 LED, vantilatör ve telefon şarjını, son olarak ayrı kontrollü deneyde dimmerli akkoru incele. PZEM PF karşılaştırma etiketidir; BERO'nun bağımsız PF hesabı ham zaman eşlemeli gerilim-akım örnekleri ve yeterli ADC örneklemesi gerektirir.
@@ -46,7 +48,7 @@ Ana uygulama kaynağı [MOD2-GRV002 PF Deney Planı V1.0](MODUL-2-MASAUSTU-GELIS
 
 İlk olarak ZMPT101B kartının PCB/pin/besleme/OUT bilgilerini ve kapalı test düzeninin güvenliğini kontrol et. SCT013-030'un ham çıkışını FNIRSI 2D15P DMM ile kısa doğrudan ön gözlemden geçir; bu testin 0,05 A için hedefi yalnızca yaklaşık 1,67 mV RMS sinyalin görünürlüğü/kararlılığıdır. Ardından sabit dirençli yükte ZMPT gerilim RMS ölçeğini PZEM'e yaklaştır ve trimpot ayarını sabitle. Güvenlik kapısı tamamlanmadan şebeke tarafına bağlanma.
 
-Sonraki gerçek yük serisi 1 → 2 → 3 LED, ardından vantilatör, telefon şarjı ve son olarak dimmerli akkor olacaktır. Her değişimde settling/steady/dynamic/invalid etiketlerini uygula; ham kayıtları koru. UT61E+ siparişi teslim edilip cihaz kontrolü yapılınca envanter durumu güncellenecek.
+İlk LED serisinde tek ve çift LED özetleri raporlandı; üçüncü LED basamağı, vantilatör ve telefon şarjı sıradadır. Son olarak dimmerli akkor ayrı kontrollü deney olarak ele alınacaktır. Ham CSV sağlanırsa history (49)/(51) özetleri yeniden hesaplanacaktır. Her değişimde settling/steady/dynamic/invalid etiketlerini uygula; ham kayıtları koru. UT61E+ siparişi teslim edilip cihaz kontrolü yapılınca envanter durumu güncellenecek.
 
 ## Modül gelişim hikâyesi ve mevcut aşamalar
 
