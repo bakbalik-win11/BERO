@@ -9,17 +9,17 @@ Modül 2; sensör, ADC, akım/gerilim ölçümü, PF, ZMPT, örnekleme, ESP32 ya
 - [Çamaşır Makinesi – Modül 3 ürün geliştirmesi](CALISMA-ALANLARI/CAMASIR-MAKINESI/README.md)
 - [Bulaşık Makinesi – ön geliştirme alanı](CALISMA-ALANLARI/BULASIK-MAKINESI/README.md)
 
-## Mevcut deney arşivi ve görev kayıtları
+## Deney arşivi ve görev kayıtları
 
-Mevcut MOD2-GRV001, MOD2-GRV002, kod sürümleri, loglar, raporlar ve tarihçe şu an eski klasör yolunda korunmaktadır:
+MOD2-GRV001 ve MOD2-GRV002'nin tüm tarihsel kayıtları, kod sürümleri, YAML dosyaları, logları, CSV verileri, raporları ve tarihçesi bu klasör ağacında korunur:
 
-- [Modül 2 hedefleri ve teknik kapsam](../MODUL-2-AKIM-TESTLERI/HEDEFLER.md)
-- [Modül 2 tarihçesi](../MODUL-2-AKIM-TESTLERI/TARIHCE.md)
-- [MOD2-GRV001](../MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV001/GOREV.md)
-- [MOD2-GRV002](../MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/GOREV.md)
-- [PF deney planı](../MODUL-2-AKIM-TESTLERI/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
+- [Modül 2 hedefleri ve teknik kapsam](HEDEFLER.md)
+- [Modül 2 tarihçesi](TARIHCE.md)
+- [MOD2-GRV001](GOREVLER/MOD2-GRV001/GOREV.md)
+- [MOD2-GRV002](GOREVLER/MOD2-GRV002/GOREV.md)
+- [PF deney planı](GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
 
-**Taşıma notu:** Bu klasör yeni ve kalıcı Modül 2 adını/indeksini oluşturur. Eski görev ve kanıt dosyaları bu commit'te topluca taşınmamıştır; çok sayıda tarihsel bağlantı ve kod/rapor yolu bulunduğundan eski yol kaynak arşiv olarak korunur. Fiziksel dosya taşıma, tüm iç ve dış referanslar birlikte denetlenerek ayrı bir işlemde yapılmalıdır. Bu nedenle eski klasör şu an silinmiş veya tamamen taşınmış değildir.
+**Taşıma kaydı (2026-11-28):** Önceki klasör adındaki 89 dosya bu kalıcı klasöre taşındı. Görev kimlikleri, sürümler, dosya adları, ham CSV'ler, görseller ve tarihsel raporlar korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.
 
 ## Kod ve rapor zorunluluğu
 
