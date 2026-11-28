@@ -1,5 +1,7 @@
 # Modül 4 – Bulaşık Makinesi
 
+> **Yaşam döngüsü durumu — 2026-11-28:** Bulaşık makinesi, Modül 4 ürün hedefi olarak tanımlanmıştır. Aktif ön geliştirme Modül 2 içindeki ayrı çalışma alanındadır. Modül 4'te henüz aktif görev, fiziksel imalat veya saha kabulü başlatılmamıştır.
+
 ## Hedef
 
 Bulaşık makinesinin elektriksel davranışını gözlemleyerek programını ve program aşamalarını mümkün olduğunca doğru tahmin etmek; tespit edilen aşamalara göre bildirim üretmek.
@@ -12,7 +14,7 @@ Donanım hazırlığı ve kullanım/analiz çalışmaları bu modülün GOREVLER
 ## Ölçüm altyapısı ve ek gözlem kanalları
 
 - **Akım ölçümü:** Modül 2 masaüstü prototipinde geliştirilen SCT013 + ADS1115 + ESP32D2 ölçüm yolu ve V1.6 tek fonksiyon kalibrasyon modeli başlangıç referansıdır. Modül 4'te gerçek bulaşık makinesi üzerinde uygulanacak; saha davranışı bu modülün kendi kayıtlarında gözlemlenecektir.
-- **Mevcut yazılım:** Modül 4 için kaba yazılım taslağı bulunmaktadır; görevler açıldıkça gözden geçirilip sürümlenecektir.
+- **Yazılım durumu:** Depoda Modül 4'e ait ayrı bir ürün firmware'i veya sürümlenmiş görev kodu bulunmamaktadır. Bulaşık makinesi ön geliştirmesi Modül 2 içindeki `CALISMA-ALANLARI/BULASIK-MAKINESI/` altında yürütülür. Modül 4'e özgü kod ancak ürün kapsamı, donanım ve kabul ölçütleri netleşip ayrı görev açıldığında oluşturulacaktır.
 - **Planlanan ek kanallar:** Akım gözlemine ses ve titreşim verileri eklenecektir. Donanım bağlantısı, sensör seçimi, yazılım entegrasyonu ve aşama sınıflandırma başarısı henüz doğrulanmış değildir.
 - **Hedef:** Bulaşık makinesinin programını ve program aşamalarını akım, ses ve titreşim davranışlarını birlikte değerlendirerek tahmin etmek; uygun aşamalarda bildirim üretmek.
 
