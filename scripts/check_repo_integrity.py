@@ -39,20 +39,33 @@ def construct_opaque_tag(loader: BeroYamlLoader, tag_suffix: str, node):
 
 
 def construct_unique_mapping(loader: BeroYamlLoader, node: MappingNode, deep: bool = False):
-    """Reject duplicate mapping keys instead of silently accepting the last one."""
-    loader.flatten_mapping(node)
-    result = {}
-    for key_node, value_node in node.value:
+    """Reject duplicate explicit keys while preserving valid YAML merge semantics."""
+    explicit_keys = set()
+    for key_node, _ in node.value:
+        # A merge key injects inherited entries. Repeated inherited keys and an
+        # explicit override are valid YAML semantics, not duplicate declarations.
+        if key_node.tag == "tag:yaml.org,2002:merge":
+            continue
         key = loader.construct_object(key_node, deep=deep)
         try:
-            duplicate = key in result
+            duplicate = key in explicit_keys
+            explicit_keys.add(key)
         except TypeError as exc:
             raise ConstructorError("while constructing a mapping", node.start_mark,
                                    "found an unhashable mapping key", key_node.start_mark) from exc
         if duplicate:
             raise ConstructorError("while constructing a mapping", node.start_mark,
                                    f"duplicate key {key!r}", key_node.start_mark)
-        result[key] = loader.construct_object(value_node, deep=deep)
+
+    loader.flatten_mapping(node)
+    result = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        try:
+            result[key] = loader.construct_object(value_node, deep=deep)
+        except TypeError as exc:
+            raise ConstructorError("while constructing a mapping", node.start_mark,
+                                   "found an unhashable mapping key", key_node.start_mark) from exc
     return result
 
 
