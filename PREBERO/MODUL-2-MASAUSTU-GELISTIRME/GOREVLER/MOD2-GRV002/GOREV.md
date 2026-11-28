@@ -477,7 +477,7 @@ Aynı marka/model ve aynı nominal güçteki LED ampullerle 1, 2 ve 3 ampul grup
 
 **Zamanlama notu:** `load_change_timestamp` yük ekleme anını, `pzem_publish_timestamp` ise yeni PZEM değerinin yayınlandığı anı kaydeder. İki damga arasındaki fark tek başına PZEM'in iç ölçüm gecikmesi değildir; sadece olay ile yayın arasındaki gözlenen süreyi verir. Geçiş örnekleri silinmez, `settling` olarak saklanır. `steady` sınıfı, önceden tanımlanmış ardışık PZEM kararlılığı ve BERO kararlılığı sağlandıktan sonra başlar.
 
-**Kanıt durumu (2026-11-28 güncellemesi):** Tek LED ve çift LED için kullanıcı tarafından aktarılmış history (51) özetleri artık mevcuttur. Ham CSV bu aktarımda bulunmadığından bağımsız yeniden hesaplama yapılmamıştır. Sonuçlar ve sınırlamalar için [ZMPT/ADS1115 ve LED PF ön sonuçları](../DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md) raporuna bakın. Üçüncü LED basamağı ve diğer yük aileleri henüz beklemektedir.
+**Kanıt durumu (2026-11-28 güncellemesi):** Tek LED ve çift LED için kullanıcı tarafından aktarılmış history (51) özetleri artık mevcuttur. Ham CSV bu aktarımda bulunmadığından bağımsız yeniden hesaplama yapılmamıştır. Sonuçlar ve sınırlamalar için [ZMPT/ADS1115 ve LED PF ön sonuçları](DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md) raporuna bakın. Üçüncü LED basamağı ve diğer yük aileleri henüz beklemektedir.
 
 
 ---
@@ -486,7 +486,7 @@ Aynı marka/model ve aynı nominal güçteki LED ampullerle 1, 2 ve 3 ampul grup
 
 Kullanıcının sohbet aktarımında history (43), (47), (48), (49), (50) ve (51) kayıtlarına ait sayısal özetler ile ilk ESP32 dahili ADC logu yer almaktadır. Bu özetler ayrı bir deney raporunda saklandı:
 
-[ZMPT/ADS1115 ve LED PF ön sonuçları — 2026-11-28](../DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md)
+[ZMPT/ADS1115 ve LED PF ön sonuçları — 2026-11-28](DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md)
 
 ### 18.1 Güncellenen bulgular
 
