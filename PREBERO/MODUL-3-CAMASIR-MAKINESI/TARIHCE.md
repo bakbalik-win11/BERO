@@ -60,3 +60,10 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Gözlenen sonuç:** Kullanıcı bu ilk akım okuma adımını başarılı olarak onayladı (Step 1 OK).
 - **Kapsam:** Bu adım akım ölçüm yolunun makine çalışırken kullanılabildiğini gösteren ilk kurulum/doğrulama adımıdır. Ses ve titreşim entegrasyonu, ortak zaman pencereli çoklu sensör mimarisi ve nihai modül imalatı bu adımda tamamlanmış değildir.
 - **Teknik karar:** Step 1 tamamlandı olarak işaretlendi. Modül 3/4'ün nihai imalatına geçiş için ortak mimari tasarım kapısı geçerliliğini korur.
+
+
+## 2026-11-28 – Modül 3 ürün kimliği ile Modül 2 geliştirme sahipliğinin ayrılması
+
+- **Karar:** Modül 3 – Çamaşır Makinesi ürün hedefinin adı şimdiden kullanılacaktır; çözümün güncel geliştirme alanı kalıcı Masaüstü Modül 2 laboratuvarıdır.
+- **Ürün durumu:** Modül 3 henüz kabul edilmiş, bütünleşik veya saha yaşamına açılmış ürün değildir. Modül 2 geliştirmesi tamamlandığında kod sürümleri, ham veri, loglar, başarılı/başarısız deneyler, yorumlar ve kararlar ayrı gelişim raporunda derlenecektir. Kabul kriterleri ve testler geçilince Modül 3 ürün/saha kayıtları başlayacaktır.
+- **Tarihsel kayıt koruması:** MOD3-AKM001 kimliği ve mevcut görev/rapor yolları geriye dönük değiştirilmez. Bu kayıt, önceki adlandırma döneminin tarihsel deney kaydıdır; bugünkü ürünün tamamlandığı anlamına gelmez.
