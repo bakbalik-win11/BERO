@@ -115,7 +115,7 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - GRV001 eski kök klasörlerinin tarihsel kanıt olduğu ve yeni sürüm kanıtlarının sürüm klasörlerinde tutulacağı belgelendi.
 - V1.6 ham CSV arşiv dosyası doğrulandı: MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv — 1.793 veri satırı.
 - SSR Faz A kaydındaki bulunmayan PZEM UDP alıcı raporu bağlantısı kaldırıldı; ham alıcı logunun depoda bulunmadığı açıkça kaydedildi.
-- 140 Markdown dosyasında 148 göreli bağlantı GitHub Actions ile denetlendi; kopuk yerel bağlantı bulunmadı. 15 ESPHome YAML dosyası ve 1 GitHub Actions YAML dosyası sözdizimi kontrolünden geçti. Son CI çalışması başarılıdır.
+- 140 Markdown dosyasında 150 göreli bağlantı GitHub Actions ile denetlendi; kopuk yerel bağlantı bulunmadı. 15 ESPHome YAML dosyası ve 1 GitHub Actions YAML dosyası sözdizimi kontrolünden geçti. Son CI çalışması başarılıdır.
 
 ### Depo denetiminde açık kalanlar
 
