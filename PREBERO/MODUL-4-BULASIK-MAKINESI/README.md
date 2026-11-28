@@ -1,6 +1,6 @@
 # Modül 4 — Bulaşık Makinesi
 
-Modül 4, bulaşık makinesinin elektriksel davranışından program ve çalışma evrelerini tanımayı hedefleyen nihai ürün modülüdür. Masaüstü yöntem geliştirme ve ortak ölçüm altyapısı hazırlıkları Modül 2'de yapılabilir; Modül 4'e ait görev, saha verisi ve kabul kanıtları bu modülde tutulur.
+Modül 4, bulaşık makinesinin elektriksel davranışından program ve çalışma evrelerini tanımayı hedefleyen nihai ürün hedef modülüdür. Ön geliştirme Modül 2'de ayrı çalışma alanında yürütülür. Modül 4'ün kendi aktif görevleri, fiziksel imalatı ve saha kabulü henüz başlatılmamıştır; ürün kabulü gerçekleştiğinde görev, saha verisi ve kabul kanıtları bu modülde tutulur.
 
 ## Modül kayıtları
 
