@@ -158,15 +158,15 @@ Sohbetin son bölümünde MOD2-GRV001 V1.7-ADS-A3-TEST4 adıyla bir YAML öneril
 
 ### 6.1 Temel metodolojik sorun
 
-Kodda pf_est, ZMPT gerilim örneklerinden veya gerilim-akım güç hesabından türetilmiyor; yalnızca SCT akım büyüklüğünden türetiliyor. Dolayısıyla bu değişken ölçülmüş PF değildir. Adı “tahmini PF” olsa da mevcut biçimi, akım seviyesine bağlı ampirik bir düzeltme indeksi/lookup yaklaşımıdır. ZMPT gerilim kanalı bu PF kestirimine fiilen girdi olmamaktadır.
+Kodda pf_est, ZMPT gerilim örneklerinden veya gerilim-akım güç hesabından türetilmiyor; yalnızca bero_akim_a0_a1_internal sensörünün state değerinden türetiliyor. Bu ct_clamp sensörü, calibrate_linear ve V1.6 K(x) filtreleri uygulanmış akım çıktısıdır; ham ADC gerilimi veya ham SCT RMS değildir. Değişken adı i_raw olsa da kodun bu noktasında okunan değer zaten V1.6 ile işlenmiş akımdır. Dolayısıyla pf_est ölçülmüş PF değildir. Mevcut biçimi, V1.6 akım seviyesine bağlı ampirik bir düzeltme indeksi/lookup yaklaşımıdır. ZMPT gerilim kanalı bu PF kestirimine fiilen girdi olmamaktadır.
 
 Bu yöntem, PF ile akım seviyesi birlikte değişen mevcut iki LED noktasına uydurulabilir; farklı yük tipinde aynı akım farklı PF üretebildiği için genellenebilir PF kestirimi olarak kabul edilemez.
 
 ### 6.2 Önerilen formülün kendi iç tutarlılık kontrolü
 
-Sohbetteki kodun pf_est eşlemesi ve son doğrusal düzeltme katsayısı, bildirilen üç veri noktası üzerinde hesaplandığında:
+Sohbetteki kodun pf_est eşlemesi ve son doğrusal düzeltme katsayısı, bildirilen üç veri noktası üzerinde hesaplandığında. Tablodaki akım girdisi ham SCT değil, kodun okuduğu V1.6 filtrelerinden geçmiş akım değeridir:
 
-| Nokta | I ham (A) | PZEM PF | Gözlenen PZEM/ESP oranı | Kodun pf_est | Kodun f(PF) | Kodun düzeltilmiş akımı |
+| Nokta | V1.6 akım çıktısı (A) | PZEM PF | Gözlenen PZEM/ESP oranı | Kodun pf_est | Kodun f(PF) | Kodun düzeltilmiş akımı |
 |---|---:|---:|---:|---:|---:|---:|
 | Tek LED | 0.1074 | 0.660 | 0.4967 | 0.6759 | 0.5213 | 0.0560 A |
 | Çift LED | 0.1576 | 0.729 | 0.5993 | 0.7900 | 0.6837 | 0.1077 A |
