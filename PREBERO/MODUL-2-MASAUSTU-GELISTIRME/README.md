@@ -21,6 +21,10 @@ MOD2-GRV001 ve MOD2-GRV002'nin tüm tarihsel kayıtları, kod sürümleri, YAML 
 
 **Taşıma kaydı (2026-11-28):** Önceki klasör adındaki 89 dosya bu kalıcı klasöre taşındı. Görev kimlikleri, sürümler, dosya adları, ham CSV'ler, görseller ve tarihsel raporlar korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.
 
+## Ortak PREBERO şablonları
+
+Modül 2'ye özgü kod ve deney raporu şablonları aşağıdaki `SABLONLAR/` klasöründe korunur. Diğer modüllerle ortak kullanılan görev, imalat, tarihçe ve genel kod başlık şablonları ise [PREBERO ortak şablon merkezindedir](../SABLONLAR/README.md).
+
 ## Kod ve rapor zorunluluğu
 
 Modül 2'de her kod/YAML dosyası amacını, kapsamını, görev/sürüm/test kimliğini, donanım ve gerçek bağlantıları, parametreleri, beklenen davranışı ve sınırlamalarını kendi başlığında açıklar.
