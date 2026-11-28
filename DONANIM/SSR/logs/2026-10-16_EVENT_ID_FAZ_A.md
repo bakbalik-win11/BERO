@@ -26,7 +26,7 @@ Dosya: `DONANIM/DS3231/examples/ds3231_ssr_40on_20off.yaml`
 1. YAML'ı ESPHome ile derle.
 2. Cihazda en az bir ON ve bir OFF geçişini gözle.
 3. Logdaki BOOT_ID'nin aynı açılış boyunca sabit, EVENT_ID'nin ardışık ve STATE'in ON/OFF olduğunu doğrula.
-4. PZEM ESPHome yapılandırması kullanıcı tarafından sağlandı ve `DONANIM/PZEM/examples/esp32_wr1_pzem.yaml` konumuna kaydedildi. UART GPIO17/GPIO16, 9600 baud ve `pzemac` sensörleri korunuyor. UDP olay alıcısı henüz eklenmedi.
+4. Depodaki PZEM-only ESP32-WROOM arşiv yapılandırması `DONANIM/PZEM-004T/KOD/BERO-MODUL3-WROOM-PZEM-ONLY-ARSIV.yaml` konumundadır. Bu dosya yalnızca PZEM ölçümlerini yayımlar; 2026-10-16 tarihinde test edilen UDP olay alıcısı firmware'iyle aynı sürüm olduğu varsayılmamalıdır. O dönem kullanılan UDP alıcı YAML'inin ayrı arşiv dosyası bu denetimde bulunamadı.
 
 ## Kabul ölçütü
 En az şu iki ardışık kaydın gerçek cihaz logunda görülmesi:
@@ -81,6 +81,6 @@ Ayrıntılı kanıt ve gerçek log satırları: [2026-10-16 ESP32-C3-SSR UDP ça
 
 Kullanıcının paylaştığı ESP32-WR1-PZEM OTA logu UDP olay teslimatını doğruluyor. PZEM firmware'i ESPHome 2026.9.1 ile 2026-10-16 14:56:56 +0300 tarihinde derlenmiş; cihaz 192.168.0.52 adresinde erişilebilir. Gönderici 192.168.0.111'den UDP port 4210'a gelen EVENT_ID 22–33 olayları, sabit BOOT_ID=AF39B8E4 ile alıcı logunda görülüyor. ON/OFF durumları PZEM ölçüm değişimleriyle zamansal olarak örtüşüyor.
 
-Ayrıntılı kayıt: [ESP32-WR1-PZEM UDP çalışma zamanı testi](../PZEM/logs/2026-10-16_ESP32-WR1-PZEM_UDP_RUNTIME_TEST.md).
+**Kanıt arşiv durumu:** Metinde atıf yapılan `../PZEM/logs/2026-10-16_ESP32-WR1-PZEM_UDP_RUNTIME_TEST.md` dosyası güncel depo ağacında bulunmamaktadır. PZEM alıcı OTA logunun kullanıcı tarafından paylaşıldığı ve burada özetlendiği kayıtlıdır; ancak ham PZEM alıcı logu/ayrı rapor şu anda GitHub'da arşivlenmiş değildir. Bu nedenle aşağıdaki PZEM alım doğrulaması, bu özet kaydındaki kullanıcı tarafından sağlanan log aktarımına dayanır; bağımsız arşiv dosyasıyla yeniden denetlenememiştir.
 
-**Güncel Faz A durumu:** SSR olay üretimi/gönderimi ve PZEM UDP alımı gerçek cihazda doğrulandı. Mac Mini tarafında log kaydı/eşleştirme henüz yapılmadı. DS3231 I2C hatası ve fiziksel SSR çıkış geri okuma uyumsuzluğu ayrı açık işlerdir.
+**Güncel Faz A durumu:** SSR olay üretimi/gönderimi ve PZEM UDP alımı kullanıcı tarafından sağlanan gerçek cihaz loglarına göre doğrulanmıştır. PZEM alıcı ham logunun depoda bulunmaması kanıt zinciri eksikliğidir. Mac Mini tarafında log kaydı/eşleştirme henüz yapılmadı. DS3231 I2C hatası ve fiziksel SSR çıkış geri okuma uyumsuzluğu ayrı açık işlerdir.
