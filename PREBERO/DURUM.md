@@ -87,7 +87,7 @@ Bulaşık makinesi şu anda Modül 2 altında ayrı bir ön geliştirme kolu ola
 
 ### Modül 5 — Ana pano
 
-Ana pano izleme modülü bekliyor; görev ve saha çalışması henüz açılmadı. Amaç ve modül geçmişi netleştikçe kayıtlar [Modül 5 klasörüne](MODUL-5-ANA-PANO/) eklenecek.
+Ana pano izleme modülü bekliyor; görev ve saha çalışması henüz açılmadı. Amaç ve modül geçmişi netleştikçe kayıtlar [Modül 5 klasörüne](MODUL-5-ANA-PANO/HEDEFLER.md) eklenecek.
 
 ## Bilginin modüller arasında ilerlemesi
 
