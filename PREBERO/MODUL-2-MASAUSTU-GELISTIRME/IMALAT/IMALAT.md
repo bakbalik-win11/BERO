@@ -73,10 +73,14 @@ Bu bağlantı/ayar tanımı MOD2-GRV001 çalışmasına aittir. Fiziksel pinleri
 
 ### ADS1115 numaralandırma ve birim bazlı kalibrasyon
 
-- ADS1115 modülleri fiziksel olarak **1–10** şeklinde numaralandırılmıştır.
-- Her ADS1115 için ayrı kalibrasyon yapılır; bir modülün katsayısı diğerine kopyalanmaz.
-- Bu görevdeki testlerde kullanılacak modül: **ADS1115 No. 1**.
-- Test logu ve raporunda ADS1115 birim numarası mutlaka belirtilir.
+- ADS1115 modülleri fiziksel olarak **1–10** şeklinde numaralandırılır.
+- Her modül kendi fiziksel numarasıyla izlenir; her birim için ayrı kalibrasyon yapılır. Bir modülün katsayısı diğerine aktarılmaz.
+- **Tarihsel deney planı:** İlk biaslı/biassız karşılaştırma taslağında ADS1115 No.1 kullanılması planlanmıştı. Bu, planlanan ayrı bir deney düzenidir; GRV001'in son kabul edilen ölçüm zincirini tanımlamaz.
+- **MOD2-GRV001 referans zinciri:** V1.0–V1.6 geliştirme ve V1.6 raporunda kullanılan ADC, **ADS1115 No.10 (I²C 0x48)** olarak kaydedilmiştir. V1.6 ölçüm zinciri ESP32D2 + ADS1115 No.10 + SCT013 30A/1V, A0–A1 diferansiyel girişidir.
+- **MOD2-GRV002 aktif düzenek:** MOD2-BENCH-01, ESP32-D2 + ADS1115 No.10 + SCT013 30A/1V olarak görev dosyasında tanımlanmıştır.
+- ADS1115 No.1 üzerinde daha sonra ayrı bir deney yapılırsa görev, bağlantı ve kalibrasyon kanıtı kendi kimliğiyle kaydedilir; No.10 katsayısı No.1'e kopyalanmaz.
+- Her test logu ve raporu kullanılan ADS1115 birim numarasını açıkça belirtir.
+
 
 ### Önceki kalibrasyon gözlemi
 
