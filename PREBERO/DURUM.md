@@ -38,7 +38,7 @@
 
 ## Bağımsız depo denetimi — 2026-11-28
 
-Copilot raporu bağımsız olarak doğrulandı; mimari/modül sınırları ve GRV001/GRV002 ayrımı tutarlı bulundu. YAML bütünlük denetiminde geçerli YAML merge override kullanımını yanlışlıkla reddedebilen bir kusur tespit edildi ve düzeltildi. Beş regresyon testi eklendi; GitHub Actions artık bu testleri de çalıştırır. En güncel doğrulama run #25 başarılıdır: 5/5 test geçti; 143 Markdown dosyası, 157 göreli bağlantı ve 16 YAML dosyası kontrol edildi. Ayrıntı: [BERO bağımsız denetim raporu](../docs/decisions/BERO-BAGIMSIZ-DENETIM-2026-11-28.md). Son CI çıktısı ve kapsam yorumu: [Repository Integrity Run #25](../docs/verification/2026-11-28-REPO-INTEGRITY-RUN-25.md).
+Copilot raporu bağımsız olarak doğrulandı; mimari/modül sınırları ve GRV001/GRV002 ayrımı tutarlı bulundu. YAML bütünlük denetiminde geçerli YAML merge override kullanımını yanlışlıkla reddedebilen bir kusur tespit edildi ve düzeltildi. Beş regresyon testi eklendi; GitHub Actions artık bu testleri de çalıştırır. En güncel doğrulama run #25 başarılıdır: 5/5 test geçti; 144 Markdown dosyası, 158 göreli bağlantı ve 16 YAML dosyası kontrol edildi. Ayrıntı: [BERO bağımsız denetim raporu](../docs/decisions/BERO-BAGIMSIZ-DENETIM-2026-11-28.md). Son CI çıktısı ve kapsam yorumu: [Repository Integrity Run #27](../docs/verification/2026-11-28-REPO-INTEGRITY-RUN-27.md).
 
 Ham veri notu: GRV001 görevinde kaynak gösterilen bazı özgün `history (*.csv)` dosyaları GitHub'da yoktur. `history (39)(1).csv`, `history (41)(1).csv` ve `history (42).csv` ChatGPT Library'de bulundu; GitHub herkese açık olduğundan bu ev kullanım zaman serileri kullanıcı onayı olmadan yüklenmedi. Eski `history (9)/(10)/(25)/(27)/(28)/(30).csv` kaynakları mevcut Library CSV listesinde bulunamadı.
 
@@ -123,11 +123,11 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - GRV001 eski kök klasörlerinin tarihsel kanıt olduğu ve yeni sürüm kanıtlarının sürüm klasörlerinde tutulacağı belgelendi.
 - V1.6 ham CSV arşiv dosyası doğrulandı: MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv — 1.793 veri satırı.
 - SSR Faz A kaydındaki bulunmayan PZEM UDP alıcı raporu bağlantısı kaldırıldı; ham alıcı logunun depoda bulunmadığı açıkça kaydedildi.
-- En güncel GitHub Actions Run #25 başarılıdır: 143 Markdown dosyası, 157 göreli bağlantı ve 16 YAML dosyası kontrol edildi; 5/5 YAML loader regresyon testi geçti. Ayrıntı: [Repository Integrity Run #25](../docs/verification/2026-11-28-REPO-INTEGRITY-RUN-25.md).
+- En güncel GitHub Actions Run #27 başarılıdır: 144 Markdown dosyası, 158 göreli bağlantı ve 16 YAML dosyası kontrol edildi; 5/5 YAML loader regresyon testi geçti. Ayrıntı: [Repository Integrity Run #27](../docs/verification/2026-11-28-REPO-INTEGRITY-RUN-27.md).
 
 ### Depo denetiminde açık kalanlar
 
-1. Run #25 kapsamında depodaki 143 Markdown dosyası ve 157 yerel göreli bağlantı tarandı; kopuk göreli bağlantı bulunmadı. Bu tarama harici web URL'lerinin erişilebilirliğini ve başlık (#anchor) doğruluğunu kapsamaz.
+1. Run #27 kapsamında depodaki 143 Markdown dosyası ve 157 yerel göreli bağlantı tarandı; kopuk göreli bağlantı bulunmadı. Bu tarama harici web URL'lerinin erişilebilirliğini ve başlık (#anchor) doğruluğunu kapsamaz.
 2. GitHub Actions denetimi harici web URL erişimini ve Markdown başlık (#anchor) hedeflerini kontrol etmez.
 3. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
 4. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
