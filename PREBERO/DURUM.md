@@ -34,6 +34,12 @@
 
 - **LED basamak deneyi uygulaması (2026-11-28):** Tek LED → iki LED → üç LED adımında her yük ekleme anı `load_change_timestamp` ile kaydedilecek; önceki pencere kapatılıp PZEM'in yeni değerleri kararlı hale gelene kadar `settling`, kararlılık şartı sağlanınca yeni `window_id` altında `steady` kullanılacak. Aynı model ampuller sürücü ailesini büyük ölçüde sabit tutar, ancak PF/crest factor/dalga biçiminin değişmeyeceği varsayılmaz; her basamakta ölçülür. Ayrıntı: [MOD2-GRV002 §17.9](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/GOREV.md).
 
+## Bağımsız depo denetimi — 2026-11-28
+
+Copilot raporu bağımsız olarak doğrulandı; mimari/modül sınırları ve GRV001/GRV002 ayrımı tutarlı bulundu. YAML bütünlük denetiminde geçerli YAML merge override kullanımını yanlışlıkla reddedebilen bir kusur tespit edildi ve düzeltildi. Beş regresyon testi eklendi; GitHub Actions artık bu testleri de çalıştırır. Ayrıntı: [BERO bağımsız denetim raporu](../docs/decisions/BERO-BAGIMSIZ-DENETIM-2026-11-28.md).
+
+Ham veri notu: GRV001 görevinde kaynak gösterilen bazı özgün `history (*.csv)` dosyaları GitHub'da yoktur. `history (39)(1).csv`, `history (41)(1).csv` ve `history (42).csv` ChatGPT Library'de bulundu; GitHub herkese açık olduğundan bu ev kullanım zaman serileri kullanıcı onayı olmadan yüklenmedi. Eski `history (9)/(10)/(25)/(27)/(28)/(30).csv` kaynakları mevcut Library CSV listesinde bulunamadı.
+
 ## Bir sonraki somut adım
 
 Ana uygulama kaynağı [MOD2-GRV002 PF Deney Planı V1.0](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md).
