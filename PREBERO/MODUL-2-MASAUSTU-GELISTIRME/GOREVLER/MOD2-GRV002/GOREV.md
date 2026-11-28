@@ -505,3 +505,20 @@ Sohbetin sonunda önerilen V1.7-ADS-A3-TEST4 kodu yüklenmiş, derlenmiş veya d
 ### 18.3 Kanıt ve devam
 
 Ham history CSV dosyaları sohbet aktarımında ekli değildir. Bu nedenle rapor ikincil kaynak statüsündedir; bağımsız CSV analizi değildir. Ham CSV'ler sağlandığında pencere seçimleri, istatistikler ve PF=1 karşılaştırma noktası yeniden hesaplanmalıdır. Sonraki deneyler: üçüncü LED, vantilatörün sabit hız kademeleri ve telefon şarjı. MOD2-GRV001 V1.6 korunur.
+
+
+---
+
+## 19. V1.6 zamanlama teşhisi — history (70), 2026-11-29
+
+01:04 Türkiye saati yeni kod başlangıcı kabul edilerek `history (70).csv` ham CSV üzerinden analiz edildi. Bu çalışma V1.6'yı yalnızca zamanlama teşhis sürümü olarak ele alır; V1.5'in V-I eşlemesi ve filtreleri korunmuştur. V1.6 doğrusal enterpolasyon yapmaz. Zaman damgası ADC'nin gerçek örnekleme anı değil, dönüşüm sonucunun I²C üzerinden okunduğu andır.
+
+- 192 ölçüm penceresinde süre medyanı 201.12 ms; eşleşmiş örnek hızı medyanı 462.14 SPS; akım örnek aralığı medyanı 2163.52 µs bulundu.
+- V-I eşleme oranı medyanı 0.50099; orta nokta sapması medyanı 2.17 µs olarak kaydedildi. Bunlar dönüşüm sonucu okuma zamanlarından türetilen teşhislerdir, gerçek ADC aperture zamanını doğrudan göstermez.
+- Ham Vrms 208.63–227.14 V, Irms 0.1548–0.1952 A aralığında değişmeye devam etti. Bu kayıt RMS değişiminin nedenini belirlememektedir.
+- PZEM karşılaştırma alanlarının kayıt sayıları farklı ve sınırlıdır; doğrudan aynı pencere kalibrasyonu olarak yorumlanmaz.
+- PF doğruluğunda iyileşme kanıtlanmamıştır. Analog giriş, bias, MUX/yerleşme ve hesaplama etkileri mevcut CSV ile ayrıştırılamaz.
+
+Tam istatistikler, veri sayıları, sınırlamalar ve karar: [V1.6 zamanlama teşhisi / history (70) — 2026-11-29](DENEYLER/V1-6-ZAMANLAMA-TESHISI-HISTORY-70-2026-11-29.md).
+
+**Karar:** V1.6 değiştirilmez; yalnız zamanlama teşhis deneyi olarak korunur. Katsayı, filtre veya PF formülü değiştirilmez. Bir sonraki teknik inceleme analog giriş davranışına yönelir. Ham CSV kaynak dosyası değiştirilmemiştir; rapor analiz çıktısıdır.
