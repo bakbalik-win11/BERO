@@ -125,3 +125,15 @@ Bu rakamlar dosya yolu karşılaştırmasıdır; 121 farklı dosyanın tamamın�
 4. V1.6 raporunda konuşma eki olarak belirtilen PNG'nin depodaki JPG ile aynı görsel olduğu doğrulanmadı; bu eşdeğerlik iddia edilmez.
 
 Bu denetim kodun ESPHome derlemesini veya fiziksel donanım davranışını yeniden test etmemiştir. Depodaki test durumu, mevcut kayıtların kanıt seviyesiyle sınırlıdır.
+
+
+### 8.1. Denetim değişiklikleri sonrası son karşılaştırma
+
+Yukarıdaki 77 commit / 121 yol değişikliği, ara denetim anının sayılarıdır. Son bakım düzeltmeleri commit edildikten sonra ZIP başlangıç commit'iyle karşılaştırma tekrarlandı:
+
+- **Son GitHub main:** `6647edf2f2676da12555b89a473328c48fd02fea`
+- **Commit farkı:** 92 ileride, 0 geride.
+- **Dosya yolu değişikliği:** 123 toplam; 84 yeniden adlandırma/taşıma, 26 ekleme, 11 değiştirme, 2 silme.
+- **Ağaç sayımı:** 192 blob; 140 Markdown ve 15 YAML.
+
+Bu son sayılar, denetim sırasında yapılan dokümantasyon düzeltmelerini de içerir. ZIP hâlâ eski başlangıç anlık görüntüsüdür; güncel çalışma kaynağı GitHub main'dir.
