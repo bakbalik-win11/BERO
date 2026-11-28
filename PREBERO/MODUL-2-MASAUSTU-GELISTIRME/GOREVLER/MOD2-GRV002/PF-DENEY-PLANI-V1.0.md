@@ -248,3 +248,17 @@ Ham veri ile filtrelenmiş/yorumlanmış çıktı ayrı dosyalarda tutulur. Baş
 7. Mevcut ADS1115 ham örnekleme yeterliliğini ölç; gerçek BERO PF algoritması için yeterli değilse bunu açıkça raporla ve alternatif örnekleme kararını kanıta göre ver.
 
 **Son durum:** Bu belge üzerinde anlaşılan deney planıdır. ZMPT trimpot ayarı, LED/vantilatör/şarj/dimmer deneyleri, ham eşzamanlı PF hesabı ve yeni düzeltme fonksiyonu henüz fiziksel olarak tamamlanmış değildir.
+
+
+---
+
+## 16. İlerleme kaydı — ilk LED basamak verisi, 2026-11-28
+
+Sohbet aktarımında history (50) tek 8.5 W LED ve history (51) tek LED → çift LED ölçüm özetleri bildirilmiştir. history (51) için tek LED PF medyanı 0.660 ve PZEM/ESP SCT akım oranı 0.4959; çift LED PF medyanı 0.730 ve oran 0.5990 olarak aktarılmıştır. Ham CSV bu aktarımda bulunmadığından sayılar bağımsız olarak yeniden hesaplanmamıştır.
+
+Ayrıntılı tablolar, ilk ESP32 ADC denemesi, ADS1115 A3_GND gerilim hizalaması, veri uyuşmazlıkları ve TEST4 kod önerisinin teknik değerlendirmesi:
+[ZMPT/ADS1115 ve LED PF ön sonuçları — 2026-11-28](DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md).
+
+**Uygulama kararı:** Bu iki LED noktası PF ile birlikte değişen düzeltme oranı hipotezi için ön gözlemdir; PF'nin tek başına nedensel etkisini kanıtlamaz. Sohbette önerilen V1.7-ADS-A3-TEST4 kodu uygulanmamıştır; pf_est yalnızca akım seviyesinden üretildiği için gerçek PF değildir ve çift LED noktasında bildirilen PF'yi karşılamaz. Yeni düzeltme kodu, farklı yük ailelerinden veri ve bağımsız doğrulama olmadan firmware'e alınmayacaktır.
+
+**Güncel deney ilerlemesi:** 1 LED ve 2 LED noktaları kullanıcı tarafından raporlanmıştır. 3 LED, vantilatör ve telefon şarjı henüz beklemektedir. Ham history (49)/(51) CSV dosyaları sağlandığında özetler yeniden hesaplanmalıdır. MOD2-GRV001 V1.6 korunur.
