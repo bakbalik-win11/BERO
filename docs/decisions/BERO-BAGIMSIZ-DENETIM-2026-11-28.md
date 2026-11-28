@@ -71,7 +71,11 @@ Yeni YAML sürümleri `PREBERO/SABLONLAR/KOD-BASLIK-SABLONU.md` şablonunu kulla
 
 CI PASS sonucu yalnızca Markdown göreli bağlantıları, YAML ayrıştırması ve bu betiğin regresyon testleri için geçerlidir. ESPHome semantiği, pin güvenliği, derleme ve fiziksel davranış için PASS anlamına gelmez.
 
-## 6. Son değerlendirme
+## 6. ZIP başlangıç noktasıyla son depo karşılaştırması
+
+Son doğrulama ağacında GitHub `main`, ZIP başlangıç commit'i `937c76ee3a0df105efdce7bf40dfdb55da391dc4` noktasından **114 commit ileride**, geride commit yoktur. Karşılaştırmada 129 dosya yolu değişikliği vardır: 84 rename, 30 ekleme, 13 değişiklik ve 2 silme. Güncel ağaçta 196 dosya bulunur: 141 Markdown, 16 YAML, 2 Python ve 1 test dosyası.
+
+## 7. Son değerlendirme
 
 **Mimari yeni modüller için hazırdır.** Görev/sürüm/kanıt şablonları ve modül sınırları tanımlıdır. Yeni modül açılışında fiziksel ESP kimliğinin atanması, ham dosyanın arşivlenmesi ve dosya-hash/rapor/yazılım sürümü bağının kurulması zorunlu başlangıç kontrolü olmalıdır.
 
