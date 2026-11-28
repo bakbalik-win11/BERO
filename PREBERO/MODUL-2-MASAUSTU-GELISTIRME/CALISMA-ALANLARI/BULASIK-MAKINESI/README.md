@@ -1,6 +1,6 @@
 # Bulaşık Makinesi – Modül 2 ön geliştirme alanı
 
-**Durum:** Modül 2 içinde araştırma/geliştirme hedefi. Henüz ürün modülü olarak açılmadı; Modül 4 kimliği, fiziksel imalat veya saha başarısı varsayılmaz.
+**Durum:** Modül 4 – Bulaşık Makinesi nihai ürün hedefi olarak tanımlanmıştır. Bu klasör yalnızca Modül 2 içindeki ön geliştirme alanıdır; Modül 4'te fiziksel imalat, aktif ürün görevi veya saha başarısı henüz başlamamıştır.
 
 ## Amaç
 
@@ -24,4 +24,4 @@ Her rapor; deney sorusu, kod sürümü ve dosyası, donanım/bağlantı düzeni,
 
 ## Ürünleşme kararı
 
-Bu geliştirme kolu yeterli kanıt ve tanımlı kabul kriterlerine ulaştığında ayrı ürün modülü açılıp açılmayacağına karar verilecektir. O zamana kadar kayıtlar Modül 2 altında kalır.
+Bu geliştirme kolu yeterli kanıt ve tanımlı kabul kriterlerine ulaştığında Modül 4'e devir raporu hazırlanacaktır. Ön geliştirme kayıtları Modül 2 altında kalır; Modül 4'e kopyalanmaz. Modül 4'te ayrı görev ve fiziksel imalat ancak devir/kabul kararı sonrasında başlatılır.
