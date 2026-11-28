@@ -134,4 +134,7 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 5. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
 6. CI yalnızca YAML sözdizimini kontrol eder; ESPHome derlemesi, cihaz yüklemesi ve fiziksel donanım testi yapılmadı.
 
-**Aktif teknik çalışma değişmedi:** MOD2-GRV002 açık; ZMPT101B kart ön kontrolü, güvenli gerilim ölçeği deneyi ve ardından planlanan yük serisi bekliyor. Henüz bağımsız BERO PF hesabı veya PF düzeltme modeli doğrulanmış değildir.
+**Aktif teknik çalışma:** MOD2-GRV002 açık. Sohbet aktarımında ZMPT101B + ADS1115 A3_GND gerilim kanalının K=644.8 ile PZEM'e yakın sonuç verdiği; tek/çift LED için ilk düşük-PF akım karşılaştırmalarının alındığı bildirilmiştir. Ham CSV'ler henüz depoda olmadığından istatistikler bağımsız yeniden hesaplanmamıştır. ZMPT kartının fiziksel güvenlik/izolasyon kontrolü, üçüncü LED ve diğer doğal yük deneyleri bekliyor. BERO'nun bağımsız PF hesabı ve PF düzeltme modeli doğrulanmış değildir. TEST4 kod önerisi uygulanmamıştır.
+
+
+- **2026-11-28 ek ilerleme:** Kullanıcı sohbet aktarımında history (48)/(49) ZMPT ADS A3 gerilim hizalaması ve history (50)/(51) tek/çift LED PF karşılaştırma özetlerini paylaştı. Bunlar [MOD2-GRV002 ön sonuç raporunda](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md) saklandı. Ham CSV dosyaları gelmediği için rapor ikincil kaynak statüsündedir. Sohbetteki TEST4 önerisi akımdan PF türettiği ve çift LED noktasında kendi hesabıyla tutarlı olmadığı için firmware'e alınmadı.
