@@ -23,8 +23,12 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
 2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (klasör: MODUL-2-MASAUSTU-GELISTIRME)
 3. Modül 3 – Çamaşır Makinesi
-4. Modül 4 – Bulaşık Makinesi (gelecekte değerlendirilecek ürün hedefi; şu an Modül 2 ön geliştirme kolu)
+4. Modül 4 – Bulaşık Makinesi (ürün hedefi tanımlı; ön geliştirme Modül 2'de, fiziksel ürünleştirme henüz başlamadı)
 5. Modül 5 – Ana Pano
+
+## Destek ve referans birimleri
+
+`MODUL-1-DESTEK-REFERANS/`, yeni bir ürün modülü değildir; Modül 2 ve gerektiğinde diğer deneylerde kullanılan ortak destek/referans birimlerini tanımlar. İçinde Modül 1 bias ünitesine ve PZEM dış karşılaştırma birimine ilişkin bağlantı kayıtları bulunur. Fiziksel varlıkların yaşam döngüsü `ENVANTER/`, bileşen bilgileri `DONANIM/` altında tutulur; deney kanıtı ilgili görevin klasöründe kalır.
 
 ## Ortak şablonlar ve yeni modül açılışı
 
