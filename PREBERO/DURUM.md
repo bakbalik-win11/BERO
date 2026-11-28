@@ -81,7 +81,7 @@ Modül 2'deki geliştirme tamamlandığında kod sürümleri, ham veri kaynaklar
 
 Eski MOD3-AKM001 adı, o tarihte kullanılan görev kimliği olarak aynen korunur. Bu görevin gerçek kapsamı ve teknik sahipliği Modül 2 geliştirme geçmişiyle birlikte okunmalıdır; eski kimlik geriye dönük yeniden yazılmaz. Ayrıntılar: [Modül 3 hedefleri](MODUL-3-CAMASIR-MAKINESI/HEDEFLER.md), [tarihçe](MODUL-3-CAMASIR-MAKINESI/TARIHCE.md), [tarihsel görev](MODUL-3-CAMASIR-MAKINESI/GOREVLER/MOD3-AKM001/GOREV.md).
 
-### Modül 4 – Bulaşık Makinesi (ürün kararı beklemede)
+### Modül 4 – Bulaşık Makinesi (ürün hedefi tanımlı; ürünleştirme bekliyor)
 
 Bulaşık makinesi Modül 4 ürün hedefidir; ön geliştirme şu anda Modül 2 altında ayrı bir çalışma kolunda yürütülür. Modül 4'te fiziksel imalat, aktif ürün görevi veya saha doğrulaması henüz başlamamıştır. Ön geliştirme alanı: [Modül 2 / Bulaşık Makinesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md). Önceden hazırlanmış Modül 4 taslak dokümanları tarihsel tasarım girdisi olarak korunur; aktif ürün durumu anlamına gelmez.
 
