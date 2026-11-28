@@ -115,12 +115,15 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - GRV001 eski kök klasörlerinin tarihsel kanıt olduğu ve yeni sürüm kanıtlarının sürüm klasörlerinde tutulacağı belgelendi.
 - V1.6 ham CSV arşiv dosyası doğrulandı: MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv — 1.793 veri satırı.
 - SSR Faz A kaydındaki bulunmayan PZEM UDP alıcı raporu bağlantısı kaldırıldı; ham alıcı logunun depoda bulunmadığı açıkça kaydedildi.
+- 140 Markdown dosyasında 148 göreli bağlantı GitHub Actions ile denetlendi; kopuk yerel bağlantı bulunmadı. 15 ESPHome YAML dosyası ve 1 GitHub Actions YAML dosyası sözdizimi kontrolünden geçti. Son CI çalışması başarılıdır.
 
 ### Depo denetiminde açık kalanlar
 
 1. Depodaki 140 Markdown dosyasının tamamında göreli Markdown bağlantıları tarandı. Dosya ve klasör hedefleri birlikte değerlendirildi; kopuk göreli bağlantı bulunmadı. Bu tarama harici web URL'lerinin erişilebilirliğini ve başlık (#anchor) doğruluğunu kapsamaz.
-2. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
-3. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
-4. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
+2. GitHub Actions denetimi harici web URL erişimini ve Markdown başlık (#anchor) hedeflerini kontrol etmez.
+3. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
+4. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
+5. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
+6. CI yalnızca YAML sözdizimini kontrol eder; ESPHome derlemesi, cihaz yüklemesi ve fiziksel donanım testi yapılmadı.
 
 **Aktif teknik çalışma değişmedi:** MOD2-GRV002 açık; ZMPT101B kart ön kontrolü, güvenli gerilim ölçeği deneyi ve ardından planlanan yük serisi bekliyor. Henüz bağımsız BERO PF hesabı veya PF düzeltme modeli doğrulanmış değildir.
