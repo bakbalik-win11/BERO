@@ -56,18 +56,18 @@ def construct_unique_mapping(loader: BeroYamlLoader, node: MappingNode, deep: bo
     return result
 
 
-BeroYamlLoader.add_constructor(None, construct_opaque_tag)
+BeroYamlLoader.add_multi_constructor(None, construct_opaque_tag)
 BeroYamlLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_unique_mapping)
 
 
 def markdown_destinations(text: str):
-    parser = MarkdownIt("commonmark")
+    parser = MarkdownIt("gfm-like")
     for token in parser.parse(text):
         if token.type != "inline" or not token.children:
             continue
         for child in token.children:
             if child.type in {"link_open", "image"}:
-                href = child.attrGet("href")
+                href = child.attrGet("href") or child.attrGet("src")
                 if href:
                     yield href
 
