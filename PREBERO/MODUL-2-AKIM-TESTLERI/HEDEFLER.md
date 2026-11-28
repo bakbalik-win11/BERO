@@ -1,45 +1,55 @@
-# Modül 2 – Masaüstü 4 Kanal / Akım Testleri
+# Modül 2 – Masaüstü Geliştirme Laboratuvarı
 
-## Hedef
+## Amaç ve kalıcı rol
 
-Masaüstü 4 kanal düzeninde akımın ölçüm sisteminde nasıl temsil edildiğini anlamak; sinyal davranışını testlerle incelemek ve kullanılacak ölçüm katsayılarını deney sonuçlarına dayanarak belirlemek.
+Modül 2, BERO için ölçüm altyapısının, sensörlerin, ADC'lerin, veri toplama yöntemlerinin, haberleşme katmanlarının ve cihazlara yönelik algılama çözümlerinin geliştirildiği kalıcı masaüstü laboratuvarıdır. Yalnızca akım ölçümüne ayrılmış değildir. Bir ürün çözümü olgunlaşıp kendi ürün modülüne devredildiğinde Modül 2 yeni hedef ve görevlerle devam eder.
 
-Akım okuma hedefi bu modülde elde edilmiştir. Çalışma, elde edilen okumayı anlamlandırma ve ölçüm yöntemini geliştirme aşamasında sürmektedir.
+## Şu anki geliştirme kolları
 
-## Ana donanım yaklaşımı
+### Çamaşır makinesi – Modül 3 ürün hedefinin geliştirilmesi
 
-- Ana kart: ESP32-D geliştirme kartı.
-- Taşıyıcı kart: ESP32 shield.
-- Akım sensörü: SCT013 30A/1V.
-- Ara entegre / harici ADC: ADS1115.
-- ESP32-D geliştirme kartı shield üzerine takılarak masaüstü deney düzeneği imal edilecektir.
-- SCT013 30A/1V sensör sinyali ADS1115 üzerinden okunacak; ADS1115 ile ESP32 arasındaki haberleşme ve pin bağlantıları gerçek donanım üzerinde doğrulanacaktır.
-- Paylaşılan ESP32 + shield görseli temsili yerleşim görselidir; kullanılacak kartın kesin modeli, pin eşleşmeleri veya bağlantı şeması olarak kabul edilmez.
-- Fiziksel imalat ve gerçek bağlantılar doğrulandıkça `IMALAT/IMALAT.md` dosyasına kaydedilecektir.
+Çamaşır makinesi çözümü şu anda Modül 2 masaüstü laboratuvarında geliştirilmektedir. Nihai ürün kimliği **Modül 3 – Çamaşır Makinesi** olarak belirlenmiştir; ancak ürün henüz kabul edilip saha yaşamına açılmamıştır. Geliştirme tamamlandığında Modül 2 kodları, ham verileri, logları, raporları, yorumları ve kararları ayrı bir gelişim raporunda derlenecek; kabul kriterleri/testleriyle Modül 3'e devredilecektir. Eski MOD3-AKM001 kimliği tarihsel olarak korunur.
 
-## Çalışma başlıkları
+### Bulaşık makinesi – bağımsız geliştirme kolu
 
-- SCT013 30A/1V sensör sinyalinin ADS1115 üzerinden okunması.
-- ADS1115 ile ESP32-D arasındaki haberleşmenin doğrulanması.
-- Sinyalin osiloskopta gözlenmesi.
-- Biaslı ve biassız durumların gerektiğinde karşılaştırılması.
-- Test koşullarının ve ölçüm davranışının incelenmesi.
-- Katsayıların test sonuçlarına göre belirlenmesi.
-- Her testin kod, log, veri ve yorumunun kendi görevinde saklanması.
+Bulaşık makinesi için ilk araştırma ve altyapı geliştirmeleri Modül 2 altında ayrı çalışma alanında yürütülecektir. Bu çalışma henüz Modül 4 ürününün açıldığı veya fiziksel imalatın başladığı anlamına gelmez. Ürün kimliği ve kabul koşulları çözüm olgunlaşınca kararlaştırılır.
 
-## Görevler
+### Genel ölçüm ve haberleşme araştırmaları
 
-İlk aktif görev: `MOD2-GRV001` – Akım davranışı ve katsayı çalışmaları.
+Modül 2; SCT013, ZMPT101B, ADS1115, diğer sensör/ADC seçenekleri, PF, kalibrasyon, örnekleme, veri zamanlaması, ESP32 haberleşmesi, RS485/Modbus ve yeni ölçüm yöntemlerine açıktır. Her araştırma kendi görev kimliği, sürüm, log, veri ve rapor kayıtlarıyla ayrılır.
 
+## Aktif ve korunmuş görevler
 
-## İleri araştırma yönü – dalga biçimi ve PF etkisi
+- MOD2-GRV001: Kapalı. V1.6 EXP/K(x) akım modeli ve ilgili YAML/log/raporlar tarihsel referans olarak korunur.
+- MOD2-GRV002: PF ölçümü ve PF etkili akım düzeltmesi araştırması. Deney planı ve kanıt durumu görev dosyasında tutulur; fiziksel doğrulama yapılmadan sonuç ilan edilmez.
 
-MOD2-GRV001 masaüstü akım ölçüm görevi kapatılmıştır; V1.6 akım kalibrasyon referansı korunur. Bu kapanış, Modül 2'nin ileride ayrı bir araştırma kolu yürütmesini engellemez.
+## Kod ve rapor zorunlulukları
 
-Araştırma hedefi:
-- SCT013 akım dalga biçimini ve ZMPT101B ile gerilim dalga biçimini gözlemlemek.
-- Dalga istatistiklerini çıkarmak ve farklı yük/PF koşullarında ölçüm sapmasıyla ilişkilerini incelemek.
-- PF kaynaklı bir etki tekrarlanabilir biçimde gösterilirse düzeltme yaklaşımını araştırmak; kanıt oluşmadan V1.6 kalibrasyonuna PF düzeltmesi eklememek.
-- Modül 3 ve 4 saha kayıtlarından gelen uygun verileri bu araştırmaya geri beslemek.
+Modül 2'de üretilen her kod/YAML dosyası kendi başlığında şu bilgileri taşır:
+- Kodun amacı, kapsamı ve beklenen çıktısı.
+- Modül, görev kimliği, kod sürümü ve test durumu.
+- Kullanılan ESP/sensör/ADC donanımı ve gerçek bağlantılar (GPIO, I²C/SPI/UART, A/B, besleme, GND vb.).
+- Örnekleme, kazanç, pencere, güncelleme, eşik, katsayı ve filtre gibi çalışma parametreleri.
+- Bilinen sınırlamalar, güvenlik uyarıları ve doğrulanmamış varsayımlar.
 
-Bu araştırma MOD2-GRV001'i yeniden açmaz; ayrı deney/görev olarak planlanır. ZMPT101B'nin kullanımı ve örnekleme düzeni deney tasarımında doğrulanacaktır.
+Her test raporu deney amacını, cevaplanacak soruyu, kod sürümünü ve dosyasını, donanım/bağlantıları, test koşullarını, yöntemi, gerçek log/veri kaynaklarını, gözlenen sonuçları, hesaplamaları, yorumları, başarı/başarısızlık/sonuçsuzluk kararını, sınırlamaları ve sonraki adımı içermelidir. Başarılı kodla birlikte temsili gerçek log çıktısı ve satırların yorumu saklanır. Kanıt bulunmuyorsa bu açıkça belirtilir.
+
+## Klasör ve tarihsel kayıt ilkesi
+
+Bu laboratuvarın hedef klasör adı MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırılmıştır. Mevcut MODUL-2-AKIM-TESTLERI yolu çok sayıda kod, rapor ve tarihçe bağlantısında geçtiği için tarihsel kaynak yolu olarak şimdilik korunmaktadır. Dosyalar silinmez, yeniden numaralandırılmaz veya içerikleri geriye dönük değiştirilmez. Fiziksel klasör taşıma, depo genelindeki tüm yolların eksiksiz denetlenip tek seferde güncellenmesiyle yapılacaktır.
+
+## Donanım ve mevcut deney referansları
+
+- Aktif masaüstü düzenek kimliği: MOD2-BENCH-01.
+- Mevcut ölçüm hattı: ESP32-D2 + ADS1115 No.10 + SCT013 30 A / 1 V.
+- Gerektiğinde Modül 1A bias ünitesi ve Modül 1B PZEM dış karşılaştırma birimi kullanılır.
+- PZEM karşılaştırma/etiket kaynağıdır; mutlak ground truth olarak kabul edilmez.
+- Donanım bağlantıları ve imalatın gerçekleşmiş durumu ilgili IMALAT/IMALAT.md kaydında tutulur.
+
+## İlgili kaynaklar
+
+- [Modül 2 tarihçesi](TARIHCE.md)
+- [MOD2-GRV001 görev geçmişi](GOREVLER/MOD2-GRV001/GOREV.md)
+- [MOD2-GRV002 PF görev kaydı](GOREVLER/MOD2-GRV002/GOREV.md)
+- [MOD2-GRV002 PF deney planı](GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
+- [Güncel PREBERO durumu](../../DURUM.md)
