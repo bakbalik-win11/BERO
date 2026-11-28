@@ -143,10 +143,10 @@ Bu son sayılar, denetim sırasında yapılan dokümantasyon düzeltmelerini de 
 
 Son dokümantasyon ve otomatik denetim düzeltmeleri sonrasında GitHub `main` yeniden okundu ve ZIP başlangıç commit'iyle karşılaştırıldı.
 
-- **Güncel GitHub main:** `7cbaf444d41e3947d6f45cc68da7094195ce2d08`
+- **Güncel GitHub main (bu karşılaştırma anı):** `5aa362c72e65cc93cccf454bddb0c3c9cc0dd6ce`
 - **ZIP başlangıç commit'i:** `937c76ee3a0df105efdce7bf40dfdb55da391dc4`
-- **Commit farkı:** GitHub 105 commit ileride; ZIP başlangıcından geride commit yok.
-- **Dosya yolu değişikliği:** 126 toplam; 84 yeniden adlandırma/taşıma, 28 ekleme, 12 değiştirme, 2 silme.
+- **Commit farkı:** GitHub 107 commit ileride; ZIP başlangıcından geride commit yok.
+- **Dosya yolu değişikliği:** 127 toplam; 84 yeniden adlandırma/taşıma, 28 ekleme, 13 değiştirme, 2 silme.
 - **Güncel depo ağacı:** 194 dosya; 140 Markdown, 16 YAML (15 ESPHome yapılandırması + 1 GitHub Actions workflow), 1 Python denetim betiği.
 
 #### GitHub Actions bütünlük denetimi
@@ -154,11 +154,13 @@ Son dokümantasyon ve otomatik denetim düzeltmeleri sonrasında GitHub `main` y
 - Workflow: `.github/workflows/repository-integrity.yml`
 - Denetim betiği: `scripts/check_repo_integrity.py`
 - Son çalışma: [Repository integrity — başarılı](https://github.com/bakbalik-win11/BERO/actions/runs/46168861011)
-- Sonuç: 140 Markdown dosyası, 148 göreli bağlantı ve 16 YAML dosyası kontrol edildi; kopuk göreli bağlantı veya YAML sözdizimi hatası bulunmadı.
+- Sonuç: 140 Markdown dosyası, 150 göreli bağlantı ve 16 YAML dosyası kontrol edildi; kopuk göreli bağlantı veya YAML sözdizimi hatası bulunmadı.
 
 Bu CI kontrolü yerel Markdown dosya/klasör hedeflerini ve YAML sözdizimini doğrular. Harici URL erişilebilirliği, Markdown başlık (#anchor) hedefleri, ESPHome firmware derlemesi, OTA yükleme veya fiziksel donanım davranışını doğrulamaz.
 
 #### Bu turda giderilen belge tutarsızlıkları
+
+- Ana `README.md` dosyasına otomatik depo bütünlük denetiminin kapsamı ve sınırları eklendi.
 
 - Modül 4'ün ürün hedefi kimliği ile Modül 2'de devam eden ön geliştirme durumu tüm ana durum belgelerinde aynı hale getirildi.
 - MOD2-GRV001'in kapalı durumu ile eski görev taslağındaki “henüz tamamlanmış değildir” ifadesi arasındaki çelişki giderildi; eski plan bölümleri tarihsel olarak etiketlendi.
