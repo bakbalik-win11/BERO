@@ -1,5 +1,7 @@
 # Modül 3 – Çamaşır Makinesi
 
+> **Yaşam döngüsü durumu — 2026-11-28:** Modül 3 – Çamaşır Makinesi nihai ürün hedefidir. Çözüm şu anda Masaüstü Modül 2 geliştirme laboratuvarında geliştirilmektedir; Modül 3 henüz tamamlanmış veya ürün/saha yaşamına açılmış değildir. Geliştirme bitince Modül 2'deki kod, ham veri, log, deney, rapor ve kararlar ayrı bir gelişim raporunda derlenecek; kabul kriterleri ve test sonuçlarıyla Modül 3'e devredilecektir. Eski MOD3-AKM001 görev kimliği tarihsel kayıt olarak korunur.
+
 ## Hedef
 
 Çamaşır makinesinin elektriksel davranışını gözlemleyerek programını ve program aşamalarını mümkün olduğunca doğru tahmin etmek; tespit edilen aşamalara göre bildirim üretmek.
