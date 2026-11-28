@@ -62,7 +62,7 @@ PZEM-004T V3.0 ve ESP32-WROOM yayıncısından oluşan dış karşılaştırma b
 
 **Şu anki geliştirme kolları:**
 - **Çamaşır makinesi:** Modül 3 ürününün ölçüm ve algılama altyapısı şu anda masaüstü Modül 2'de geliştiriliyor. Eski MOD3-AKM001 görev kimliği ve raporu tarihsel adlarıyla korunur; bu kayıt Modül 3 ürününün tamamlandığını veya imal edildiğini göstermez.
-- **Bulaşık makinesi:** Şimdilik Modül 2 içinde ayrı bir geliştirme çalışma alanıdır. Modül 4 olarak ürünleştirme kararı verilmiş değildir; hedef ve kabul koşulları olgunlaşınca ayrıca değerlendirilecektir.
+- **Bulaşık makinesi:** Nihai ürün hedefi Modül 4 olarak tanımlanmıştır. Ön geliştirme Modül 2 içindeki ayrı çalışma alanında yürür; Modül 4'te fiziksel imalat, aktif görev ve saha kabulü henüz başlamamıştır.
 - **Genel ölçüm/PF araştırmaları:** MOD2-GRV001 kapalıdır; V1.6 ve kanıtları korunur. MOD2-GRV002 PF ve akım düzeltme araştırması aktif çalışma koludur.
 
 **Çalışma ve kayıt standardı:** Modül 2 altında her bağımsız hedefin ayrı çalışma alanı/görev kimliği bulunur. Her kod dosyası kendi başlığında amacını, modül/görev/sürüm/test durumunu, gerçek donanım bağlantılarını ve beklenen davranışı açıklar. Her test raporu da hedefi, test edilen kod sürümünü, donanım/bağlantı düzenini, yöntemi, gözlenen sonucu, log/veri kaynaklarını, yorumunu, sınırlamaları ve kararı belirtir. Başarılı/başarısız/sonuçsuz denemelerin tümü korunur; doğrulanmamış sonuç doğrulanmış diye yazılmaz.
@@ -83,7 +83,7 @@ Eski MOD3-AKM001 adı, o tarihte kullanılan görev kimliği olarak aynen korunu
 
 ### Modül 4 – Bulaşık Makinesi (ürün kararı beklemede)
 
-Bulaşık makinesi şu anda Modül 2 altında ayrı bir ön geliştirme kolu olarak ele alınır. Bu aşamada Modül 4 ürününün açıldığı, fiziksel imalat yapıldığı veya saha doğrulamasının tamamlandığı kabul edilmez. Ürün modül numarası ve kabul kriterleri, geliştirme kanıtları olgunlaştığında ayrıca kararlaştırılacaktır. Ön geliştirme alanı: [Modül 2 / Bulaşık Makinesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md). Önceden hazırlanmış Modül 4 taslak dokümanları tarihsel tasarım girdisi olarak korunur; aktif ürün durumu anlamına gelmez.
+Bulaşık makinesi Modül 4 ürün hedefidir; ön geliştirme şu anda Modül 2 altında ayrı bir çalışma kolunda yürütülür. Modül 4'te fiziksel imalat, aktif ürün görevi veya saha doğrulaması henüz başlamamıştır. Ön geliştirme alanı: [Modül 2 / Bulaşık Makinesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md). Önceden hazırlanmış Modül 4 taslak dokümanları tarihsel tasarım girdisi olarak korunur; aktif ürün durumu anlamına gelmez.
 
 ### Modül 5 — Ana pano
 
@@ -118,7 +118,7 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 
 ### Depo denetiminde açık kalanlar
 
-1. GitHub kod aramasının döndürdüğü 47 Markdown dosyasındaki göreli bağlantılar tarandı; bir kopuk PZEM UDP log bağlantısı düzeltildi. 140 Markdown dosyasının tamamını yerel bir linker ile tarama işi henüz tamamlanmadı.
+1. Depodaki 140 Markdown dosyasının tamamında göreli Markdown bağlantıları tarandı. Dosya ve klasör hedefleri birlikte değerlendirildi; kopuk göreli bağlantı bulunmadı. Bu tarama harici web URL'lerinin erişilebilirliğini ve başlık (#anchor) doğruluğunu kapsamaz.
 2. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
 3. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
 4. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
