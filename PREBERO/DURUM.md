@@ -114,10 +114,11 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - Modül 2 imalat dosyasında ADS1115 No.1 ilk deney taslağı ile No.10 referans ölçüm zinciri ayrıştırıldı.
 - GRV001 eski kök klasörlerinin tarihsel kanıt olduğu ve yeni sürüm kanıtlarının sürüm klasörlerinde tutulacağı belgelendi.
 - V1.6 ham CSV arşiv dosyası doğrulandı: MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV001/VERI/V1.6/kalibre-yeni-formul-karma-2026-11-22.csv — 1.793 veri satırı.
+- SSR Faz A kaydındaki bulunmayan PZEM UDP alıcı raporu bağlantısı kaldırıldı; ham alıcı logunun depoda bulunmadığı açıkça kaydedildi.
 
 ### Depo denetiminde açık kalanlar
 
-1. 140 Markdown dosyasının tamamı için otomatik göreli bağlantı taraması henüz çalıştırılmadı.
+1. GitHub kod aramasının döndürdüğü 47 Markdown dosyasındaki göreli bağlantılar tarandı; bir kopuk PZEM UDP log bağlantısı düzeltildi. 140 Markdown dosyasının tamamını yerel bir linker ile tarama işi henüz tamamlanmadı.
 2. Osiloskop klasör adının Unicode normalizasyonu, Mac üzerinde gerçek clone/pull ve ZIP açma testiyle doğrulanmadı; klasör adı değiştirilmedi.
 3. V1.6 raporunda belirtilen konuşma PNG'si ile depodaki JPG'nin aynı görsel olduğu doğrulanmadı.
 4. Tarihsel YAML dosyalarının bir kısmında fiziksel ESP envanter kimliği başlıkta yer almıyor. Bu alanlar yeni sürümlerde doldurulacak; geçmişe dönük kimlik uydurulmayacak.
