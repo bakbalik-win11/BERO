@@ -1,4 +1,4 @@
-# Modül 2 – Masaüstü 4 Kanal / Akım Testleri – Tarihçe
+# Modül 2 – Masaüstü Geliştirme Laboratuvarı – Tarihçe
 
 Bu dosya modülün görevleri boyunca edinilen tecrübeyi ve gelişim sürecini kronolojik olarak kaydeder.
 
@@ -336,3 +336,12 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Model koruması:** MOD2-GRV001 V1.6 ve PF≈1 SCT akım kalibrasyonu değiştirilmez. K=27.59 eski V1.1 baz katsayısı olarak adlandırılır; V1.6 K(x) modelinin yerine konmaz.
 - **Kanıt durumu:** V1.0 deney planıdır; güvenlik kontrolü, ZMPT ayarı, gerçek yük testleri, ham örnekleme ve yeni PF/düzeltme algoritması henüz tamamlanmamıştır.
 - **Bağlantılar:** Ana plan `GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md`; görev `GOREVLER/MOD2-GRV002/GOREV.md`; güncel durum `PREBERO/DURUM.md`.
+
+
+### 2026-11-28 – Modül 2'nin kalıcı genel amaçlı geliştirme laboratuvarı olarak tanımlanması
+
+- **Karar:** Modül 2 yalnızca akım test alanı değildir; BERO'nun kalıcı masaüstü geliştirme laboratuvarıdır. Yeni sensörler, ADC'ler, PF/ZMPT, haberleşme, RS485/Modbus ve cihaz algılama çözümleri burada geliştirilebilir.
+- **Çamaşır makinesi:** Nihai ürün hedefi Modül 3 – Çamaşır Makinesi olarak adlandırılır; geliştirme şu anda Modül 2'de sürer. Geliştirme tamamlanınca kanıtlar ayrı gelişim raporunda derlenir ve kabul testleriyle ürün yaşamına devredilir.
+- **Bulaşık makinesi:** Modül 2 altında bağımsız geliştirme kolu olarak planlanır. Şimdilik ayrı bir ürün modülü/Modül 4 açıldığı veya fiziksel ürün imal edildiği kabul edilmez.
+- **Kod/rapor standardı:** Modül 2'deki her kodun amacı, donanım bağlantıları ve beklenen davranışı kendi içinde; her raporun amacı, kod sürümü, düzenek, yöntem, log/veri, sonuç, yorum, sınırlama ve kararları açıkça yazılacaktır.
+- **Klasör adı:** Hedef ad MODUL-2-MASAUSTU-GELISTIRME olarak kararlaştırıldı. Eski MODUL-2-AKIM-TESTLERI yolu çok sayıda tarihsel referans içerdiğinden bu kayıtta kaynak konum olarak korunur; toplu yol taşıma ayrıca yapılmalıdır.
