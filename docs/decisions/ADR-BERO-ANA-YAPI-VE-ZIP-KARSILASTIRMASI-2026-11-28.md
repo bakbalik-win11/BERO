@@ -131,8 +131,8 @@ Bu denetim kodun ESPHome derlemesini veya fiziksel donanım davranışını yeni
 
 Yukarıdaki 77 commit / 121 yol değişikliği, ara denetim anının sayılarıdır. Son bakım düzeltmeleri commit edildikten sonra ZIP başlangıç commit'iyle karşılaştırma tekrarlandı:
 
-- **Son GitHub main:** `6647edf2f2676da12555b89a473328c48fd02fea`
-- **Commit farkı:** 92 ileride, 0 geride.
+- **Denetim içeriği tamamlandıktan sonraki karşılaştırma hedefi:** `702d276bbdd7306199150cd01934245f9282317a`
+- **Commit farkı:** 93 ileride, 0 geride.
 - **Dosya yolu değişikliği:** 123 toplam; 84 yeniden adlandırma/taşıma, 26 ekleme, 11 değiştirme, 2 silme.
 - **Ağaç sayımı:** 192 blob; 140 Markdown ve 15 YAML.
 
