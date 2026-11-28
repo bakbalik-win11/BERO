@@ -287,6 +287,6 @@ Modül 2'de her bağımsız hedef ayrı çalışma alanı ve görev kimliğiyle 
 
 Her test raporu **deneyin amacı ve cevaplamak istediği soru; test edilen kod sürümü ve kaynak dosyası; donanım/bağlantı düzeni; yük/koşul ve yöntem; ham log/veri bağlantıları; ölçülen/gözlenen sonuç; hesaplama ve yorum; başarılı/başarısız/sonuçsuz değerlendirmesi; sınırlamalar; alınan karar ve sonraki adım** alanlarını içerir. Log çıktısı varsa temsili gerçek satırlar ve satırların yorumu rapora eklenir. Veri veya log yoksa uydurulmaz; eksiklik açıkça yazılır.
 
-Çamaşır makinesi geliştirmesi şu anda Modül 2'de yürütülür ve olgunlaşınca Modül 3 ürününe gelişim raporuyla devredilir. Bulaşık makinesi de şimdilik Modül 2 içinde ayrı bir geliştirme koludur; ürün modül numarası/ürünleşme kararı şimdiden varsayılmaz.
+Çamaşır makinesi geliştirmesi şu anda Modül 2'de yürütülür ve olgunlaşınca Modül 3 ürününe gelişim raporuyla devredilir. Bulaşık makinesinin nihai ürün hedefi Modül 4 olarak tanımlanmıştır; ön geliştirme Modül 2 içinde ayrı bir kolda sürer. Modül 4'te fiziksel imalat, aktif görev ve saha kabulü henüz başlamamıştır.
 
 **Klasör geçişi tamamlandı (2026-11-28):** Modül 2'nin tüm görevleri, kod sürümleri, YAML dosyaları, loglar, CSV verileri, raporlar, görseller, imalat kaydı ve tarihçesi `MODUL-2-MASAUSTU-GELISTIRME/` altına taşındı. Görev kimlikleri, sürüm numaraları ve tarihsel dosya adları korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.
