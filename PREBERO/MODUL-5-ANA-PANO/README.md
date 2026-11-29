@@ -6,6 +6,7 @@ Modül 5, evin ana elektrik girişini ve ana hat yük davranışlarını gözlem
 
 - [Hedefler ve kapsam](HEDEFLER.md)
 - [Görevler](GOREVLER/)
+  - [MOD5-GRV001 — P4 gerilim ölçüm zinciri teşhisi ve HA veri gözlemi](GOREVLER/MOD5-GRV001/GOREV.md)
 - [İmalat ve bağlantı kaydı](IMALAT/IMALAT.md)
 - [Modül tarihçesi](TARIHCE.md)
 
