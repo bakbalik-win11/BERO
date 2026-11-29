@@ -61,6 +61,16 @@ Kodda gerçekten bulunmayan işlevler varmış gibi belgelenmez. Her bölüm iç
 6. PREBERO geliştirme düzeninde Vrms ve gerekli teşhis istatistikleri Wi-Fi üzerinden HA'ya aktarılır.
 7. Sonuçlar yorumlanır; sorun kaynağı belirlenmeden düzeltme katsayısı eklenmez ve sonraki ölçüm kanallarına geçilmez.
 
+
+### 4.1 İleriki aşama: iki ZMPT101B ile eş zamanlı çapraz kontrol
+
+- Kullanıcının elinde **iki adet ZMPT101B modülü** bulunduğu bilgisi plan notu olarak kaydedilmiştir; fiziksel modelleri ve revizyonları test öncesinde doğrulanacaktır.
+- İleride iki ZMPT modülü aynı test gerilimini eş zamanlı algılayacak şekilde, her biri ayrı P4 ölçüm zincirine bağlanarak karşılaştırılabilir: ekransız P4 ve 7 inç ekranlı P4.
+- Karşılaştırmada iki kanalın aynı giriş koşulunu gördüğü doğrulanmalı; her iki tarafta ham örnekler, örnekleme zaman damgaları, Vrms pencereleri ve görev/ekran yükü kaydedilmelidir.
+- İki farklı ZMPT modülünün kazanç/trim ve analog karakteristik farkı, P4 kartı veya ekran etkisiyle karıştırılmamalıdır. Bu nedenle başlangıçta iki modülün düşük gerilimli aynı sinyal altında ayrı ayrı karakterizasyonu yapılmalı; mümkünse modüller P4 kartları arasında yer değiştirilerek çapraz test tekrarlanmalıdır.
+- Yalnızca “ekranlı kart daha çok saçılıyor” gözlemi ekranın sebep olduğunu kanıtlamaz. Ekran yükünü ayırmak için aynı kartta ekran/arayüz etkin ve devre dışı durumları veya modül-kart çapraz değişim deneyi kullanılmalıdır.
+- Bu çiftli deney ilk görev adımı değildir; ekransız P4 ile temel gerilim zinciri anlaşıldıktan sonra açılacaktır.
+
 ## 5. Teşhis ilkeleri
 
 - FNIRSI True RMS multimetresinin aynı sinyalde daha kararlı görünmesi, bizim ölçüm zincirimizi araştırmak için güçlü bir karşılaştırma işaretidir; tek başına ADC arızasını kanıtlamaz.
