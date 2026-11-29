@@ -32,3 +32,13 @@ Henüz bu PREBERO çalışma düzeninde kayda alınmış modül geçmişi bulunm
 - **Teknik karar:** PREBERO geliştirme aşamasında ekransız P4'ten Wi-Fi ile Home Assistant'a veri aktarılacak. BERO saha sürümünün normal haberleşmesi RS485 olacak; ölçüm/analiz katmanı haberleşme katmanından bağımsız tutulacak. İlk inceleme yalnız gerilim kanalında, ham ADC verisinden başlayacak. Katsayı/PF düzeltmesi yapılmayacak.
 - **İlgili kayıtlar:** [MOD5-GRV001 görev tanımı](GOREVLER/MOD5-GRV001/GOREV.md)
 - **Durum:** PLANLANDI — test, log ve doğrulama henüz yapılmadı.
+
+
+## 2026-11-30 — İki ZMPT ile ileriki çapraz kontrol planı
+
+- **Görev kimliği:** MOD5-GRV001
+- **Çalışma / deneme:** Kullanıcının elinde iki ZMPT101B modülü bulunduğu bilgisi alındı. İleride ekransız P4 ve 7 inç ekranlı P4 üzerinde eş zamanlı karşılaştırma yapılması planlandı.
+- **Gözlenen sonuç:** Henüz çiftli donanım deneyi yapılmadı; iki modülün eşleşmesi, trim ayarları ve ölçüm farkları ölçülmedi.
+- **Teknik karar:** İki ZMPT aynı düşük gerilimli test sinyalini eş zamanlı ölçecek şekilde kullanılabilir. Modül farkını kart/ekran etkisinden ayırmak için modüller önce ayrı karakterize edilmeli ve mümkünse kartlar arasında çapraz değiştirilmelidir. Ekran etkisi yalnız iki kartın sonuç farkından çıkarılmayacak; aynı kartta ekran etkin/devre dışı testiyle ayrıca sınanacaktır.
+- **İlgili kayıtlar:** [MOD5-GRV001 görev tanımı — çiftli kontrol planı](GOREVLER/MOD5-GRV001/GOREV.md)
+- **Durum:** PLAN — ölçüm sonucu veya doğrulanmış kararlılık iddiası yok.
