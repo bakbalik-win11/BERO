@@ -2,6 +2,16 @@
 
 > Bu dosya PREBERO için tek güncel çalışma noktasıdır. Oturuma yeniden başlarken önce burayı oku; ayrıntılı deney verilerini ilgili görev veya donanım kaydından aç. Bu dosyada yalnızca son karar, mevcut aşama, kısa geçmiş ve bir sonraki somut adım tutulur.
 
+## MOD5 güncel karar — 2026-11-30
+
+- **Aktif yeni ürün kolu:** [MOD5-GRV001 — BERO Enerji Ölçer](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/GOREV.md); mimari [V1.0](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/MIMARI-V1.0.md) olarak depoya işlendi.
+- **Gerilim algılama başlangıcı:** RN130424 trafo birincil adaydır. Gerçek VA değeri, primer/sekonder pinleri ve veri sayfası doğrulanmadan devre değerleri sabitlenmeyecek. Kaynak notlardaki 2 VA / 20 VA çelişkisi çözülmelidir.
+- **Akım algılama:** SCT013-030 (30 A / 1 V) sonraki kanaldır; ilk aşamada gerilim yolu doğrulanır.
+- **İlk kapsam dışı:** osiloskop dalga şekli okuma, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı.
+- **Geliştirme:** önce ekransız ESP32-P4; PREBERO'da Wi-Fi/Home Assistant. BERO saha haberleşmesi RS485 olarak ayrıdır. 7 inç ekranlı P4 ileriki UI aşamasıdır.
+- **Durum:** Mimari kararı kaydedildi; donanım doğrulaması, mevcut Codex kod incelemesi, firmware ve fiziksel test henüz yapılmadı.
+- **Önceki MOD2-GRV002:** ZMPT101B gerilim/genlik çalışması açık kalır ve kendi görevinde devam eder; MOD5 mimarisi onu tamamlanmış saymaz veya üzerine yazmaz.
+
 ## Güncel durum — 2026-11-28
 
 - **Ölçüm altyapısı kararı:** Sensör doğrulama sırası ve cihaz görevleri [Ölçüm Altyapısı Stratejisi V1.0](OLCUM-ALTYAPISI/OLCUM-STRATEJISI-V1.0.md) içinde sabitlendi. Önce sensörün ham çıkışı bağımsız DMM ile tanınacak; sonra dalga biçimi, ADC ve yazılım doğrulanacak.
