@@ -4,7 +4,7 @@
 - **Durum:** TASARIM KARARI — donanım doğrulaması ve uygulama başlamadı
 - **Modül:** MODÜL 5 — Ana Pano
 - **Ürün hedefi:** ESP32-P4 tabanlı bağımsız BERO Enerji Ölçer; PREBERO geliştirmesinde Wi-Fi/Home Assistant, saha mimarisinde RS485.
-- **Kapsam kararı:** İlk mimari; RN130024 gerilim trafosu, SCT013 akım trafosu, analog ön uç, ADC, ESP32-P4 ve haberleşme katmanlarını tanımlar. İlk aşamada dalga şekli görselleştirme, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı yapılmaz.
+- **Kapsam kararı:** İlk firmware/ölçüm çekirdeği geliştirme sırası Vrms ile başlar; iki ZMPT101B karşılaştırması ve PF hesabı bu ilk aşamanın dışındadır. FNIRSI ile dalga gözlemi ise ayrı, donanım teşhis ve osiloskop öğrenme deney kolu olarak [deney planında](DENEY-PLANI-OSILOSKOP-V1.0.md) tanımlanmıştır.
 
 ## 1. Sistem hedefi
 
