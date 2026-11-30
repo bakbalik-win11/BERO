@@ -8,7 +8,7 @@
 
 ## 1. Görev amacı
 
-RN130424 gerilim trafosu ve SCT013 akım sensörü etrafında, ESP32-P4 ile çalışan bağımsız enerji ölçer altyapısını katmanlı biçimde kurmak. İlk geliştirme ekransız P4 kartında yapılır; PREBERO aşamasında Wi-Fi üzerinden Home Assistant'a veri aktarılır. BERO saha mimarisinde haberleşme RS485 olarak ayrıştırılır. 7 inç ekranlı P4 kartı daha sonraki yerel görüntüleme aşamasına ayrılmıştır.
+RN130024 gerilim trafosu ve SCT013 akım sensörü etrafında, ESP32-P4 ile çalışan bağımsız enerji ölçer altyapısını katmanlı biçimde kurmak. İlk geliştirme ekransız P4 kartında yapılır; PREBERO aşamasında Wi-Fi üzerinden Home Assistant'a veri aktarılır. BERO saha mimarisinde haberleşme RS485 olarak ayrıştırılır. 7 inç ekranlı P4 kartı daha sonraki yerel görüntüleme aşamasına ayrılmıştır.
 
 Görev mimarisi ve geliştirme sırası [MIMARI-V1.0.md](MIMARI-V1.0.md) belgesinde tanımlıdır. Bu görev dosyası uygulama durumunu ve geçiş koşullarını takip eder.
 
@@ -16,7 +16,7 @@ Görev mimarisi ve geliştirme sırası [MIMARI-V1.0.md](MIMARI-V1.0.md) belgesi
 
 İlk geliştirme sırası:
 1. Donanım envanterini ve mevcut Codex P4 kaynak kodunu incelemek.
-2. RN130424 trafo kimliği, veri sayfası, primer/sekonder pinleri ve gerçek VA değerini doğrulamak.
+2. RN130024 trafo kimliği, veri sayfası, primer/sekonder pinleri ve gerçek VA değerini doğrulamak.
 3. RN sekonderi için güvenli analog ön uç ve ADC yolunu tasarlamak.
 4. Gerilim kanalında Vrms ve ölçüm kalite istatistiklerini üretmek.
 5. Wi-Fi üzerinden PREBERO/Home Assistant gözlemini kurmak.
@@ -30,11 +30,11 @@ Görev mimarisi ve geliştirme sırası [MIMARI-V1.0.md](MIMARI-V1.0.md) belgesi
 - 7 inç ekran firmware'i.
 - Saha RS485 uygulaması.
 
-ZMPT101B mevcut MOD2-GRV002 deneyinde korunur. MOD5 ilk gerilim yolunda RN130424'ü birincil aday olarak ele alır; ZMPT101B ileride ayrı karar ile alternatif/karşılaştırma seçeneği olabilir. MOD2-GRV002 kodu, sonuçları ve açık işleri bu görev kapsamında değiştirilmez.
+ZMPT101B mevcut MOD2-GRV002 deneyinde korunur. MOD5 ilk gerilim yolunda RN130024'ü birincil aday olarak ele alır; ZMPT101B ileride ayrı karar ile alternatif/karşılaştırma seçeneği olabilir. MOD2-GRV002 kodu, sonuçları ve açık işleri bu görev kapsamında değiştirilmez.
 
 ## 3. Mimari ilkeler
 
-- RN130424'ün VA değeri ve pinleri fiziksel ürün/datasheet doğrulaması olmadan varsayılmaz. 2 VA / 20 VA çelişkisi çözülmeden devre hesabı kesinleştirilmez.
+- RN130024'ün VA değeri ve pinleri fiziksel ürün/datasheet doğrulaması olmadan varsayılmaz. Fiziksel etiket fotoğrafı 2 VA / 0–12 VAC bilgisini doğruladı; ürün sayfası kod farkı not edildi. Pin eşlemesi ayrıca doğrulanacak.
 - Trafo sekonderi ADC'ye doğrudan bağlanmaz; koruma, ölçekleme, bias ve filtreleme seçilen ADC'nin gerçek sınırlarına göre tasarlanır.
 - ESP32-P4 işlemci kartı, ADC ölçüm yeterliliğinin kanıtı değildir. ADC modeli, giriş aralığı, gürültü ve örnekleme özellikleri ayrıca doğrulanır.
 - İleride aktif güç hesaplanacaksa gerilim ve akım örneklerinin zaman eşlemesi gerekir. ADS1115 çoklayıcılı girişleri eşzamanlı örnekleme sayılmaz.
@@ -45,7 +45,7 @@ ZMPT101B mevcut MOD2-GRV002 deneyinde korunur. MOD5 ilk gerilim yolunda RN130424
 ## 4. İlk uygulama için gerekli girdiler
 
 - Ekransız ESP32-P4 kartının tam model/revizyonu.
-- RN130424 fiziksel etiketi, üretici veri sayfası, VA değeri ve pin eşlemesi.
+- RN130024 fiziksel etiketi, üretici veri sayfası, VA değeri ve pin eşlemesi.
 - Kullanılacak ADC'nin tam modeli/kartı.
 - Codex tarafından oluşturulan mevcut P4 kaynak kodu.
 - Güvenli düşük gerilimli test düzeneği ve kullanılacak referans ölçüm cihazları.
@@ -66,7 +66,15 @@ Bu girdiler geldikten sonra önce mevcut kodun dosya/fonksiyon bazında veri ak�
 
 Henüz hiçbir donanım testi bu görev kapsamında tamamlanmış değildir. Bu belge ve mimari doküman tasarım kararını kaydeder; çalışma sonucu veya başarı iddiası değildir.
 
-## 6. Kayıt düzeni
+## 6. Ek deney kolu — FNIRSI iki kanallı osiloskop
+
+Kullanıcı, trafo sekonderindeki gerilim dalgasını ve SCT013 akım sinyalini FNIRSI 2D15P üzerinde iki kanalda aynı anda görerek osiloskop kullanımını öğrenmek, yük dalga biçimlerini ve faz ilişkisini incelemek istiyor. Bu çalışma ayrı deney planında yürütülür: [DENEY-PLANI-OSILOSKOP-V1.0.md](DENEY-PLANI-OSILOSKOP-V1.0.md).
+
+Sıra: (A) yalnız trafo gerilim kanalı ve trigger/ölçek ayarları; (B) yalnız SCT013 çıkışı ve sinyal kararlılığı; (C) güvenli bağlantı doğrulandıktan sonra iki kanal birlikte. İlk hedef PF hesaplamak değil, iki sinyalin güvenilir ve tekrarlanabilir gözlemidir. Osiloskopta faz farkı gözlemi gerçek PF ile eşitlenmez; bozulmuş dalgalarda True PF için zaman eşlemeli sayısal örneklerden P, Vrms ve Irms gerekir.
+
+FNIRSI'nin bataryalı olması kanal girişlerinin galvanik izolasyonunu kanıtlamaz. Kanal ground topolojisi, prob ve sensör referansları doğrulanmadan CH1/CH2 birlikte bağlanmaz; şebeke primeri doğrudan osiloskopa bağlanmaz.
+
+## 7. Kayıt düzeni
 
 Görev altında aşağıdaki kayıtlar sürüm ve deneme bazında tutulur:
 - `KOD/`: incelenen ve geliştirilen P4 kaynak sürümleri.
