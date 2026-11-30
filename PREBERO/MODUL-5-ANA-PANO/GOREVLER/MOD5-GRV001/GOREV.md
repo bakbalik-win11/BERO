@@ -24,7 +24,7 @@ Görev mimarisi ve geliştirme sırası [MIMARI-V1.0.md](MIMARI-V1.0.md) belgesi
 7. Aktif güç/enerji, RS485 ve yerel ekranı kendi geçiş kapılarında geliştirmek.
 
 **İlk aşamada yapılmayacaklar:**
-- Osiloskopla dalga şekli okuma/görselleştirme.
+- Osiloskop verisini ilk Vrms firmware yolunun zorunlu girdisi yapmak.
 - İki ZMPT101B ile iki kanal veya iki P4 kartı karşılaştırması.
 - PF, cosφ, faz düzeltmesi veya PF kalibrasyonu.
 - 7 inç ekran firmware'i.
