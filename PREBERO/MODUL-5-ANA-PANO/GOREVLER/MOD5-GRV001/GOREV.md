@@ -83,3 +83,13 @@ Görev altında aşağıdaki kayıtlar sürüm ve deneme bazında tutulur:
 - `RAPOR/`: test yöntemi, sonuç, grafik, yorum, sınırlama ve karar.
 
 Başarılı, başarısız ve sonuçsuz denemeler korunur. Her rapor gerçek donanım modelini, bağlantıları, kod sürümünü ve beklenen davranışı belirtir.
+
+## 8. ZMPT101B'nin ilk gerilim yolunda kullanılmaması — 2026-11-30
+
+MOD5-GRV001'in ilk gerilim ölçüm yolunda ZMPT101B hazır modülü kullanılmayacaktır. Bunun nedeni modülün arızalı olduğunun kanıtlanması değil, 2026-11-30 osiloskop gözlemlerinde çıkışın güvenilir ve tekrarlanabilir biçimde karakterize edilememesidir: yaklaşık 1,83–2,00 Vpp göstergeleri, sinüs üzerinde tekrarlayan dar pozitif darbeler ve farklı yakalamalarda 26,095–66,560 Hz arasında değişen otomatik frekans okumaları görüldü. Bu frekans göstergeleri 50 Hz'i doğrulamamaktadır; ölçüm/trigger etkisi ile gerçek sinyal davranışı henüz ayrıştırılmamıştır. RMS göstergeleri de kalibrasyonlu ve izlenebilir bir sonuç olarak kabul edilmemiştir.
+
+İlk MOD5 Vrms aşamasında daha yalın ve kontrol edilebilir bir yol tercih edilir: fiziksel etiketi **EL-KOM RN130024, 2 VA, 230 VAC / 0–12 VAC** olarak okunan trafonun sekonderi karakterize edilir; analog ölçekleme, koruma ve mevcut breadboard bias yapısı kullanılarak ADC girişine uygun sinyal hazırlanır. Mevcut bias yeniden tasarlanmayacaktır; seviyesi ve bağlantısı doğrulanacaktır. Trafo sekonderi ADS1115'e doğrudan bağlanmaz. Gerçek boşta/yük altı sekonder gerilimi ölçülmeden direnç bölücü değeri kesinleştirilmez.
+
+Bu karar yalnız MOD5'in ilk gerilim yoluna aittir. ZMPT101B'nin MOD2-GRV002 içindeki deney geçmişi ve açık işleri korunur; MOD2 görevi kapatılmaz veya bu kayıtla değiştirilmez. Ayrıntılı gözlem, sayısal ekran okumaları, güvenlik sınırları ve sonraki deney adımları: [ZMPT101B çıkış gözlemi ve RN gerilim yolu kararı](DENEYLER/2026-11-30-ZMPT101B-CIKIS-GOZLEMI-VE-RN-GERILIM-YOLU-KARARI.md).
+
+**Durum:** RN tabanlı analog ön uç tasarım/deney aşamasına geçilecek; henüz devre kurulmuş, ADS1115'te ölçülmüş veya Vrms doğrulanmış değildir.
