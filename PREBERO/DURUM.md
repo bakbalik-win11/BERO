@@ -5,12 +5,17 @@
 ## MOD5 güncel karar — 2026-11-30
 
 - **Aktif yeni ürün kolu:** [MOD5-GRV001 — BERO Enerji Ölçer](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/GOREV.md); mimari [V1.0](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/MIMARI-V1.0.md) olarak depoya işlendi.
-- **Gerilim algılama başlangıcı:** RN130424 trafo birincil adaydır. Gerçek VA değeri, primer/sekonder pinleri ve veri sayfası doğrulanmadan devre değerleri sabitlenmeyecek. Kaynak notlardaki 2 VA / 20 VA çelişkisi çözülmelidir.
+- **Gerilim algılama başlangıcı:** Fiziksel etiket fotoğrafında EL-KOM RN130024, 2 VA, primer 230 VAC ve sekonder 0–12 VAC okunmuştur. Önceki ürün sayfasındaki RN130424 / 20 VA bilgisi fiziksel etiketle uyuşmuyor; mimari ve deney kayıtları RN130024 / 2 VA olarak güncellendi. Pin eşlemesi ayrıca doğrulanacak.
 - **Akım algılama:** SCT013-030 (30 A / 1 V) sonraki kanaldır; ilk aşamada gerilim yolu doğrulanır.
-- **İlk kapsam dışı:** osiloskop dalga şekli okuma, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı.
+- **Ek deney kolu:** FNIRSI 2D15P ile osiloskop kullanımı ve RN130024 gerilim + SCT013 akım dalgalarının iki kanalda gözlemi için ayrı deney planı açıldı. Bu, ilk firmware ölçüm sırasını değiştirmez. İlk hedef kararlı dalga görüntüsü; osiloskopta faz gözlemi tek başına True PF değildir. İki kanal bağlantısı öncesi ortak ground/izolasyon güvenliği doğrulanacak.
 - **Geliştirme:** önce ekransız ESP32-P4; PREBERO'da Wi-Fi/Home Assistant. BERO saha haberleşmesi RS485 olarak ayrıdır. 7 inç ekranlı P4 ileriki UI aşamasıdır.
 - **Durum:** Mimari kararı kaydedildi; donanım doğrulaması, mevcut Codex kod incelemesi, firmware ve fiziksel test henüz yapılmadı.
 - **Önceki MOD2-GRV002:** ZMPT101B gerilim/genlik çalışması açık kalır ve kendi görevinde devam eder; MOD5 mimarisi onu tamamlanmış saymaz veya üzerine yazmaz.
+
+## Güncel durum — 2026-11-30 ek kayıt
+
+- **MOD5 osiloskop deney kolu:** [FNIRSI iki kanallı osiloskop deney planı V1.0](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEY-PLANI-OSILOSKOP-V1.0.md) eklendi. Sıra: CH1 yalnız trafo sekonderi ve trigger ayarı; ardından SCT013 tek başına; güvenlik doğrulamasından sonra CH1 gerilim + CH2 akım. Amaç osiloskop öğrenimi, dalga kararlılığı ve yük/faz davranışı gözlemidir. Fiziksel ölçüm henüz yapılmadı.
+- **Trafo kimliği düzeltmesi:** Etiket fotoğrafında EL-KOM RN130024, 2 VA, 230 VAC primer, 0–12 VAC sekonder okunuyor. Fiziksel etiket, önceki RN130424/20 VA web başlığı bilgisinin yerine geçti. Bağlantı pinleri henüz doğrulanmadı.
 
 ## Güncel durum — 2026-11-28
 
