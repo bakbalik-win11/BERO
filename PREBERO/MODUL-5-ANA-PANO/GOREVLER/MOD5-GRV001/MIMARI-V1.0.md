@@ -4,7 +4,7 @@
 - **Durum:** TASARIM KARARI — donanım doğrulaması ve uygulama başlamadı
 - **Modül:** MODÜL 5 — Ana Pano
 - **Ürün hedefi:** ESP32-P4 tabanlı bağımsız BERO Enerji Ölçer; PREBERO geliştirmesinde Wi-Fi/Home Assistant, saha mimarisinde RS485.
-- **Kapsam kararı:** İlk mimari; RN130424 gerilim trafosu, SCT013 akım trafosu, analog ön uç, ADC, ESP32-P4 ve haberleşme katmanlarını tanımlar. İlk aşamada dalga şekli görselleştirme, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı yapılmaz.
+- **Kapsam kararı:** İlk mimari; RN130024 gerilim trafosu, SCT013 akım trafosu, analog ön uç, ADC, ESP32-P4 ve haberleşme katmanlarını tanımlar. İlk aşamada dalga şekli görselleştirme, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı yapılmaz.
 
 ## 1. Sistem hedefi
 
@@ -16,14 +16,14 @@ BERO Enerji Ölçer, evin ana hattındaki elektriksel büyüklükleri kendi öl�
 
 ### 2.1 Gerilim algılama — birincil yol
 
-**RN130424 12 V PCB tipi trafo**, şebeke gerilimini galvanik olarak ayrılmış düşük gerilimli ikincil tarafa aktarmak için birincil adaydır.
+**EL-KOM RN130024, 0–12 VAC, 2 VA PCB tipi trafo**, şebeke gerilimini galvanik olarak ayrılmış düşük gerilimli ikincil tarafa aktarmak için birincil adaydır.
 
 Akış:
 
-`Şebeke L/N → RN130424 primer → izole sekonder → analog ölçekleme/koruma/bias → ADC gerilim kanalı`
+`Şebeke L/N → RN130024 primer → izole sekonder → analog ölçekleme/koruma/bias → ADC gerilim kanalı`
 
 Önemli doğrulama kapıları:
-- Tam ürün etiketi, üretici veri sayfası, VA değeri, primer/sekonder pinleri ve izolasyon sınıfı fiziksel ürün üzerinden doğrulanacak. Ürün başlığında geçen 20 VA bilgisi ile önceki 2 VA notu çeliştiğinden, bu değer doğrulanmadan tasarım hesabında kullanılmayacak.
+- Tam ürün etiketi, üretici veri sayfası, VA değeri, primer/sekonder pinleri ve izolasyon sınıfı fiziksel ürün üzerinden doğrulanacak. Kullanıcının paylaştığı fiziksel etiket fotoğrafında model RN130024, 2 VA ve 0–12 VAC olarak okunmuştur. Bu fiziksel etiket, önceki 20 VA ürün başlığı bilgisinin yerine geçer. Primer/sekonder pinleri ve bağlantı yönü yine fiziksel olarak doğrulanacaktır.
 - Sekonder boşta ve yük altı gerilimi ölçülmeden direnç bölücü oranı kesinleştirilmeyecek.
 - Sekonder sinyalin ADC giriş aralığına taşınması için direnç bölücü, bias, koruma ve gerekirse filtreleme ayrı tasarlanacak. Girişin mutlak ve ortak-mod sınırları aşılmayacak.
 - PZEM ile karşılaştırma, birden fazla kararlı çalışma noktasında gerilim ölçeği katsayısını değerlendirmek için kullanılabilir. Bu, izlenebilir kalibrasyon veya faz doğruluğu kanıtı değildir.
@@ -31,9 +31,9 @@ Akış:
 
 ### 2.2 ZMPT101B'nin mimarideki yeri
 
-ZMPT101B mevcut MOD2-GRV002 deneyinin parçası olarak korunur. MOD5'in ilk gerilim yolunda RN130424 birincil adaydır; ZMPT101B başlangıçta ikinci bir eşzamanlı kanal veya çift P4 karşılaştırma düzeneği olarak kullanılmayacaktır.
+ZMPT101B mevcut MOD2-GRV002 deneyinin parçası olarak korunur. MOD5'in ilk gerilim yolunda RN130024 birincil adaydır; ZMPT101B başlangıçta ikinci bir eşzamanlı kanal veya çift P4 karşılaştırma düzeneği olarak kullanılmayacaktır.
 
-ZMPT101B ileride alternatif/karşılaştırmalı gerilim algılama seçeneği olarak yeniden değerlendirilebilir. Bu karar, ilk RN130424 gerilim zinciri kurulup temel Vrms davranışı görüldükten sonra ayrı bir görev kararıyla alınır. MOD2-GRV002'nin mevcut kodu, verisi ve açık işleri değiştirilmez.
+ZMPT101B ileride alternatif/karşılaştırmalı gerilim algılama seçeneği olarak yeniden değerlendirilebilir. Bu karar, ilk RN130024 gerilim zinciri kurulup temel Vrms davranışı görüldükten sonra ayrı bir görev kararıyla alınır. MOD2-GRV002'nin mevcut kodu, verisi ve açık işleri değiştirilmez.
 
 ### 2.3 Akım algılama
 
@@ -63,7 +63,7 @@ Her sensör çıkışı ADC'ye doğrudan bağlanmaz. Her kanal için aşağıdak
 5. Yalnız ölçüm bant genişliği ve faz etkisi değerlendirildikten sonra gerekçelendirilen analog filtre.
 6. Kanal referansı, analog toprak ve besleme gürültüsü düzeni.
 
-Direnç ve kondansatör değerleri RN130424'ün gerçek sekonder gerilimi, seçilen ADC ve ölçüm aralığı doğrulanmadan sabitlenmeyecektir. Filtre elemanları ölçüm genliğini veya ilerideki zaman ilişkisini bilinçsizce değiştirecek şekilde seçilmeyecektir.
+Direnç ve kondansatör değerleri RN130024'ün gerçek sekonder gerilimi, seçilen ADC ve ölçüm aralığı doğrulanmadan sabitlenmeyecektir. Filtre elemanları ölçüm genliğini veya ilerideki zaman ilişkisini bilinçsizce değiştirecek şekilde seçilmeyecektir.
 
 ## 4. İşlemci ve yazılım katmanları
 
@@ -100,7 +100,7 @@ ESP32-P4 firmware'i aşağıdaki bağımsız katmanlara ayrılır:
 - PZEM-004T: gerilim/akım/güç sonuçlarını karşılaştırmak için referans cihaz; mutlak doğru veya BERO'nun zorunlu bileşeni değildir.
 - FNIRSI 2D15P ve uygun multimetreler: düşük gerilimli sekonder ve analog ön uç kontrollerinde kullanılır.
 - Karşılaştırmalar aynı kararlı yük koşulunda, cihazların ölçüm aralığı ve bant genişliği dikkate alınarak yapılır.
-- İlk aşama osiloskop dalga şekli okuma gerektirmez. Gerektiğinde sonraki teşhis adımı olarak ayrıca kararlaştırılır.
+- FNIRSI 2D15P ile kontrollü osiloskop öğrenme ve iki kanallı gerilim/akım dalga gözlemi, ayrı deney planı olarak tanımlanmıştır: [DENEY-PLANI-OSILOSKOP-V1.0.md](DENEY-PLANI-OSILOSKOP-V1.0.md). Bu deney firmware ölçüm çekirdeğinden ayrıdır.
 - Şebeke tarafında ölçüm ve osiloskop bağlantısı, izolasyon ve cihaz giriş sınırları doğrulanmadan yapılmaz. FNIRSI'nin bataryalı olması tek başına prob girişinin galvanik izole olduğunu kanıtlamaz.
 
 ## 7. Geliştirme sırası ve geçiş kapıları
@@ -122,7 +122,7 @@ PF hesabı bu yol haritasına dahil edilmemiştir. Daha sonra ihtiyaç ve donan�
 
 İlk uygulama başlamadan şu bilgiler doğrulanmalıdır:
 
-- RN130424 trafonun fiziksel etiketi ve gerçek ürün veri sayfası; primer/sekonder pin eşlemesi ve VA değeri.
+- RN130024 trafonun fiziksel etiketi ve gerçek ürün veri sayfası; primer/sekonder pin eşlemesi ve VA değeri.
 - Ekransız ESP32-P4 kartının tam model/revizyonu.
 - Kullanılacak ADC'nin tam modeli ve bağlantı kartı.
 - Codex'in oluşturduğu mevcut P4 proje kaynakları.
@@ -132,12 +132,16 @@ Bu bilgiler olmadan pin numarası, direnç/kondansatör değeri, ADC modeli veya
 
 ## 9. Kapsam dışında
 
-- İlk aşamada osiloskop dalga şekli okuma.
+- Osiloskop ekranından doğrudan ve doğrulanmış True PF sonucu çıkarma; bu deneyin kapsamı dalga gözlemi ve teşhistir.
 - İki ZMPT101B modülüyle iki kanal/iki kart eşzamanlı karşılaştırması.
 - PF, cosφ, faz düzeltmesi veya PF kalibrasyonu.
 - Kanıtlanmamış trafo oranı, ADC performansı veya ölçüm doğruluğu iddiası.
 - 7 inç ekran firmware'i ve saha RS485 uygulaması (kendi aşamalarına kadar).
 
-## 10. Kanıt ve kayıt standardı
+## 10. Osiloskop deneyinin yeri
+
+Osiloskop çalışması MOD5-GRV001 içinde ölçüm zincirini tanıma/teşhis alt çalışmasıdır. Önce CH1'de trafo sekonderi, sonra CH2'de SCT013, son olarak iki kanal birlikte incelenir. Osiloskopta faz ilişkisi ve bozulma gözlemi yapılabilir; gerçek PF için eşzamanlı sayısal v[n]/i[n] örnekleri ve aktif güç/RMS hesabı gerekir. Bağlantı güvenliği ve FNIRSI kanal ground yapısı doğrulanmadan iki kanal birlikte bağlanmaz. Ayrıntı deney planındadır.
+
+## 11. Kanıt ve kayıt standardı
 
 Her gerçek kod sürümü, bağlantı şeması, derleme/çalışma logu, ham veri ve yorumlu rapor görev klasöründe ayrı saklanır. Başarılı, başarısız ve sonuçsuz testler korunur. Planlanan testler yapılmış gibi yazılmaz; gerçek donanım modeli ve ölçüm koşulu her kayıtta belirtilir.
