@@ -18,6 +18,13 @@
 - **MOD5 osiloskop deney kolu:** [FNIRSI iki kanallı osiloskop deney planı V1.0](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEY-PLANI-OSILOSKOP-V1.0.md) eklendi. Sıra: CH1 yalnız trafo sekonderi ve trigger ayarı; ardından SCT013 tek başına; güvenlik doğrulamasından sonra CH1 gerilim + CH2 akım. Amaç osiloskop öğrenimi, dalga kararlılığı ve yük/faz davranışı gözlemidir. Fiziksel ölçüm henüz yapılmadı.
 - **Trafo kimliği düzeltmesi:** Etiket fotoğrafında EL-KOM RN130024, 2 VA, 230 VAC primer, 0–12 VAC sekonder okunuyor. Fiziksel etiket, önceki RN130424/20 VA web başlığı bilgisinin yerine geçti. Bağlantı pinleri henüz doğrulanmadı.
 
+## MOD5 ek deney gözlemi — 2026-12-01
+
+- FNIRSI 2D15P ile ZMPT101B doğrudan çıkışında yük altında yaklaşık 50 Hz sinüzoidal dalga gözlendi. 57 W notlu yakalamalarda yaklaşık 28–28.7 mVpp / 9.7–10.0 mVrms; 157 W notlu yakalamalarda yaklaşık 76–76.7 mVpp / 27.3 mVrms; boşta yaklaşık 6.33 mVpp / 0.47 mVrms ekran değerleri okundu. 100 W notlu yakalamada otomatik frekans 50.226 Hz gösterdi; kullanıcı bu yükte frekans göstergesinin daha oynak olduğunu bildirdi. Bunlar fotoğraftan okunan ön gözlemlerdir, kalibrasyon verisi değildir.
+- Önceki MOD5 ZMPT değerlendirmesi güncellendi: yük altında 50 Hz dalga gözlenebildi; ancak ZMPT'nin MOD5 ilk gerilim yolu olarak seçilmesi kararı henüz değiştirilmedi. Modül arızalı ilan edilmedi. ADS1115/MCP başarısızlığının frekans kararsızlığından kaynaklandığı kanıtlanmış değildir.
+- Ayrıntı: [2026-12-01 ZMPT101B yük altında frekans ve çıkış gözlemi](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-12-01-ZMPT101B-YUK-ALTINDA-FREKANS-VE-CIKIS-GOZLEMI.md).
+- Sonraki testte aynı osiloskop/prob/trigger ayarları korunarak boşta ve yük kademeleri tekrarlanmalı; ADC ham örnekleri, gerçek Δt, örnek sayısı ve RMS sonucu ayrıca kaydedilmelidir.
+
 ## Güncel durum — 2026-11-28
 
 - **Ölçüm altyapısı kararı:** Sensör doğrulama sırası ve cihaz görevleri [Ölçüm Altyapısı Stratejisi V1.0](OLCUM-ALTYAPISI/OLCUM-STRATEJISI-V1.0.md) içinde sabitlendi. Önce sensörün ham çıkışı bağımsız DMM ile tanınacak; sonra dalga biçimi, ADC ve yazılım doğrulanacak.
