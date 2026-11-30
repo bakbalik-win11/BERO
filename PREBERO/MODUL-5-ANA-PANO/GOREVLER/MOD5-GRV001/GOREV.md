@@ -1,110 +1,77 @@
-# MOD5-GRV001 — ESP32-P4 ile ölçüm zinciri teşhisi ve HA veri gözlemi
+# MOD5-GRV001 — BERO Enerji Ölçer: ölçüm çekirdeği ve HA veri gözlemi
 
 - **Açılış tarihi:** 2026-11-30
-- **Durum:** PLANLANDI
-- **Modül:** MODÜL 5 — Ana Pano / Enerji Ölçüm ve Görüntüleme
-- **Görev amacı:** Mevcut Codex üretimi P4 yazılımını işlevsel dilimlere ayırarak önce gerilim ölçüm zincirini ham veriden başlayıp teşhis etmek ve ölçüm değerlerini PREBERO geliştirme ortamında Wi-Fi üzerinden Home Assistant'ta gözlemek.
-- **İlgili donanım:** Ekransız ESP32-P4 kartı (ilk geliştirme hedefi); 7 inç ekran entegre ESP32-P4 kartı (ileriki görüntüleme aşaması, şimdilik kullanılmayacak); FNIRSI 2D15P; kullanıcı envanterindeki üç multimetre; PZEM-004T.
-- **Bağımlılıklar:** Kullanıcının Codex ile oluşturduğu mevcut P4 proje kodu ve gerçek donanım modeli/pin eşlemesi henüz bu görev kaydına eklenmedi.
+- **Güncel mimari:** [MIMARI-V1.0.md](MIMARI-V1.0.md)
+- **Durum:** TASARIM KARARI — donanım doğrulaması ve uygulama başlamadı
+- **Modül:** MODÜL 5 — Ana Pano
+- **Ürün:** ESP32-P4 tabanlı bağımsız BERO Enerji Ölçer
 
-## 1. Amaç ve kapsam
+## 1. Görev amacı
 
-MODÜL 5, yavaş ve kontrollü ilerleyen bir ölçüm ve görüntüleme projesidir. Hedef; ölçüm sonuçlarını katsayılarla PZEM'e uydurmak değil, ölçüm zincirinin fiziksel ve sayısal davranışını anlamak, hataları kanıtla teşhis etmek ve zaman içinde güvenilir bir enerji analizörü geliştirmektir.
+RN130424 gerilim trafosu ve SCT013 akım sensörü etrafında, ESP32-P4 ile çalışan bağımsız enerji ölçer altyapısını katmanlı biçimde kurmak. İlk geliştirme ekransız P4 kartında yapılır; PREBERO aşamasında Wi-Fi üzerinden Home Assistant'a veri aktarılır. BERO saha mimarisinde haberleşme RS485 olarak ayrıştırılır. 7 inç ekranlı P4 kartı daha sonraki yerel görüntüleme aşamasına ayrılmıştır.
 
-Bu ilk görevde yalnızca mevcut P4 kodu ve gerilim ölçüm zinciri ele alınır. Yeni ölçüm algoritması yazmaya veya kodu baştan oluşturmaya başlanmaz. Codex'in zaten sıfırdan oluşturduğu mevcut kod, ilk inceleme girdisidir; önce okunacak, işlevsel bölümlere ayrılacak ve veri akışı çıkarılacaktır.
+Görev mimarisi ve geliştirme sırası [MIMARI-V1.0.md](MIMARI-V1.0.md) belgesinde tanımlıdır. Bu görev dosyası uygulama durumunu ve geçiş koşullarını takip eder.
 
-## 2. Başlangıç donanımı ve haberleşme mimarisi
+## 2. Kapsam ve sınırlar
 
-### 2.1 İlk geliştirme hedefi
+İlk geliştirme sırası:
+1. Donanım envanterini ve mevcut Codex P4 kaynak kodunu incelemek.
+2. RN130424 trafo kimliği, veri sayfası, primer/sekonder pinleri ve gerçek VA değerini doğrulamak.
+3. RN sekonderi için güvenli analog ön uç ve ADC yolunu tasarlamak.
+4. Gerilim kanalında Vrms ve ölçüm kalite istatistiklerini üretmek.
+5. Wi-Fi üzerinden PREBERO/Home Assistant gözlemini kurmak.
+6. Daha sonra SCT013 akım kanalını, Irms ölçümünü ve zaman eşlemeli örnekleme yeterliliğini ele almak.
+7. Aktif güç/enerji, RS485 ve yerel ekranı kendi geçiş kapılarında geliştirmek.
 
-- İlk çalışma **ekransız ESP32-P4 kartında** yapılacaktır.
-- İlk aşamada 7 inç ekranlı P4 karta firmware yüklenmeyecek; bu kart ileride görüntüleme arayüzü için ayrılacaktır.
-- İlk aşamada ek donanım satın alma hedefi yoktur. Eldeki cihazlarla düşük gerilimli testler yapılır.
-- Kartın tam model/revizyonu, güç gereksinimi, pinleri ve Codex projesindeki hedef kart tanımı doğrulanmadan pin veya bağlantı varsayımı yapılmaz.
+**İlk aşamada yapılmayacaklar:**
+- Osiloskopla dalga şekli okuma/görselleştirme.
+- İki ZMPT101B ile iki kanal veya iki P4 kartı karşılaştırması.
+- PF, cosφ, faz düzeltmesi veya PF kalibrasyonu.
+- 7 inç ekran firmware'i.
+- Saha RS485 uygulaması.
 
-### 2.2 PREBERO / BERO haberleşme ayrımı
+ZMPT101B mevcut MOD2-GRV002 deneyinde korunur. MOD5 ilk gerilim yolunda RN130424'ü birincil aday olarak ele alır; ZMPT101B ileride ayrı karar ile alternatif/karşılaştırma seçeneği olabilir. MOD2-GRV002 kodu, sonuçları ve açık işleri bu görev kapsamında değiştirilmez.
 
-- **PREBERO geliştirme ortamı:** Wi-Fi üzerinden Home Assistant'a ölçüm verisi aktarımı yapılır. Böylece ilk aşamada P4'ün ölçtüğü değerler HA üzerinden gözlenebilir.
-- **BERO saha mimarisi:** BERO sahaya taşındığında normal haberleşme RS485 üzerinden olacaktır.
-- Ölçüm/analiz katmanı haberleşme katmanından bağımsız tasarlanmalıdır. PREBERO'da Wi-Fi/HA kullanılması, BERO saha sürümünün Wi-Fi ile çalışacağı anlamına gelmez.
-- Bu görevde BERO saha RS485 uygulaması geliştirilmeyecek; yalnızca mimari kural olarak korunacaktır.
+## 3. Mimari ilkeler
 
-### 2.3 Referans cihazların rolü
+- RN130424'ün VA değeri ve pinleri fiziksel ürün/datasheet doğrulaması olmadan varsayılmaz. 2 VA / 20 VA çelişkisi çözülmeden devre hesabı kesinleştirilmez.
+- Trafo sekonderi ADC'ye doğrudan bağlanmaz; koruma, ölçekleme, bias ve filtreleme seçilen ADC'nin gerçek sınırlarına göre tasarlanır.
+- ESP32-P4 işlemci kartı, ADC ölçüm yeterliliğinin kanıtı değildir. ADC modeli, giriş aralığı, gürültü ve örnekleme özellikleri ayrıca doğrulanır.
+- İleride aktif güç hesaplanacaksa gerilim ve akım örneklerinin zaman eşlemesi gerekir. ADS1115 çoklayıcılı girişleri eşzamanlı örnekleme sayılmaz.
+- Ölçüm çekirdeği; Wi-Fi, RS485 ve ekran katmanlarından bağımsız kalır.
+- PZEM-004T karşılaştırma referansıdır; mutlak doğru veya ürünün zorunlu bileşeni değildir.
+- Ölçüm doğruluğu, donanım bağlantısı, katsayı ve test sonucu kanıtlanmadan iddia edilmez.
 
-- **PZEM-004T:** Kullanıcının mevcut deneyiminde ölçüm değerleri şaşırtıcı derecede sağlıklı/tutarlı bulunmuştur. Temel zayıflığı canlı değişimlere yavaş tepki vermesidir. Bu gözlem mevcut kullanıcı değerlendirmesidir; bu görev kapsamında yeni bir doğruluk sertifikasyonu anlamına gelmez.
-- **FNIRSI 2D15P:** True RMS multimetre modu ve osiloskop modu ile gerilim karşılaştırması ve düşük gerilimli dalga şekli incelemesinde kullanılır.
-- **Üç multimetre:** Kullanıcının mevcut ölçüm envanterindeki üç multimetre çapraz kontrol için kullanılacaktır. Model, aralık, AC bant genişliği ve True RMS özellikleri test planı hazırlanırken tek tek kaydedilecektir.
-- Referans cihazlar ölçüm algoritmasının parçası değildir. PZEM veya multimetre değerleri doğrudan katsayı üretmek ya da ölçümü bunlara zorla uydurmak için kullanılmayacaktır.
+## 4. İlk uygulama için gerekli girdiler
 
-## 3. İlk inceleme: mevcut kodun dilimlenmesi
+- Ekransız ESP32-P4 kartının tam model/revizyonu.
+- RN130424 fiziksel etiketi, üretici veri sayfası, VA değeri ve pin eşlemesi.
+- Kullanılacak ADC'nin tam modeli/kartı.
+- Codex tarafından oluşturulan mevcut P4 kaynak kodu.
+- Güvenli düşük gerilimli test düzeneği ve kullanılacak referans ölçüm cihazları.
 
-Mevcut Codex projesi temin edildiğinde aşağıdaki veri akışı kod üzerinden doğrulanacaktır:
+Bu girdiler geldikten sonra önce mevcut kodun dosya/fonksiyon bazında veri akışı çıkarılır; kod baştan yazılmaz. Pin ve devre değerleri gerçek donanım doğrulanmadan verilmez.
 
-1. Kart başlangıcı, saat/RTOS görevleri ve donanım çevrebirimlerinin başlatılması.
-2. Gerilim sensörü/analog ön uçtan ADC'ye giden edinim yolu.
-3. ADC ham örnekleri ve örnekleme zaman damgaları.
-4. Ham verinin min, max, ortalama, tepe-tepe, DC offset ve örnek sayısı istatistikleri.
-5. Offset çıkarma, filtreleme veya diğer sinyal işleme adımları.
-6. Vrms hesaplaması ve ölçüm penceresi.
-7. Ölçüm verisinin HA'ya gönderilme yolu ve güncelleme periyodu.
-8. Ekran/arayüz veya haberleşme işlerinin ölçüm zamanlamasına etkisi (ilk hedef ekransız kart olduğu için ekran yükü ilk ölçümde yoktur).
+## 5. Başarı ve geçiş ölçütleri
 
-Kodda gerçekten bulunmayan işlevler varmış gibi belgelenmez. Her bölüm için dosya, fonksiyon, giriş/çıkış ve zamanlama ilişkisi gösterilir.
+| Aşama | Tamamlanma kanıtı |
+|---|---|
+| Envanter/kod inceleme | Kart ve ADC kimliği, trafo datasheet/pinleri, kaynak kod veri akış haritası |
+| RN gerilim yolu | Güvenli ve hesaplanmış analog ön uç; bağlantı kaydı |
+| Vrms | Zaman penceresi, örnek sayısı ve kalite istatistikleriyle gerçek ölçüm logu |
+| HA | Vrms ve kalite alanlarının zaman damgalı biçimde HA'da gözlenmesi |
+| Akım | SCT013 analog ön uç ve Irms için ayrı test/rapor |
+| Aktif güç/enerji | Zaman eşlemeli edinim yeterliliği ve karşılaştırmalı test kanıtı |
+| RS485 / ekran | Ayrı saha haberleşme ve yerel UI test kayıtları |
 
-## 4. İlk deney planı — yalnızca düşük gerilimli gerilim kanalı
+Henüz hiçbir donanım testi bu görev kapsamında tamamlanmış değildir. Bu belge ve mimari doküman tasarım kararını kaydeder; çalışma sonucu veya başarı iddiası değildir.
 
-1. Mevcut kod ve kart hedefi incelenir; derleme/çalıştırma durumu kaydedilir.
-2. FNIRSI sinyal jeneratöründen uygun, düşük gerilimli ve güvenli bir test sinyali uygulanır. Şebeke gerilimi bu ilk deneyin parçası değildir.
-3. Aynı test sinyali FNIRSI multimetre/osiloskop ile ve P4 ölçüm zinciri ile gözlenir. Diğer multimetrelerle yapılacak karşılaştırma cihazın ölçüm aralığı ve dalga şekline uygun olduğunda eklenir.
-4. P4 tarafında aynı ölçüm penceresine ait ham ADC örnekleri ve zamanlama istatistikleri kaydedilir.
-5. Ham veri kararlılığı ile hesaplanan Vrms kararlılığı ayrı ayrı değerlendirilir.
-6. PREBERO geliştirme düzeninde Vrms ve gerekli teşhis istatistikleri Wi-Fi üzerinden HA'ya aktarılır.
-7. Sonuçlar yorumlanır; sorun kaynağı belirlenmeden düzeltme katsayısı eklenmez ve sonraki ölçüm kanallarına geçilmez.
+## 6. Kayıt düzeni
 
+Görev altında aşağıdaki kayıtlar sürüm ve deneme bazında tutulur:
+- `KOD/`: incelenen ve geliştirilen P4 kaynak sürümleri.
+- `LOG/`: derleme, seri port, cihaz ve HA logları.
+- `VERI/`: ham örnekler ve ölçüm CSV dosyaları.
+- `RAPOR/`: test yöntemi, sonuç, grafik, yorum, sınırlama ve karar.
 
-### 4.1 İleriki aşama: iki ZMPT101B ile eş zamanlı çapraz kontrol
-
-- Kullanıcının elinde **iki adet ZMPT101B modülü** bulunduğu bilgisi plan notu olarak kaydedilmiştir; fiziksel modelleri ve revizyonları test öncesinde doğrulanacaktır.
-- İleride iki ZMPT modülü aynı test gerilimini eş zamanlı algılayacak şekilde, her biri ayrı P4 ölçüm zincirine bağlanarak karşılaştırılabilir: ekransız P4 ve 7 inç ekranlı P4.
-- Karşılaştırmada iki kanalın aynı giriş koşulunu gördüğü doğrulanmalı; her iki tarafta ham örnekler, örnekleme zaman damgaları, Vrms pencereleri ve görev/ekran yükü kaydedilmelidir.
-- İki farklı ZMPT modülünün kazanç/trim ve analog karakteristik farkı, P4 kartı veya ekran etkisiyle karıştırılmamalıdır. Bu nedenle başlangıçta iki modülün düşük gerilimli aynı sinyal altında ayrı ayrı karakterizasyonu yapılmalı; mümkünse modüller P4 kartları arasında yer değiştirilerek çapraz test tekrarlanmalıdır.
-- Yalnızca “ekranlı kart daha çok saçılıyor” gözlemi ekranın sebep olduğunu kanıtlamaz. Ekran yükünü ayırmak için aynı kartta ekran/arayüz etkin ve devre dışı durumları veya modül-kart çapraz değişim deneyi kullanılmalıdır.
-- Bu çiftli deney ilk görev adımı değildir; ekransız P4 ile temel gerilim zinciri anlaşıldıktan sonra açılacaktır.
-
-## 5. Teşhis ilkeleri
-
-- FNIRSI True RMS multimetresinin aynı sinyalde daha kararlı görünmesi, bizim ölçüm zincirimizi araştırmak için güçlü bir karşılaştırma işaretidir; tek başına ADC arızasını kanıtlamaz.
-- Ham ADC örnekleri kararsızsa önce analog giriş, besleme/referans, gürültü, örnekleme ve ADC ayarları incelenir.
-- Ham örnekler kararlı ancak Vrms kararsızsa offset, pencereleme, örnek sayısı, hesaplama ve zamanlama incelenir.
-- PZEM'in yavaş canlı tepkisi, kendi ölçüm değerlerinin sağlıksız olduğu anlamına gelmez. Hızlı değişim karşılaştırmalarında yayın/ölçüm gecikmesi dikkate alınır.
-- Filtreleme ancak gözlenen gürültü ve istenen bant genişliği üzerinden gerekçelendirilir; filtreleme ile gerçek sinyal değişimi gizlenmez.
-- Bu aşamada PF düzeltmesi, ampirik katsayı, kalibrasyon eğrisi veya PZEM'e uydurma uygulanmaz.
-
-## 6. Beklenen çıktılar ve başarı ölçütleri
-
-- Mevcut Codex kodunun dosya/fonksiyon bazında açıklanmış veri akış haritası.
-- Gerilim kanalından ham ADC örnekleri ve örnekleme zamanlaması logu.
-- Aynı pencereye ait ham veri istatistikleri ve Vrms çıktısı.
-- FNIRSI ve uygun multimetre karşılaştırma kaydı.
-- HA'da gözlenebilen PREBERO geliştirme verisi.
-- Saçılmanın hangi katmanda başladığına ilişkin kanıta dayalı değerlendirme; kaynak henüz belirlenemiyorsa açıkça "belirlenemedi" sonucu.
-
-Sayısal tolerans ve kabul sınırları test sinyali, gerçek ADC ve analog ön uç bilgileri görüldükten sonra belirlenecektir. Şimdiden doğruluk yüzdesi veya başarı iddiası tanımlanmamıştır.
-
-## 7. Bu görevin kapsamı dışında
-
-- 7 inç ekran arayüzünün geliştirilmesi (ileriki aşama).
-- Akım, aktif güç, görünür güç, reaktif güç, PF, harmonikler ve THD uygulaması.
-- ADC veya analog ön uç satın alma kararı.
-- BERO saha RS485 sürümü.
-- PZEM'e göre katsayı/kalibrasyon üretimi.
-
-## 8. Kanıt ve kayıt düzeni
-
-Bu görevde başarılı veya başarısız her gerçek deneme için kod sürümü, gerçek log, ham veri ve yorumlu rapor ayrı ayrı saklanır. Henüz test yapılmadığından bu dosya yalnızca plan ve başlangıç kararlarını içerir; başarı logu veya ölçüm sonucu içermez.
-
-Önerilen alt klasörler:
-- `KOD/`: incelenen Codex kaynak sürümü ve sürüm notları.
-- `LOG/`: gerçek çalışma/seri port/HA logları.
-- `VERI/`: ham örnek ve ölçüm CSV dosyaları.
-- `RAPOR/`: analiz, grafik ve yorumlar.
+Başarılı, başarısız ve sonuçsuz denemeler korunur. Her rapor gerçek donanım modelini, bağlantıları, kod sürümünü ve beklenen davranışı belirtir.
