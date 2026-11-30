@@ -145,3 +145,11 @@ Osiloskop çalışması MOD5-GRV001 içinde ölçüm zincirini tanıma/teşhis a
 ## 11. Kanıt ve kayıt standardı
 
 Her gerçek kod sürümü, bağlantı şeması, derleme/çalışma logu, ham veri ve yorumlu rapor görev klasöründe ayrı saklanır. Başarılı, başarısız ve sonuçsuz testler korunur. Planlanan testler yapılmış gibi yazılmaz; gerçek donanım modeli ve ölçüm koşulu her kayıtta belirtilir.
+
+### 2.2.1. ZMPT101B'nin ilk aşamada ertelenme gerekçesi — 2026-11-30
+
+2026-11-30 tarihli osiloskop gözlemlerinde ZMPT101B OUT-GND sinyalinde yaklaşık 1,83–2,00 Vpp göstergeleri, sinüs üzerine binmiş tekrarlayan dar pozitif darbeler ve farklı yakalamalarda 26,095–66,560 Hz arasında değişen otomatik frekans okumaları görüldü. Bu okumalar gerçek 50 Hz sinyal frekansını doğrulamıyor; otomatik ölçüm/trigger davranışı ve sinyaldeki darbelerin kaynağı ayrıştırılmadı. RMS göstergeleri de kalibrasyonlu, tekrarlanabilir bir gerilim ölçeği olarak doğrulanmış değildir. Bu nedenle ZMPT101B'nin arızalı olduğu sonucuna varılmadan, MOD5'in ilk Vrms zincirinden çıkarılıp sonraki ayrı değerlendirmeye bırakılmasına karar verilmiştir.
+
+İlk MOD5 yolunda fiziksel etiketi EL-KOM RN130024 / 2 VA / 0–12 VAC olarak okunan izolasyon trafosunun sekonderi doğrudan karakterize edilecek; analog ölçekleme, koruma ve mevcut bias yapısı ile ADC aralığına taşınacaktır. Mevcut breadboard biası korunur; yeniden bias tasarımı yapılmaz. Sekonderin gerçek boşta ve kontrollü yük altı gerilimi ölçülmeden direnç bölücü kesinleştirilmez. Ayrıntı ve gözlem kanıtı: [2026-11-30 ZMPT101B çıkış gözlemi ve RN gerilim yolu kararı](../DENEYLER/2026-11-30-ZMPT101B-CIKIS-GOZLEMI-VE-RN-GERILIM-YOLU-KARARI.md).
+
+Bu erteleme MOD2-GRV002 ZMPT101B/PF deneyini iptal etmez; MOD2'nin kodu, verileri ve açık işleri kendi görevinde korunur.
