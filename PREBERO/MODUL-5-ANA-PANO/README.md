@@ -8,6 +8,7 @@ Modül 5, evin ana elektrik girişini ve ana hat yük davranışlarını gözlem
 - [Görevler](GOREVLER/)
   - [MOD5-GRV001 — BERO Enerji Ölçer](GOREVLER/MOD5-GRV001/GOREV.md)
   - [MOD5-GRV001 — Mimari V1.0](GOREVLER/MOD5-GRV001/MIMARI-V1.0.md)
+  - [FNIRSI iki kanallı osiloskop deney planı](GOREVLER/MOD5-GRV001/DENEY-PLANI-OSILOSKOP-V1.0.md)
 - [İmalat ve bağlantı kaydı](IMALAT/IMALAT.md)
 - [Modül tarihçesi](TARIHCE.md)
 
