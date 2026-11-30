@@ -93,3 +93,14 @@ MOD5-GRV001'in ilk gerilim ölçüm yolunda ZMPT101B hazır modülü kullanılma
 Bu karar yalnız MOD5'in ilk gerilim yoluna aittir. ZMPT101B'nin MOD2-GRV002 içindeki deney geçmişi ve açık işleri korunur; MOD2 görevi kapatılmaz veya bu kayıtla değiştirilmez. Ayrıntılı gözlem, sayısal ekran okumaları, güvenlik sınırları ve sonraki deney adımları: [ZMPT101B çıkış gözlemi ve RN gerilim yolu kararı](DENEYLER/2026-11-30-ZMPT101B-CIKIS-GOZLEMI-VE-RN-GERILIM-YOLU-KARARI.md).
 
 **Durum:** RN tabanlı analog ön uç tasarım/deney aşamasına geçilecek; henüz devre kurulmuş, ADS1115'te ölçülmüş veya Vrms doğrulanmış değildir.
+
+
+## 9. ZMPT101B yük altında osiloskop gözlemi — 2026-12-01
+
+2026-12-01 oturumunda kullanıcı, sensörün osiloskopa doğrudan bağlı olduğunu ve arada formül/katsayı bulunmadığını belirtti. FNIRSI 2D15P ekranlarında yük altında yaklaşık 50 Hz sinüzoidal bileşen gözlendi. Fotoğraflardan okunan örnekler: 57 W notlu yakalamalarda yaklaşık 28–28.7 mVpp / 9.7–10.0 mVrms; 157 W notlu yakalamalarda yaklaşık 76–76.7 mVpp / 27.3 mVrms; boşta yaklaşık 6.33 mVpp / 0.47 mVrms. 100 W notlu yakalamada frekans ekranı 50.226 Hz gösterdi ve kullanıcı bu yükün altında otomatik frekans göstergesinin daha oynak olduğunu belirtti. Bazı periyot geçişlerinde dar sivri izler görüldü. Değerler fotoğraf okumasıdır; prob/kanal ayarları ve yük koşulları her görüntü için bağımsız doğrulanmadığından kalibrasyon eğrisi sayılmaz.
+
+Bu yeni gözlem, önceki “ZMPT çıkışı güvenilir karakterize edilemedi” değerlendirmesini günceller: yük altında yaklaşık 50 Hz dalga artık gözlenmiştir. Bununla birlikte ZMPT'nin MOD5 ilk gerilim yolunda kullanılmaması yönündeki geçici mimari karar henüz değiştirilmemiştir. ZMPT arızalı ilan edilmemiştir. ADS1115/MCP ADC denemelerindeki başarısızlığın frekans kararsızlığından kaynaklandığı kanıtlanmamıştır; örnekleme hızı/zamanlaması, giriş aralığı, bias, referans, MUX ve RMS algoritması ayrı test edilmelidir.
+
+Ayrıntılı ekran okumaları, hipotez, sınırlamalar ve kontrollü tekrar adımları: [2026-12-01 ZMPT101B yük altında frekans ve çıkış gözlemi](DENEYLER/2026-12-01-ZMPT101B-YUK-ALTINDA-FREKANS-VE-CIKIS-GOZLEMI.md).
+
+**Durum:** Ön gözlem kaydedildi. ADC doğrulaması, kalibrasyon ve MOD5 mimari kararının değiştirilmesi bekliyor.
