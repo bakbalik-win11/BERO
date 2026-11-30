@@ -10,6 +10,7 @@
 - **Ek deney kolu:** FNIRSI 2D15P ile osiloskop kullanımı ve RN130024 gerilim + SCT013 akım dalgalarının iki kanalda gözlemi için ayrı deney planı açıldı. Bu, ilk firmware ölçüm sırasını değiştirmez. İlk hedef kararlı dalga görüntüsü; osiloskopta faz gözlemi tek başına True PF değildir. İki kanal bağlantısı öncesi ortak ground/izolasyon güvenliği doğrulanacak.
 - **Geliştirme:** önce ekransız ESP32-P4; PREBERO'da Wi-Fi/Home Assistant. BERO saha haberleşmesi RS485 olarak ayrıdır. 7 inç ekranlı P4 ileriki UI aşamasıdır.
 - **Durum:** Mimari kararı kaydedildi; donanım doğrulaması, mevcut Codex kod incelemesi, firmware ve fiziksel test henüz yapılmadı.
+- **ZMPT101B kararı (2026-11-30):** MOD5'in ilk Vrms yolunda ZMPT101B kullanılmayacak. Osiloskopta tekrarlayan pozitif darbeler ve kararlı biçimde doğrulanamayan otomatik frekans/RMS okumaları nedeniyle çıkış henüz güvenilir şekilde karakterize edilemedi; modül arızalı ilan edilmedi. İlk yol RN130024 sekonderi + analog ölçekleme/koruma + mevcut breadboard biası + ADC olacaktır. Ayrıntı: [ZMPT101B çıkış gözlemi ve RN gerilim yolu kararı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-11-30-ZMPT101B-CIKIS-GOZLEMI-VE-RN-GERILIM-YOLU-KARARI.md). MOD2-GRV002 içindeki ZMPT/PF araştırması açık ve ayrı kalır.
 - **Önceki MOD2-GRV002:** ZMPT101B gerilim/genlik çalışması açık kalır ve kendi görevinde devam eder; MOD5 mimarisi onu tamamlanmış saymaz veya üzerine yazmaz.
 
 ## Güncel durum — 2026-11-30 ek kayıt
@@ -58,6 +59,10 @@
 Copilot raporu bağımsız olarak doğrulandı; mimari/modül sınırları ve GRV001/GRV002 ayrımı tutarlı bulundu. YAML bütünlük denetiminde geçerli YAML merge override kullanımını yanlışlıkla reddedebilen bir kusur tespit edildi ve düzeltildi. Beş regresyon testi eklendi; GitHub Actions artık bu testleri de çalıştırır. Run #32 başarılıdır: 5/5 test geçti; 146 Markdown dosyası, 158 göreli bağlantı ve 16 YAML dosyası kontrol edildi. Ancak Run #32, kod inceleme belgesi eklenmeden önceki `53442fe...` commit'ini doğrulamıştır. Sonradan eklenen kod inceleme ve doğrulama belgeleri henüz CI'dan geçmemiştir. Ayrıntı: [BERO bağımsız denetim raporu](../docs/decisions/BERO-BAGIMSIZ-DENETIM-2026-11-28.md). [Run #32 gerçek logu ve kapsam yorumu](../docs/verification/2026-11-28-MOD2-GRV002-CODE-REVIEW-RUN-32.md).
 
 Ham veri notu: GRV001 görevinde kaynak gösterilen bazı özgün `history (*.csv)` dosyaları GitHub'da yoktur. `history (39)(1).csv`, `history (41)(1).csv` ve `history (42).csv` ChatGPT Library'de bulundu; GitHub herkese açık olduğundan bu ev kullanım zaman serileri kullanıcı onayı olmadan yüklenmedi. Eski `history (9)/(10)/(25)/(27)/(28)/(30).csv` kaynakları mevcut Library CSV listesinde bulunamadı.
+
+## MOD5 — bir sonraki somut adım (2026-12-01)
+
+Yarın mevcut breadboard bias devresinin fotoğrafını/bağlantılarını incele; RN130024 primer/sekonder pinlerini doğrula; güvenli ve kapalı test düzeninde sekonderin boşta ve kontrollü yük altındaki gerçek gerilimini ölç. Bu ölçümler gelmeden direnç bölücü değerini kesinleştirme. Mevcut bias devresini yeniden kurma; seviyesini ve bağlantı noktasını doğrula. Trafo sekonderini ADS1115'e doğrudan bağlama. Ayrıntılı sıra: [MOD5 ZMPT/RN karar ve deney kaydı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-11-30-ZMPT101B-CIKIS-GOZLEMI-VE-RN-GERILIM-YOLU-KARARI.md).
 
 ## Bir sonraki somut adım
 
