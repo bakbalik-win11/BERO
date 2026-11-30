@@ -18,27 +18,12 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 
 ---
 
-## Kronolojik kayıtlar
-
-Henüz bu PREBERO çalışma düzeninde kayda alınmış modül geçmişi bulunmuyor. Yeni çalışmalar tamamlandıkça kayıtlar buraya eklenecek.
-
-
-## 2026-11-30 — MOD5-GRV001 açılışı
+## 2026-11-30 — MOD5-GRV001 açılışı ve mimari V1.0
 
 - **Görev kimliği:** MOD5-GRV001
-- **Çalışma / deneme:** Mevcut Codex üretimi ESP32-P4 kodunun incelenmesi ve ilk gerilim kanalı teşhis planı tanımlandı. İlk geliştirme hedefi ekransız ESP32-P4 kartı olarak belirlendi; 7 inç ekranlı P4 kartı sonraki görüntüleme aşamasına bırakıldı.
-- **Gözlenen sonuç:** Henüz bu görev kapsamında yeni bir donanım testi veya ölçüm yapılmadı. PZEM-004T'nin değerleri kullanıcı deneyiminde sağlıklı/tutarlı, canlı tepki süresi ise yavaş olarak değerlendirildi. BERO'nun önceki gerilim ölçümündeki saçılma/hata henüz teşhis edilmiş değil.
-- **Edinilen tecrübe:** FNIRSI True RMS multimetresi, PZEM-004T ve üç multimetre karşılaştırma araçları olarak kullanılacak. Referans cihazlar katsayı üretmek veya ölçümü bir cihaza uydurmak için kullanılmayacak.
-- **Teknik karar:** PREBERO geliştirme aşamasında ekransız P4'ten Wi-Fi ile Home Assistant'a veri aktarılacak. BERO saha sürümünün normal haberleşmesi RS485 olacak; ölçüm/analiz katmanı haberleşme katmanından bağımsız tutulacak. İlk inceleme yalnız gerilim kanalında, ham ADC verisinden başlayacak. Katsayı/PF düzeltmesi yapılmayacak.
-- **İlgili kayıtlar:** [MOD5-GRV001 görev tanımı](GOREVLER/MOD5-GRV001/GOREV.md)
-- **Durum:** PLANLANDI — test, log ve doğrulama henüz yapılmadı.
-
-
-## 2026-11-30 — İki ZMPT ile ileriki çapraz kontrol planı
-
-- **Görev kimliği:** MOD5-GRV001
-- **Çalışma / deneme:** Kullanıcının elinde iki ZMPT101B modülü bulunduğu bilgisi alındı. İleride ekransız P4 ve 7 inç ekranlı P4 üzerinde eş zamanlı karşılaştırma yapılması planlandı.
-- **Gözlenen sonuç:** Henüz çiftli donanım deneyi yapılmadı; iki modülün eşleşmesi, trim ayarları ve ölçüm farkları ölçülmedi.
-- **Teknik karar:** İki ZMPT aynı düşük gerilimli test sinyalini eş zamanlı ölçecek şekilde kullanılabilir. Modül farkını kart/ekran etkisinden ayırmak için modüller önce ayrı karakterize edilmeli ve mümkünse kartlar arasında çapraz değiştirilmelidir. Ekran etkisi yalnız iki kartın sonuç farkından çıkarılmayacak; aynı kartta ekran etkin/devre dışı testiyle ayrıca sınanacaktır.
-- **İlgili kayıtlar:** [MOD5-GRV001 görev tanımı — çiftli kontrol planı](GOREVLER/MOD5-GRV001/GOREV.md)
-- **Durum:** PLAN — ölçüm sonucu veya doğrulanmış kararlılık iddiası yok.
+- **Çalışma / deneme:** BERO Enerji Ölçer için ESP32-P4, RN130424 gerilim trafosu, SCT013 akım sensörü, analog ön uç, ADC, yazılım katmanları ve haberleşme ayrımı tanımlandı.
+- **Gözlenen sonuç:** Bu kayıt mimari kararıdır; donanım testi, kod derlemesi veya ölçüm sonucu değildir.
+- **Edinilen tecrübe:** Önceki ZMPT101B çalışmasının açık gerilim/genlik sorunları, MOD5'in yeni ürün mimarisine doğrudan deney sonucu olarak taşınmamalıdır. RN trafonun tam VA değeri ve pinleri de fiziksel ürün/datasheet üzerinden doğrulanmalıdır; eldeki notlarda 2 VA ve 20 VA çelişkisi vardır.
+- **Teknik karar:** İlk gerilim algılama yolu RN130424 olacaktır. İlk geliştirme ekransız ESP32-P4 üzerinde yürütülür; PREBERO'da Wi-Fi/Home Assistant, BERO saha mimarisinde RS485 kullanılır. İlk aşamada dalga şekli okuma, iki ZMPT101B ile çift kanal karşılaştırması ve PF hesabı yapılmaz. ZMPT101B, MOD2-GRV002 kapsamında korunur; MOD5'te ileride ayrı karar ile değerlendirilebilir.
+- **İlgili kayıtlar:** [MOD5-GRV001 görev tanımı](GOREVLER/MOD5-GRV001/GOREV.md), [Mimari V1.0](GOREVLER/MOD5-GRV001/MIMARI-V1.0.md)
+- **Durum:** TASARIM KARARI — donanım doğrulaması, firmware ve fiziksel test başlamadı.
