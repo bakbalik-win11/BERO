@@ -92,3 +92,40 @@ Bu yalnızca planlanan bağlantı ayrımıdır; iki ADS1115 henüz bağlanmadı 
 - ADS1115 bağlantısı, Vrms yazılımı, ADC örnekleme ve kalibrasyon yapılmadı.
 
 **Karar:** Osiloskopta sinyalin düzelmiş olduğu doğrulandı. ADC'ye hazır olma kararı ise giriş aralığı, DC ofset, koruma ve örnekleme kontrollerinden sonra verilecek.
+
+
+## 9. Son biaslı sinyal ekranı ve sonraki direnç deneyi — 2026-12-01 akşam
+
+Kullanıcının paylaştığı son FNIRSI 2D15P görüntüsündeki ekran değerleri:
+
+| Parametre | Ekran değeri |
+|---|---:|
+| Vrms | **1,69 V** (DC bias dâhil; AC bileşen RMS'i olarak yorumlanmayacak) |
+| Ortalama (Avg) | **1,700 V** |
+| Vpp | **200,00 mV** |
+| Vmax | **1,78 V** |
+| Vmin | **1,58 V** |
+| Zaman tabanı | **50 ms/div** |
+| Örnekleme göstergesi | **312,5 kSa/s** |
+| Frekans | Ekranda sayısal değer görünmüyor |
+
+Bu görüntüde biaslı birleşik sinyal düzgün görünmektedir. Vmax/Vmin değerleri 0–3,3 V besleme aralığının içindedir; bu yalnız osiloskopta gözlenen analog seviyeye ilişkin ön kontroldür, ADS1115'in doğru örneklediğini kanıtlamaz. Ortalama 1,700 V olduğundan biasın pratik merkezi 1,65 V civarındadır; ekran ortalaması ile nominal bias birebir aynı kabul edilmemelidir.
+
+### 9.1 R1 direnç seçimi — sonraki oturumun ilk işi
+
+Mevcut düzen R1=100 kΩ seri ve R2=5,6 kΩ olarak kaydedilmiştir. Kullanıcı R1 değerini düşürerek AC genliğini artırmayı değerlendirdi. İlk deneme adayı **R1=33 kΩ**; ölçüm sonucuna göre **22 kΩ** veya evdeki başka uygun direnç değerleri denenebilir. Bu bir sonuç değil, deney planıdır.
+
+Uygulama yöntemi:
+1. Önce yalnız R1'i 100 kΩ'dan 33 kΩ'ya değiştir; R2=5,6 kΩ, C1 ve mevcut bias yapısını başlangıçta değiştirme.
+2. Aynı osiloskop probu ve aynı ölçüm noktasında Vpp, Vmax, Vmin, Avg ve Vrms değerlerini kaydet.
+3. Dalga biçiminde kırpılma/bozulma olup olmadığını gözle.
+4. Sonuca göre 22 kΩ veya başka bir direnç değeriyle yeni bir tek-değişken denemesi yap.
+5. Direnç seçimini tahminle değil, ölçüm sonuçlarıyla yap.
+
+### 9.2 Tek ADS1115 ile devam kararı
+
+İki ADS1115 kullanma fikri şimdilik ertelendi. Önce tek ADS1115 ile hem gerilim hem akım kanallarının okunup okunamayacağı denenecek. RN gerilim sinyalinin A2–GND girişinde okunması planlanıyor. ADS1115 GND'nin ESP32 GND'ye bağlı olduğu; bias devresi GND'sinin de ESP32 GND'ye bağlanacağı belirtildi. A2'ye taşınacak düğüm, yalnız 1,65 V bias değil, AC sinyalle birleşmiş biaslı sinyal noktasıdır. Bu bağlantı henüz yapılmadı.
+
+Fiziksel bağlantı öncesinde Codex kodundaki ADS1115 MUX/kanal ve PGA yapılandırması incelenecek. Tek ADS1115'in kanalları eşzamanlı örneklemediği unutulmayacak; ilk hedef yalnız ham sinyalin kararlı okunmasıdır. PF/aktif güç hesabı bu adımın kapsamında değildir.
+
+**Durum:** Son biaslı sinyal osiloskopta gözlendi; R1 optimizasyonu ve ADS1115 ham örnekleme deneyi henüz yapılmadı.
