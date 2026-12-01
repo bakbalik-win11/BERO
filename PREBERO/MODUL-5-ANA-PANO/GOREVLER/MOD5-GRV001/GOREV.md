@@ -113,3 +113,8 @@ R1=100 kΩ ve R2=5,6 kΩ ile kurulan bölücüde, C1 ve bias bağlı değilken o
 10 µF/50 V C1 eklendiğinde sinyal bozulduğu bildirildi; C1'in breadboard üzerindeki iki düğümü, DC polaritesi ve osiloskop referansı henüz kesin doğrulanmadı. C1'li düzen ADC'ye hazır değildir. İki ayrı ADS1115 kullanarak RN gerilim ve SCT013 akım kanallarını ayırma fikri yalnızca sonraki oturum planıdır; bağlantı/örnekleme testi yapılmadı. Ayrıntılı sayısal kayıt, yorum ve sonraki adımlar: [RN130024 analog ön uç breadboard ve bias gözlemi](DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
 
 **Durum:** Ön karakterizasyon kısmen gözlendi. C1 bağlantısı, güvenli analog ön uç ve ADC giriş uygunluğu doğrulanmadan ADS1115 bağlantısı veya Vrms doğrulaması yapılmış sayılmaz.
+
+
+## 11. C1 sonrası sinyal düzeltmesi — 2026-12-01
+
+İlk C1 bağlantı denemesinde sinyal bozulması görülmüştü. Sonraki düzeltmeden sonra kullanıcının paylaştığı net FNIRSI osiloskop görüntüsünde dalga biçimi düzgün; önceki bozulma giderilmiş durumdadır. Bu artık açık sorun olarak takip edilmeyecektir. Osiloskopta düzgün sinyal görülmesi ADC giriş aralığı, DC ofset, koruma, örnekleme veya Vrms doğrulamasının tamamlandığı anlamına gelmez. Ayrıntı: [RN130024 analog ön uç breadboard ve bias gözlemi](DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
