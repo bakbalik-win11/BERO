@@ -1,0 +1,98 @@
+# RN130024 analog ön uç breadboard ve bias gözlemi
+
+- **Tarih:** 2026-12-01
+- **Görev:** MOD5-GRV001
+- **Deney türü:** Ön karakterizasyon / osiloskop ve multimetre gözlemi
+- **Durum:** KISMEN GÖZLENDİ — C1 bağlantısı ve ADC girişi doğrulanmadı
+- **Amaç:** RN130024 sekonder sinyalini mevcut 1,65 V bias yapısına taşıyacak analog ön ucun ilk direnç bölücü ve osiloskop gözlemlerini kaydetmek. Bu kayıt Vrms kalibrasyonu veya ADC doğrulaması değildir.
+
+## 1. Donanım ve deney düzeni
+
+- Trafo etiketi: **EL-KOM RN130024**, 2 VA, primer 230 VAC, sekonder 0–12 VAC.
+- Sekonderde kullanıcı tarafından bildirilen yüksüz AC ölçümü: **18,3 VAC**. Bu değer nominal 12 VAC etiketinden farklıdır; yük koşulu ve ölçüm noktası bu oturumda yeniden belgelenmediğinden yalnız gözlem olarak tutulur.
+- Bölücü dirençleri: **R1 = 100 kΩ**, **R2 = 5,6 kΩ**.
+- Kuplaj kondansatörü: **10 µF / 50 V elektrolitik**; C1'in devredeki son bağlantısı henüz doğrulanmadı.
+- Mevcut bias kaynağı: 3,3 V beslemeli, nominal orta nokta **1,65 V**. Kullanıcı multimetreyle 1,65 V ölçtüğünü bildirdi.
+- Ölçüm cihazı: FNIRSI 2D15P osiloskop ve multimetre.
+
+## 2. Direnç bölücü hesabı
+
+Sekonderin 18,3 VAC olduğu kabul edilirse, ideal ve yüksüz bölücü hesabı:
+
+\[
+V_{out}=18.3\times\frac{5.6}{100+5.6}\approx0.970\;V_{RMS}
+\]
+
+Bu hesap, trafo sekonderinin gerçek yük altı gerilimini, direnç toleranslarını ve osiloskop giriş etkisini içermez. Dolayısıyla yaklaşık 0,97 Vrms teorik beklentidir; kalibrasyon değeri değildir.
+
+## 3. Gözlenen ölçümler
+
+### 3.1 R2 bağlanmadan önce
+
+Kullanıcı, R1'in trafo sekonder uçlarından birine seri bağlandığını; R1'in boşta kalan ucu ile trafonun diğer sekonder ucu arasında AC ölçümde yaklaşık **3,4–3,5 VAC** gördüğünü bildirdi. Bu, R2 bağlanmadan önceki ayrı ölçüm durumudur.
+
+### 3.2 R1–R2 bölücü kurulduktan sonra, C1 ve bias olmadan
+
+Osiloskop prob ucu R1–R2 birleşim noktasına, GND klipsi trafonun diğer sekonder ucuna bağlandı. Kullanıcının paylaştığı ayrı ekran okumaları:
+
+| Ekran gözlemi | Değer |
+|---|---:|
+| Vrms | yaklaşık 1,01–1,02 V |
+| Vpp | yaklaşık 2,62–2,77 V |
+| Frekans | yaklaşık 49,985–49,996 Hz |
+| Bir ekrandaki Vmax | +1,33 V |
+| Bir ekrandaki Vmin | −1,43 V |
+| Bir ekrandaki ortalama | 0 V |
+
+Bu okumalar C1 ve bias eklenmeden yapılan bölücü çıkış gözlemidir. Ekran görüntüleri farklı yakalamalardır; değerler tek bir eşzamanlı kayıt gibi yorumlanmamalıdır. Ölçülen yaklaşık 1,01–1,02 Vrms, 18,3 VAC ve nominal dirençlerle hesaplanan 0,97 Vrms değerinden bir miktar yüksektir. Farkın nedeni henüz araştırılmadı.
+
+### 3.3 Bias kaynağı / biaslı sinyal gözlemi
+
+- Bias orta noktasında multimetre ile **1,65 V DC** ölçüldüğü kullanıcı tarafından bildirildi.
+- Bir osiloskop yakalamasında DC coupling açıkken bias üzerine bindirilmiş AC bileşen için yaklaşık **200 mVpp**, **Vmax 1,78 V**, **Vmin 1,55 V**, **ortalama 1,700 V** görüldü.
+- Ayrı bir yakalamada yaklaşık **53,64 mVrms**, **176,67 mVpp**, **50 Hz** ve ortalama **3,33 mV** değerleri görüldü. Kullanıcı bu yakalamanın bias bağlantısı olmadan alınmış, farklı bir trafo sinyali ölçüm durumu olduğunu belirtti. Bu değerler biaslı sinyal ölçümüyle birleştirilmemelidir.
+
+## 4. C1 gözlemi ve açık belirsizlik
+
+10 µF / 50 V elektrolitik kondansatör devreye eklendiğinde sinyalin bozulduğu bildirildi. Bu aşamada:
+- C1'in iki ucunun breadboard üzerindeki kesin düğümleri,
+- osiloskop prob/GND bağlantısının C1 ve bias düğümlerine göre konumu,
+- kondansatörün bağlı olduğu iki noktadaki DC potansiyeller,
+- dalga biçimindeki bozulmanın gerçek devre etkisi mi yoksa ölçüm referansı/bağlantı etkisi mi olduğu
+
+henüz doğrulanmadı.
+
+Bu nedenle C1 takılı devrenin sinyali doğru kabul edilmez. Elektrolitik polaritesi yalnız parça üzerindeki şerit veya önceki çizim varsayımına dayanarak kesinleştirilmemeli; iki terminalin DC seviyeleri ölçülüp gerçek bağlantı teyit edilmeden enerji verilmemelidir. C1 sorunu çözülmeden ADC'ye geçilmemelidir.
+
+## 5. Güvenlik ve bağlantı sınırları
+
+- Primer tarafı 230 VAC'dir; osiloskop doğrudan primer/şebeke tarafına bağlanmayacaktır.
+- FNIRSI'nin bataryalı olması girişlerinin galvanik izolasyonunu kanıtlamaz.
+- Osiloskop GND klipsi yalnızca güvenli olduğu doğrulanmış izole sekonder devre referansına bağlanmalıdır.
+- Trafo primer/sekonder pin eşlemesi ve fiziksel test düzeneğinin güvenliği doğrulanmadan yeni bağlantı yapılmamalıdır.
+
+## 6. Sonraki deney adımı
+
+1. Breadboard'un mevcut halinin fotoğrafı üzerinden bias, R1, R2, C1 ve trafo sekonder düğümlerini tek tek eşleştir.
+2. Enerji vermeden C1'in bağlandığı iki düğümü ve polariteyi doğrula; belirsizlik varsa C1'i devreden ayır.
+3. C1 olmadan, aynı prob ve GND referansıyla bölücü çıkış dalgasını tekrar ölç ve ekran ayarlarını kaydet.
+4. Bias noktasını DC olarak tekrar doğrula; ardından biaslı AC sinyali DC coupling ile gözle.
+5. Ancak bu sinyal kararlı ve bağlantı güvenli ise ADC giriş aralığı, koruma ve kaynak empedansı kontrol edilerek ADS1115'e geç.
+
+## 7. ADS1115 kanal planı — henüz uygulanmadı
+
+Kullanıcı bir sonraki oturum için iki ayrı ADS1115 kullanmayı planladı:
+- ADS1115-A: RN130024 sekonderi → analog ölçekleme/bölücü → C1 (bağlantısı doğrulanınca) → mevcut 1,65 V bias → gerilim ADC kanalı.
+- ADS1115-B: SCT013-030 → kendi uygun analog giriş/bias düzeni → akım ADC kanalı.
+
+Bu yalnızca planlanan bağlantı ayrımıdır; iki ADS1115 henüz bağlanmadı ve ADC ham verisi alınmadı. İki ayrı ADS1115 kullanmak tek başına eşzamanlı örnekleme garantilemez. İleride aktif güç/PF hesabı düşünülürse iki ADC'nin örnek zamanları ve gerçek Δt ayrıca ölçülmelidir. İlk hedef yalnızca iki kanaldan temiz, kararlı ham sinyal almaktır; güç ve PF hesabı bu adımın kapsamı değildir.
+
+## 8. Sonuç ve karar
+
+- R1=100 kΩ ve R2=5,6 kΩ ile, C1/bias olmadan yaklaşık 1,01–1,02 Vrms ve 50 Hz civarında osiloskop göstergesi elde edildi.
+- 18,3 VAC sekonder bildirimiyle teorik bölücü çıkışı yaklaşık 0,97 Vrms'tir; ölçüm-hesap farkı henüz açıklanmadı.
+- Bias kaynağında 1,65 V DC gözlemi bildirildi.
+- C1 eklendiğinde sinyal bozulması çözülmedi; son bağlantı doğrulanmadı.
+- ADS1115 bağlantısı, Vrms yazılımı, ADC örnekleme ve kalibrasyon yapılmadı.
+
+**Karar:** Ön uç henüz ADC'ye hazır kabul edilmeyecek. Bir sonraki oturumun ilk işi mevcut breadboard bağlantısını görsel ve ölçümsel olarak doğrulamak; C1 belirsizliğini çözmeden iki ADS1115'i bağlamamaktır.
