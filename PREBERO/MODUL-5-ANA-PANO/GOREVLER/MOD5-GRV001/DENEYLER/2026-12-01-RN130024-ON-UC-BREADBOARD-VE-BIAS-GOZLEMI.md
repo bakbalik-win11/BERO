@@ -3,7 +3,7 @@
 - **Tarih:** 2026-12-01
 - **Görev:** MOD5-GRV001
 - **Deney türü:** Ön karakterizasyon / osiloskop ve multimetre gözlemi
-- **Durum:** KISMEN GÖZLENDİ — C1 bağlantısı ve ADC girişi doğrulanmadı
+- **Durum:** ÖN UÇ SİNYALİ OSİLOSKOPTA DOĞRULANDI — önceki C1 kaynaklı bozulma giderildi; ADS1115 doğrulaması henüz yapılmadı
 - **Amaç:** RN130024 sekonder sinyalini mevcut 1,65 V bias yapısına taşıyacak analog ön ucun ilk direnç bölücü ve osiloskop gözlemlerini kaydetmek. Bu kayıt Vrms kalibrasyonu veya ADC doğrulaması değildir.
 
 ## 1. Donanım ve deney düzeni
@@ -52,17 +52,13 @@ Bu okumalar C1 ve bias eklenmeden yapılan bölücü çıkış gözlemidir. Ekra
 - Bir osiloskop yakalamasında DC coupling açıkken bias üzerine bindirilmiş AC bileşen için yaklaşık **200 mVpp**, **Vmax 1,78 V**, **Vmin 1,55 V**, **ortalama 1,700 V** görüldü.
 - Ayrı bir yakalamada yaklaşık **53,64 mVrms**, **176,67 mVpp**, **50 Hz** ve ortalama **3,33 mV** değerleri görüldü. Kullanıcı bu yakalamanın bias bağlantısı olmadan alınmış, farklı bir trafo sinyali ölçüm durumu olduğunu belirtti. Bu değerler biaslı sinyal ölçümüyle birleştirilmemelidir.
 
-## 4. C1 gözlemi ve açık belirsizlik
+## 4. C1 sonrası sinyalin düzeltilmesi
 
-10 µF / 50 V elektrolitik kondansatör devreye eklendiğinde sinyalin bozulduğu bildirildi. Bu aşamada:
-- C1'in iki ucunun breadboard üzerindeki kesin düğümleri,
-- osiloskop prob/GND bağlantısının C1 ve bias düğümlerine göre konumu,
-- kondansatörün bağlı olduğu iki noktadaki DC potansiyeller,
-- dalga biçimindeki bozulmanın gerçek devre etkisi mi yoksa ölçüm referansı/bağlantı etkisi mi olduğu
+İlk C1 bağlantı denemesinde sinyal bozulması gözlendi. Sonraki bağlantı/düzeltme sonrasında kullanıcı tarafından paylaşılan net FNIRSI osiloskop görüntüsünde sinyalin bozulmadığı görüldü; kullanıcı da sorunun giderildiğini teyit etti.
 
-henüz doğrulanmadı.
+Bu nedenle önceki bozulma **güncel açık sorun değildir**. İlk bozulma gözlemi deney geçmişi olarak korunur; son osiloskop görüntüsü ise düzeltilmiş durumun kanıtı olarak değerlendirilir. Bu kayda, son görüntüdeki sayısal ekran değerleri mevcut metin dökümünde güvenilir biçimde ayrıştırılamadığı için yeni sayı eklenmemiştir.
 
-Bu nedenle C1 takılı devrenin sinyali doğru kabul edilmez. Elektrolitik polaritesi yalnız parça üzerindeki şerit veya önceki çizim varsayımına dayanarak kesinleştirilmemeli; iki terminalin DC seviyeleri ölçülüp gerçek bağlantı teyit edilmeden enerji verilmemelidir. C1 sorunu çözülmeden ADC'ye geçilmemelidir.
+C1'li sinyalin osiloskopta düzgün görünmesi, analog ön ucun ADS1115'e bağlandığı veya ADC giriş aralığı/örnekleme/RMS performansının doğrulandığı anlamına gelmez. Bu testler ayrı aşamalardır.
 
 ## 5. Güvenlik ve bağlantı sınırları
 
@@ -92,7 +88,7 @@ Bu yalnızca planlanan bağlantı ayrımıdır; iki ADS1115 henüz bağlanmadı 
 - R1=100 kΩ ve R2=5,6 kΩ ile, C1/bias olmadan yaklaşık 1,01–1,02 Vrms ve 50 Hz civarında osiloskop göstergesi elde edildi.
 - 18,3 VAC sekonder bildirimiyle teorik bölücü çıkışı yaklaşık 0,97 Vrms'tir; ölçüm-hesap farkı henüz açıklanmadı.
 - Bias kaynağında 1,65 V DC gözlemi bildirildi.
-- C1 eklendiğinde sinyal bozulması çözülmedi; son bağlantı doğrulanmadı.
+- İlk C1 denemesinde görülen sinyal bozulması sonraki düzeltmeyle giderildi; son osiloskop görüntüsünde bozulma görülmedi.
 - ADS1115 bağlantısı, Vrms yazılımı, ADC örnekleme ve kalibrasyon yapılmadı.
 
-**Karar:** Ön uç henüz ADC'ye hazır kabul edilmeyecek. Bir sonraki oturumun ilk işi mevcut breadboard bağlantısını görsel ve ölçümsel olarak doğrulamak; C1 belirsizliğini çözmeden iki ADS1115'i bağlamamaktır.
+**Karar:** Osiloskopta sinyalin düzelmiş olduğu doğrulandı. ADC'ye hazır olma kararı ise giriş aralığı, DC ofset, koruma ve örnekleme kontrollerinden sonra verilecek.
