@@ -2,13 +2,14 @@
 
 > Bu dosya PREBERO için tek güncel çalışma noktasıdır. Oturuma yeniden başlarken önce burayı oku; ayrıntılı deney verilerini ilgili görev veya donanım kaydından aç. Bu dosyada yalnızca son karar, mevcut aşama, kısa geçmiş ve bir sonraki somut adım tutulur.
 
-## MOD5 güncel karar — 2026-12-01 deney oturumu sonrası
+## MOD5 güncel karar — 2026-12-01 akşam oturumu sonrası
 
-- RN130024 için 100 kΩ / 5,6 kΩ bölücü, C1 ve bias olmadan osiloskopta yaklaşık 1,01–1,02 Vrms ve 49,985–49,996 Hz gösterdi. Sekonder için 18,3 VAC ölçümü bildirildi; teorik bölücü çıkışı yaklaşık 0,97 Vrms. Fark açıklanmadı.
-- Mevcut bias orta noktası 1,65 V DC olarak ölçüldü. İlk C1 bağlantı denemesinde görülen sinyal bozulması sonraki düzeltmeyle giderildi; son osiloskop görüntüsünde dalga biçimi düzgün. ADC giriş aralığı, DC ofset ve örnekleme doğrulaması yine ayrı aşamalardır.
-- İki ADS1115 ile gerilim ve SCT013 akım kanallarını ayırma planı var; henüz bağlantı veya ADC testi yapılmadı. Ayrı ADC kullanımı eşzamanlı örnekleme garantilemez.
-- Ayrıntılı deney raporu: [2026-12-01 RN130024 analog ön uç breadboard ve bias gözlemi](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
-- **Sonraki adım:** Düzeltilmiş analog sinyalin DC ofsetini ve tepe değerlerini ADS1115 giriş sınırlarıyla karşılaştır; koruma ve referans bağlantılarını doğruladıktan sonra ADC ham örnekleme testine geç.
+- RN130024 ön ucunda mevcut direnç düzeni R1=100 kΩ seri ve R2=5,6 kΩ olarak kaydedilidir. Biaslı birleşik sinyalin son FNIRSI 2D15P ekranında: Vrms=1,69 V (DC bias dâhil), ortalama=1,700 V, Vpp=200,00 mV, Vmax=1,78 V, Vmin=1,58 V. Zaman tabanı 50 ms/div, örnekleme göstergesi 312,5 kSa/s. Frekans alanında sayısal değer görünmüyor; 50 Hz sonucu bu görüntüden çıkarılmayacak.
+- Son dalga biçimi düzgün; 1,65 V civarı bias üzerinde yaklaşık 200 mVpp AC salınım gözleniyor. Bu görüntü ADC'nin çalıştığını veya Vrms algoritmasının doğrulandığını göstermez.
+- **Bir sonraki deneyin ilk işi:** R1=100 kΩ değerini önce 33 kΩ ile değiştirip aynı ölçüm noktasında osiloskopla Vpp, Vmax, Vmin, ortalama ve Vrms değerlerini kaydetmek. Sonuca göre 22 kΩ veya eldeki başka bir direnç değeri denenebilir. Direnç değeri teorik tahminle sabitlenmeyecek; ölçerek seçilecek. R2=5,6 kΩ ve mevcut bias/C1 düzeni başlangıçta korunacak; her denemede değiştirilen tek unsur R1 olacak.
+- **ADC planı güncellendi:** Önce tek ADS1115 ile ilerleme kararı alındı. RN gerilim sinyalinin biaslı birleşik çıkışı A2–GND kanalında okunması değerlendirilecek. ADS1115 GND zaten ESP32 GND'ye bağlı; bias devresi GND'si de ESP32 GND'ye bağlanmalı. A2'ye yalnız bias değil, AC bileşenle birleşmiş sinyal noktası gidecek. Bağlantı henüz yapılmadı.
+- SCT013'ün aynı ADS1115 üzerindeki kanal düzeni ve Codex kodundaki MUX yapılandırması, fiziksel bağlantıdan önce kodla karşılaştırılacak. Tek ADS1115 kullanımı kanalları eşzamanlı örneklemez; zaman farkı daha sonra ayrıca ele alınacak.
+- Ayrıntılı kayıt: [RN130024 analog ön uç breadboard ve bias gözlemi](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
 
 ## MOD5 güncel karar — 2026-11-30
 
