@@ -5,10 +5,10 @@
 ## MOD5 güncel karar — 2026-12-01 deney oturumu sonrası
 
 - RN130024 için 100 kΩ / 5,6 kΩ bölücü, C1 ve bias olmadan osiloskopta yaklaşık 1,01–1,02 Vrms ve 49,985–49,996 Hz gösterdi. Sekonder için 18,3 VAC ölçümü bildirildi; teorik bölücü çıkışı yaklaşık 0,97 Vrms. Fark açıklanmadı.
-- Mevcut bias orta noktası 1,65 V DC olarak ölçüldü. C1 (10 µF/50 V) eklendiğinde sinyal bozulması bildirildi; bağlantı ve polarite henüz doğrulanmadı. ADC'ye hazır kabul edilmez.
+- Mevcut bias orta noktası 1,65 V DC olarak ölçüldü. İlk C1 bağlantı denemesinde görülen sinyal bozulması sonraki düzeltmeyle giderildi; son osiloskop görüntüsünde dalga biçimi düzgün. ADC giriş aralığı, DC ofset ve örnekleme doğrulaması yine ayrı aşamalardır.
 - İki ADS1115 ile gerilim ve SCT013 akım kanallarını ayırma planı var; henüz bağlantı veya ADC testi yapılmadı. Ayrı ADC kullanımı eşzamanlı örnekleme garantilemez.
 - Ayrıntılı deney raporu: [2026-12-01 RN130024 analog ön uç breadboard ve bias gözlemi](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
-- **Sonraki adım:** Breadboard fotoğrafı üzerinden trafo, R1, R2, C1 ve bias düğümlerini tek tek doğrula; C1 belirsizliği çözülmeden ADC bağlantısı yapma.
+- **Sonraki adım:** Düzeltilmiş analog sinyalin DC ofsetini ve tepe değerlerini ADS1115 giriş sınırlarıyla karşılaştır; koruma ve referans bağlantılarını doğruladıktan sonra ADC ham örnekleme testine geç.
 
 ## MOD5 güncel karar — 2026-11-30
 
