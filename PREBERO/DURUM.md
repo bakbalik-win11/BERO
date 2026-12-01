@@ -2,6 +2,14 @@
 
 > Bu dosya PREBERO için tek güncel çalışma noktasıdır. Oturuma yeniden başlarken önce burayı oku; ayrıntılı deney verilerini ilgili görev veya donanım kaydından aç. Bu dosyada yalnızca son karar, mevcut aşama, kısa geçmiş ve bir sonraki somut adım tutulur.
 
+## MOD5 güncel karar — 2026-12-01 deney oturumu sonrası
+
+- RN130024 için 100 kΩ / 5,6 kΩ bölücü, C1 ve bias olmadan osiloskopta yaklaşık 1,01–1,02 Vrms ve 49,985–49,996 Hz gösterdi. Sekonder için 18,3 VAC ölçümü bildirildi; teorik bölücü çıkışı yaklaşık 0,97 Vrms. Fark açıklanmadı.
+- Mevcut bias orta noktası 1,65 V DC olarak ölçüldü. C1 (10 µF/50 V) eklendiğinde sinyal bozulması bildirildi; bağlantı ve polarite henüz doğrulanmadı. ADC'ye hazır kabul edilmez.
+- İki ADS1115 ile gerilim ve SCT013 akım kanallarını ayırma planı var; henüz bağlantı veya ADC testi yapılmadı. Ayrı ADC kullanımı eşzamanlı örnekleme garantilemez.
+- Ayrıntılı deney raporu: [2026-12-01 RN130024 analog ön uç breadboard ve bias gözlemi](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
+- **Sonraki adım:** Breadboard fotoğrafı üzerinden trafo, R1, R2, C1 ve bias düğümlerini tek tek doğrula; C1 belirsizliği çözülmeden ADC bağlantısı yapma.
+
 ## MOD5 güncel karar — 2026-11-30
 
 - **Aktif yeni ürün kolu:** [MOD5-GRV001 — BERO Enerji Ölçer](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/GOREV.md); mimari [V1.0](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/MIMARI-V1.0.md) olarak depoya işlendi.
