@@ -118,3 +118,14 @@ R1=100 kΩ ve R2=5,6 kΩ ile kurulan bölücüde, C1 ve bias bağlı değilken o
 ## 11. C1 sonrası sinyal düzeltmesi — 2026-12-01
 
 İlk C1 bağlantı denemesinde sinyal bozulması görülmüştü. Sonraki düzeltmeden sonra kullanıcının paylaştığı net FNIRSI osiloskop görüntüsünde dalga biçimi düzgün; önceki bozulma giderilmiş durumdadır. Bu artık açık sorun olarak takip edilmeyecektir. Osiloskopta düzgün sinyal görülmesi ADC giriş aralığı, DC ofset, koruma, örnekleme veya Vrms doğrulamasının tamamlandığı anlamına gelmez. Ayrıntı: [RN130024 analog ön uç breadboard ve bias gözlemi](DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
+
+
+## 12. Direnç genliği optimizasyonu ve tek ADS1115 yönü — 2026-12-01 akşam
+
+Kullanıcı, son biaslı osiloskop görüntüsündeki sinyal genliğini mevcut 100 kΩ seri dirençten daha düşük değer seçerek artırmayı değerlendirdi. Mevcut direnç düzeni R1=100 kΩ seri, R2=5,6 kΩ olarak ele alınıyor. Henüz direnç değiştirilmedi; 33 kΩ ilk deney adayı, ölçüm sonucuna göre 22 kΩ veya eldeki başka bir değer denenebilir. Değer teorik hesapla kesinleştirilmeyecek; her denemede yalnız R1 değiştirilecek ve osiloskop ölçümüyle karar verilecek. Başlangıç referansı son görüntü: Vrms=1,69 V (DC bias dâhil), Avg=1,700 V, Vpp=200,00 mV, Vmax=1,78 V, Vmin=1,58 V. Ekranda frekansın sayısal değeri görünmüyor. Zaman tabanı 50 ms/div, örnekleme göstergesi 312,5 kSa/s.
+
+**Bir sonraki oturumun ilk işi:** Mevcut 100 kΩ R1 yerine 33 kΩ tak; R2=5,6 kΩ, C1 ve mevcut bias yapısını değiştirmeden aynı ölçüm noktasında Vpp, Vmax, Vmin, Avg ve Vrms değerlerini kaydet. Sonuca göre 22 kΩ veya başka direnç değeri dene. Amaç en yüksek genliği körlemesine elde etmek değil, ADS1115 için uygun ve kırpılmayan sinyali ölçerek seçmektir.
+
+**ADC mimarisi kararı:** İki ADS1115 planı şimdilik bırakıldı; önce tek ADS1115 ile çözüm aranacak. Gerilim için A2–GND girişi değerlendiriliyor. A2'ye bağlanacak nokta yalnız 1,65 V DC bias değil, bias üzerine AC sinyalin bindirildiği birleşik çıkış noktasıdır. ADS1115 GND'nin ESP32 GND'ye bağlı olduğu, bias devresi GND'sinin de ESP32 GND'ye bağlanacağı kullanıcı tarafından belirtildi. Bağlantı henüz yapılmadı. Tek ADS1115'in MUX kanalları eşzamanlı örneklemediği için ileride V-I zaman eşlemesi gerekecektir.
+
+**Kanıt sınırı:** Osiloskopta düzgün dalga ve 0–3,3 V aralığında görünen tepe değerleri olumlu ön gözlemdir; ADS1115 girişinin gerçek ham ölçümü, PGA seçimi, Vrms hesabı ve doğruluğu henüz test edilmemiştir. Codex kodundaki MUX/kanal yapılandırması kontrol edilmeden A2 fiziksel bağlantısı yapılmayacaktır.
