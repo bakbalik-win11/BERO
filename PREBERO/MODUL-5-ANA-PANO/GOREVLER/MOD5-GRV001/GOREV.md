@@ -104,3 +104,12 @@ Bu yeni gözlem, önceki “ZMPT çıkışı güvenilir karakterize edilemedi”
 Ayrıntılı ekran okumaları, hipotez, sınırlamalar ve kontrollü tekrar adımları: [2026-12-01 ZMPT101B yük altında frekans ve çıkış gözlemi](DENEYLER/2026-12-01-ZMPT101B-YUK-ALTINDA-FREKANS-VE-CIKIS-GOZLEMI.md).
 
 **Durum:** Ön gözlem kaydedildi. ADC doğrulaması, kalibrasyon ve MOD5 mimari kararının değiştirilmesi bekliyor.
+
+
+## 10. RN130024 analog ön uç breadboard ve bias gözlemi — 2026-12-01
+
+R1=100 kΩ ve R2=5,6 kΩ ile kurulan bölücüde, C1 ve bias bağlı değilken osiloskopta yaklaşık 1,01–1,02 Vrms, 2,62–2,77 Vpp ve 49,985–49,996 Hz ekran okumaları görüldü. Kullanıcı sekonderde 18,3 VAC yüksüz ölçüm bildirdi; bu gerilimle ideal bölücü hesabı yaklaşık 0,97 Vrms verir. Hesap/ölçüm farkı açıklanmış değildir. Bias orta noktası multimetrede 1,65 V DC olarak bildirildi; ayrı bir biaslı yakalamada yaklaşık 200 mVpp AC salınım gözlendi. Farklı bağlantı durumlarına ait ekran değerleri birbiriyle birleştirilmemelidir.
+
+10 µF/50 V C1 eklendiğinde sinyal bozulduğu bildirildi; C1'in breadboard üzerindeki iki düğümü, DC polaritesi ve osiloskop referansı henüz kesin doğrulanmadı. C1'li düzen ADC'ye hazır değildir. İki ayrı ADS1115 kullanarak RN gerilim ve SCT013 akım kanallarını ayırma fikri yalnızca sonraki oturum planıdır; bağlantı/örnekleme testi yapılmadı. Ayrıntılı sayısal kayıt, yorum ve sonraki adımlar: [RN130024 analog ön uç breadboard ve bias gözlemi](DENEYLER/2026-12-01-RN130024-ON-UC-BREADBOARD-VE-BIAS-GOZLEMI.md).
+
+**Durum:** Ön karakterizasyon kısmen gözlendi. C1 bağlantısı, güvenli analog ön uç ve ADC giriş uygunluğu doğrulanmadan ADS1115 bağlantısı veya Vrms doğrulaması yapılmış sayılmaz.
