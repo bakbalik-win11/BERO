@@ -1,5 +1,17 @@
 # PREBERO — Güncel durum ve devam noktası
 
+## MOD2-GRV002 son durum — 2026-12-02 RN-SCT-VI-PF-0.2
+
+- RN130024 + SCT013 ayrı deney kolunun Codex `RN-SCT-VI-PF-0.2` YAML kaynağı ve 2026-12-02 ESP32D2 runtime logu depoya işlendi.
+- 38 runtime penceresinde ortalama Vrms 233.684 V, Irms 0.5105 A, P 18.108 W, S 119.295 VA, PF 0.1519. I2C hata ve dönüşüm timeout'u 0.
+- history (80) için kullanıcı tarafından verilen öncesi/sonrası özetinde Vrms 185.95→233.53 V, PZEM 233.57→233.43 V; ham RN RMS 0.13092→0.16441 V. Gerilim RMS düzeltmesi başarılı.
+- Akım 0.512 A'da değişmedi. BERO aktif güç 18.60 W ve PF 0.155; PZEM yaklaşık 110.5 W / PF 1.00. Güç/PF geçerli değil/doğrulanmadı.
+- Eşleşmiş V-I hızı yaklaşık 262 çift/s; yaklaşık 5.2 çift/50 Hz çevrimi. Gerçek ADC aperture zamanı ve V-I faz eşlemesi henüz doğrulanmadı.
+- **Karar:** `K_RN=1420.4` ve MOD2-GRV001 V1.6 K(x) değiştirilmez. ZMPT101B ana planı açık kalır; RN deneyi ayrı kol olarak sürer.
+- Kayıtlar: [kod](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.2/esp32d2.yaml), [log](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.2/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.2-RUNTIME.txt), [rapor](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.2/2026-12-02-RN-SCT-VI-PF-0.2-RUNTIME-ANALIZI.md).
+- history (80).csv ham dosyası bu oturumda bulunmadığından kullanıcı tarafından paylaşılan özet kaydedildi; CSV bağımsız hesaplaması bekliyor.
+
+
 ## MOD5 son doğrulama — 2026-12-02 DS-0.3B ilk başarılı runtime
 
 - DS-0.3B RN-only kaynak kodu ESPHome 2026.11.1 ile derlenmiş/yüklenmiş ve ESP32D2 üzerinde `esp32d2` kimliğiyle çalışmıştır. Firmware build zamanı logda 05:15:45 +0300; API bağlantısı/handshake 05:16:30 civarıdır.
