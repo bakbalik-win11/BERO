@@ -188,3 +188,6 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - Ana panel sadeleştirmesi: temel V/I/VA/W/PF değerleri; ham RMS ve kalibrasyon alanları kalibrasyon katmanında; SPS, pencere, I2C ve geçerlilik diagnostics olarak tutulacak. DS-0.3A RN-only testinde yalnız gerilim ve gerekli diagnostics yayınlanacak.
 - RN-only testten sonra SCT yeniden etkinleştirilecek; PZEM akım/güç/PF eş zamanlı sabit yük kaydıyla akım katsayısı, görünür güç, aktif güç ve PF geliştirmesine geçilecek.
 - Ayrıntılar: [DS-0.2 runtime raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A ve güç/PF planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/2026-12-02-DS-0.3A-RN-ONLY-VE-GUC-PF-PLANI.md).
+
+
+- **Yeni kod surumu:** [DS-0.3A RN-only continuous ADS1115](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml) depoya eklendi. Ham 200 ms RMS korunur; son 5/25 pencere medyani ve MAD ayri yayinlanir. Nominal 2 ms scheduler araligi varsayilmaz; gercek dt ve SPS olculur. Derleme ve cihaz testi bekliyor.
