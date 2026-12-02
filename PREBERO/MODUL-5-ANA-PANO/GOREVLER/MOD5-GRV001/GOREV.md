@@ -129,3 +129,8 @@ Kullanıcı, son biaslı osiloskop görüntüsündeki sinyal genliğini mevcut 1
 **ADC mimarisi kararı:** İki ADS1115 planı şimdilik bırakıldı; önce tek ADS1115 ile çözüm aranacak. Gerilim için A2–GND girişi değerlendiriliyor. A2'ye bağlanacak nokta yalnız 1,65 V DC bias değil, bias üzerine AC sinyalin bindirildiği birleşik çıkış noktasıdır. ADS1115 GND'nin ESP32 GND'ye bağlı olduğu, bias devresi GND'sinin de ESP32 GND'ye bağlanacağı kullanıcı tarafından belirtildi. Bağlantı henüz yapılmadı. Tek ADS1115'in MUX kanalları eşzamanlı örneklemediği için ileride V-I zaman eşlemesi gerekecektir.
 
 **Kanıt sınırı:** Osiloskopta düzgün dalga ve 0–3,3 V aralığında görünen tepe değerleri olumlu ön gözlemdir; ADS1115 girişinin gerçek ham ölçümü, PGA seçimi, Vrms hesabı ve doğruluğu henüz test edilmemiştir. Codex kodundaki MUX/kanal yapılandırması kontrol edilmeden A2 fiziksel bağlantısı yapılmayacaktır.
+
+
+## 13. R1=33 kΩ denemesi sonucu — 2026-12-02
+
+R1=33 kΩ ile FNIRSI 2D15P ekranından okunan sonuç: Vrms=1,71 V (DC bias dâhil), Avg=1,73 V, Vpp=566,67 mV, Vmax=1,97 V, Vmin=1,40 V. Frekans alanında sayısal değer görünmüyor. Önceki R1=100 kΩ ölçümündeki 200,00 mVpp değerine göre genlik yaklaşık 2,83 kat artmıştır. Ekranda gözlenen tepe değerleri 0–3,3 V aralığında ve belirgin kırpılma görünmüyor; bu, ADC giriş/örnekleme doğrulaması değildir. 22 kΩ henüz denenmedi. Bir sonraki direnç kararı ölçerek verilecek. Ayrıntılı ekran okuması deney raporunun §10 bölümündedir.
