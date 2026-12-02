@@ -191,3 +191,15 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 
 
 - **Yeni kod surumu:** [DS-0.3A RN-only continuous ADS1115](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml) depoya eklendi. Ham 200 ms RMS korunur; son 5/25 pencere medyani ve MAD ayri yayinlanir. Nominal 2 ms scheduler araligi varsayilmaz; gercek dt ve SPS olculur. Derleme ve cihaz testi bekliyor.
+
+
+### MOD5 / MOD5-GRV001 — DS-0.3A sonraki basamak
+
+- **Neden:** DS-0.2'de iki kanallı ADS1115 akışında kanal başına yaklaşık 212–244 SPS görüldü. Yeni test, SCT/MUX taramasını kapatarak yalnız RN kanalında örnekleme yoğunluğunun RMS sonuçlarına etkisini ayırır. Bu, gerilim yolunun kararsız olduğuna dair bir hüküm değildir; BERO 200 ms pencereleri ve PZEM'in daha seyrek/yumuşatılmış yayınları farklı zaman ölçekleridir.
+- **Amaç:** A2-GND RN-only akışında gerçek register-okuma `dt` ve efektif SPS'yi ölçmek; filtresiz 200 ms RMS değerini korumak; son 5/25 pencerenin medyan/MAD değerlerini ek saçılma göstergeleri olarak değerlendirmek.
+- **Sıra:** (1) YAML/kimlik kontrolü, (2) ESPHome derleme ve tam log, (3) ESP32D2 yükleme ve ADS1115 0x48 doğrulaması, (4) SCT kapalı temel koşulda en az 120 pencere, (5) aynı kurulumda sabit yükte en az 120 pencere, (6) DS-0.2 ve zaman damgalı PZEM verisiyle analiz.
+- **Önemli:** 860 SPS ADS1115 data-rate ayarıdır; 2 ms nominal scheduler yaklaşık 500 register-okuma/saniyelik teorik üst sınır getirir. Gerçek hız logdaki read-to-read `dt` ile raporlanır; 860 SPS varsayılmaz.
+- **Geçiş kapısı:** Derleme, cihaz/ADC iletişimi, geçerli pencere oranı, N/SPS/DT, clipping ve I2C hataları doğrulanmadan sonraki kanala geçilmez. 200 ms ham RMS filtrelenmiş değerle değiştirilmez.
+- **Kapsam dışı:** Bu aşamada SCT akımı, VA, aktif güç, reaktif güç, PF ve faz düzeltmesi hesaplanmaz.
+- **Ayrıntılı basamaklar/kabul ölçütleri:** [DS-0.3A RN-only deney planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md). [DS-0.3A YAML](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml).
+- **Durum:** Yalnız plan ve kod kaydı mevcut; derleme, yükleme ve runtime sonucu henüz yok.
