@@ -249,6 +249,14 @@ sensor:
     update_interval: never
 
   - platform: template
+    name: "BERO RN Pencere Baslangic Araligi"
+    id: bero_rn_window_start_dt_ms
+    unit_of_measurement: "ms"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
     name: "BERO RN I2C Hata Sayisi"
     id: bero_rn_i2c_errors
     accuracy_decimals: 0
@@ -287,6 +295,8 @@ interval:
 
           static uint32_t next_window_us = 0;
           static uint32_t window_start_us = 0;
+          static uint32_t previous_window_start_us = 0;
+          static float current_window_start_dt_ms = NAN;
 
           static uint32_t sample_count = 0;
           static uint32_t i2c_errors = 0;
@@ -397,6 +407,7 @@ interval:
 
             id(bero_rn_sample_count).publish_state(sample_count);
             id(bero_rn_window_seconds).publish_state(window_elapsed_s);
+            id(bero_rn_window_start_dt_ms).publish_state(current_window_start_dt_ms);
             id(bero_rn_i2c_errors).publish_state(i2c_errors);
 
             float effective_read_sps = NAN;
@@ -467,12 +478,12 @@ interval:
 
             ESP_LOGI("bero_rn",
               "N=%u READ_SPS=%.1f DT_AVG=%.3fms DT_MIN=%.3fms DT_MAX=%.3fms "
-              "WINDOW=%.3fs RN_RMS=%.6fV GRID_RAW=%.1fV "
+              "WINDOW=%.3fs START_DT=%.3fms RN_RMS=%.6fV GRID_RAW=%.1fV "
               "MED5=%.2f MAD5=%.3f MED25=%.2f MAD25=%.3f "
               "I2C_ERR=%u VALID=%u MIN=%.4fV MAX=%.4fV",
               static_cast<unsigned int>(sample_count),
               effective_read_sps, dt_avg_ms, dt_min_ms,
-              window_elapsed_s, raw_rms_v, grid_voltage_v,
+              window_elapsed_s, current_window_start_dt_ms, raw_rms_v, grid_voltage_v,
               id(bero_grid_median_5).state, id(bero_grid_mad_5).state,
               id(bero_grid_median_25).state, id(bero_grid_mad_25).state,
               static_cast<unsigned int>(i2c_errors),
@@ -511,6 +522,13 @@ interval:
 
             window_active = true;
             window_start_us = now_us;
+            if (previous_window_start_us != 0U) {
+              current_window_start_dt_ms =
+                static_cast<float>(now_us - previous_window_start_us) / 1000.0f;
+            } else {
+              current_window_start_dt_ms = NAN;
+            }
+            previous_window_start_us = now_us;
             reset_window();
 
             // Takvimsel 200 ms ritmini koru; gecikme olursa pencereyi
