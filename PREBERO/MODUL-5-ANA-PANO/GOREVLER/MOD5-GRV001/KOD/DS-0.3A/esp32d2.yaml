@@ -359,7 +359,7 @@ interval:
             for (uint32_t i = 0; i < required_count; i++) {
               const uint32_t index = (start + i) % HISTORY_SIZE;
               const float value = voltage_history[index];
-              if (!isfinite(value)) return false;
+              if (!std::isfinite(value)) return false;
               values[i] = value;
             }
 
@@ -452,14 +452,14 @@ interval:
               const float scale = id(bero_rn_voltage_scale).state;
               grid_voltage_v = raw_rms_v * scale;
 
-              if (!isfinite(raw_rms_v) || !isfinite(grid_voltage_v) ||
-                  !isfinite(scale) || scale <= 0.0f) {
+              if (!std::isfinite(raw_rms_v) || !std::isfinite(grid_voltage_v) ||
+                  !std::isfinite(scale) || scale <= 0.0f) {
                 raw_rms_v = NAN;
                 grid_voltage_v = NAN;
               }
             }
 
-            if (isfinite(raw_rms_v) && isfinite(grid_voltage_v)) {
+            if (std::isfinite(raw_rms_v) && std::isfinite(grid_voltage_v)) {
               id(bero_rn_ac_rms).publish_state(raw_rms_v);
               id(bero_grid_voltage_raw).publish_state(grid_voltage_v);
               id(bero_rn_valid).publish_state(1.0f);
@@ -487,7 +487,7 @@ interval:
               id(bero_grid_median_5).state, id(bero_grid_mad_5).state,
               id(bero_grid_median_25).state, id(bero_grid_mad_25).state,
               static_cast<unsigned int>(i2c_errors),
-              (isfinite(raw_rms_v) && isfinite(grid_voltage_v)) ? 1U : 0U,
+              (std::isfinite(raw_rms_v) && std::isfinite(grid_voltage_v)) ? 1U : 0U,
               sample_min, sample_max
             );
 
