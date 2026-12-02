@@ -176,3 +176,14 @@ Uygulama sırası:
 **Bu basamakta kapsam dışı:** SCT/Irms kalibrasyonu, VA, aktif/reaktif güç, PF ve faz düzeltmesi. Bunlar ancak RN-only sonucu değerlendirildikten ve V-I zaman eşleme yeterliliği ayrıca ele alındıktan sonra yeni bir geçiş kapısına alınır.
 
 **Mevcut durum:** Plan depoya eklendi; DS-0.3A kaynak kodu henüz derlenmedi, cihaza yüklenmedi ve runtime sonucu bulunmuyor.
+
+
+### 15.1 İlk derleme denemesi ve kaynak düzeltmesi — 2026-12-02
+
+Kullanıcının ESPHome 2026.11.1 / ESP-IDF 5.5.6 derleme çıktısında C++ lambda içinde global `isfinite()` sembolü bulunamadı; derleyici `std::isfinite` önerdi. Hata `main.cpp.obj` derleme aşamasında oluştu; firmware yükleme veya runtime başlamadı.
+
+- **Düzeltme:** DS-0.3A kaynak kodundaki sekiz `isfinite()` çağrısı `std::isfinite()` olarak nitelendirildi.
+- **Kaynak kontrolü:** Dosya GitHub'dan tekrar alındı; 8 adet `std::isfinite()`, 0 adet niteliksiz `isfinite()` kaldığı doğrulandı.
+- **Zamanlama:** 200 ms ölçüm penceresi ve 200 ms nominal pencere başlangıç hedefi korundu. Son 5/25 pencere yaklaşık 1/5 saniyeyi kapsar. `READ_SPS` ESP32'nin başarılı conversion-register okuma hızıdır; ADS1115'in iç 860 SPS dönüşüm hızı değildir. `START_DT` gerçek pencere başlangıç aralığını ölçer.
+- **Kanıt sınırı:** Kaynak düzeltmesi doğrulandı; düzeltilmiş sürümün ESPHome derlemesi henüz çalıştırılmadı veya başarılı olduğu görülmedi.
+- **İlgili kayıtlar:** [Düzeltilmiş DS-0.3A YAML](KOD/DS-0.3A/esp32d2.yaml); [ilk derleme hata logu ve düzeltme kaydı](LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt); [DS-0.3A deney planı](RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
