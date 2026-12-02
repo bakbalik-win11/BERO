@@ -202,3 +202,20 @@ Kullanıcı, DS-0.3B YAML'ını derleyip ESP32D2'ye yüklediğini ve çalıştı
 - **Derleme kaydı notu:** Çalışan firmware'in ESPHome sürüm/tarih ve OTA/API runtime kaydı kanıttır; tam derleme terminal konsol çıktısı bu dosyada bulunmaz. Açılıştaki `flash_chip`, `minimum_chip_revision` ve `sram1_as_iram` mesajları optimizasyon önerisi uyarılarıdır; ölçüm döngüsünü durduran hata görülmemiştir.
 
 **Durum:** DS-0.3B ilk runtime smoke test başarılı. Uzun süreli sabit koşul testi, PZEM karşılaştırması ve kalibrasyon açık.
+
+
+## 15.3 history (78).csv — DS-0.2 / DS-0.3B saniyelik karşılaştırma — 2026-12-02
+
+Kullanıcının sağladığı HA geçmişi CSV'si, geçişi DS-0.3B'nin ilk yeni BERO değerinin geldiği **05:16:30.041 yerel saat** olarak belirleyerek incelendi. BERO verisi saniye başına gruplanıp aynı saniyedeki ölçümlerin ortalaması alındı. DS-0.2 dönemi yaklaşık 1 örnek/s; DS-0.3B dönemi yaklaşık 4–6 örnek/s içerir.
+
+- BERO 1 s özet std sapması: **2.097 V → 0.662 V** (yaklaşık %68.4 azalma / 3.17 kat daha düşük saçılma).
+- BERO 1 s özet ortalaması: **234.686 V → 234.271 V**.
+- PZEM ortalaması: **234.613 V → 234.217 V**.
+- Efektif register okuma hızı medyanı: **238.05 → 354.57 read/s**; pencere başına örnek sayısı medyanı **48 → 71**.
+- DS-0.3B dönemindeki 5 pencere medyan serisinin std sapması 0.702 V, 25 pencere medyan serisinin std sapması 0.328 V'tur. Ortalama değerler sırasıyla 234.280 V ve 234.294 V; PZEM ortalaması 234.217 V'tur.
+- En uzun tek pencere okuma aralığı **47 ms** (05:17:18.421). Bu nedenle her register okumasının yeni ADC dönüşümü olduğu doğrulanmış değildir.
+- PZEM state aralığı yeni dönemde median 5.001 s; bazı aralıklar 10 s. Bu state update ritmidir; PZEM'in iç ortalama penceresi olarak yorumlanmaz.
+
+**Yorum:** DS-0.3B, 1 saniyelik BERO ortalama serisinin saçılması ve efektif register-okuma yoğunluğu bakımından DS-0.2'ye göre belirgin iyileşme göstermiştir. Bu sonuç mutlak gerilim doğruluğu/kalibrasyon iyileşmesi olarak ifade edilmez. Son 5/25 median, ham değer ve PZEM zaman ekseninde birlikte izlenecektir.
+
+Ayrıntılı yöntem ve sınırlar: [history (78) analiz raporu](RAPOR/DS-0.3B/2026-12-02-HISTORY-78-1S-ONCESI-SONRASI-ANALIZI.md). Ham CSV depoya taşınmamış; yalnız türetilmiş özet kaydedilmiştir.
