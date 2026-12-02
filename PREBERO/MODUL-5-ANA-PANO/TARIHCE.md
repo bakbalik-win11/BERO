@@ -50,3 +50,15 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Edinilen tecrübe:** İki kanallı MUX taramasında kanal başına yaklaşık 235 SPS, 200 ms'de yaklaşık 47 örnek ve 50 Hz'de yaklaşık 4.7 örnek/periyot görülüyor. Daha fazla örnek almak, RMS kestirimini ve örnekleme fazına duyarlılığı iyileştirmek için makul bir optimizasyondur. Kodda tek callback içinde status/config ve conversion okumaları peş peşe yapılabildiği için I2C işlem bütçesi ayrıca ayrıştırılmalıdır.
 - **Teknik karar:** DS-0.3A RN-only deneyi gerilim kararsızlığı varsayımıyla değil, tek kanalın sağlayacağı örnekleme hızını ve I2C zaman maliyetini belirlemek için yapılacak. Ardından çift kanal geri açılarak örnek hızı ve kayıt kalitesi karşılaştırılacak. Akım kalibrasyonu, PZEM ile aynı sabit yükte veri eşleştirmesiyle; P/W/PF ise zaman damgalı V-I örnekleriyle ilerleyecek.
 - **İlgili kayıtlar:** [DS-0.2 YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.2/esp32d2.yaml), [runtime log örneği](GOREVLER/MOD5-GRV001/LOG/DS-0.2/2026-12-02-ESP32D2-RN-SCT-RUNTIME-ORNEGI.txt), [yorumlu runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A RN-only ve güç/PF planı](GOREVLER/MOD5-GRV001/RAPOR/2026-12-02-DS-0.3A-RN-ONLY-VE-GUC-PF-PLANI.md).
+
+
+## 2026-12-02 — MOD5-GRV001 DS-0.3A RN-only örnekleme basamağı
+
+- **Tarih:** 2026-12-02
+- **Görev kimliği:** MOD5-GRV001
+- **Çalışma / deneme:** DS-0.2 iki-kanal runtime kaydının ardından yalnız RN gerilim kanalını ölçmek üzere DS-0.3A continuous ADS1115 kodu ve aşamalı deney planı depoya eklendi.
+- **Neden / amaç:** DS-0.2'de kanal başına yaklaşık 212–244 SPS ve 200 ms pencerede yaklaşık 47 örnek gözlendi. SCT/MUX taraması ayrılarak RN kanalının gerçek register-okuma hızı ile RMS davranışı ölçülecek. Önceki BERO/PZEM saçılma farkı farklı yayın/pencere zamanları nedeniyle tek başına kararsızlık kanıtı sayılmayacak.
+- **Gözlenen sonuç:** Bu kayıt yalnız kod ve deney planı ekleme işlemidir. DS-0.3A henüz derlenmedi, cihaza yüklenmedi ve runtime verisi üretmedi.
+- **Edinilen tecrübe:** ADS1115'in 860 SPS data-rate ayarı, yazılımın efektif register-okuma SPS değeri değildir. DS-0.3A'da 2 ms nominal scheduler ve tamamlanmış register okumalarının gerçek zaman farkı ayrı raporlanmalıdır. 200 ms ham RMS korunmalı; son 5/25 pencerenin medyan/MAD değerleri ek istatistik olarak ele alınmalıdır.
+- **Teknik karar:** Önce compile → boot/I2C kontrolü → RN-only temel kayıt → sabit yük kaydı → DS-0.2/PZEM zaman eşlemeli değerlendirme sırası izlenecek. SCT, akım kalibrasyonu, güç ve PF bu geçiş kapısına alınmayacak.
+- **İlgili kayıtlar:** [DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [DS-0.3A deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md); [MOD5-GRV001 görev kaydı](GOREVLER/MOD5-GRV001/GOREV.md); [DS-0.2 runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md).
