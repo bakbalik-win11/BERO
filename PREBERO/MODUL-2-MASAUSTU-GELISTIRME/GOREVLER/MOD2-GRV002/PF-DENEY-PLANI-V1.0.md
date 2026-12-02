@@ -290,3 +290,19 @@ Bu sürüm, RN130024 ham A2 gerilim örneklerine `offset + a·cos(2π50t) + b·s
 **Gözlem:** 33 pencerede ortalama Vrms 234.012 V, Irms 0.5108 A, P 21.08 W, S 119.55 VA ve PF 0.1763. Ortalama Vraw=0.1647465 V, Vfit=0.1647560 V; fark yaklaşık %0.0058. Ortalama FIT_ERR 0.002774 V; maksimum 0.009697 V. I2C ve timeout sayıları tüm pencerelerde sıfırdır.
 
 **Karar:** Fit kodu çalıştı; fakat Vfit ile Vraw arasında anlamlı genlik farkı yok. PF/P başarısı kanıtlanmadı. 0.3 logunda eşzamanlı PZEM ölçümü yok; 0.2 ile fark aynı yükte kontrollü A/B sonucu olarak yorumlanmaz. Sabit 50 Hz fit harmonikleri içermez; yaklaşık 267 çift/s akım örnekleme hızı harmonikli PF için sınırlıdır ve `sample_time_us` gerçek ADC örnekleme merkezi değildir. `K_RN=1420.4`, V1.6 akım modeli ve PF düzeltmesiz yaklaşım korunur. ZMPT101B ana planı sürer; RN yolu ayrı deney koludur.
+
+
+## 2026-12-02 uzun karşılaştırma — history (82), sabit 100 W ampul
+
+Kullanıcı yükün tüm önce/sonra kaydı boyunca sabit 100 W ampul olduğunu doğruladı. Geçiş, ilk 50 Hz fit sensörünün göründüğü 05:53:03.649 yerel saat kabul edildi. Ham CSV (05:50:00–05:59:16.483) öncesi/sonrası olarak yeniden hesaplandı.
+
+- **Ham veri:** [history (82).csv](LOG/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-100W-SABIT-YUK.csv)
+- **Birleştirilmiş yorum:** [history (82) uzun karşılaştırma raporu](RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-SABIT-100W-ONCESI-SONRASI-ANALIZI.md)
+
+**Medyan sonuçlar:** BERO Vrms 234.0089→233.8685 V; PZEM Vrms 233.8500→233.7000 V. BERO Irms 0.512136→0.511373 A; PZEM akım 0.4740→0.4735 A. BERO P 18.7819→21.3024 W; PZEM P 110.8000→110.7000 W. BERO S 119.8254→119.6338 VA; PF 0.157145→0.178060.
+
+**Codex + ek teknik yorum:** PZEM güç ve gerilim kararlı; sabit ampul bilgisiyle yük değişimi dışlanıyor. BERO gerilim medyan farkı PZEM'e göre yalnız +0.159/+0.169 V. Ham/fit gerilim RMS medyan farkı %0.0015; sinüs-fit gerilim genliğini anlamlı biçimde değiştirmiyor. BERO akımı kararlı ama yaklaşık +%8 yüksek. Aktif güç/PF bir miktar yükselmiş olsa da BERO P, PZEM'in yalnız %19.24'ü; yaklaşık 89.4 W düşük. Akımın %8 fazla olması bu açığı açıklamaz. V/I/görünür güç değerleri değişmeden P'nin %13.42 yükselmesi, hesap yolunun faz/zaman eşlemesi hassasiyetini düşündürür; tek başına doğruluk artışı değildir.
+
+PZEM akım state satırları öncesi 5/sonrası 4; PF için CSV'de yalnız bir state satırı bulunmaktadır. `last_changed` aynı değerli yayımları ayrı göstermeyebilir; bu sayı gerçek ölçüm/poll sayısı değildir. PZEM PF'nin tüm altı dakika boyunca 1.00 kaldığı bağımsız olarak kanıtlanmış sayılmaz.
+
+**Karar:** Aktif güç/PF başarısız/doğrulanmamış. 0.3 firmware arşivlenir; `K_RN=1420.4`, V1.6 akım modeli ve PF trim yok kararı korunur. Sonraki adım 100 W ampulde güvenli düşük gerilim düzeninde SCT analog faz cevabı, ADS1115 conversion time/aperture, MUX settling ve V-I zaman damgası ilişkisini ölçmektir. 267 çift/s (~5.34 çift/50 Hz çevrimi, yaklaşık 133.5 Hz Nyquist) harmonikli dalga şekli için sınırlıdır. ZMPT101B ana planı değişmez.
