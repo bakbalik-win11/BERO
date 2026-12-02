@@ -1,5 +1,17 @@
 # PREBERO — Güncel durum ve devam noktası
 
+## MOD2-GRV002 son uzun deney — 2026-12-02 history (82), sabit 100 W ampul
+
+- Kullanıcı, 0.2/0.3 geçişi boyunca yükün sabit 100 W ampul olduğunu doğruladı. CSV 05:50:00–05:59:16.483; ilk fit sensörü 05:53:03.649.
+- Medyanlar: BERO Vrms 234.0089→233.8685 V; PZEM 233.8500→233.7000 V. BERO Irms 0.512136→0.511373 A; PZEM 0.4740→0.4735 A. BERO P 18.7819→21.3024 W; PZEM P 110.8000→110.7000 W. BERO S 119.8254→119.6338 VA; PF 0.157145→0.178060.
+- Sabit yük ve PZEM güç/gerilim kararlılığı destekleniyor. BERO P %13.42 yükseldi ama PZEM'in yalnız %19.24'üne ulaştı; yaklaşık 89.4 W düşük. Akımdaki +%8 sapma bu açığı açıklamaz.
+- Vraw/Vfit medyanları 0.1646473/0.1646498 V; fit farkı %0.0015. 50 Hz fit gerilim genliğini anlamlı düzeltmiyor.
+- Son örnekleme hızı 267.1 çift/s medyan; ~5.34 çift/50 Hz çevrimi, ~133.5 Hz Nyquist. Conversion completion timestamp gerçek aperture merkezi değildir; MUX kanalları eşzamanlı değildir.
+- PZEM akım state satırları 5/4, PF state satırı tek kayıttır; `last_changed` satır sayısı gerçek poll sayısı değildir. PZEM PF trendi uzun dönem kanıtlanmış sayılmaz.
+- **Karar:** 0.3 aktif güç/PF geçerli değil. `K_RN=1420.4`, MOD2-GRV001 V1.6 K(x) ve PF trimsiz yaklaşım değişmez. Faz/zamanlama ve SCT analog faz davranışı araştırılacak; ZMPT101B ana planı açık kalır.
+- **Ham veri ve yorum:** [history82 CSV](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-100W-SABIT-YUK.csv), [birleştirilmiş analiz](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-SABIT-100W-ONCESI-SONRASI-ANALIZI.md).
+
+
 ## MOD2-GRV002 en son deney — 2026-12-02 RN-SCT-VI-PF-0.3
 
 - RN130024 + SCT013 deney kolunun sabit 50 Hz sinüs-fit sürümü ESPHome 2026.11.1 ile derlenmiş; firmware build 05:51:26 +0300. ESP32D2 API runtime ilk ölçümü 05:53:04.465; 33 pencere kaydedildi.
