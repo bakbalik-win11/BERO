@@ -1,0 +1,661 @@
+# ============================================================================
+# BERO – MOD5-GRV001 / ESP32D2 MASAUSTU VI KANAL TESTI
+# DOSYA ADI: esp32d2.yaml
+# ESPHOME KIMLIGI: name=esp32d2, friendly_name=ESP32D2
+# SURUM: RN-SCT-ADS1115-DS-0.2 (PZEM referansli RN gerilim donusumu eklendi)
+#
+# AMAC
+# - RN130024 gerilim on ucundaki biasli AC sinyali ADS1115 A2-GND girisinden
+#   single-shot yontemiyle okumak.
+# - SCT013 30A/1V akim sinyalini ayni ADS1115 uzerinde A0-A1 diferansiyel
+#   girisinden okumak.
+# - Iki kanali donusum tamamlanmadan okumamak; tek ADS1115 MUX nedeniyle
+#   kanallari sirayla taramak.
+# - Her kanal icin 200 ms pencerede ortalama, min, max ve DC ofseti cikarilmis
+#   AC RMS hesaplamak; ornek sayisi, efektif SPS ve gecerlilik bilgisini
+#   Home Assistant'a yayinlamak.
+# - RN AC RMS degerini CSV deneyinde PZEM-004T ile karsilastirilan
+#   1420.4 baslangic katsayisiyla sebekeye cevirmek; katsayiyi HA'dan
+#   ayarlanabilir ve yeniden baslatmada korunur halde sunmak.
+# - SCT akim cikisinda MOD2-GRV001 V1.6 kalibrasyon/K(x) matematik zincirini
+#   korumak; yeni iki-kanal ornekleme hizinda kalibrasyonun yeniden
+#   dogrulanmasi gerektigini acikca gostermek.
+#
+# KIMLIK / DOSYA DUZENI
+# - YAML dosya adi: esp32d2.yaml (degistirilmemeli).
+# - ESPHome name: esp32d2 (degistirilmemeli).
+# - friendly_name: ESP32D2 (degistirilmemeli).
+# - name_add_mac_suffix: false (degistirilmemeli).
+# - Wi-Fi, API ve OTA yapisi mevcut ESP32D2 referansiyla ayni tutulmustur.
+#
+# DONANIM VE BAGLANTILAR
+# ESP32D2 GPIO21  -> ADS1115 SDA
+# ESP32D2 GPIO22  -> ADS1115 SCL
+# ESP32D2 3.3V    -> ADS1115 VDD
+# ESP32D2 GND     -> ADS1115 GND
+# ADS1115 ADDR    -> GND (I2C adresi 0x48)
+#
+# RN130024 gerilim kanali:
+# - Trafo: EL-KOM RN130024, etiket 230 VAC / 0-12 VAC, 2 VA.
+# - Sekonder -> mevcut R1=33k / R2=5.6k, C1=10uF ve mevcut 1.65V bias
+#   on ucunun olusturdugu BIRLESIK AC+DC cikis noktasi -> ADS1115 A2.
+# - Bias devresi GND -> ESP32/ADS1115 GND ortak referansi.
+# - A2'ye yalniz 1.65V bias dugumu degil, bias uzerine AC sinyal binmis
+#   birlesik cikis dugumu baglanir.
+# - A2-GND MUX, PGA +/-2.048V (GAIN_TWO), LSB=0.0625mV.
+#
+# SCT013 akim kanali:
+# - SCT013 30A/1V cikisi -> ADS1115 A0-A1 diferansiyel.
+# - A0-A1 MUX, PGA +/-2.048V (GAIN_TWO), mevcut V1.6 gain ayari korunur.
+# - Her iki ADS1115 analog giris pininin de mutlak gerilimi GND-0.3V ile
+#   VDD+0.3V sinirlari icinde kalmalidir; diferansiyel olcum bu siniri kaldirmaz.
+#
+# ADC / ZAMANLAMA
+# - I2C: 400kHz; ADS1115: 860 SPS donusum ayari, single-shot.
+# - Her donusumde MUX/PGA yeniden yazilir; OS-ready biti ve minimum donusum
+#   suresi kontrol edilmeden conversion register okunmaz.
+# - Her 1ms interval adiminda en fazla bir kisa I2C islemi yapilir.
+# - Kanallar sirayla okundugu icin 860 SPS toplam hizdir; her kanalin efektif
+#   SPS degeri ayri hesaplanir ve log/HA uzerinden izlenir. Eszamanli degildir.
+# - Olcum penceresi 200ms, yeni pencere yaklasik her 1 saniyede baslar.
+# - Her kanal icin minimum 30 ornek gerekir; gercek ornek sayisi ve SPS
+#   olcumden gelir, sabit varsayilmaz.
+#
+# HESAPLAMA / SINIRLAR
+# - RN AC RMS: sqrt(E[x^2] - mean(x)^2), birim ADC giris volt RMS'idir.
+# - PZEM-004T referansli deney katsayisi: K_RN=1420.4.
+#   history (76).csv icindeki RN ve PZEM gerilim kayitlari zaman damgalarina
+#   gore eslestirildi; PZEM degerleri RN zamanlarina dogrusal interpolasyonla
+#   tasindi. PZEM kayit araligi icinde kalan 123 RN noktasi kullanildi.
+#   K = ortalama(eslestirilmis PZEM V) / ortalama(RN AC RMS V)
+#     = 234.62744 / 0.16518268 = 1420.4119 -> 1420.4.
+#   Eslesen oranlarin medyani 1419.9704'tur. Katsayi bu deney duzenine aittir;
+#   baska trafo, direnç, bias, kablo veya ADC ayarinda yeniden dogrulanmalidir.
+# - Home Assistant'taki BERO RN Gerilim Olcek Carpani sayisi katsayiyi
+#   degistirir; ilk acilista 1420.4 kullanilir ve son ayar saklanir.
+# - BERO Sebeke Gerilimi = BERO RN AC Ham RMS * BERO RN Gerilim Olcek Carpani.
+# - 644.8 gibi ZMPT katsayisi KULLANILMAZ.
+# - SCT ham RMS: A0-A1 diferansiyel ADC volt RMS degeridir.
+# - Akim: ham RMS * 27.59 A/V dogrusal tabani, ardindan V1.6 K(x) modeli.
+#   K(x)=26.89 + 5.39*exp(-I_linear/0.882); I_linear amperdir.
+# - V1.6'nin 30mA yayin esigi korunur. Gecersiz olcum NaN yayinlar;
+#   gecerli ve 30mA altindaki akim 0.000A yayinlar.
+# - +/-2.048V olcum araliginda %98 limit 2.007V clipping/overrange bayragi
+#   icin kullanilir. Osiloskopta gorulen RN tepe degeri 1.97V oldugundan
+#   bosluk sinirlidir; ADC maksimumunu izleyin.
+#
+# BEKLENEN HOME ASSISTANT CIKTILARI
+# - RN isimleri: BERO RN ADC Ortalama, BERO RN ADC Minimum,
+#   BERO RN ADC Maksimum, BERO RN AC Ham RMS, BERO Sebeke Gerilimi,
+#   BERO RN Gerilim Olcek Carpani, BERO RN Ornek Sayisi,
+#   BERO RN Efektif SPS, BERO RN Olcum Suresi, BERO RN I2C Hata Sayisi,
+#   BERO RN Olcum Gecerliligi.
+# - Yeni SCT isimleri: BERO SCT ADC Ortalama/Minimum/Maksimum,
+#   BERO SCT Ham RMS Gerilimi, BERO SCT Ornek Sayisi,
+#   BERO SCT Efektif SPS, BERO SCT Olcum Gecerliligi,
+#   BERO Akim Sensoru.
+# - Aktif guc ve PF bu surumde HESAPLANMAZ. ADS1115 MUX kanal zaman farki
+#   olculup zaman esleme yontemi dogrulanmadan V[n]*I[n] hesabi yapilmaz.
+#
+# TEST DURUMU
+# - RN-only onceki firmware logunda ADS1115 0x48 bulunmus, I2C hata sayisi 0,
+#   RN AC ham RMS yaklasik 0.1645-0.1666V ve tek kanal efektif hiz yaklasik
+#   479-494 SPS olmustur.
+# - Onceki iki kanalli firmware logunda RN A2 ham RMS okunmus, SCT kanali
+#   ise sifira yakin/kararsiz degerler vermistir. Bu nedenle SCT testi ayri
+#   olarak surdurulmelidir.
+# - DS-0.2, 2026-12-02 ESP32D2 runtime logunda calisan iki-kanal denemesi olarak gozlenmistir.
+# - 238 pencerenin 237'si gecerli, bir pencerede 3 I2C hatasi olusmustur.
+# - SCT kanali yuk eklendikten sonra iki sifir-olmayan RMS seviyesini gormustur.
+# - Akim katsayisi PZEM'e gore henuz kalibre edilmemistir; PF/aktif guc yoktur.
+# - Gerilim kararliligi icin sonraki DS-0.3A deneyinde SCT taramasi kapatilacaktir.
+# ============================================================================
+
+esphome:
+  name: esp32d2
+  friendly_name: ESP32D2
+  min_version: 2026.4.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  id: bus_a
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 400kHz
+
+number:
+  # PZEM eslestirmesinden elde edilen baslangic degeri.
+  # HA'dan ayarlanabilir; son deger yeniden baslatmada korunur.
+  - platform: template
+    name: "BERO RN Gerilim Olcek Carpani"
+    id: bero_rn_voltage_scale
+    min_value: 1300.0
+    max_value: 1500.0
+    step: 0.1
+    initial_value: 1420.4
+    optimistic: true
+    restore_value: true
+    entity_category: config
+
+sensor:
+  # --------------------------------------------------------------------------
+  # RN130024 – ADS1115 A2-GND ADC istatistikleri (mevcut entity isimleri)
+  # --------------------------------------------------------------------------
+  - platform: template
+    name: "BERO RN ADC Ortalama"
+    id: bero_rn_adc_mean
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 4
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN ADC Minimum"
+    id: bero_rn_adc_min
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 4
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN ADC Maksimum"
+    id: bero_rn_adc_max
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 4
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN AC Ham RMS"
+    id: bero_rn_ac_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Sebeke Gerilimi"
+    id: bero_grid_voltage
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Ornek Sayisi"
+    id: bero_rn_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Efektif SPS"
+    id: bero_rn_sample_rate
+    unit_of_measurement: "sample/s"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Olcum Suresi"
+    id: bero_rn_window_seconds
+    unit_of_measurement: "s"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN I2C Hata Sayisi"
+    id: bero_rn_i2c_errors
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Busy Gorulen Donusum"
+    id: bero_rn_busy_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Olcum Gecerliligi"
+    id: bero_rn_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  # --------------------------------------------------------------------------
+  # SCT013 – ADS1115 A0-A1 ham RMS ve V1.6 akim cikisi
+  # --------------------------------------------------------------------------
+  - platform: template
+    name: "BERO SCT ADC Ortalama"
+    id: bero_sct_adc_mean
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 5
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT ADC Minimum"
+    id: bero_sct_adc_min
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 5
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT ADC Maksimum"
+    id: bero_sct_adc_max
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 5
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT Ham RMS Gerilimi"
+    id: bero_sct_raw_rms_v
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT Ornek Sayisi"
+    id: bero_sct_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT Efektif SPS"
+    id: bero_sct_sample_rate
+    unit_of_measurement: "sample/s"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT Busy Gorulen Donusum"
+    id: bero_sct_busy_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO SCT Olcum Gecerliligi"
+    id: bero_sct_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO Akim Sensoru"
+    id: bero_akim_yayin
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    force_update: true
+    update_interval: never
+
+# ADS1115 register adresleri ve konfigürasyonlari dogrudan I2C ile yazilir.
+# Bu nedenle ESPHome ads1115 platformu / ct_clamp burada kullanilmaz;
+# iki kanal tek bir ortak single-shot state machine tarafindan yonetilir.
+interval:
+  - interval: 1ms
+    then:
+      - lambda: |-
+          constexpr uint8_t ADS_ADDR = 0x48;
+          constexpr uint8_t REG_CONVERSION = 0x00;
+          constexpr uint8_t REG_CONFIG = 0x01;
+
+          // OS=1, MUX=A2-GND (110), PGA=+/-2.048V (010),
+          // MODE=single-shot (1), DR=860SPS (111), comparator disabled (11).
+          constexpr uint16_t CONFIG_RN_A2_GND = 0xE5E3;
+
+          // OS=1, MUX=A0-A1 differential (000), PGA=+/-2.048V (010),
+          // MODE=single-shot (1), DR=860SPS (111), comparator disabled (11).
+          constexpr uint16_t CONFIG_SCT_A0_A1 = 0x85E3;
+
+          constexpr float LSB_V = 2.048f / 32768.0f;  // 0.0000625 V = 0.0625 mV
+          constexpr float ADC_CLIP_LIMIT_V = 2.048f * 0.98f; // 2.00704 V
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t WINDOW_PERIOD_US = 1000000U;
+          constexpr uint32_t CONVERSION_TIMEOUT_US = 4000U;
+          constexpr uint32_t MIN_CONVERSION_US = 1300U;
+          constexpr uint32_t MIN_SAMPLES_PER_CHANNEL = 30U;
+          constexpr uint32_t MAX_SAMPLES_PER_CHANNEL = 120U;
+
+          static bool initialized = false;
+          static bool sampling = false;
+          static bool conversion_pending = false;
+          static bool conversion_busy_seen = false;
+          static bool next_channel_is_voltage = true;
+          static bool active_channel_is_voltage = true;
+
+          static uint32_t next_window_us = 0;
+          static uint32_t window_start_us = 0;
+          static uint32_t conversion_start_us = 0;
+
+          static uint32_t rn_samples = 0;
+          static uint32_t sct_samples = 0;
+          static uint32_t window_i2c_errors = 0;
+          static uint32_t rn_busy_count = 0;
+          static uint32_t sct_busy_count = 0;
+
+          static double rn_sum = 0.0;
+          static double rn_sum2 = 0.0;
+          static double sct_sum = 0.0;
+          static double sct_sum2 = 0.0;
+
+          static float rn_min = 1000.0f;
+          static float rn_max = -1000.0f;
+          static float sct_min = 1000.0f;
+          static float sct_max = -1000.0f;
+
+          auto reset_window = [&]() {
+            rn_samples = 0;
+            sct_samples = 0;
+            window_i2c_errors = 0;
+            rn_busy_count = 0;
+            sct_busy_count = 0;
+            rn_sum = 0.0;
+            rn_sum2 = 0.0;
+            sct_sum = 0.0;
+            sct_sum2 = 0.0;
+            rn_min = 1000.0f;
+            rn_max = -1000.0f;
+            sct_min = 1000.0f;
+            sct_max = -1000.0f;
+          };
+
+          auto finish_window = [&]() {
+            const uint32_t elapsed_us = micros() - window_start_us;
+            const float elapsed_s = elapsed_us / 1000000.0f;
+
+            // Ortak I2C hata sayisi bu penceredeki iki kanal taramasina aittir.
+            id(bero_rn_window_seconds).publish_state(elapsed_s);
+            id(bero_rn_i2c_errors).publish_state(window_i2c_errors);
+            id(bero_rn_busy_count).publish_state(rn_busy_count);
+            id(bero_sct_busy_count).publish_state(sct_busy_count);
+
+            id(bero_rn_sample_count).publish_state(rn_samples);
+            id(bero_sct_sample_count).publish_state(sct_samples);
+            id(bero_rn_sample_rate).publish_state(
+              elapsed_s > 0.0f ? rn_samples / elapsed_s : 0.0f
+            );
+            id(bero_sct_sample_rate).publish_state(
+              elapsed_s > 0.0f ? sct_samples / elapsed_s : 0.0f
+            );
+
+            const bool rn_clipping =
+              rn_samples > 0U &&
+              (rn_min < 0.0f || rn_max >= ADC_CLIP_LIMIT_V);
+            const bool sct_clipping =
+              sct_samples > 0U &&
+              (sct_min <= -ADC_CLIP_LIMIT_V || sct_max >= ADC_CLIP_LIMIT_V);
+
+            const bool rn_ok =
+              rn_samples >= MIN_SAMPLES_PER_CHANNEL &&
+              window_i2c_errors == 0U && !rn_clipping;
+            const bool sct_ok =
+              sct_samples >= MIN_SAMPLES_PER_CHANNEL &&
+              window_i2c_errors == 0U && !sct_clipping;
+
+            if (rn_ok) {
+              const double mean = rn_sum / rn_samples;
+              double variance = rn_sum2 / rn_samples - mean * mean;
+              if (variance < 0.0) variance = 0.0;
+              const float ac_rms = sqrtf(static_cast<float>(variance));
+
+              id(bero_rn_adc_mean).publish_state(static_cast<float>(mean));
+              id(bero_rn_adc_min).publish_state(rn_min);
+              id(bero_rn_adc_max).publish_state(rn_max);
+              id(bero_rn_ac_rms).publish_state(ac_rms);
+
+              // PZEM-004T ile eslestirilmis RN olcek katsayisi.
+              const float rn_voltage_scale = id(bero_rn_voltage_scale).state;
+              const float grid_voltage_v = ac_rms * rn_voltage_scale;
+              if (!isnan(rn_voltage_scale) && rn_voltage_scale > 0.0f &&
+                  !isnan(grid_voltage_v) && grid_voltage_v > 0.0f) {
+                id(bero_grid_voltage).publish_state(grid_voltage_v);
+              } else {
+                id(bero_grid_voltage).publish_state(NAN);
+              }
+
+              id(bero_rn_valid).publish_state(1.0f);
+            } else {
+              id(bero_rn_adc_mean).publish_state(NAN);
+              id(bero_rn_adc_min).publish_state(NAN);
+              id(bero_rn_adc_max).publish_state(NAN);
+              id(bero_rn_ac_rms).publish_state(NAN);
+              id(bero_grid_voltage).publish_state(NAN);
+              id(bero_rn_valid).publish_state(0.0f);
+            }
+
+            if (sct_ok) {
+              const double mean = sct_sum / sct_samples;
+              double variance = sct_sum2 / sct_samples - mean * mean;
+              if (variance < 0.0) variance = 0.0;
+              const float raw_rms_v = sqrtf(static_cast<float>(variance));
+
+              id(bero_sct_adc_mean).publish_state(static_cast<float>(mean));
+              id(bero_sct_adc_min).publish_state(sct_min);
+              id(bero_sct_adc_max).publish_state(sct_max);
+              id(bero_sct_raw_rms_v).publish_state(raw_rms_v);
+              id(bero_sct_valid).publish_state(1.0f);
+
+              // MOD2-GRV001 V1.6 sirasiyla:
+              // 1) Ham RMS volt -> 1.0 V = 27.59 A dogrusal taban.
+              // 2) K(x), x = dogrusal kalibrasyondan sonraki akim (A).
+              //    K(x) = 26.89 + 5.39 * exp(-x / 0.882); K_base = 27.59.
+              const float current_linear_a = raw_rms_v * 27.59f;
+              const float k_eff = 26.89f + 5.39f * expf(-current_linear_a / 0.882f);
+              const float current_corrected_a =
+                current_linear_a * (k_eff / 27.59f);
+
+              if (isnan(current_corrected_a)) {
+                id(bero_akim_yayin).publish_state(NAN);
+              } else if (current_corrected_a <= 0.030f) {
+                id(bero_akim_yayin).publish_state(0.0f);
+              } else {
+                id(bero_akim_yayin).publish_state(current_corrected_a);
+              }
+            } else {
+              id(bero_sct_adc_mean).publish_state(NAN);
+              id(bero_sct_adc_min).publish_state(NAN);
+              id(bero_sct_adc_max).publish_state(NAN);
+              id(bero_sct_raw_rms_v).publish_state(NAN);
+              id(bero_sct_valid).publish_state(0.0f);
+              id(bero_akim_yayin).publish_state(NAN);
+            }
+
+            ESP_LOGI("bero_vi",
+              "V_N=%u V_SPS=%.1f V_mean=%.4fV V_AC_RMS=%.6fV V_GRID=%.1fV K_RN=%.1f V_min=%.4fV V_max=%.4fV | I_N=%u I_SPS=%.1f I_mean=%.5fV I_AC_RMS=%.6fV I_min=%.5fV I_max=%.5fV I2C_ERR=%u V_OK=%u I_OK=%u",
+              static_cast<unsigned int>(rn_samples),
+              elapsed_s > 0.0f ? rn_samples / elapsed_s : 0.0f,
+              rn_ok ? static_cast<float>(rn_sum / rn_samples) : NAN,
+              rn_ok ? id(bero_rn_ac_rms).state : NAN,
+              rn_ok ? id(bero_grid_voltage).state : NAN,
+              id(bero_rn_voltage_scale).state,
+              rn_ok ? rn_min : NAN,
+              rn_ok ? rn_max : NAN,
+              static_cast<unsigned int>(sct_samples),
+              elapsed_s > 0.0f ? sct_samples / elapsed_s : 0.0f,
+              sct_ok ? static_cast<float>(sct_sum / sct_samples) : NAN,
+              sct_ok ? id(bero_sct_raw_rms_v).state : NAN,
+              sct_ok ? sct_min : NAN,
+              sct_ok ? sct_max : NAN,
+              static_cast<unsigned int>(window_i2c_errors),
+              rn_ok ? 1U : 0U,
+              sct_ok ? 1U : 0U
+            );
+
+            sampling = false;
+            conversion_pending = false;
+          };
+
+          if (!initialized) {
+            next_window_us = micros();
+            initialized = true;
+          }
+
+          const uint32_t now_us = micros();
+          if (!sampling && static_cast<int32_t>(now_us - next_window_us) >= 0) {
+            sampling = true;
+            conversion_pending = false;
+            next_channel_is_voltage = true;
+            window_start_us = now_us;
+            next_window_us = now_us + WINDOW_PERIOD_US;
+            reset_window();
+          }
+
+          if (!sampling) return;
+
+          const uint32_t window_elapsed_us = micros() - window_start_us;
+          if (!conversion_pending && window_elapsed_us >= WINDOW_US) {
+            finish_window();
+            return;
+          }
+
+          // Yeni donusumu baslat: once RN(A2-GND), sonra SCT(A0-A1).
+          if (!conversion_pending) {
+            active_channel_is_voltage = next_channel_is_voltage;
+            const uint16_t config = active_channel_is_voltage
+              ? CONFIG_RN_A2_GND
+              : CONFIG_SCT_A0_A1;
+
+            const uint8_t config_write[3] = {
+              REG_CONFIG,
+              static_cast<uint8_t>(config >> 8),
+              static_cast<uint8_t>(config & 0xFF)
+            };
+
+            if (id(bus_a).write(ADS_ADDR, config_write, sizeof(config_write)) !=
+                esphome::i2c::ERROR_OK) {
+              window_i2c_errors++;
+              next_channel_is_voltage = !active_channel_is_voltage;
+              return;
+            }
+
+            conversion_pending = true;
+            conversion_busy_seen = false;
+            conversion_start_us = micros();
+            return;
+          }
+
+          // OS-ready biti kontrolu. Donusum bitmeden conversion register okunmaz.
+          const uint8_t config_register = REG_CONFIG;
+          uint8_t status[2] = {0, 0};
+
+          if (id(bus_a).write_readv(ADS_ADDR, &config_register, 1,
+                                    status, sizeof(status)) !=
+              esphome::i2c::ERROR_OK) {
+            window_i2c_errors++;
+            conversion_pending = false;
+            next_channel_is_voltage = !active_channel_is_voltage;
+            return;
+          }
+
+          const uint32_t conversion_elapsed_us = micros() - conversion_start_us;
+          const bool ready = (status[0] & 0x80U) != 0U;
+
+          if (!ready) {
+            conversion_busy_seen = true;
+            if (conversion_elapsed_us > CONVERSION_TIMEOUT_US) {
+              window_i2c_errors++;
+              conversion_pending = false;
+              next_channel_is_voltage = !active_channel_is_voltage;
+            }
+            return;
+          }
+
+          // OS biti yeni single-shot baslangicinda eski durumdan 1 kalabilir.
+          // En az 1300us beklemeden yeni conversion sonucu kabul edilmez.
+          if (conversion_elapsed_us < MIN_CONVERSION_US) return;
+
+          const uint8_t conversion_register = REG_CONVERSION;
+          uint8_t raw_bytes[2] = {0, 0};
+
+          if (id(bus_a).write_readv(ADS_ADDR, &conversion_register, 1,
+                                    raw_bytes, sizeof(raw_bytes)) !=
+              esphome::i2c::ERROR_OK) {
+            window_i2c_errors++;
+            conversion_pending = false;
+            next_channel_is_voltage = !active_channel_is_voltage;
+            return;
+          }
+
+          const uint16_t raw_unsigned =
+            (static_cast<uint16_t>(raw_bytes[0]) << 8) | raw_bytes[1];
+          const int16_t raw_signed = static_cast<int16_t>(raw_unsigned);
+          const float sample_v = static_cast<float>(raw_signed) * LSB_V;
+          const uint32_t sample_elapsed_us = micros() - window_start_us;
+
+          if (sample_elapsed_us < WINDOW_US) {
+            if (active_channel_is_voltage) {
+              if (rn_samples < MAX_SAMPLES_PER_CHANNEL) {
+                rn_sum += sample_v;
+                rn_sum2 += static_cast<double>(sample_v) * sample_v;
+                if (sample_v < rn_min) rn_min = sample_v;
+                if (sample_v > rn_max) rn_max = sample_v;
+                rn_samples++;
+                if (conversion_busy_seen) rn_busy_count++;
+              }
+            } else {
+              if (sct_samples < MAX_SAMPLES_PER_CHANNEL) {
+                sct_sum += sample_v;
+                sct_sum2 += static_cast<double>(sample_v) * sample_v;
+                if (sample_v < sct_min) sct_min = sample_v;
+                if (sample_v > sct_max) sct_max = sample_v;
+                sct_samples++;
+                if (conversion_busy_seen) sct_busy_count++;
+              }
+            }
+          }
+
+          conversion_pending = false;
+          next_channel_is_voltage = !active_channel_is_voltage;
+
+          // Pencere siniri donusum sirasinda gecildiyse bu son donusum
+          // pencereye eklenmez; pencere hemen kapatilir.
+          if (sample_elapsed_us >= WINDOW_US) {
+            finish_window();
+          }
