@@ -134,3 +134,17 @@ Kullanıcı, son biaslı osiloskop görüntüsündeki sinyal genliğini mevcut 1
 ## 13. R1=33 kΩ denemesi sonucu — 2026-12-02
 
 R1=33 kΩ ile FNIRSI 2D15P ekranından okunan sonuç: Vrms=1,71 V (DC bias dâhil), Avg=1,73 V, Vpp=566,67 mV, Vmax=1,97 V, Vmin=1,40 V. Frekans alanında sayısal değer görünmüyor. Önceki R1=100 kΩ ölçümündeki 200,00 mVpp değerine göre genlik yaklaşık 2,83 kat artmıştır. Ekranda gözlenen tepe değerleri 0–3,3 V aralığında ve belirgin kırpılma görünmüyor; bu, ADC giriş/örnekleme doğrulaması değildir. 22 kΩ henüz denenmedi. Bir sonraki direnç kararı ölçerek verilecek. Ayrıntılı ekran okuması deney raporunun §10 bölümündedir.
+
+
+## 14. ESP32D2 + ADS1115 RN/SCT DS-0.2 runtime testi — 2026-12-02
+
+- **Kod:** [DS-0.2 YAML](KOD/DS-0.2/esp32d2.yaml).
+- **Log örneği:** [2026-12-02 runtime kesiti](LOG/DS-0.2/2026-12-02-ESP32D2-RN-SCT-RUNTIME-ORNEGI.txt).
+- **Yorumlu rapor:** [DS-0.2 runtime değerlendirmesi](RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md).
+- 238 pencere: 237 geçerli, bir geçersiz pencere. Yüksüz başlangıçta 155 pencerede SCT ham RMS sıfır; sabit yük eklendikten sonra 45 pencerede ortalama 0.016958 V / 0.510 A ve ikinci yük seviyesinde 37 pencerede 0.026554 V / 0.776 A gözlendi. Bu akımlar mevcut V1.6 yazılım çıkışıdır; PZEM'e göre kalibre değildir.
+- Bir pencerede 3 I2C hatası oluştu; sonraki pencerede okuma yeniden geçerli oldu.
+- Kanal başına yaklaşık 212–244 SPS, tipik yaklaşık 47 örnek/200 ms ve 50 Hz için yaklaşık 4.7 örnek/periyot gözlendi.
+- Kullanıcı tarafından iletilen 229 eşleşmeli gerilim analizi: BERO ortalaması 234.77 V, PZEM 234.67 V; BERO std 2.33 V, PZEM std 0.34 V, eşleşmiş fark std yaklaşık 2.31 V. Bu özetin ham eşleştirme CSV'si ayrıca arşivlenmelidir; ortalama yakınlığı bağımsız doğruluk kanıtı değildir.
+- Kod incelemesinde hazır dönüşüm yolunda tek interval callback'i içinde önce status/config register sonra conversion register okunabildiği görüldü. Bu, “her 1 ms adımında en fazla bir I2C işlemi” yorumuyla uyuşmuyor.
+- **Sonraki adım:** Codex önerisiyle DS-0.3A RN-only izolasyon testi; SCT taraması kapatılacak, aynı ADS1115 A2-GND kanalı ve aynı ölçüm koşulları kullanılacak. Amaç RN örnek hızının ve gerilim saçılmasının değişimini izole etmektir.
+- **Açık:** Akım kalibrasyonu için aynı sabit yük zamanına ait PZEM akım kaydı gerekli. Yüklenen `history (76).csv` içindeki PZEM akım/güç/PF yalnızca sıfır başlangıç kaydı içeriyor; DS-0.2 yük platosuyla eşleşmiyor. PF/aktif güç henüz hesaplanmıyor.
