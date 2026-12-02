@@ -70,3 +70,15 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Okuma hızı terminolojisi:** 860 SPS ADS1115'in seçilen iç conversion data-rate ayarıdır. `READ_SPS` ise ESP32'nin conversion register'ını başarılı okuma hızıdır; ADC iç dönüşüm hızı olarak yorumlanmaz. Log alanı `READ_SPS`, HA diagnostic sensörü `BERO RN Efektif Register Okuma Hizi` olarak adlandırıldı.
 - **Gözlenen sonuç:** Bu değişiklik kod ve belge düzeltmesidir. Derleme, cihaza yükleme ve runtime doğrulaması henüz yapılmadı.
 - **İlgili kayıtlar:** [Güncel DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [güncel deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
+
+
+## 2026-12-02 — DS-0.3A ilk derleme hatası ve C++ kaynak düzeltmesi
+
+- **Tarih:** 2026-12-02
+- **Görev kimliği:** MOD5-GRV001 / DS-0.3A
+- **Çalışma / deneme:** Kullanıcının ESPHome 2026.11.1 ve ESP-IDF 5.5.6 ile yaptığı ilk derleme denemesi.
+- **Gözlenen sonuç:** C++ derlemesi `main.cpp.obj` aşamasında durdu. Global `isfinite()` sembolü bulunamadı; toolchain `std::isfinite` kullanımını önerdi. Firmware yüklemesi veya cihaz runtime'ı başlamadı.
+- **Edinilen tecrübe:** ESPHome lambda C++ kodunda finite kontrolü kullanılan toolchain bağlamında `std::isfinite()` olarak açıkça nitelendirilmelidir.
+- **Teknik karar:** DS-0.3A YAML içindeki sekiz finite kontrolü `std::isfinite()` yapıldı. Güncel kaynak GitHub'dan geri okunarak doğrulandı. 200 ms ölçüm / 200 ms nominal başlangıç ritmi ve 5/25 pencere süreleri değişmedi; `READ_SPS` ile `START_DT` açıkça ayrıldı.
+- **Kanıt sınırı:** Kaynak düzeltmesi doğrulandı. İkinci derleme, yükleme ve runtime henüz yapılmadı; başarılı sayılmaz.
+- **İlgili kayıtlar:** [DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [başarısız derleme logu ve yorum](GOREVLER/MOD5-GRV001/LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt); [deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
