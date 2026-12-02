@@ -345,3 +345,15 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Bulaşık makinesi:** Modül 2 altında bağımsız geliştirme kolu olarak planlanır. Şimdilik ayrı bir ürün modülü/Modül 4 açıldığı veya fiziksel ürün imal edildiği kabul edilmez.
 - **Kod/rapor standardı:** Modül 2'deki her kodun amacı, donanım bağlantıları ve beklenen davranışı kendi içinde; her raporun amacı, kod sürümü, düzenek, yöntem, log/veri, sonuç, yorum, sınırlama ve kararları açıkça yazılacaktır.
 - **Klasör taşıma (2026-11-28):** Önceki MODUL-2-AKIM-TESTLERI klasöründeki 89 dosya MODUL-2-MASAUSTU-GELISTIRME altına taşındı. MOD2-GRV001 ve MOD2-GRV002 görevleri, tüm sürümleri, YAML'ları, logları, CSV'leri, raporları, görselleri, imalat kaydı ve tarihçe korundu. Görev kimlikleri ve tarihsel dosya adları değiştirilmedi. Depo içindeki eski yol referansları güncellendi; Markdown bağlantı denetiminde bulunan önceden var olan iki ilgisiz kırık bağlantı ayrıca raporlandı.
+
+
+### 2026-12-02 — MOD2-GRV002 — RN-SCT-VI-PF-0.2 runtime ve öncesi/sonrası
+
+- **Çalışma / deneme:** RN130024 biaslı gerilim ve SCT013 akım kanalı tek ADS1115 üzerinde sıralı örneklenerek `RN-SCT-VI-PF-0.2` çalıştırıldı. Ham A2 gerilim örnekleri Vrms için, akım zamanına enterpole edilmiş gerilim yalnız V-I çarpımı için kullanıldı.
+- **Donanım / bağlantı:** ESP32D2; GPIO21 SDA, GPIO22 SCL; ADS1115 0x48; RN biaslı AC+DC birleşik çıkış A2-GND; SCT013 A0-A1 diferansiyel. İki MUX kanalı eşzamanlı değildir.
+- **Gözlenen runtime:** 38 pencere; ortalama Vrms 233.684 V, Irms 0.5105 A, P 18.108 W, S 119.295 VA, PF 0.1519. I2C hata 0 ve timeout 0; her pencere `VALID/I_VALID/PF_VALID=1`.
+- **Öncesi/sonrası:** Kullanıcı history (80) özeti gerilimi 185.95→233.53 V, ham RN RMS'i 0.13092→0.16441 V gösterdi; PZEM gerilimi 233.57→233.43 V aralığında kaldı. Vrms düzeltmesi olumlu. Akım 0.512 A'da sabit; aktif güç 17.03→18.60 W ve PF 0.179→0.155. PZEM yaklaşık 110.5 W ve PF 1.00.
+- **Edinilen tecrübe:** Ham gerilim RMS ile VI enterpolasyon dizisini ayırmak Vrms sapmasını giderdi; aynı ayrım aktif güç/PF problemini çözmedi. 261.61 çift/s ortalama eşleşmiş hız ve 68.7°/çift temel frekans zaman aralığı güç hesabı için hassasiyet riski taşıyor. Runtime `PF_VALID=1` metrologik PF doğruluğunu kanıtlamaz.
+- **Teknik karar:** `K_RN=1420.4` ve MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF geçersiz veya doğrulanmamış kalır. V-I gerçek örnekleme zamanları, interpolasyon, MUX yerleşmesi ve SCT faz davranışı incelenmelidir. ZMPT101B ana PF deney planı açık kalır; RN yolu ayrı deney koludur.
+- **Kayıtlar:** [YAML](GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.2/esp32d2.yaml), [runtime log](GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.2/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.2-RUNTIME.txt), [yorumlu rapor](GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.2/2026-12-02-RN-SCT-VI-PF-0.2-RUNTIME-ANALIZI.md).
+- **Veri sınırı:** history (80).csv ham dosyası yüklenmedi; öncesi/sonrası özet değerleri kullanıcı tarafından sağlandı ve ham CSV'den bağımsız yeniden hesaplanmadı.
