@@ -357,3 +357,14 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Teknik karar:** `K_RN=1420.4` ve MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF geçersiz veya doğrulanmamış kalır. V-I gerçek örnekleme zamanları, interpolasyon, MUX yerleşmesi ve SCT faz davranışı incelenmelidir. ZMPT101B ana PF deney planı açık kalır; RN yolu ayrı deney koludur.
 - **Kayıtlar:** [YAML](GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.2/esp32d2.yaml), [runtime log](GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.2/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.2-RUNTIME.txt), [yorumlu rapor](GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.2/2026-12-02-RN-SCT-VI-PF-0.2-RUNTIME-ANALIZI.md).
 - **Veri sınırı:** history (80).csv ham dosyası yüklenmedi; öncesi/sonrası özet değerleri kullanıcı tarafından sağlandı ve ham CSV'den bağımsız yeniden hesaplanmadı.
+
+
+### 2026-12-02 — MOD2-GRV002 — RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit ön runtime
+
+- **Çalışma / deneme:** RN-SCT-VI-PF-0.2 sonrası ham RN A2 örneklerine sabit 50 Hz least-squares sinüs fit uygulayan RN-SCT-VI-PF-0.3 sürümü derlendi ve ESP32D2'de çalıştırıldı.
+- **Donanım / bağlantı:** ESP32D2; GPIO21 SDA, GPIO22 SCL; ADS1115 0x48; RN biaslı AC+DC birleşik çıkış A2-GND; SCT013 A0-A1 diferansiyel; tek ADS1115 MUX kanalları eşzamanlı değil.
+- **Gözlenen sonuç:** 33 ölçüm penceresi. Ortalama Vrms 234.012 V, Irms 0.5108 A, P 21.08 W, S 119.55 VA, PF 0.1763. Vraw 0.1647465 V, Vfit 0.1647560 V, ortalama FIT_ERR 0.002774 V. I2C hata/timeout 0.
+- **Edinilen tecrübe:** Sinüs fit kodu çalıştı; ancak Vfit ve ham RMS arasındaki ortalama fark sadece %0.0058 olduğundan bu kayıtta genlik düzeltmesi sağlamadı. P/PF, 0.2'ye göre sayısal olarak daha yüksek olsa da eşzamanlı PZEM ve aynı yük koşullu A/B kaydı bulunmadığından iyileşme iddiası yoktur.
+- **Teknik karar:** Sabit 50 Hz model harmonikleri temsil etmez. 266.9 çift/s örnekleme yaklaşık 133 Hz Nyquist sınırına sahiptir; harmonikli akım için yetersizdir. Zaman damgası conversion register okuma sonudur, gerçek ADC aperture zamanı değildir. Aktif güç/PF başarısız veya doğrulanmamış kalır. `K_RN=1420.4` ve MOD2-GRV001 V1.6 akım modeli değiştirilmez; ZMPT101B ana planı açık kalır.
+- **Kayıtlar:** [0.3 YAML](GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml), [0.3 ön runtime log](GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt), [0.3 yorumlu rapor](GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-RN-SCT-VI-PF-0.3-SINUS-FIT-ON-RUNTIME-ANALIZI.md).
+- **Görsel bağlam:** Kullanıcının 05:40–05:45 trend ekranı önceki 0.2 geçişindeki gerilim toparlanmasını gösterir; 0.3 runtime logunun başlangıcı 05:53 olduğu için bu görsel 0.3 loguna atfedilmemiştir.
