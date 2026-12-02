@@ -1,7 +1,7 @@
 # MOD2-GRV002 – BERO bağımsız PF ve PF etkili akım ölçümü
 
 - **Açılış tarihi:** 2026-11-24
-- **Durum:** AÇIK — 2026-12-02'de RN-SCT-VI-PF-0.2 ayrı deney kolu ESP32D2 üzerinde runtime telemetrisi üretti. RN ham gerilim RMS yolu başarılı; aktif güç/PF doğrulanmadı. ZMPT101B ana deney planı ve fiziksel PF doğrulaması açık kalır.
+- **Durum:** AÇIK — 2026-12-02'de RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit sürümü ESP32D2 üzerinde runtime telemetrisi üretti. RN gerilim fit yolu çalışıyor; aktif güç/PF doğrulanmadı. ZMPT101B ana deney planı ve fiziksel PF doğrulaması açık kalır.
 - **İlgili donanım:** SCT013 akım ölçüm zinciri; satın alınmış ZMPT101B hazır modül; mevcut ESP32/ADS1115 deney altyapısı; FNIRSI 2D15P osiloskop.
 - **Referans:** MOD2-GRV001 V1.6 akım ölçüm modeli. V1.6 dosyaları değiştirilmez.
 
@@ -544,3 +544,26 @@ MOD2-GRV002 kapsamında, ana ZMPT101B deney planını değiştirmeden RN130024 +
 **Karar:** `K_RN=1420.4` veya MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF çıktısı geçerli kabul edilmez. V-I zaman eşleme, örnekleme yoğunluğu/aliasing ve SCT analog faz davranışı ayrı incelenecek. `history (80).csv` ham dosyası bu oturumda yüklenmediği için yalnız kullanıcının sağladığı özet tablo kaydedildi; ham CSV'den bağımsız yeniden hesaplama yapılmadı.
 
 Bu RN kolu, MOD2-GRV002'nin ZMPT101B ana planını tamamlamaz, iptal etmez veya onun yerine geçmez.
+
+
+## 2026-12-02 — RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit ön runtime
+
+RN-SCT-VI-PF-0.2 sonrasında ham RN gerilim örneklerine sabit 50 Hz sinüs modeli uyduran ayrı bir sürüm derlenip ESP32D2 üzerinde çalıştırıldı.
+
+- **Kod:** [RN-SCT-VI-PF-0.3 esp32d2.yaml](KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml)
+- **Ön runtime log:** [ESP32D2 RN-SCT-VI-PF-0.3 ön logu](LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt)
+- **Rapor:** [Sinüs-fit ön runtime analizi](RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-RN-SCT-VI-PF-0.3-SINUS-FIT-ON-RUNTIME-ANALIZI.md)
+
+### Runtime özeti
+
+- ESPHome 2026.11.1 firmware build zamanı 05:51:26 +0300; ESP32D2 API bağlantısı ve handshake başarılı; ilk ölçüm 05:53:04.465.
+- 33 pencere; ortalama Vrms 234.012 V, Irms 0.5108 A, P 21.08 W, S 119.55 VA, PF 0.1763.
+- Eşleşmiş V-I hızı 266.87 çift/s; N_V ortalama 54.94, N_I ortalama 53.94; pencere ortalama 202 ms.
+- 33/33 pencerede I2C_ERR=0, TIMEOUT=0, VALID=1, I_VALID=1, PF_VALID=1.
+- Vraw ortalaması 0.1647465 V, Vfit ortalaması 0.1647560 V; aralarındaki fark yalnız %0.0058. Ortalama FIT_ERR 0.002774 V; maksimum 0.009697 V.
+
+**Yorum:** 50 Hz fit ve hata tanısı çalışmıştır; ancak ortalama Vfit, Vraw değerinden anlamlı derecede farklı değildir. Gerilim sinüs-fit yöntemi bu ön logda gerilim genliğini artıran bir iyileşme göstermemiştir. P ve PF, 0.2 runtime ortalamasına göre daha yüksek görünse de aynı PZEM/yük koşulunda eşzamanlı A/B deneyi kanıtı yoktur. Bu nedenle PF doğruluğu veya iyileşmesi kabul edilmez.
+
+**Sınırlamalar:** 50 Hz sabit varsayılır; fit gerilimin yalnız temel bileşenini temsil eder. Akım eşleşme hızı yaklaşık 267 çift/s (~5.3 çift/50 Hz çevrimi, yaklaşık 133 Hz Nyquist); harmonikli akımı temsil etmeye yetmez. `sample_time_us` dönüşüm register okuması sonudur, gerçek ADC aperture merkezi değildir. MUX kanalları eşzamanlı değildir. `PF_VALID=1` yazılım kontrol bayrağıdır, fiziksel PF doğrulaması değildir.
+
+**Karar:** 0.3 sürümü ve ön runtime logu arşivlenir; `K_RN=1420.4` ve MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF başarısız veya doğrulanmamış kalır. ZMPT101B ana deney planı açık kalır. 05:40–05:45 aralıklı kullanıcı grafiği 0.2 geçişini gösterir; 0.3 ön logu 05:53'te başladığı için bu grafik 0.3 kanıtı değildir.
