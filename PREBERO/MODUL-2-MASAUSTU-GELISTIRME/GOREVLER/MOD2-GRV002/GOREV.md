@@ -1,7 +1,7 @@
 # MOD2-GRV002 – BERO bağımsız PF ve PF etkili akım ölçümü
 
 - **Açılış tarihi:** 2026-11-24
-- **Durum:** AÇIK — 2026-12-02'de RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit sürümü ESP32D2 üzerinde runtime telemetrisi üretti. RN gerilim fit yolu çalışıyor; aktif güç/PF doğrulanmadı. ZMPT101B ana deney planı ve fiziksel PF doğrulaması açık kalır.
+- **Durum:** AÇIK — 2026-12-02'de RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit sürümü ESP32D2 üzerinde runtime telemetrisi üretti. history (82) ile sabit 100 W ampul yükünde yaklaşık 6 dk uzun sonrası kaydı analiz edildi. RN gerilim eşleşmesi iyi; aktif güç/PF ciddi hatalı ve doğrulanmamış. ZMPT101B ana deney planı açık kalır.
 - **İlgili donanım:** SCT013 akım ölçüm zinciri; satın alınmış ZMPT101B hazır modül; mevcut ESP32/ADS1115 deney altyapısı; FNIRSI 2D15P osiloskop.
 - **Referans:** MOD2-GRV001 V1.6 akım ölçüm modeli. V1.6 dosyaları değiştirilmez.
 
@@ -567,3 +567,37 @@ RN-SCT-VI-PF-0.2 sonrasında ham RN gerilim örneklerine sabit 50 Hz sinüs mode
 **Sınırlamalar:** 50 Hz sabit varsayılır; fit gerilimin yalnız temel bileşenini temsil eder. Akım eşleşme hızı yaklaşık 267 çift/s (~5.3 çift/50 Hz çevrimi, yaklaşık 133 Hz Nyquist); harmonikli akımı temsil etmeye yetmez. `sample_time_us` dönüşüm register okuması sonudur, gerçek ADC aperture merkezi değildir. MUX kanalları eşzamanlı değildir. `PF_VALID=1` yazılım kontrol bayrağıdır, fiziksel PF doğrulaması değildir.
 
 **Karar:** 0.3 sürümü ve ön runtime logu arşivlenir; `K_RN=1420.4` ve MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF başarısız veya doğrulanmamış kalır. ZMPT101B ana deney planı açık kalır. 05:40–05:45 aralıklı kullanıcı grafiği 0.2 geçişini gösterir; 0.3 ön logu 05:53'te başladığı için bu grafik 0.3 kanıtı değildir.
+
+
+## 2026-12-02 — history (82): sabit 100 W ampul yükünde 0.2 / 0.3 uzun karşılaştırması
+
+Kullanıcı, 06:00 yerel saatte deney boyunca yükün **sabit 100 W ampul** olduğunu doğruladı. Böylece 05:53:03.649 civarındaki 0.2 → 0.3 geçişi aynı yük altında yazılım önce/sonra karşılaştırması olarak ele alındı.
+
+- **Ham CSV:** [history (82) — sabit 100 W yük](LOG/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-100W-SABIT-YUK.csv)
+- **Birleştirilmiş Codex + teknik değerlendirme:** [history (82) uzun önce/sonra raporu](RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-SABIT-100W-ONCESI-SONRASI-ANALIZI.md)
+- **0.3 kod:** [RN-SCT-VI-PF-0.3 esp32d2.yaml](KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml)
+- **Ön runtime logu:** [0.3 ESP32D2 ön logu](LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt)
+
+### Ham CSV'den yeniden hesaplanan medyanlar
+
+| Ölçüm | 0.2 öncesi | 0.3 sonrası |
+|---|---:|---:|
+| BERO Vrms | 234.0089 V | 233.8685 V |
+| PZEM Vrms | 233.8500 V | 233.7000 V |
+| BERO Irms | 0.512136 A | 0.511373 A |
+| PZEM akım | 0.4740 A | 0.4735 A |
+| BERO aktif güç | 18.7819 W | 21.3024 W |
+| PZEM aktif güç | 110.8000 W | 110.7000 W |
+| BERO görünür güç | 119.8254 VA | 119.6338 VA |
+| BERO PF | 0.157145 | 0.178060 |
+
+- PZEM aktif güç medyanı yalnız 0.10 W azaldı; PZEM gerilim 0.15 V, akım medyanı 0.0005 A azaldı. Bu, sabit yük beyanını destekler.
+- BERO gerilim, akım ve görünür güç medyanları da neredeyse sabit kaldı. BERO aktif güç %13.42 ve PF 0.0209 mutlak yükseldi. Bu artış yük değişiminden değil, 0.3'te değişen fit-temelli güç hesap yolundan kaynaklanan algoritmik etki olarak değerlendirilmelidir; ancak doğru sonuca yaklaştırdığı kanıtlanmamıştır.
+- BERO aktif gücü PZEM'in yalnız %19.24'üdür; fark 89.40 W / yaklaşık %80.76 düşük. Akımın PZEM'den yaklaşık %8 yüksek olması bu büyüklükte güç farkını açıklamaz.
+- Vraw ve Vfit medyanları 0.1646473 / 0.1646498 V; fark yalnız yaklaşık %0.0015. Fit RMS artık medyanı 0.0024285 V. 50 Hz fit çalışıyor, ancak ham RMS'e anlamlı genlik düzeltmesi getirmiyor.
+- Sonraki örnekleme hızı medyanı 267.1 çift/s, pencere medyanı 202.2 ms; 50 Hz'de yaklaşık 5.34 çift/çevrim ve 133.5 Hz Nyquist. 150 Hz üçüncü harmonik doğrudan temsil edilemez.
+- PZEM akım state kayıtları öncesi 5 / sonrası 4, PZEM PF state kaydı CSV'de yalnız bir adettir. Bu sayılar gerçek poll sayısı değildir; `last_changed` aynı değer yayınlarını göstermeyebilir. PZEM aktif güç ve gerilim medyanları çok daha sık kaydedilmiştir.
+
+**Birleştirilmiş sonuç:** Codex'in “gerilim iyi, akım yaklaşık +%8, aktif güç/PF sınırlı iyileşti ama hâlâ yanlış” yorumu ham CSV ile desteklenir. Ek teknik değerlendirme: BERO'nun V/I/S büyüklükleri sabit kalırken P artmıştır; bu, faz/zaman eşlemesi ve örnekleme yolunun ana araştırma alanı olduğunu güçlendirir. 0.178 PF sinüzoidal varsayımında yaklaşık 79.7° eşdeğer açıya denk gelir; bu ölçülmüş faz değildir ve bozulmuş dalga şekillerinde `acos(PF)` gerçek fazı vermez.
+
+**Karar:** 0.3 fit kodu çalışmaktadır fakat aktif güç/PF kabul edilmez. `K_RN=1420.4`, MOD2-GRV001 V1.6 K(x) modeli ve PF trimsiz yaklaşım korunur. Akım kalibrasyonu veya PF katsayısı bu CSV'ye bakarak değiştirilmez. Gerçek V-I örnekleme zaman merkezi, MUX yerleşmesi ve SCT analog faz cevabı güvenli düşük gerilim düzeneğinde ayrıştırılmalıdır. ZMPT101B ana deney planı açık kalır.
