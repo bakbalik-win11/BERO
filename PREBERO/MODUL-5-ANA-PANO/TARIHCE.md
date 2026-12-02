@@ -62,3 +62,11 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Edinilen tecrübe:** ADS1115'in 860 SPS data-rate ayarı, yazılımın efektif register-okuma SPS değeri değildir. DS-0.3A'da 2 ms nominal scheduler ve tamamlanmış register okumalarının gerçek zaman farkı ayrı raporlanmalıdır. 200 ms ham RMS korunmalı; son 5/25 pencerenin medyan/MAD değerleri ek istatistik olarak ele alınmalıdır.
 - **Teknik karar:** Önce compile → boot/I2C kontrolü → RN-only temel kayıt → sabit yük kaydı → DS-0.2/PZEM zaman eşlemeli değerlendirme sırası izlenecek. SCT, akım kalibrasyonu, güç ve PF bu geçiş kapısına alınmayacak.
 - **İlgili kayıtlar:** [DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [DS-0.3A deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md); [MOD5-GRV001 görev kaydı](GOREVLER/MOD5-GRV001/GOREV.md); [DS-0.2 runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md).
+
+## 2026-12-02 — DS-0.3A pencere periyodu ve okuma hızı düzeltmesi
+
+- **Neden:** İlk DS-0.3A kaynak sürümünde 200 ms ölçüm penceresi her 1 saniyede bir başlatılıyordu. Bu düzende son 5/25 pencere yaklaşık 5/25 saniyeyi kapsar; hedeflenen yaklaşık 1/5 saniyelik geçmişi vermez.
+- **Düzeltme:** `WINDOW_PERIOD_US` 1.000.000 µs değerinden 200.000 µs değerine alındı. `WINDOW_US` 200.000 µs olarak korundu. Yeni pencere başlangıçları nominal olarak 200 ms aralıklıdır; gerçek aralık yeni `START_DT` log alanı ve `BERO RN Pencere Baslangic Araligi` diagnostic sensörüyle ölçülür. Böylece son 5 pencere yaklaşık 1 saniyeyi, son 25 pencere yaklaşık 5 saniyeyi kapsar.
+- **Okuma hızı terminolojisi:** 860 SPS ADS1115'in seçilen iç conversion data-rate ayarıdır. `READ_SPS` ise ESP32'nin conversion register'ını başarılı okuma hızıdır; ADC iç dönüşüm hızı olarak yorumlanmaz. Log alanı `READ_SPS`, HA diagnostic sensörü `BERO RN Efektif Register Okuma Hizi` olarak adlandırıldı.
+- **Gözlenen sonuç:** Bu değişiklik kod ve belge düzeltmesidir. Derleme, cihaza yükleme ve runtime doğrulaması henüz yapılmadı.
+- **İlgili kayıtlar:** [Güncel DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [güncel deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
