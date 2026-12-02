@@ -2,7 +2,7 @@
 
 - **Açılış tarihi:** 2026-11-30
 - **Güncel mimari:** [MIMARI-V1.0.md](MIMARI-V1.0.md)
-- **Durum:** TASARIM KARARI — donanım doğrulaması ve uygulama başlamadı
+- **Durum:** DS-0.2 iki-kanal runtime testi yapıldı; DS-0.3A RN-only kodu depoda, derleme/yükleme/runtime doğrulaması bekliyor.
 - **Modül:** MODÜL 5 — Ana Pano
 - **Ürün:** ESP32-P4 tabanlı bağımsız BERO Enerji Ölçer
 
@@ -64,7 +64,7 @@ Bu girdiler geldikten sonra önce mevcut kodun dosya/fonksiyon bazında veri ak�
 | Aktif güç/enerji | Zaman eşlemeli edinim yeterliliği ve karşılaştırmalı test kanıtı |
 | RS485 / ekran | Ayrı saha haberleşme ve yerel UI test kayıtları |
 
-Henüz hiçbir donanım testi bu görev kapsamında tamamlanmış değildir. Bu belge ve mimari doküman tasarım kararını kaydeder; çalışma sonucu veya başarı iddiası değildir.
+DS-0.2 kapsamında ESP32D2 + ADS1115 iki-kanal runtime döngüsü çalıştırılmış ve ayrı log/raporla kaydedilmiştir; bu, ölçüm doğruluğu, kalibrasyon veya ürün kabulü değildir. DS-0.3A henüz derlenmemiş/yüklenmemiştir. Bu görevde her deney basamağı kendi logu ve yorumlu raporuyla doğrulanır; tasarım/plan kaydı çalışma sonucu veya başarı iddiası sayılmaz.
 
 ## 6. Ek deney kolu — FNIRSI iki kanallı osiloskop
 
@@ -151,3 +151,26 @@ R1=33 kΩ ile FNIRSI 2D15P ekranından okunan sonuç: Vrms=1,71 V (DC bias dâhi
 
 
 - **DS-0.3A kodu eklendi (2026-12-02):** [RN-only continuous ADS1115 firmware](KOD/DS-0.3A/esp32d2.yaml). ADS1115 A2-GND continuous mode 860 SPS bir kez yapilandirilir; nominal 2 ms aralikta conversion register tek I2C read ile okunur. Gercek dt/SPS olculur. 200 ms filtresiz RMS korunur; son 5/25 pencere icin sebekeye cevrilmis ham pencere serisinin medyani ve MAD degeri ayri yayinlanir. Bu surum henuz derlenmedi/yuklenmedi.
+
+
+## 15. DS-0.3A — RN-only örnekleme ve gerilim değerlendirme basamağı
+
+**Neden:** DS-0.2 runtime kaydında iki kanallı ADS1115 taraması sırasında kanal başına yaklaşık 212–244 SPS ve 200 ms pencerede yaklaşık 47 örnek görülmüştür. Bu yoğunluğun RN gerilim RMS sonucuna etkisini, SCT/MUX taramasını ayırarak incelemek gerekir. BERO'nun 200 ms pencereleri ile PZEM'in daha seyrek/yumuşatılmış yayınları aynı zaman metriği olmadığından, mevcut fark tek başına donanım kararsızlığı kanıtı değildir.
+
+**Amaç:** Yalnız ADS1115 A2-GND RN kanalında daha yüksek register-okuma hızı elde edilip edilmediğini gerçek `dt` ve efektif SPS ile ölçmek; filtresiz 200 ms RMS verisini koruyarak medyan/MAD istatistiklerini ayrıca değerlendirmek.
+
+**Kod:** [DS-0.3A YAML](KOD/DS-0.3A/esp32d2.yaml). **Deney basamakları ve kabul kapıları:** [DS-0.3A RN-only deney planı](RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
+
+Uygulama sırası:
+1. Kaynak/cihaz kimliğini ve A2-GND ayarını kontrol et; DS-0.2 arşivini değiştirme.
+2. ESPHome derlemesini yap ve tam derleme logunu sakla.
+3. ESP32D2'ye yükle; ADS1115 0x48 iletişimini ve continuous-mode konfigürasyonunu doğrula.
+4. SCT kapalıyken RN-only temel koşulda en az 120 pencere kaydet.
+5. Aynı bağlantı/firmware ile tek sabit yük koşulunda en az 120 pencere kaydet; yük geçişlerini kararlı veriden ayır.
+6. N, gerçek read-to-read dt/SPS, I2C hata, clipping, ham 200 ms RMS ve rolling medyan/MAD verisini DS-0.2 ile karşılaştır; PZEM eşleştirmesinde yayın zamanı/filtresini dikkate al.
+
+**Teknik sınır:** ADS1115'in 860 SPS data-rate ayarı, yazılımın gerçek örnekleme hızı değildir. Kod 2 ms nominal scheduler ile conversion register okur; gerçek okuma hızı `micros()` zaman damgalarından ölçülür ve nominal 500 okuma/s sınırı civarı çağrı tavanı 860 SPS diye raporlanmaz.
+
+**Bu basamakta kapsam dışı:** SCT/Irms kalibrasyonu, VA, aktif/reaktif güç, PF ve faz düzeltmesi. Bunlar ancak RN-only sonucu değerlendirildikten ve V-I zaman eşleme yeterliliği ayrıca ele alındıktan sonra yeni bir geçiş kapısına alınır.
+
+**Mevcut durum:** Plan depoya eklendi; DS-0.3A kaynak kodu henüz derlenmedi, cihaza yüklenmedi ve runtime sonucu bulunmuyor.
