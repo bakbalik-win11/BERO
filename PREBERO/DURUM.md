@@ -175,3 +175,14 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 
 
 - **2026-11-28 ek ilerleme:** Kullanıcı sohbet aktarımında history (48)/(49) ZMPT ADS A3 gerilim hizalaması ve history (50)/(51) tek/çift LED PF karşılaştırma özetlerini paylaştı. Bunlar [MOD2-GRV002 ön sonuç raporunda](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/ZMPT-ADS-A3-LED-PF-ARA-SONUC-2026-11-28.md) saklandı. Ham CSV dosyaları gelmediği için rapor ikincil kaynak statüsündedir. Sohbetteki TEST4 önerisi akımdan PF türettiği ve çift LED noktasında kendi hesabıyla tutarlı olmadığı için firmware'e alınmadı.
+
+
+## MOD5 güncel durum — 2026-12-02 DS-0.2 runtime sonrası
+
+- ESP32D2 + ADS1115 0x48 üzerinde RN A2-GND ve SCT A0-A1 iki-kanal runtime döngüsü gözlendi: 238 pencerenin 237'si geçerli, bir pencerede 3 I2C hatası oluştu ve sonraki pencerede toparlandı.
+- RN şebeke gerilimi 1420.4 başlangıç katsayısıyla yayımlandı; kullanıcı tarafından iletilen 229 eşleşmeli analizde ortalama PZEM'e yakın, ancak BERO saçılması belirgin yüksek raporlandı. Bu katsayı bağımsız doğruluk kanıtı değildir.
+- SCT kanalı sabit yük eklendikten sonra iki sıfır-olmayan RMS seviyesi üretti; mevcut V1.6 akım çıkışları 0.510 A ve 0.776 A civarındadır. Aynı yük dönemine ait PZEM akımı olmadığı için akım kalibrasyonu yapılmadı.
+- **Yeni öncelik:** DS-0.3A yalnız RN A2-GND; SCT taraması kapalı. Aynı ADS1115, aynı analog ön uç, sabit yük ve aynı 200 ms pencereyle örnek hızı/gerilim saçılması karşılaştırılacak. I2C işlemleri state machine içinde ayrı interval adımlarına bölünecek.
+- Ana panel sadeleştirmesi: temel V/I/VA/W/PF değerleri; ham RMS ve kalibrasyon alanları kalibrasyon katmanında; SPS, pencere, I2C ve geçerlilik diagnostics olarak tutulacak. İlk sonraki test RN-only olduğundan geçici olarak yalnız gerilim ve gerekli diagnostic alanları yayınlanacak.
+- DS-0.3A gerilim testi geçildikten sonra SCT yeniden etkinleştirilecek; PZEM akım/güç/PF eş zamanlı sabit yük kaydı ile akım katsayısı, görünür güç, aktif güç ve PF geliştirmesine geçilecek.
+- Ayrıntılar: [DS-0.2 runtime raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A ve güç/PF planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/2026-12-02-DS-0.3A-RN-ONLY-VE-GUC-PF-PLANI.md).
