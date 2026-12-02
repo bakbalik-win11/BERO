@@ -306,3 +306,12 @@ Kullanıcı yükün tüm önce/sonra kaydı boyunca sabit 100 W ampul olduğunu 
 PZEM akım state satırları öncesi 5/sonrası 4; PF için CSV'de yalnız bir state satırı bulunmaktadır. `last_changed` aynı değerli yayımları ayrı göstermeyebilir; bu sayı gerçek ölçüm/poll sayısı değildir. PZEM PF'nin tüm altı dakika boyunca 1.00 kaldığı bağımsız olarak kanıtlanmış sayılmaz.
 
 **Karar:** Aktif güç/PF başarısız/doğrulanmamış. 0.3 firmware arşivlenir; `K_RN=1420.4`, V1.6 akım modeli ve PF trim yok kararı korunur. Sonraki adım 100 W ampulde güvenli düşük gerilim düzeninde SCT analog faz cevabı, ADS1115 conversion time/aperture, MUX settling ve V-I zaman damgası ilişkisini ölçmektir. 267 çift/s (~5.34 çift/50 Hz çevrimi, yaklaşık 133.5 Hz Nyquist) harmonikli dalga şekli için sınırlıdır. ZMPT101B ana planı değişmez.
+
+
+## Fiziksel PF referansı — 100 W akkor ampul
+
+Kullanıcı, deney yükünün sabit 100 W akkor ampul olduğunu ve bu yükte PF'nin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul esasen dirençsel yük olduğundan PF≈1 beklenir (tam 1.000 tolerans şartı değildir). Bu nedenle BERO PF=0.178, ampul karakteristiğiyle açıklanamaz ve geçerli sonuç değildir.
+
+0.3 sonrası PZEM: 233.70 V, 0.4735 A, 110.70 W; V×I≈110.66 VA. BERO: 233.8685 V, 0.511373 A, 21.3024 W, 119.6338 VA, PF 0.17806. PZEM PF entity'sinin tek CSV state kaydı olduğu not edilir; uzun dönem PF telemetrisi kanıtı değildir. PF≈1 beklentisi PZEM trendinden değil, yükün dirençsel fiziğinden gelir.
+
+Hata ayıklama sırası: SCT analog faz gecikmesi/polaritesi; ADS1115 conversion/aperture zamanı ve MUX settling; V-I eşlemesi/interpolasyon; son olarak akım genlik kalibrasyonu. Önce ham V-I zaman damgalı örnekler; PF trim/ampirik güç katsayısı yok. Testler izole, güvenli düşük gerilim düzeneğinde yapılır.
