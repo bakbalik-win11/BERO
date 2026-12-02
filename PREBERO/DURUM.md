@@ -1,5 +1,14 @@
 # PREBERO — Güncel durum ve devam noktası
 
+## MOD2-GRV002 — Adımlı kod deney serisi güncel durum (2026-12-02)
+
+STEP-01 history (83) tamamlandı: 160 BERO penceresinde 50 Hz-fit medyanı 24,73 W / PF 0,209; komşu örnek medyanı 20,51 W / PF 0,173. Aynı zamandaki tek PZEM örneği 110,6 W / 0,474 A / PF 1,00; PZEM gerilimi ve frekansı unavailable. İki hesap da güç/PF doğrulamasını geçmedi. Katsayı, K(x), gerilim ölçeği veya PF trim değiştirilmedi.
+
+- [Adımlı kod serisi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/KOD-DENEY-SERISI/README.md)
+- [STEP-01 sonucu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/KOD-DENEY-SERISI/STEP-01-AYNI-PENCERE-Iki-HESAP.md)
+- **Sıradaki iş:** STEP-02 — sabit yükte PZEM V/I/P/PF kayıtlarının birkaç dakika HA history içinde tekrar ettiğini doğrula. Sonra STEP-03 — ADS1115 V-I dönüşüm zamanlarını tanıla.
+
+
 ## MOD2-GRV002 son uzun deney — 2026-12-02 history (82), sabit 100 W ampul
 
 - Kullanıcı, 0.2/0.3 geçişi boyunca yükün sabit 100 W ampul olduğunu doğruladı. CSV 05:50:00–05:59:16.483; ilk fit sensörü 05:53:03.649.

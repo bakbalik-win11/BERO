@@ -608,3 +608,15 @@ Kullanıcı, 06:00 yerel saatte deney boyunca yükün **sabit 100 W ampul** oldu
 Kullanıcı, deney yükünün 100 W akkor ampul olduğunu ve bu yükte PF'nin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul dirençsel yük olduğundan bu fiziksel beklenti uygundur; PF'nin tam 1.000 olması şart değildir ancak 0.178 kabul edilemez. 0.3 sonrası PZEM 233.70 V / 0.4735 A / 110.70 W ile yaklaşık birim PF büyüklükleri gösterirken BERO 233.8685 V / 0.511373 A / 21.3024 W / 119.6338 VA / PF 0.17806 üretmiştir. PZEM PF entity'si CSV'de tek state kayıtlıdır; uzun dönem PZEM PF trendi kanıtı olarak sunulmaz. Buna rağmen yükün dirençsel niteliği PF≈1 için fiziksel referanstır.
 
 **Öncelik:** (1) SCT analog faz gecikmesi/polaritesi, (2) ADS1115 MUX ve gerçek conversion/aperture zamanı, (3) V-I zaman eşlemesi/interpolasyon, (4) akım genlik kalibrasyonu. PF trim veya ampirik çarpan eklenmeyecek; önce ham zaman damgalı V-I örnekleri incelenecek. Güvenli izole düşük gerilim test düzeneği kullanılacak.
+
+## Adımlı kod deney serisi — 2026-12-02
+
+MOD2-GRV002 kapsamında RN-SCT-VI-PF-0.3 tabanından ayrı kod deney serisi açıldı. STEP-01 iki VI eşleştirme yolunu aynı pencerede çalıştırdı ve history (83) ile sonuçlandı. 160 BERO penceresinde 50 Hz-fit medyanı 24,73 W / PF 0,209; komşu örnek medyanı 20,51 W / PF 0,173'tür. Aynı damgalı ilk PZEM referansı 110,6 W / 0,474 A / PF 1,00'dır; PZEM V ve frekans unavailable'dır. İki BERO yolu da aktif güç/PF doğrulamasını geçmedi. Komşu örnek yöntemi varsayılan yapılmaz; katsayı veya PF trim değiştirilmez.
+
+- [Kod deney serisi ana sayfası](KOD-DENEY-SERISI/README.md)
+- [STEP-01 sonuç raporu](KOD-DENEY-SERISI/STEP-01-AYNI-PENCERE-Iki-HESAP.md)
+- [STEP-01 YAML](KOD-DENEY-SERISI/STEP-01-AYNI-PENCERE-Iki-HESAP.yaml)
+- [STEP-02 PZEM kayıt kontrolü](KOD-DENEY-SERISI/STEP-02-PZEM-REFERANS-KAYIT-KAPSAMI.md)
+
+**Güncel devam noktası:** Önce STEP-02 ile PZEM V/I/P/PF telemetrisinin birkaç dakika HA history'ye tekrar eden kayıtlar olarak alındığını doğrula. Ardından STEP-03'te ADS1115 V/I dönüşüm zamanları tanılanacak. STEP-01 YAML kullanıcı bildirimiyle ESPHome'da derlenip OTA ile çalıştırılmıştır; doğruluk doğrulanmamıştır.
+
