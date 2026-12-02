@@ -39,3 +39,14 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **İlgili kayıtlar:** [MOD5 osiloskop deney planı](GOREVLER/MOD5-GRV001/DENEY-PLANI-OSILOSKOP-V1.0.md), [MOD5 mimari](GOREVLER/MOD5-GRV001/MIMARI-V1.0.md), [MOD5 görev](GOREVLER/MOD5-GRV001/GOREV.md).
 - **Güvenlik notu:** Şebeke primeri osiloskopa doğrudan bağlanmaz. FNIRSI'nin bataryalı olması kanal izolasyonunu kanıtlamaz; kanal ground topolojisi, prob ve SCT/trafo referansları doğrulanmadan iki kanal birlikte bağlanmaz.
 - **Kanıt durumu:** Fotoğrafla trafo etiketi bilgisi doğrulandı; osiloskop dalga görüntüsü, ölçüm logu, faz sonucu veya PF sonucu henüz yoktur.
+
+
+## 2026-12-02 — ESP32D2 RN/SCT DS-0.2 runtime ve RN-only karar
+
+- **Görev kimliği:** MOD5-GRV001.
+- **Çalışma / deneme:** ESP32D2 + tek ADS1115 0x48 üzerinde RN A2-GND gerilim ve SCT A0-A1 diferansiyel akım kanalları ardışık okundu.
+- **Gözlenen sonuç:** 238 pencerenin 237'si geçerli; bir pencerede 3 I2C hatası ve NaN oluştu, sonraki pencerede ölçüm düzeldi. Kanal başına yaklaşık 212–244 SPS, 200 ms pencerede yaklaşık 47 örnek görüldü. Yüksüz bölümde SCT sıfır; sabit yükten sonra iki ayrı sıfır-olmayan RMS/akım seviyesi gözlendi.
+- **Ek gerilim değerlendirmesi:** Kullanıcının ilettiği 229 eşleşmeli analizde BERO ortalaması PZEM'e yakın, fakat BERO standart sapması PZEM'den yüksektir. Ortalama eşleşmesi ölçek katsayısı PZEM'e göre belirlendiği için bağımsız doğruluk kanıtı değildir.
+- **Edinilen tecrübe:** İki kanallı MUX taraması RN örnek hızını kanal başına yaklaşık 235 SPS'ye düşürüyor. 50 Hz dalga için yaklaşık 4.7 örnek/periyot düşük kalıyor. Kodda tek callback içinde iki I2C okuması yapılabilen bir yol mevcut; yorumla uygulama arasında uyumsuzluk var.
+- **Teknik karar:** Önce DS-0.3A RN-only testiyle gerilim örnekleme yoğunluğu ve saçılma izole edilecek. SCT/PZEM akım kalibrasyonu ve P/W/PF, RN gerilim kararlılığı ve zaman damgalı V-I edinimi netleşince yapılacak.
+- **İlgili kayıtlar:** [DS-0.2 YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.2/esp32d2.yaml), [runtime log örneği](GOREVLER/MOD5-GRV001/LOG/DS-0.2/2026-12-02-ESP32D2-RN-SCT-RUNTIME-ORNEGI.txt), [yorumlu runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A RN-only ve güç/PF planı](GOREVLER/MOD5-GRV001/RAPOR/2026-12-02-DS-0.3A-RN-ONLY-VE-GUC-PF-PLANI.md).
