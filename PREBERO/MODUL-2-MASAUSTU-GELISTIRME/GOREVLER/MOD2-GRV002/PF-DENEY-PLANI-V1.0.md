@@ -262,3 +262,18 @@ Ayrıntılı tablolar, ilk ESP32 ADC denemesi, ADS1115 A3_GND gerilim hizalamas�
 **Uygulama kararı:** Bu iki LED noktası PF ile birlikte değişen düzeltme oranı hipotezi için ön gözlemdir; PF'nin tek başına nedensel etkisini kanıtlamaz. Sohbette önerilen V1.7-ADS-A3-TEST4 kodu uygulanmamıştır; pf_est yalnızca akım seviyesinden üretildiği için gerçek PF değildir ve çift LED noktasında bildirilen PF'yi karşılamaz. Yeni düzeltme kodu, farklı yük ailelerinden veri ve bağımsız doğrulama olmadan firmware'e alınmayacaktır.
 
 **Güncel deney ilerlemesi:** 1 LED ve 2 LED noktaları kullanıcı tarafından raporlanmıştır. 3 LED, vantilatör ve telefon şarjı henüz beklemektedir. Ham history (49)/(51) CSV dosyaları sağlandığında özetler yeniden hesaplanmalıdır. MOD2-GRV001 V1.6 korunur.
+
+
+## 2026-12-02 ek deney kolu — RN-SCT-VI-PF-0.2
+
+Bu kayıt, ZMPT101B ana deney planını değiştirmeyen ayrı bir RN130024 + SCT013 firmware denemesidir. Amaç, ham A2 gerilim RMS yolunu V-I güç hesabında kullanılan enterpolasyonlu gerilimden ayırmanın etkisini gözlemlemekti.
+
+- **Kod:** [RN-SCT-VI-PF-0.2](KOD/RN-SCT-VI-PF-0.2/esp32d2.yaml)
+- **Runtime log:** [2026-12-02 ESP32D2 logu](LOG/RN-SCT-VI-PF-0.2/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.2-RUNTIME.txt)
+- **Analiz:** [Runtime ve öncesi/sonrası raporu](RAPOR/RN-SCT-VI-PF-0.2/2026-12-02-RN-SCT-VI-PF-0.2-RUNTIME-ANALIZI.md)
+
+**Gözlem:** Kullanıcının history (80) öncesi/sonrası özetinde BERO Vrms 185.95 V'tan 233.53 V'a yükseldi; PZEM 233.57→233.43 V aralığında kaldı. Ham RN RMS 0.13092 V'tan 0.16441 V'a çıktı. Böylece enterpolasyon dizisinin Vrms hesabından ayrılması gerilim düşüşünü giderdi. Akım 0.512 A'da değişmedi. Aktif güç 18.60 W ve PF 0.155 seviyesinde kaldı; PZEM yaklaşık 110.5 W / PF 1.00 gösterdi.
+
+**Karar:** Vrms veri yolu ayrımı olumlu. Aktif güç/PF başarısız veya doğrulanmamış; henüz düzeltme uygulanmayacak. Yaklaşık 262 V-I çift/s (50 Hz'de yaklaşık 5.2 çift/çevrim) zamanlama ve örnekleme yoğunluğu açısından yetersiz olabilir. Gerçek ADC örnekleme merkezi, MUX geçiş davranışı, enterpolasyon hatası ve SCT faz cevabı araştırılmalı. Bu RN kolu ZMPT101B planındaki sabit dirençli yükte gerilim ayarı ve gerçek yük testlerinin yerine geçmez.
+
+**Veri notu:** history (80).csv yerel yol olarak bildirilmiş, dosyanın ham içeriği bu oturumda alınmamıştır. Öncesi/sonrası sayıları kullanıcı özetinden aktarılmıştır; ham veri doğrulaması bekler.
