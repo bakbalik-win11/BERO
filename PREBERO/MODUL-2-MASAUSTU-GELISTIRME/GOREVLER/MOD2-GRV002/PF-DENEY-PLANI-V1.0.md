@@ -277,3 +277,16 @@ Bu kayıt, ZMPT101B ana deney planını değiştirmeyen ayrı bir RN130024 + SCT
 **Karar:** Vrms veri yolu ayrımı olumlu. Aktif güç/PF başarısız veya doğrulanmamış; henüz düzeltme uygulanmayacak. Yaklaşık 262 V-I çift/s (50 Hz'de yaklaşık 5.2 çift/çevrim) zamanlama ve örnekleme yoğunluğu açısından yetersiz olabilir. Gerçek ADC örnekleme merkezi, MUX geçiş davranışı, enterpolasyon hatası ve SCT faz cevabı araştırılmalı. Bu RN kolu ZMPT101B planındaki sabit dirençli yükte gerilim ayarı ve gerçek yük testlerinin yerine geçmez.
 
 **Veri notu:** history (80).csv yerel yol olarak bildirilmiş, dosyanın ham içeriği bu oturumda alınmamıştır. Öncesi/sonrası sayıları kullanıcı özetinden aktarılmıştır; ham veri doğrulaması bekler.
+
+
+## 2026-12-02 ek deney — RN-SCT-VI-PF-0.3 sabit 50 Hz sinüs-fit
+
+Bu sürüm, RN130024 ham A2 gerilim örneklerine `offset + a·cos(2π50t) + b·sin(2π50t)` least-squares sinüs modeli uydurur. Ham A2 RMS (`Vraw`), temel bileşen fit RMS (`Vfit`) ve fit artık RMS (`FIT_ERR`) ayrı yayınlanır. Akım örnekleri kendi zaman damgalarında fitted gerilimle çarpılır. PF düzeltmesi yoktur.
+
+- **Kod:** [RN-SCT-VI-PF-0.3](KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml)
+- **Ön log:** [2026-12-02 ESP32D2 logu](LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt)
+- **Analiz:** [Sinüs-fit ön runtime raporu](RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-RN-SCT-VI-PF-0.3-SINUS-FIT-ON-RUNTIME-ANALIZI.md)
+
+**Gözlem:** 33 pencerede ortalama Vrms 234.012 V, Irms 0.5108 A, P 21.08 W, S 119.55 VA ve PF 0.1763. Ortalama Vraw=0.1647465 V, Vfit=0.1647560 V; fark yaklaşık %0.0058. Ortalama FIT_ERR 0.002774 V; maksimum 0.009697 V. I2C ve timeout sayıları tüm pencerelerde sıfırdır.
+
+**Karar:** Fit kodu çalıştı; fakat Vfit ile Vraw arasında anlamlı genlik farkı yok. PF/P başarısı kanıtlanmadı. 0.3 logunda eşzamanlı PZEM ölçümü yok; 0.2 ile fark aynı yükte kontrollü A/B sonucu olarak yorumlanmaz. Sabit 50 Hz fit harmonikleri içermez; yaklaşık 267 çift/s akım örnekleme hızı harmonikli PF için sınırlıdır ve `sample_time_us` gerçek ADC örnekleme merkezi değildir. `K_RN=1420.4`, V1.6 akım modeli ve PF düzeltmesiz yaklaşım korunur. ZMPT101B ana planı sürer; RN yolu ayrı deney koludur.
