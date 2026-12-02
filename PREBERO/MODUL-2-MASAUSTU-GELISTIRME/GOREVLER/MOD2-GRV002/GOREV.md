@@ -601,3 +601,10 @@ Kullanıcı, 06:00 yerel saatte deney boyunca yükün **sabit 100 W ampul** oldu
 **Birleştirilmiş sonuç:** Codex'in “gerilim iyi, akım yaklaşık +%8, aktif güç/PF sınırlı iyileşti ama hâlâ yanlış” yorumu ham CSV ile desteklenir. Ek teknik değerlendirme: BERO'nun V/I/S büyüklükleri sabit kalırken P artmıştır; bu, faz/zaman eşlemesi ve örnekleme yolunun ana araştırma alanı olduğunu güçlendirir. 0.178 PF sinüzoidal varsayımında yaklaşık 79.7° eşdeğer açıya denk gelir; bu ölçülmüş faz değildir ve bozulmuş dalga şekillerinde `acos(PF)` gerçek fazı vermez.
 
 **Karar:** 0.3 fit kodu çalışmaktadır fakat aktif güç/PF kabul edilmez. `K_RN=1420.4`, MOD2-GRV001 V1.6 K(x) modeli ve PF trimsiz yaklaşım korunur. Akım kalibrasyonu veya PF katsayısı bu CSV'ye bakarak değiştirilmez. Gerçek V-I örnekleme zaman merkezi, MUX yerleşmesi ve SCT analog faz cevabı güvenli düşük gerilim düzeneğinde ayrıştırılmalıdır. ZMPT101B ana deney planı açık kalır.
+
+
+### Ek kullanıcı teyidi — 100 W akkor ampul ve PF≈1
+
+Kullanıcı, deney yükünün 100 W akkor ampul olduğunu ve bu yükte PF'nin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul dirençsel yük olduğundan bu fiziksel beklenti uygundur; PF'nin tam 1.000 olması şart değildir ancak 0.178 kabul edilemez. 0.3 sonrası PZEM 233.70 V / 0.4735 A / 110.70 W ile yaklaşık birim PF büyüklükleri gösterirken BERO 233.8685 V / 0.511373 A / 21.3024 W / 119.6338 VA / PF 0.17806 üretmiştir. PZEM PF entity'si CSV'de tek state kayıtlıdır; uzun dönem PZEM PF trendi kanıtı olarak sunulmaz. Buna rağmen yükün dirençsel niteliği PF≈1 için fiziksel referanstır.
+
+**Öncelik:** (1) SCT analog faz gecikmesi/polaritesi, (2) ADS1115 MUX ve gerçek conversion/aperture zamanı, (3) V-I zaman eşlemesi/interpolasyon, (4) akım genlik kalibrasyonu. PF trim veya ampirik çarpan eklenmeyecek; önce ham zaman damgalı V-I örnekleri incelenecek. Güvenli izole düşük gerilim test düzeneği kullanılacak.
