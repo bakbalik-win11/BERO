@@ -1,5 +1,17 @@
 # PREBERO — Güncel durum ve devam noktası
 
+## MOD2-GRV002 — LUT10 geçici akım adayı / 2026-12-03 test planı
+
+- 2026-12-02 22:51 Türkiye saati itibarıyla kullanıcı, History 97/98 sonrası geçici 10 düğümlü LUT adayını ana ölçüme dokunmadan ayrı tanı sensöründe sınama planını onayladı.
+- Girdi K(x) öncesi aynı 200 ms pencereden gelen `v_sct_rms`; hesap V1.6 K(x) akımından sonra düzeltme oranı üzerinde doğrusal interpolasyonla yürür. Düğüm aralığı dışında uç oranı tutulur; akım sabitlenmez.
+- 30 mA altı LUT çıktısı 0 A; `out_of_range` açık. 30–70 mA ilk düğüm oranıyla hesaplanır ve aralık dışı işaretlenir. Bayrak ayrı HA tanı entity'si olarak yayımlanmalıdır.
+- Ana `BERO Irms`, aktif güç ve PF; V1.6 K(x) ve mevcut filtreler korunur. `0.9144` yalnız karşılaştırma koludur; hiçbir yeni katsayı ana sensöre aktarılmaz.
+- Test sırası: derleme/entity kontrolü → 100 W akkor → LED düşük akım/PF → mümkünse 1.5 A ve 2.5–3 A → yüksek akım basamakları. Yük değişiminden sonraki ilk 15 saniye kararlı istatistikten çıkarılır.
+- Her basamakta BERO K(x), 0.9144 kolu, LUT10 ve PZEM medyanları; hata yüzdesi, saçılım, PZEM güncelleme sayısı, aralık dışı durumu, I²C/ADS timeout sayaçları raporlanır.
+- **Durum:** Yalnız test planı kaydedildi. YAML, derleme, yükleme ve fiziksel deney henüz yapılmadı.
+- Ayrıntı: [LUT10 ayrı tanı sensörü ve test planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/LUT10-ADAYI-AYRI-TANI-SENSORU-VE-TEST-PLANI-2026-12-02.md).
+
+
 ## MOD2-GRV002 — Adımlı kod deney serisi güncel durum (2026-12-02)
 
 STEP-01 history (83) tamamlandı: 160 BERO penceresinde 50 Hz-fit medyanı 24,73 W / PF 0,209; komşu örnek medyanı 20,51 W / PF 0,173. Aynı zamandaki tek PZEM örneği 110,6 W / 0,474 A / PF 1,00; PZEM gerilimi ve frekansı unavailable. İki hesap da güç/PF doğrulamasını geçmedi. Katsayı, K(x), gerilim ölçeği veya PF trim değiştirilmedi.
