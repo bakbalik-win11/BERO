@@ -471,7 +471,7 @@ interval:
               "MED5=%.2f MAD5=%.3f MED25=%.2f MAD25=%.3f "
               "I2C_ERR=%u VALID=%u MIN=%.4fV MAX=%.4fV",
               static_cast<unsigned int>(sample_count),
-              effective_sps, dt_avg_ms, dt_min_ms, dt_max_ms,
+              effective_read_sps, dt_avg_ms, dt_min_ms,
               window_elapsed_s, raw_rms_v, grid_voltage_v,
               id(bero_grid_median_5).state, id(bero_grid_mad_5).state,
               id(bero_grid_median_25).state, id(bero_grid_mad_25).state,
