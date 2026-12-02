@@ -1,0 +1,711 @@
+Logs - ESP32D2
+OTA
+INFO ESPHome 2026.11.1
+INFO Loaded validated config cache for esphome-web-2a35cc.yaml, skipping validation.
+INFO Starting log output from 192.168.0.82 using esphome API
+INFO Successfully resolved esp32d2 @ 192.168.0.82 in 0.000s
+INFO Successfully resolved esp32d2 @ 192.168.0.82 in 0.000s
+INFO Successfully connected to esp32d2 @ 192.168.0.82 in 0.036s
+INFO Successful handshake with esp32d2 @ 192.168.0.82 in 0.029s
+[05:53:04.101][I][app:163]: ESPHome version 2026.11.1 compiled on 2026-12-02 05:51:26 +0300
+[05:53:04.122][I][app:170]: ESP32 Chip: ESP32 rev3.1, 2 core(s)
+[05:53:04.122][W][app:188]: Set flash_chip: generic under esp32 > framework > advanced to save IRAM
+[05:53:04.122][W][app:200]: Chip rev >= 3.0 detected. Set minimum_chip_revision: "3.1" under esp32 > framework > advanced to reduce binary size
+[05:53:04.140][W][app:227]: Bootloader supports SRAM1 as IRAM (+40KB). Set sram1_as_iram: true under esp32 > framework > advanced
+[05:53:04.465][I][bero_vi:780]: N_V=54 N_I=53 SPS=264.8 T=0.200s Vrms=234.5V Vraw=0.165297V Vfit=0.165099V FIT_ERR=0.009697V Irms=0.511A Iraw=0.017000V P=23.7W S=119.8VA PF=0.198 PF_SIGNED=0.198 VI_RAW=0.000555 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:04.511][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 54 
+[05:53:04.511][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 53 
+[05:53:04.512][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 264.8 sample/s
+[05:53:04.512][S][sensor]: 'BERO Olcum Suresi' >> 0.200 s
+[05:53:04.512][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:04.513][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:04.514][S][sensor]: 'BERO Vrms' >> 234.5 V
+[05:53:04.515][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.165297 V
+[05:53:04.516][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.165099 V
+[05:53:04.516][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.009697 V
+[05:53:04.517][S][sensor]: 'BERO Irms' >> 0.511 A
+[05:53:04.518][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017000 V
+[05:53:04.519][S][sensor]: 'BERO Aktif Guc' >> 23.7 W
+[05:53:04.519][S][sensor]: 'BERO Gorunur Guc' >> 119.8 VA
+[05:53:04.520][S][sensor]: 'BERO PF' >> 0.198 
+[05:53:04.520][S][sensor]: 'BERO PF Isaretli' >> 0.198 
+[05:53:04.521][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000555 V2
+[05:53:04.521][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:04.522][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:04.522][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:05.461][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.1 T=0.203s Vrms=234.2V Vraw=0.164627V Vfit=0.164906V FIT_ERR=0.002978V Irms=0.509A Iraw=0.016927V P=23.9W S=119.2VA PF=0.201 PF_SIGNED=0.201 VI_RAW=0.000560 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:05.484][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:05.484][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:05.484][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.1 sample/s
+[05:53:05.485][S][sensor]: 'BERO Olcum Suresi' >> 0.203 s
+[05:53:05.485][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:05.485][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:05.486][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:05.486][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164627 V
+[05:53:05.487][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164906 V
+[05:53:05.487][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002978 V
+[05:53:05.487][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:05.488][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016927 V
+[05:53:05.488][S][sensor]: 'BERO Aktif Guc' >> 23.9 W
+[05:53:05.489][S][sensor]: 'BERO Gorunur Guc' >> 119.2 VA
+[05:53:05.489][S][sensor]: 'BERO PF' >> 0.201 
+[05:53:05.489][S][sensor]: 'BERO PF Isaretli' >> 0.201 
+[05:53:05.490][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000560 V2
+[05:53:05.490][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:05.490][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:05.491][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:06.473][I][bero_vi:780]: N_V=54 N_I=53 SPS=264.7 T=0.200s Vrms=233.9V Vraw=0.164331V Vfit=0.164696V FIT_ERR=0.002477V Irms=0.511A Iraw=0.017003V P=24.7W S=119.5VA PF=0.206 PF_SIGNED=0.206 VI_RAW=0.000578 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:06.498][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 54 
+[05:53:06.499][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 53 
+[05:53:06.499][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 264.7 sample/s
+[05:53:06.499][S][sensor]: 'BERO Olcum Suresi' >> 0.200 s
+[05:53:06.500][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:06.500][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:06.500][S][sensor]: 'BERO Vrms' >> 233.9 V
+[05:53:06.501][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164331 V
+[05:53:06.501][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164696 V
+[05:53:06.501][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002477 V
+[05:53:06.502][S][sensor]: 'BERO Irms' >> 0.511 A
+[05:53:06.502][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017003 V
+[05:53:06.502][S][sensor]: 'BERO Aktif Guc' >> 24.7 W
+[05:53:06.503][S][sensor]: 'BERO Gorunur Guc' >> 119.5 VA
+[05:53:06.503][S][sensor]: 'BERO PF' >> 0.206 
+[05:53:06.504][S][sensor]: 'BERO PF Isaretli' >> 0.206 
+[05:53:06.504][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000578 V2
+[05:53:06.504][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:06.505][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:06.505][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:07.475][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=234.2V Vraw=0.164831V Vfit=0.164882V FIT_ERR=0.002541V Irms=0.510A Iraw=0.016972V P=23.8W S=119.5VA PF=0.199 PF_SIGNED=0.199 VI_RAW=0.000557 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:07.489][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:07.490][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:07.490][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:07.490][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:07.491][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:07.491][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:07.492][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:07.492][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164831 V
+[05:53:07.492][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164882 V
+[05:53:07.493][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002541 V
+[05:53:07.493][S][sensor]: 'BERO Irms' >> 0.510 A
+[05:53:07.494][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016972 V
+[05:53:07.494][S][sensor]: 'BERO Aktif Guc' >> 23.8 W
+[05:53:07.494][S][sensor]: 'BERO Gorunur Guc' >> 119.5 VA
+[05:53:07.495][S][sensor]: 'BERO PF' >> 0.199 
+[05:53:07.495][S][sensor]: 'BERO PF Isaretli' >> 0.199 
+[05:53:07.495][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000557 V2
+[05:53:07.495][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:07.496][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:07.496][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:08.473][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.1 T=0.202s Vrms=234.2V Vraw=0.165133V Vfit=0.164912V FIT_ERR=0.002735V Irms=0.508A Iraw=0.016909V P=22.9W S=119.1VA PF=0.193 PF_SIGNED=0.193 VI_RAW=0.000537 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:08.509][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:08.510][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:08.510][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.1 sample/s
+[05:53:08.510][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:08.511][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:08.511][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:08.511][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:08.512][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.165133 V
+[05:53:08.512][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164912 V
+[05:53:08.515][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002735 V
+[05:53:08.515][S][sensor]: 'BERO Irms' >> 0.508 A
+[05:53:08.516][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016909 V
+[05:53:08.516][S][sensor]: 'BERO Aktif Guc' >> 22.9 W
+[05:53:08.516][S][sensor]: 'BERO Gorunur Guc' >> 119.1 VA
+[05:53:08.517][S][sensor]: 'BERO PF' >> 0.193 
+[05:53:08.517][S][sensor]: 'BERO PF Isaretli' >> 0.193 
+[05:53:08.517][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000537 V2
+[05:53:08.518][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:08.518][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:08.518][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:09.459][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.7 T=0.202s Vrms=234.1V Vraw=0.164859V Vfit=0.164839V FIT_ERR=0.002770V Irms=0.508A Iraw=0.016903V P=22.6W S=119.0VA PF=0.190 PF_SIGNED=0.190 VI_RAW=0.000529 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:09.467][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:09.467][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:09.468][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.7 sample/s
+[05:53:09.468][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:09.469][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:09.469][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:09.470][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:09.470][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164859 V
+[05:53:09.470][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164839 V
+[05:53:09.471][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002770 V
+[05:53:09.471][S][sensor]: 'BERO Irms' >> 0.508 A
+[05:53:09.472][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016903 V
+[05:53:09.472][S][sensor]: 'BERO Aktif Guc' >> 22.6 W
+[05:53:09.473][S][sensor]: 'BERO Gorunur Guc' >> 119.0 VA
+[05:53:09.473][S][sensor]: 'BERO PF' >> 0.190 
+[05:53:09.473][S][sensor]: 'BERO PF Isaretli' >> 0.190 
+[05:53:09.473][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000529 V2
+[05:53:09.474][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:09.474][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:09.474][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:10.457][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.8 T=0.202s Vrms=234.2V Vraw=0.164987V Vfit=0.164870V FIT_ERR=0.002721V Irms=0.509A Iraw=0.016933V P=23.0W S=119.2VA PF=0.193 PF_SIGNED=0.193 VI_RAW=0.000539 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:10.464][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:10.464][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:10.465][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.8 sample/s
+[05:53:10.465][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:10.466][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:10.466][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:10.467][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:10.467][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164987 V
+[05:53:10.467][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164870 V
+[05:53:10.468][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002721 V
+[05:53:10.468][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:10.469][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016933 V
+[05:53:10.473][S][sensor]: 'BERO Aktif Guc' >> 23.0 W
+[05:53:10.474][S][sensor]: 'BERO Gorunur Guc' >> 119.2 VA
+[05:53:10.474][S][sensor]: 'BERO PF' >> 0.193 
+[05:53:10.474][S][sensor]: 'BERO PF Isaretli' >> 0.193 
+[05:53:10.475][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000539 V2
+[05:53:10.475][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:10.475][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:10.475][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:11.464][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=233.9V Vraw=0.164849V Vfit=0.164650V FIT_ERR=0.002809V Irms=0.508A Iraw=0.016891V P=22.1W S=118.8VA PF=0.186 PF_SIGNED=0.186 VI_RAW=0.000517 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:11.490][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:11.490][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:11.490][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:11.491][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:11.491][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:11.491][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:11.491][S][sensor]: 'BERO Vrms' >> 233.9 V
+[05:53:11.492][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164849 V
+[05:53:11.492][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164650 V
+[05:53:11.492][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002809 V
+[05:53:11.493][S][sensor]: 'BERO Irms' >> 0.508 A
+[05:53:11.493][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016891 V
+[05:53:11.493][S][sensor]: 'BERO Aktif Guc' >> 22.1 W
+[05:53:11.494][S][sensor]: 'BERO Gorunur Guc' >> 118.8 VA
+[05:53:11.494][S][sensor]: 'BERO PF' >> 0.186 
+[05:53:11.494][S][sensor]: 'BERO PF Isaretli' >> 0.186 
+[05:53:11.495][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000517 V2
+[05:53:11.495][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:11.495][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:11.496][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:12.465][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.2 T=0.203s Vrms=234.1V Vraw=0.164419V Vfit=0.164841V FIT_ERR=0.003291V Irms=0.509A Iraw=0.016917V P=21.0W S=119.1VA PF=0.177 PF_SIGNED=0.177 VI_RAW=0.000493 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:12.479][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:12.479][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:12.479][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.2 sample/s
+[05:53:12.480][S][sensor]: 'BERO Olcum Suresi' >> 0.203 s
+[05:53:12.480][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:12.481][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:12.481][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:12.481][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164419 V
+[05:53:12.482][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164841 V
+[05:53:12.482][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.003291 V
+[05:53:12.483][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:12.483][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016917 V
+[05:53:12.483][S][sensor]: 'BERO Aktif Guc' >> 21.0 W
+[05:53:12.483][S][sensor]: 'BERO Gorunur Guc' >> 119.1 VA
+[05:53:12.484][S][sensor]: 'BERO PF' >> 0.177 
+[05:53:12.484][S][sensor]: 'BERO PF Isaretli' >> 0.177 
+[05:53:12.484][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000493 V2
+[05:53:12.485][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:12.485][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:12.485][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:13.527][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.1 T=0.202s Vrms=233.9V Vraw=0.164853V Vfit=0.164661V FIT_ERR=0.002598V Irms=0.509A Iraw=0.016941V P=21.6W S=119.1VA PF=0.181 PF_SIGNED=0.181 VI_RAW=0.000505 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:13.528][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:13.529][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:13.529][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.1 sample/s
+[05:53:13.530][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:13.530][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:13.531][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:13.531][S][sensor]: 'BERO Vrms' >> 233.9 V
+[05:53:13.531][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164853 V
+[05:53:13.532][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164661 V
+[05:53:13.532][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002598 V
+[05:53:13.533][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:13.534][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016941 V
+[05:53:13.534][S][sensor]: 'BERO Aktif Guc' >> 21.6 W
+[05:53:13.535][S][sensor]: 'BERO Gorunur Guc' >> 119.1 VA
+[05:53:13.535][S][sensor]: 'BERO PF' >> 0.181 
+[05:53:13.535][S][sensor]: 'BERO PF Isaretli' >> 0.181 
+[05:53:13.535][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000505 V2
+[05:53:13.536][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:13.536][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:13.536][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:14.541][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.9 T=0.202s Vrms=234.2V Vraw=0.164784V Vfit=0.164898V FIT_ERR=0.003226V Irms=0.510A Iraw=0.016973V P=21.3W S=119.5VA PF=0.179 PF_SIGNED=0.179 VI_RAW=0.000500 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:14.542][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:14.542][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:14.543][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.9 sample/s
+[05:53:14.543][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:14.544][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:14.544][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:14.545][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:14.546][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164784 V
+[05:53:14.546][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164898 V
+[05:53:14.546][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.003226 V
+[05:53:14.547][S][sensor]: 'BERO Irms' >> 0.510 A
+[05:53:14.547][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016973 V
+[05:53:14.548][S][sensor]: 'BERO Aktif Guc' >> 21.3 W
+[05:53:14.548][S][sensor]: 'BERO Gorunur Guc' >> 119.5 VA
+[05:53:14.549][S][sensor]: 'BERO PF' >> 0.179 
+[05:53:14.549][S][sensor]: 'BERO PF Isaretli' >> 0.179 
+[05:53:14.550][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000500 V2
+[05:53:14.550][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:14.550][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:14.551][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:15.467][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=233.8V Vraw=0.164604V Vfit=0.164628V FIT_ERR=0.002464V Irms=0.507A Iraw=0.016859V P=20.7W S=118.5VA PF=0.175 PF_SIGNED=0.175 VI_RAW=0.000484 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:15.493][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:15.493][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:15.493][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:15.493][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:15.494][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:15.494][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:15.494][S][sensor]: 'BERO Vrms' >> 233.8 V
+[05:53:15.495][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164604 V
+[05:53:15.495][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164628 V
+[05:53:15.496][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002464 V
+[05:53:15.496][S][sensor]: 'BERO Irms' >> 0.507 A
+[05:53:15.496][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016859 V
+[05:53:15.497][S][sensor]: 'BERO Aktif Guc' >> 20.7 W
+[05:53:15.497][S][sensor]: 'BERO Gorunur Guc' >> 118.5 VA
+[05:53:15.498][S][sensor]: 'BERO PF' >> 0.175 
+[05:53:15.498][S][sensor]: 'BERO PF Isaretli' >> 0.175 
+[05:53:15.498][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000484 V2
+[05:53:15.499][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:15.499][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:15.500][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:16.499][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.7 T=0.202s Vrms=233.5V Vraw=0.164361V Vfit=0.164381V FIT_ERR=0.002565V Irms=0.508A Iraw=0.016889V P=20.2W S=118.6VA PF=0.170 PF_SIGNED=0.170 VI_RAW=0.000473 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:16.511][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:16.512][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:16.512][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.7 sample/s
+[05:53:16.512][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:16.512][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:16.513][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:16.513][S][sensor]: 'BERO Vrms' >> 233.5 V
+[05:53:16.513][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164361 V
+[05:53:16.514][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164381 V
+[05:53:16.514][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002565 V
+[05:53:16.514][S][sensor]: 'BERO Irms' >> 0.508 A
+[05:53:16.514][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016889 V
+[05:53:16.515][S][sensor]: 'BERO Aktif Guc' >> 20.2 W
+[05:53:16.515][S][sensor]: 'BERO Gorunur Guc' >> 118.6 VA
+[05:53:16.515][S][sensor]: 'BERO PF' >> 0.170 
+[05:53:16.515][S][sensor]: 'BERO PF Isaretli' >> 0.170 
+[05:53:16.515][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000473 V2
+[05:53:16.516][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:16.516][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:16.516][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:17.462][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=233.7V Vraw=0.164542V Vfit=0.164549V FIT_ERR=0.002292V Irms=0.509A Iraw=0.016934V P=20.1W S=119.0VA PF=0.169 PF_SIGNED=0.169 VI_RAW=0.000471 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:17.498][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:17.498][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:17.499][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:17.499][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:17.499][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:17.500][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:17.500][S][sensor]: 'BERO Vrms' >> 233.7 V
+[05:53:17.501][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164542 V
+[05:53:17.502][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164549 V
+[05:53:17.502][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002292 V
+[05:53:17.503][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:17.503][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016934 V
+[05:53:17.504][S][sensor]: 'BERO Aktif Guc' >> 20.1 W
+[05:53:17.504][S][sensor]: 'BERO Gorunur Guc' >> 119.0 VA
+[05:53:17.505][S][sensor]: 'BERO PF' >> 0.169 
+[05:53:17.505][S][sensor]: 'BERO PF Isaretli' >> 0.169 
+[05:53:17.506][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000471 V2
+[05:53:17.506][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:17.506][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:17.507][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:18.465][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=234.0V Vraw=0.164819V Vfit=0.164729V FIT_ERR=0.002029V Irms=0.505A Iraw=0.016799V P=19.0W S=118.2VA PF=0.161 PF_SIGNED=0.161 VI_RAW=0.000446 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:18.545][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:18.546][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:18.546][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:18.546][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:18.547][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:18.547][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:18.547][S][sensor]: 'BERO Vrms' >> 234.0 V
+[05:53:18.548][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164819 V
+[05:53:18.548][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164729 V
+[05:53:18.548][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002029 V
+[05:53:18.549][S][sensor]: 'BERO Irms' >> 0.505 A
+[05:53:18.549][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016799 V
+[05:53:18.550][S][sensor]: 'BERO Aktif Guc' >> 19.0 W
+[05:53:18.550][S][sensor]: 'BERO Gorunur Guc' >> 118.2 VA
+[05:53:18.551][S][sensor]: 'BERO PF' >> 0.161 
+[05:53:18.551][S][sensor]: 'BERO PF Isaretli' >> 0.161 
+[05:53:18.552][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000446 V2
+[05:53:18.552][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:18.553][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:18.553][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:19.485][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.1 T=0.202s Vrms=233.5V Vraw=0.164503V Vfit=0.164404V FIT_ERR=0.002394V Irms=0.507A Iraw=0.016863V P=19.1W S=118.4VA PF=0.161 PF_SIGNED=0.161 VI_RAW=0.000447 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:19.602][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:19.602][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:19.603][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.1 sample/s
+[05:53:19.603][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:19.603][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:19.603][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:19.604][S][sensor]: 'BERO Vrms' >> 233.5 V
+[05:53:19.604][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164503 V
+[05:53:19.605][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164404 V
+[05:53:19.605][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002394 V
+[05:53:19.606][S][sensor]: 'BERO Irms' >> 0.507 A
+[05:53:19.606][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016863 V
+[05:53:19.606][S][sensor]: 'BERO Aktif Guc' >> 19.1 W
+[05:53:19.607][S][sensor]: 'BERO Gorunur Guc' >> 118.4 VA
+[05:53:19.607][S][sensor]: 'BERO PF' >> 0.161 
+[05:53:19.608][S][sensor]: 'BERO PF Isaretli' >> 0.161 
+[05:53:19.608][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000447 V2
+[05:53:19.608][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:19.609][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:19.609][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:20.521][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=233.9V Vraw=0.164610V Vfit=0.164663V FIT_ERR=0.002356V Irms=0.508A Iraw=0.016911V P=19.7W S=118.9VA PF=0.165 PF_SIGNED=0.165 VI_RAW=0.000460 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:20.539][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:20.539][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:20.540][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:20.540][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:20.540][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:20.540][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:20.541][S][sensor]: 'BERO Vrms' >> 233.9 V
+[05:53:20.541][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164610 V
+[05:53:20.542][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164663 V
+[05:53:20.542][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002356 V
+[05:53:20.542][S][sensor]: 'BERO Irms' >> 0.508 A
+[05:53:20.543][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016911 V
+[05:53:20.543][S][sensor]: 'BERO Aktif Guc' >> 19.7 W
+[05:53:20.543][S][sensor]: 'BERO Gorunur Guc' >> 118.9 VA
+[05:53:20.544][S][sensor]: 'BERO PF' >> 0.165 
+[05:53:20.544][S][sensor]: 'BERO PF Isaretli' >> 0.165 
+[05:53:20.544][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000460 V2
+[05:53:20.545][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:20.545][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:20.545][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:21.463][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.4 T=0.202s Vrms=233.7V Vraw=0.164508V Vfit=0.164533V FIT_ERR=0.002447V Irms=0.509A Iraw=0.016934V P=19.4W S=119.0VA PF=0.163 PF_SIGNED=0.163 VI_RAW=0.000455 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:21.500][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:21.501][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:21.501][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.4 sample/s
+[05:53:21.502][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:21.502][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:21.503][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:21.503][S][sensor]: 'BERO Vrms' >> 233.7 V
+[05:53:21.504][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164508 V
+[05:53:21.504][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164533 V
+[05:53:21.505][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002447 V
+[05:53:21.505][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:21.506][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016934 V
+[05:53:21.506][S][sensor]: 'BERO Aktif Guc' >> 19.4 W
+[05:53:21.507][S][sensor]: 'BERO Gorunur Guc' >> 119.0 VA
+[05:53:21.507][S][sensor]: 'BERO PF' >> 0.163 
+[05:53:21.508][S][sensor]: 'BERO PF Isaretli' >> 0.163 
+[05:53:21.508][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000455 V2
+[05:53:21.509][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:21.510][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:21.510][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:22.459][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=234.0V Vraw=0.164758V Vfit=0.164734V FIT_ERR=0.002351V Irms=0.509A Iraw=0.016943V P=19.6W S=119.2VA PF=0.165 PF_SIGNED=0.165 VI_RAW=0.000460 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:22.484][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:22.484][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:22.484][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:22.484][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:22.485][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:22.485][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:22.485][S][sensor]: 'BERO Vrms' >> 234.0 V
+[05:53:22.486][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164758 V
+[05:53:22.486][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164734 V
+[05:53:22.487][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002351 V
+[05:53:22.487][S][sensor]: 'BERO Irms' >> 0.509 A
+[05:53:22.487][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016943 V
+[05:53:22.488][S][sensor]: 'BERO Aktif Guc' >> 19.6 W
+[05:53:22.488][S][sensor]: 'BERO Gorunur Guc' >> 119.2 VA
+[05:53:22.488][S][sensor]: 'BERO PF' >> 0.165 
+[05:53:22.489][S][sensor]: 'BERO PF Isaretli' >> 0.165 
+[05:53:22.489][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000460 V2
+[05:53:22.490][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:22.490][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:22.490][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:23.484][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=234.0V Vraw=0.164768V Vfit=0.164772V FIT_ERR=0.002028V Irms=0.511A Iraw=0.017009V P=20.5W S=119.7VA PF=0.171 PF_SIGNED=0.171 VI_RAW=0.000480 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:23.513][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:23.513][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:23.513][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:23.514][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:23.514][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:23.514][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:23.515][S][sensor]: 'BERO Vrms' >> 234.0 V
+[05:53:23.515][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164768 V
+[05:53:23.515][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164772 V
+[05:53:23.515][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002028 V
+[05:53:23.515][S][sensor]: 'BERO Irms' >> 0.511 A
+[05:53:23.515][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017009 V
+[05:53:23.516][S][sensor]: 'BERO Aktif Guc' >> 20.5 W
+[05:53:23.516][S][sensor]: 'BERO Gorunur Guc' >> 119.7 VA
+[05:53:23.516][S][sensor]: 'BERO PF' >> 0.171 
+[05:53:23.516][S][sensor]: 'BERO PF Isaretli' >> 0.171 
+[05:53:23.516][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000480 V2
+[05:53:23.516][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:23.516][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:23.517][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:24.475][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=234.1V Vraw=0.164837V Vfit=0.164812V FIT_ERR=0.002331V Irms=0.513A Iraw=0.017080V P=19.8W S=120.1VA PF=0.165 PF_SIGNED=0.165 VI_RAW=0.000464 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:24.502][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:24.503][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:24.503][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:24.503][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:24.504][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:24.504][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:24.504][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:24.505][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164837 V
+[05:53:24.505][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164812 V
+[05:53:24.506][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002331 V
+[05:53:24.506][S][sensor]: 'BERO Irms' >> 0.513 A
+[05:53:24.506][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017080 V
+[05:53:24.507][S][sensor]: 'BERO Aktif Guc' >> 19.8 W
+[05:53:24.507][S][sensor]: 'BERO Gorunur Guc' >> 120.1 VA
+[05:53:24.508][S][sensor]: 'BERO PF' >> 0.165 
+[05:53:24.508][S][sensor]: 'BERO PF Isaretli' >> 0.165 
+[05:53:24.508][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000464 V2
+[05:53:24.509][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:24.509][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:24.510][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:25.474][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.1 T=0.202s Vrms=234.1V Vraw=0.164787V Vfit=0.164803V FIT_ERR=0.002369V Irms=0.513A Iraw=0.017061V P=19.8W S=120.0VA PF=0.165 PF_SIGNED=0.165 VI_RAW=0.000463 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:25.647][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:25.647][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:25.648][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.1 sample/s
+[05:53:25.648][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:25.649][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:25.649][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:25.650][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:25.650][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164787 V
+[05:53:25.651][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164803 V
+[05:53:25.651][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002369 V
+[05:53:25.652][S][sensor]: 'BERO Irms' >> 0.513 A
+[05:53:25.652][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017061 V
+[05:53:25.652][S][sensor]: 'BERO Aktif Guc' >> 19.8 W
+[05:53:25.653][S][sensor]: 'BERO Gorunur Guc' >> 120.0 VA
+[05:53:25.653][S][sensor]: 'BERO PF' >> 0.165 
+[05:53:25.653][S][sensor]: 'BERO PF Isaretli' >> 0.165 
+[05:53:25.654][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000463 V2
+[05:53:25.654][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:25.655][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:25.655][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:26.464][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.4 T=0.202s Vrms=234.1V Vraw=0.164679V Vfit=0.164842V FIT_ERR=0.002031V Irms=0.511A Iraw=0.017015V P=19.7W S=119.7VA PF=0.164 PF_SIGNED=0.164 VI_RAW=0.000461 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:26.492][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:26.492][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:26.492][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.4 sample/s
+[05:53:26.492][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:26.493][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:26.493][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:26.493][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:26.494][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164679 V
+[05:53:26.494][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164842 V
+[05:53:26.494][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002031 V
+[05:53:26.495][S][sensor]: 'BERO Irms' >> 0.511 A
+[05:53:26.495][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017015 V
+[05:53:26.495][S][sensor]: 'BERO Aktif Guc' >> 19.7 W
+[05:53:26.496][S][sensor]: 'BERO Gorunur Guc' >> 119.7 VA
+[05:53:26.496][S][sensor]: 'BERO PF' >> 0.164 
+[05:53:26.496][S][sensor]: 'BERO PF Isaretli' >> 0.164 
+[05:53:26.497][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000461 V2
+[05:53:26.497][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:26.498][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:26.498][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:27.468][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.9 T=0.202s Vrms=233.8V Vraw=0.164612V Vfit=0.164602V FIT_ERR=0.002049V Irms=0.513A Iraw=0.017085V P=19.9W S=120.0VA PF=0.165 PF_SIGNED=0.165 VI_RAW=0.000465 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:27.499][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:27.499][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:27.499][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.9 sample/s
+[05:53:27.500][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:27.500][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:27.500][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:27.501][S][sensor]: 'BERO Vrms' >> 233.8 V
+[05:53:27.501][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164612 V
+[05:53:27.502][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164602 V
+[05:53:27.502][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002049 V
+[05:53:27.502][S][sensor]: 'BERO Irms' >> 0.513 A
+[05:53:27.502][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017085 V
+[05:53:27.503][S][sensor]: 'BERO Aktif Guc' >> 19.9 W
+[05:53:27.503][S][sensor]: 'BERO Gorunur Guc' >> 120.0 VA
+[05:53:27.503][S][sensor]: 'BERO PF' >> 0.165 
+[05:53:27.503][S][sensor]: 'BERO PF Isaretli' >> 0.165 
+[05:53:27.504][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000465 V2
+[05:53:27.504][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:27.504][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:27.504][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:28.469][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.8 T=0.202s Vrms=234.0V Vraw=0.164719V Vfit=0.164712V FIT_ERR=0.003970V Irms=0.513A Iraw=0.017089V P=20.2W S=120.1VA PF=0.168 PF_SIGNED=0.168 VI_RAW=0.000474 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:28.492][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:28.492][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:28.492][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.8 sample/s
+[05:53:28.492][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:28.492][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:28.493][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:28.493][S][sensor]: 'BERO Vrms' >> 234.0 V
+[05:53:28.493][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164719 V
+[05:53:28.494][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164712 V
+[05:53:28.494][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.003970 V
+[05:53:28.494][S][sensor]: 'BERO Irms' >> 0.513 A
+[05:53:28.495][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017089 V
+[05:53:28.495][S][sensor]: 'BERO Aktif Guc' >> 20.2 W
+[05:53:28.495][S][sensor]: 'BERO Gorunur Guc' >> 120.1 VA
+[05:53:28.496][S][sensor]: 'BERO PF' >> 0.168 
+[05:53:28.496][S][sensor]: 'BERO PF Isaretli' >> 0.168 
+[05:53:28.496][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000474 V2
+[05:53:28.497][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:28.498][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:28.498][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:29.481][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=234.3V Vraw=0.164848V Vfit=0.164964V FIT_ERR=0.002174V Irms=0.516A Iraw=0.017177V P=20.5W S=120.9VA PF=0.170 PF_SIGNED=0.170 VI_RAW=0.000482 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:29.502][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:29.502][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:29.502][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:29.503][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:29.503][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:29.504][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:29.504][S][sensor]: 'BERO Vrms' >> 234.3 V
+[05:53:29.504][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164848 V
+[05:53:29.505][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164964 V
+[05:53:29.505][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002174 V
+[05:53:29.505][S][sensor]: 'BERO Irms' >> 0.516 A
+[05:53:29.506][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017177 V
+[05:53:29.506][S][sensor]: 'BERO Aktif Guc' >> 20.5 W
+[05:53:29.506][S][sensor]: 'BERO Gorunur Guc' >> 120.9 VA
+[05:53:29.506][S][sensor]: 'BERO PF' >> 0.170 
+[05:53:29.507][S][sensor]: 'BERO PF Isaretli' >> 0.170 
+[05:53:29.507][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000482 V2
+[05:53:29.507][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:29.507][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:29.508][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:30.469][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.1 T=0.203s Vrms=234.1V Vraw=0.165114V Vfit=0.164830V FIT_ERR=0.002569V Irms=0.518A Iraw=0.017233V P=21.3W S=121.2VA PF=0.176 PF_SIGNED=0.176 VI_RAW=0.000500 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:30.506][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:30.506][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:30.507][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.1 sample/s
+[05:53:30.507][S][sensor]: 'BERO Olcum Suresi' >> 0.203 s
+[05:53:30.507][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:30.508][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:30.508][S][sensor]: 'BERO Vrms' >> 234.1 V
+[05:53:30.509][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.165114 V
+[05:53:30.509][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164830 V
+[05:53:30.510][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002569 V
+[05:53:30.510][S][sensor]: 'BERO Irms' >> 0.518 A
+[05:53:30.511][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017233 V
+[05:53:30.511][S][sensor]: 'BERO Aktif Guc' >> 21.3 W
+[05:53:30.512][S][sensor]: 'BERO Gorunur Guc' >> 121.2 VA
+[05:53:30.512][S][sensor]: 'BERO PF' >> 0.176 
+[05:53:30.513][S][sensor]: 'BERO PF Isaretli' >> 0.176 
+[05:53:30.514][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000500 V2
+[05:53:30.515][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:30.517][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:30.517][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:31.477][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.7 T=0.202s Vrms=234.3V Vraw=0.164851V Vfit=0.164962V FIT_ERR=0.002050V Irms=0.513A Iraw=0.017076V P=20.9W S=120.2VA PF=0.174 PF_SIGNED=0.174 VI_RAW=0.000490 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:31.523][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:31.523][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:31.523][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.7 sample/s
+[05:53:31.523][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:31.524][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:31.524][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:31.524][S][sensor]: 'BERO Vrms' >> 234.3 V
+[05:53:31.525][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164851 V
+[05:53:31.525][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164962 V
+[05:53:31.526][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002050 V
+[05:53:31.526][S][sensor]: 'BERO Irms' >> 0.513 A
+[05:53:31.526][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017076 V
+[05:53:31.527][S][sensor]: 'BERO Aktif Guc' >> 20.9 W
+[05:53:31.527][S][sensor]: 'BERO Gorunur Guc' >> 120.2 VA
+[05:53:31.528][S][sensor]: 'BERO PF' >> 0.174 
+[05:53:31.528][S][sensor]: 'BERO PF Isaretli' >> 0.174 
+[05:53:31.528][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000490 V2
+[05:53:31.529][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:31.530][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:31.530][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:32.472][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.2 T=0.202s Vrms=233.9V Vraw=0.164618V Vfit=0.164668V FIT_ERR=0.001990V Irms=0.510A Iraw=0.016966V P=20.2W S=119.3VA PF=0.169 PF_SIGNED=0.169 VI_RAW=0.000473 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:32.502][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:32.502][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:32.502][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.2 sample/s
+[05:53:32.502][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:32.503][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:32.503][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:32.504][S][sensor]: 'BERO Vrms' >> 233.9 V
+[05:53:32.504][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164618 V
+[05:53:32.504][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164668 V
+[05:53:32.505][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.001990 V
+[05:53:32.506][S][sensor]: 'BERO Irms' >> 0.510 A
+[05:53:32.507][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016966 V
+[05:53:32.507][S][sensor]: 'BERO Aktif Guc' >> 20.2 W
+[05:53:32.508][S][sensor]: 'BERO Gorunur Guc' >> 119.3 VA
+[05:53:32.509][S][sensor]: 'BERO PF' >> 0.169 
+[05:53:32.510][S][sensor]: 'BERO PF Isaretli' >> 0.169 
+[05:53:32.510][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000473 V2
+[05:53:32.511][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:32.512][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:32.512][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:33.477][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=234.0V Vraw=0.164740V Vfit=0.164753V FIT_ERR=0.002171V Irms=0.512A Iraw=0.017053V P=20.3W S=119.9VA PF=0.169 PF_SIGNED=0.169 VI_RAW=0.000476 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:33.499][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:33.500][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:33.500][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:33.500][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:33.501][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:33.501][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:33.502][S][sensor]: 'BERO Vrms' >> 234.0 V
+[05:53:33.502][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164740 V
+[05:53:33.503][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164753 V
+[05:53:33.503][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002171 V
+[05:53:33.503][S][sensor]: 'BERO Irms' >> 0.512 A
+[05:53:33.504][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017053 V
+[05:53:33.504][S][sensor]: 'BERO Aktif Guc' >> 20.3 W
+[05:53:33.504][S][sensor]: 'BERO Gorunur Guc' >> 119.9 VA
+[05:53:33.505][S][sensor]: 'BERO PF' >> 0.169 
+[05:53:33.505][S][sensor]: 'BERO PF Isaretli' >> 0.169 
+[05:53:33.506][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000476 V2
+[05:53:33.506][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:33.506][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:33.507][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:34.465][I][bero_vi:780]: N_V=55 N_I=54 SPS=266.6 T=0.203s Vrms=233.7V Vraw=0.164855V Vfit=0.164512V FIT_ERR=0.004499V Irms=0.517A Iraw=0.017210V P=21.0W S=120.8VA PF=0.174 PF_SIGNED=0.174 VI_RAW=0.000493 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:34.501][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:34.502][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:34.502][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 266.6 sample/s
+[05:53:34.502][S][sensor]: 'BERO Olcum Suresi' >> 0.203 s
+[05:53:34.502][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:34.502][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:34.503][S][sensor]: 'BERO Vrms' >> 233.7 V
+[05:53:34.503][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164855 V
+[05:53:34.503][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164512 V
+[05:53:34.503][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.004499 V
+[05:53:34.504][S][sensor]: 'BERO Irms' >> 0.517 A
+[05:53:34.504][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017210 V
+[05:53:34.505][S][sensor]: 'BERO Aktif Guc' >> 21.0 W
+[05:53:34.505][S][sensor]: 'BERO Gorunur Guc' >> 120.8 VA
+[05:53:34.506][S][sensor]: 'BERO PF' >> 0.174 
+[05:53:34.506][S][sensor]: 'BERO PF Isaretli' >> 0.174 
+[05:53:34.506][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000493 V2
+[05:53:34.507][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:34.507][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:34.508][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:35.467][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.3 T=0.202s Vrms=234.3V Vraw=0.164889V Vfit=0.164979V FIT_ERR=0.002487V Irms=0.515A Iraw=0.017156V P=21.5W S=120.8VA PF=0.178 PF_SIGNED=0.178 VI_RAW=0.000504 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:35.487][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:35.487][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:35.487][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.3 sample/s
+[05:53:35.488][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:35.488][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:35.488][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:35.488][S][sensor]: 'BERO Vrms' >> 234.3 V
+[05:53:35.489][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164889 V
+[05:53:35.489][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164979 V
+[05:53:35.490][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002487 V
+[05:53:35.490][S][sensor]: 'BERO Irms' >> 0.515 A
+[05:53:35.490][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017156 V
+[05:53:35.491][S][sensor]: 'BERO Aktif Guc' >> 21.5 W
+[05:53:35.491][S][sensor]: 'BERO Gorunur Guc' >> 120.8 VA
+[05:53:35.491][S][sensor]: 'BERO PF' >> 0.178 
+[05:53:35.491][S][sensor]: 'BERO PF Isaretli' >> 0.178 
+[05:53:35.492][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000504 V2
+[05:53:35.492][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:35.492][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:35.493][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+[05:53:36.461][I][bero_vi:780]: N_V=55 N_I=54 SPS=267.4 T=0.202s Vrms=234.2V Vraw=0.164643V Vfit=0.164863V FIT_ERR=0.002067V Irms=0.517A Iraw=0.017196V P=21.6W S=121.0VA PF=0.178 PF_SIGNED=0.178 VI_RAW=0.000505 I2C_ERR=0 TIMEOUT=0 VALID=1 I_VALID=1 PF_VALID=1
+[05:53:36.484][S][sensor]: 'BERO RN Ham Gerilim Ornek Sayisi' >> 55 
+[05:53:36.484][S][sensor]: 'BERO VI Eslesmis Ornek Sayisi' >> 54 
+[05:53:36.484][S][sensor]: 'BERO VI Eslesmis Ornek Hizi' >> 267.4 sample/s
+[05:53:36.484][S][sensor]: 'BERO Olcum Suresi' >> 0.202 s
+[05:53:36.484][S][sensor]: 'BERO I2C Hata Sayisi' >> 0 
+[05:53:36.485][S][sensor]: 'BERO ADS Donusum Timeout Sayisi' >> 0 
+[05:53:36.485][S][sensor]: 'BERO Vrms' >> 234.2 V
+[05:53:36.485][S][sensor]: 'BERO RN Ham Ornek RMS' >> 0.164643 V
+[05:53:36.486][S][sensor]: 'BERO RN 50Hz Fit RMS' >> 0.164863 V
+[05:53:36.486][S][sensor]: 'BERO RN Fit Hata RMS' >> 0.002067 V
+[05:53:36.486][S][sensor]: 'BERO Irms' >> 0.517 A
+[05:53:36.487][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017196 V
+[05:53:36.487][S][sensor]: 'BERO Aktif Guc' >> 21.6 W
+[05:53:36.487][S][sensor]: 'BERO Gorunur Guc' >> 121.0 VA
+[05:53:36.488][S][sensor]: 'BERO PF' >> 0.178 
+[05:53:36.488][S][sensor]: 'BERO PF Isaretli' >> 0.178 
+[05:53:36.488][S][sensor]: 'BERO Ortalama VI Ham' >> 0.000505 V2
+[05:53:36.489][S][sensor]: 'BERO Olcum Gecerliligi' >> 1 
+[05:53:36.490][S][sensor]: 'BERO Akim Gecerliligi' >> 1 
+[05:53:36.490][S][sensor]: 'BERO PF Gecerliligi' >> 1 
+
+Back to install
+
+State
