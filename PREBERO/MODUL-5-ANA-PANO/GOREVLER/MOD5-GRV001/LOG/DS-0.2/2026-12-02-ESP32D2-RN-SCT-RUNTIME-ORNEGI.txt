@@ -1,0 +1,80 @@
+# ESP32D2 — DS-0.2 runtime log örneği
+# Tarih: 2026-12-02
+# Kaynak: kullanıcı yüklemesi Yapıştırılan metin(20261202-014524).txt
+# Bu dosya tam ham logun tamamı değildir; yüksüz, yüklü, I2C hata ve toparlanma
+# davranışını gösteren örnek kesitleri korur.
+
+## 1) İlk yüksüz pencere — 04:41:21
+Logs - ESP32D2
+OTA
+[04:41:21.952][I][bero_vi:508]: V_N=49 V_SPS=243.0 V_mean=1.6626V V_AC_RMS=0.166912V V_GRID=237.1V K_RN=1420.4 V_min=1.4290V V_max=1.8920V | I_N=48 I_SPS=238.0 I_mean=0.00000V I_AC_RMS=0.000000V I_min=0.00000V I_max=0.00000V I2C_ERR=0 V_OK=1 I_OK=1
+[04:41:22.084][S][sensor]: 'BERO RN Olcum Suresi' >> 0.202 s
+[04:41:22.085][S][sensor]: 'BERO RN I2C Hata Sayisi' >> 0 
+[04:41:22.085][S][sensor]: 'BERO RN Busy Gorulen Donusum' >> 0 
+[04:41:22.086][S][sensor]: 'BERO SCT Busy Gorulen Donusum' >> 0 
+[04:41:22.086][S][sensor]: 'BERO RN Ornek Sayisi' >> 49 
+[04:41:22.087][S][sensor]: 'BERO SCT Ornek Sayisi' >> 48 
+[04:41:22.087][S][sensor]: 'BERO RN Efektif SPS' >> 243.0 sample/s
+[04:41:22.088][S][sensor]: 'BERO SCT Efektif SPS' >> 238.0 sample/s
+[04:41:22.088][S][sensor]: 'BERO RN ADC Ortalama' >> 1.6626 V
+[04:41:22.089][S][sensor]: 'BERO RN ADC Minimum' >> 1.4290 V
+[04:41:22.090][S][sensor]: 'BERO RN ADC Maksimum' >> 1.8920 V
+[04:41:22.090][S][sensor]: 'BERO RN AC Ham RMS' >> 0.166912 V
+[04:41:22.091][S][sensor]: 'BERO Sebeke Gerilimi' >> 237.1 V
+[04:41:22.092][S][sensor]: 'BERO RN Olcum Gecerliligi' >> 1 
+[04:41:22.092][S][sensor]: 'BERO SCT ADC Ortalama' >> 0.00000 V
+[04:41:22.093][S][sensor]: 'BERO SCT ADC Minimum' >> 0.00000 V
+[04:41:22.094][S][sensor]: 'BERO SCT ADC Maksimum' >> 0.00000 V
+
+## 2) Yük seviyesi 1 — 04:44:04
+[04:44:04.071][S][sensor]: 'BERO Sebeke Gerilimi' >> 232.5 V
+[04:44:04.071][S][sensor]: 'BERO RN Olcum Gecerliligi' >> 1 
+[04:44:04.071][S][sensor]: 'BERO SCT ADC Ortalama' >> -0.00087 V
+[04:44:04.072][S][sensor]: 'BERO SCT ADC Minimum' >> -0.02400 V
+[04:44:04.072][S][sensor]: 'BERO SCT ADC Maksimum' >> 0.02400 V
+[04:44:04.073][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.017093 V
+[04:44:04.073][S][sensor]: 'BERO SCT Olcum Gecerliligi' >> 1 
+[04:44:04.073][S][sensor]: 'BERO Akim Sensoru' >> 0.514 A
+[04:44:04.950][I][bero_vi:508]: V_N=45 V_SPS=224.3 V_mean=1.6582V V_AC_RMS=0.165219V V_GRID=234.7V K_RN=1420.4 V_min=1.4330V V_max=1.8880V | I_N=45 I_SPS=224.3 I_mean=0.00044V I_AC_RMS=0.016990V I_min=-0.02400V I_max=0.02300V I2C_ERR=0 V_OK=1 I_OK=1
+[04:44:05.055][S][sensor]: 'BERO RN Olcum Suresi' >> 0.201 s
+[04:44:05.056][S][sensor]: 'BERO RN I2C Hata Sayisi' >> 0 
+[04:44:05.057][S][sensor]: 'BERO RN Busy Gorulen Donusum' >> 0 
+
+## 3) Geçici I2C hatası — 04:44:41
+[04:44:41.071][S][sensor]: 'BERO SCT ADC Minimum' >> -0.02300 V
+[04:44:41.072][S][sensor]: 'BERO SCT ADC Maksimum' >> 0.02400 V
+[04:44:41.072][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.016544 V
+[04:44:41.072][S][sensor]: 'BERO SCT Olcum Gecerliligi' >> 1 
+[04:44:41.073][S][sensor]: 'BERO Akim Sensoru' >> 0.498 A
+[04:44:41.957][I][bero_vi:508]: V_N=46 V_SPS=229.3 V_mean=nanV V_AC_RMS=nanV V_GRID=nanV K_RN=1420.4 V_min=nanV V_max=nanV | I_N=46 I_SPS=229.3 I_mean=nanV I_AC_RMS=nanV I_min=nanV I_max=nanV I2C_ERR=3 V_OK=0 I_OK=0
+[04:44:42.060][S][sensor]: 'BERO RN Olcum Suresi' >> 0.201 s
+[04:44:42.061][S][sensor]: 'BERO RN I2C Hata Sayisi' >> 3 
+[04:44:42.061][S][sensor]: 'BERO RN Busy Gorulen Donusum' >> 0 
+[04:44:42.062][S][sensor]: 'BERO SCT Busy Gorulen Donusum' >> 0 
+[04:44:42.062][S][sensor]: 'BERO RN Ornek Sayisi' >> 46 
+[04:44:42.063][S][sensor]: 'BERO SCT Ornek Sayisi' >> 46 
+[04:44:42.064][S][sensor]: 'BERO RN Efektif SPS' >> 229.3 sample/s
+[04:44:42.064][S][sensor]: 'BERO SCT Efektif SPS' >> 229.3 sample/s
+[04:44:42.065][S][sensor]: 'BERO RN ADC Ortalama' >> nan V
+[04:44:42.065][S][sensor]: 'BERO RN ADC Minimum' >> nan V
+[04:44:42.066][S][sensor]: 'BERO RN ADC Maksimum' >> nan V
+[04:44:42.066][S][sensor]: 'BERO RN AC Ham RMS' >> nan V
+
+## 4) Yük seviyesi 2 — 04:44:44
+[04:44:44.082][S][sensor]: 'BERO Sebeke Gerilimi' >> 239.0 V
+[04:44:44.083][S][sensor]: 'BERO RN Olcum Gecerliligi' >> 1 
+[04:44:44.083][S][sensor]: 'BERO SCT ADC Ortalama' >> -0.00006 V
+[04:44:44.083][S][sensor]: 'BERO SCT ADC Minimum' >> -0.03800 V
+[04:44:44.084][S][sensor]: 'BERO SCT ADC Maksimum' >> 0.03700 V
+[04:44:44.084][S][sensor]: 'BERO SCT Ham RMS Gerilimi' >> 0.027045 V
+[04:44:44.084][S][sensor]: 'BERO SCT Olcum Gecerliligi' >> 1 
+[04:44:44.085][S][sensor]: 'BERO Akim Sensoru' >> 0.790 A
+[04:44:44.952][I][bero_vi:508]: V_N=49 V_SPS=244.2 V_mean=1.6599V V_AC_RMS=0.164580V V_GRID=233.8V K_RN=1420.4 V_min=1.4270V V_max=1.8880V | I_N=48 I_SPS=239.2 I_mean=-0.00065V I_AC_RMS=0.026508V I_min=-0.03700V I_max=0.03700V I2C_ERR=0 V_OK=1 I_OK=1
+[04:44:45.068][S][sensor]: 'BERO RN Olcum Suresi' >> 0.201 s
+[04:44:45.069][S][sensor]: 'BERO RN I2C Hata Sayisi' >> 0 
+[04:44:45.069][S][sensor]: 'BERO RN Busy Gorulen Donusum' >> 0 
+
+## 5) Log dönemi
+- Son görülen pencere: 04:45:18.956
+- Toplam: 238 pencere; 237 geçerli, 1 geçersiz.
+- Tek geçersiz pencerede I2C_ERR=3; hemen sonraki pencerede I2C_ERR=0 ve V_OK=1 / I_OK=1.
