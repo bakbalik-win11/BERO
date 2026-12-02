@@ -1,6 +1,18 @@
 # PREBERO — Güncel durum ve devam noktası
 
-## MOD2-GRV002 son durum — 2026-12-02 RN-SCT-VI-PF-0.2
+## MOD2-GRV002 en son deney — 2026-12-02 RN-SCT-VI-PF-0.3
+
+- RN130024 + SCT013 deney kolunun sabit 50 Hz sinüs-fit sürümü ESPHome 2026.11.1 ile derlenmiş; firmware build 05:51:26 +0300. ESP32D2 API runtime ilk ölçümü 05:53:04.465; 33 pencere kaydedildi.
+- Ortalama sonuç: Vrms 234.012 V, Irms 0.5108 A, P 21.08 W, S 119.55 VA, PF 0.1763; eşleşmiş V-I hızı 266.87 çift/s.
+- Vraw 0.1647465 V ve Vfit 0.1647560 V; fark %0.0058. Ortalama FIT_ERR 0.002774 V; maksimum 0.009697 V. Fit kodu çalıştı fakat ham RMS'e göre anlamlı genlik artışı yok.
+- I2C_ERR ve TIMEOUT tüm 33 pencerede 0; VALID/I_VALID/PF_VALID=1 tüm pencerelerde. Bu bayraklar PF doğruluğunu kanıtlamaz.
+- Aktif güç/PF doğrulanmadı. Logda eşzamanlı PZEM verisi yok; 0.2 ile kontrollü aynı-yük A/B kanıtı yok.
+- 50 Hz sabit fit harmonikleri içermez; 267 çift/s akım örnekleme hızı yaklaşık 133 Hz Nyquist verir. `sample_time_us` dönüşüm register okuması sonudur, gerçek ADC aperture merkezi değildir.
+- **Karar:** `K_RN=1420.4`, MOD2-GRV001 V1.6 akım modeli ve PF düzeltmesiz yaklaşım korunur. ZMPT101B ana PF planı açık; RN deneyi ayrı kol.
+- Kayıtlar: [0.3 YAML](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml), [0.3 ön log](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt), [0.3 rapor](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-RN-SCT-VI-PF-0.3-SINUS-FIT-ON-RUNTIME-ANALIZI.md).
+
+
+## MOD2-GRV002 önceki deney — 2026-12-02 RN-SCT-VI-PF-0.2
 
 - RN130024 + SCT013 ayrı deney kolunun Codex `RN-SCT-VI-PF-0.2` YAML kaynağı ve 2026-12-02 ESP32D2 runtime logu depoya işlendi.
 - 38 runtime penceresinde ortalama Vrms 233.684 V, Irms 0.5105 A, P 18.108 W, S 119.295 VA, PF 0.1519. I2C hata ve dönüşüm timeout'u 0.
