@@ -1,5 +1,14 @@
 # PREBERO — Güncel durum ve devam noktası
 
+## MOD5 son doğrulama — 2026-12-02 DS-0.3B ilk başarılı runtime
+
+- DS-0.3B RN-only kaynak kodu ESPHome 2026.11.1 ile derlenmiş/yüklenmiş ve ESP32D2 üzerinde `esp32d2` kimliğiyle çalışmıştır. Firmware build zamanı logda 05:15:45 +0300; API bağlantısı/handshake 05:16:30 civarıdır.
+- 58 ölçüm penceresinin tamamı `VALID=1`, I2C hatası 0'dır. N=68–73 (ortalama 71.07), efektif conversion-register okuma hızı 340.0–361.7 read/s (ortalama 354.58), pencere süresi 200–202 ms.
+- Bu, ilk kısa runtime doğrulamasıdır; yaklaşık 11.7 saniyelik kayıt 120 pencere/24 saniye hedefini karşılamaz. Şebeke gerilimi kalibrasyonu, uzun süreli kararlılık ve PZEM karşılaştırması doğrulanmış değildir.
+- DS-0.3B sürümünde `START_DT` alanı bulunmaz; pencere içi süre gözlenmiştir, ancak ardışık pencere başlangıç aralığı ayrı telemetry alanıyla doğrulanmamıştır.
+- Kod, ham log ve yorumlu rapor: [DS-0.3B runtime raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3B/2026-12-02-DS-0.3B-RN-ONLY-RUNTIME-RAPORU.md).
+- **Sonraki adım:** aynı yük koşulunda en az 120 pencere kaydı al; koşulu (yüksüz/sabit yük) açıkça etiketle ve PZEM yayınlarını zaman damgasıyla karşılaştırma için sakla. DS-0.3A ayrı sürüm olarak korunur.
+
 > Bu dosya PREBERO için tek güncel çalışma noktasıdır. Oturuma yeniden başlarken önce burayı oku; ayrıntılı deney verilerini ilgili görev veya donanım kaydından aç. Bu dosyada yalnızca son karar, mevcut aşama, kısa geçmiş ve bir sonraki somut adım tutulur.
 
 ## MOD5 güncel karar — 2026-12-02 R1=33 kΩ denemesi sonrası
