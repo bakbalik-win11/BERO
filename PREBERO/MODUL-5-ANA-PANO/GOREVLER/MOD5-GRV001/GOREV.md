@@ -2,7 +2,7 @@
 
 - **Açılış tarihi:** 2026-11-30
 - **Güncel mimari:** [MIMARI-V1.0.md](MIMARI-V1.0.md)
-- **Durum:** DS-0.2 iki-kanal runtime testi yapıldı; DS-0.3A RN-only kodu depoda, derleme/yükleme/runtime doğrulaması bekliyor.
+- **Durum (2026-12-02):** DS-0.3B RN-only kodu ESPHome 2026.11.1 ile derlenmiş/yüklenmiş ve ESP32D2 üzerinde runtime üretmiştir. İlk kısa kayıtta 58/58 pencere geçerli, I2C hatası 0'dır. DS-0.3B uzun süreli kabul/kalibrasyon testi değildir. DS-0.3A ayrı kaynak sürümü olarak korunur; bu başarılı runtime kaydı DS-0.3B'ye aittir.
 - **Modül:** MODÜL 5 — Ana Pano
 - **Ürün:** ESP32-P4 tabanlı bağımsız BERO Enerji Ölçer
 
@@ -187,3 +187,18 @@ Kullanıcının ESPHome 2026.11.1 / ESP-IDF 5.5.6 derleme çıktısında C++ lam
 - **Zamanlama:** 200 ms ölçüm penceresi ve 200 ms nominal pencere başlangıç hedefi korundu. Son 5/25 pencere yaklaşık 1/5 saniyeyi kapsar. `READ_SPS` ESP32'nin başarılı conversion-register okuma hızıdır; ADS1115'in iç 860 SPS dönüşüm hızı değildir. `START_DT` gerçek pencere başlangıç aralığını ölçer.
 - **Kanıt sınırı:** Kaynak düzeltmesi doğrulandı; düzeltilmiş sürümün ESPHome derlemesi henüz çalıştırılmadı veya başarılı olduğu görülmedi.
 - **İlgili kayıtlar:** [Düzeltilmiş DS-0.3A YAML](KOD/DS-0.3A/esp32d2.yaml); [ilk derleme hata logu ve düzeltme kaydı](LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt); [DS-0.3A deney planı](RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
+
+
+## 15.2 DS-0.3B ilk başarılı derleme/yükleme ve RN-only runtime — 2026-12-02
+
+Kullanıcı, DS-0.3B YAML'ını derleyip ESP32D2'ye yüklediğini ve çalıştığını bildirdi. Sağlanan cihaz logunda ESPHome 2026.11.1 firmware derleme zamanı 2026-12-02 05:15:45 +0300; aynı cihaz kimliği `esp32d2` için API bağlantısı ve başarılı handshake 05:16:30 civarında görünür. Ardından `bero_rn` modülü ölçüm pencereleri üretmiştir.
+
+- **Kaynak:** [DS-0.3B `esp32d2.yaml`](KOD/DS-0.3B/esp32d2.yaml). DS-0.2 ve DS-0.3A dosyalarına dokunulmadı. ESPHome `name: esp32d2`, `friendly_name: ESP32D2`, `name_add_mac_suffix: false` kimliği korundu.
+- **Log:** [DS-0.3B OTA/runtime logu](LOG/DS-0.3B/2026-12-02-ESP32D2-DS-0.3B-RN-ONLY-RUNTIME-OTA.txt).
+- **Rapor:** [DS-0.3B ilk runtime raporu](RAPOR/DS-0.3B/2026-12-02-DS-0.3B-RN-ONLY-RUNTIME-RAPORU.md).
+- **Özet:** 58 ölçüm penceresi; 58/58 `VALID=1`; tüm pencerelerde `I2C_ERR=0`; N=68–73 (ortalama 71.07); efektif conversion-register okuma hızı 340.0–361.7 read/s (ortalama 354.58); WINDOW=0.200–0.202 s; RN_RMS=0.163093–0.167214 V; GRID_RAW=231.7–237.5 V.
+- **Yorum:** DS-0.2'ye göre daha yüksek efektif register-okuma yoğunluğu gözlendi. Bu artış ADC iç 860 SPS hızına ulaşıldığını veya ölçüm doğruluğunun arttığını kanıtlamaz. K_RN kalibrasyonu PZEM/DMM ile bu oturumda yeniden doğrulanmadı.
+- **Sınır:** Log yaklaşık 11.7 saniye/58 pencere sürer; planlanan 120 pencere/24 saniye taban testi değildir. DS-0.3B'de `START_DT` telemetrisi yoktur. Pencere süresi 200–202 ms gözlenmiş olsa da başlangıçtan başlangıca aralık ayrı bir alanla ölçülmemiştir. SCT, aktif güç ve PF kapsam dışıdır.
+- **Derleme kaydı notu:** Çalışan firmware'in ESPHome sürüm/tarih ve OTA/API runtime kaydı kanıttır; tam derleme terminal konsol çıktısı bu dosyada bulunmaz. Açılıştaki `flash_chip`, `minimum_chip_revision` ve `sram1_as_iram` mesajları optimizasyon önerisi uyarılarıdır; ölçüm döngüsünü durduran hata görülmemiştir.
+
+**Durum:** DS-0.3B ilk runtime smoke test başarılı. Uzun süreli sabit koşul testi, PZEM karşılaştırması ve kalibrasyon açık.
