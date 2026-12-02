@@ -29,14 +29,15 @@ This is a C++ name-qualification issue in the lambda code: the global isfinite()
 Correction recorded:
 All 8 isfinite() call sites in the canonical DS-0.3A YAML were changed to std::isfinite(). The updated source was fetched back from GitHub and checked: 8 std::isfinite() occurrences, 0 unqualified isfinite() occurrences. The 200 ms measurement window / nominal 200 ms start cadence and READ_SPS/START_DT diagnostics were retained.
 
-Correction source revision:
+Correction commit:
 bbe4a1c5e20ea8429f129b1c97a94239a699b8d9
-Follow-up source commits after the first correction:
+
+Earlier source commits in the same DS-0.3A revision sequence (window cadence, START_DT diagnostic, and READ_SPS naming) precede the std::isfinite correction:
 9027c9d089b675ed897c001f753b1c888d83ac35
 6c578cd21b54942da999a82d9ebb1c4bb6cb2207
 2df412b63039ea4bdca16c38d71415d7afe965d3
 
-Current source blob SHA after final correction:
+Current source blob SHA after correction:
 eb0f2b4e243f0e567256e83e15b82b2eb8a83140
 
 Verification status:
