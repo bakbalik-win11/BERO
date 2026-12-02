@@ -11,6 +11,15 @@
 
 > Bu dosya PREBERO için tek güncel çalışma noktasıdır. Oturuma yeniden başlarken önce burayı oku; ayrıntılı deney verilerini ilgili görev veya donanım kaydından aç. Bu dosyada yalnızca son karar, mevcut aşama, kısa geçmiş ve bir sonraki somut adım tutulur.
 
+## MOD5 güncel sonuç — 2026-12-02 DS-0.2 / DS-0.3B karşılaştırması
+
+- `history (78).csv` saniyelik BERO ortalamalarıyla incelendi. BERO 1 s özet std sapması **2.097 V → 0.662 V** (yaklaşık %68.4 azalma); ortalama **234.686 V → 234.271 V**.
+- PZEM ortalaması **234.613 V → 234.217 V**. İki dönemde de BERO/PZEM ortalamaları yakındır; PZEM mutlak ground truth değildir.
+- Efektif register okuma hızı medyanı **238.05 → 354.57 read/s**; pencere başına örnek sayısı medyanı **48 → 71**.
+- DS-0.3B döneminde son 5 pencere medyanı std sapması 0.702 V, son 25 pencere medyanı std sapması 0.328 V. Ham 200 ms değer, 5/25 medyanlar ve PZEM aynı zaman ekseninde ayrı izlenecek.
+- Tek pencere okuma aralığı maksimumu **47 ms** görüldü; her register okumasının yeni ADC dönüşümü olduğu varsayılmayacak. PZEM state update medyan aralığı yaklaşık 5.0 s; iç ortalama penceresi bu veriden çıkarılamaz.
+- Ayrıntı: [history (78) DS-0.2/DS-0.3B karşılaştırma raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3B/2026-12-02-HISTORY-78-1S-ONCESI-SONRASI-ANALIZI.md).
+
 ## MOD5 güncel karar — 2026-12-02 R1=33 kΩ denemesi sonrası
 
 - R1=33 kΩ ile FNIRSI ekranından: Vrms=1,71 V (DC bias dâhil), Avg=1,73 V, Vpp=566,67 mV, Vmax=1,97 V, Vmin=1,40 V. Frekans alanında sayısal değer görünmüyor.
