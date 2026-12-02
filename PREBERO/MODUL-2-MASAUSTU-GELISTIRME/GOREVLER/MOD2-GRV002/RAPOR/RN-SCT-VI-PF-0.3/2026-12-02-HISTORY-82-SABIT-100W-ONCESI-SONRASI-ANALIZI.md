@@ -173,3 +173,21 @@ Düzenli SPS ve 202 ms civarındaki sabit pencere süresi, yazılım edinim dön
 - PF: **başarısız / doğrulanmadı**
 - V-I gerçek örnekleme fazı ve SCT analog faz cevabı: **açık araştırma konusu**
 - Donanım ortak-mod güvenliği: **fiziksel doğrulama bekliyor**
+
+
+## Kullanıcı teyidi — yükün akkor ampul olması ve PF beklentisi
+
+Kullanıcı, deney yükünün **100 W akkor ampul** olduğunu ve bu yük için PF'nin zaten yaklaşık **1** olduğunu açıkça teyit etti. Bu bilgi, sabit yük kaydıyla birlikte yorumlanmalıdır. Akkor flamanlı ampul dirençsel yüktür; normal kararlı çalışma koşulunda akım ve gerilim yaklaşık aynı fazdadır ve PF'nin 1'e yakın olması beklenir. Gerçek şebeke gerilimi, ampulün flaman sıcaklığı ve ölçüm toleransları nedeniyle mutlak 1.000 zorunlu değildir; ancak 0.178 değeri fiziksel beklentiyle açıkça uyuşmaz.
+
+- Deney yükü: sabit 100 W akkor ampul.
+- PZEM medyanları (0.3 sonrası): 233.70 V, 0.4735 A, 110.70 W. V×I yaklaşık 110.66 VA; PZEM'in büyüklükleri yaklaşık birim PF ile tutarlıdır.
+- BERO medyanları: 233.8685 V, 0.511373 A, 21.3024 W, 119.6338 VA, PF 0.17806.
+- **Yorum:** Bu yük koşulunda BERO PF=0.178 geçerli kabul edilemez. Düşük PF, ampulün karakteristiğiyle açıklanamaz. PZEM PF entity'sinin CSV'de tek state kaydı olması, PZEM'in uzun dönem PF trendini kanıtlamaz; ancak akkor ampulün dirençsel niteliği, beklenen PF≈1 için bağımsız fiziksel gerekçedir.
+
+### Hata ayıklama önceliği
+1. SCT013 akım sinyalinin analog faz gecikmesi ve polaritesi.
+2. ADS1115 MUX geçişleri, dönüşüm süresi ve gerçek örnekleme/aperture zamanı.
+3. Gerilim-akım örneklerinin zaman eşleştirme/interpolasyon yöntemi.
+4. Akım genlik kalibrasyonu (BERO akımının PZEM'den yaklaşık %8 yüksek olması ayrı konudur).
+
+PF düzeltme katsayısı, faz trim'i veya ampirik güç çarpanı bu veriye bakılarak eklenmeyecektir. Önce ham V-I zaman damgalı örneklerle gerçek faz/zaman ilişkisi ölçülmelidir. Güvenli, izole düşük gerilim test düzeneği kullanılmalı; şebeke gerilimi osiloskop/ADC girişlerine doğrudan taşınmamalıdır.
