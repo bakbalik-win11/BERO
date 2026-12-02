@@ -268,3 +268,9 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - **Durum:** Kaynak düzeltildi; ikinci derleme henüz doğrulanmadı. Yükleme ve runtime yok.
 - **Log:** [İlk başarısız derleme ve düzeltme notu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt).
 - **Güncel kod:** [DS-0.3A esp32d2.yaml](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml).
+
+## MOD2-GRV002 — ek fiziksel referans: 100 W akkor ampul
+
+Kullanıcı, history (82) karşılaştırmasındaki sabit yükün 100 W akkor ampul olduğunu ve PF'nin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul dirençsel yüktür; bu nedenle BERO PF=0.178 fiziksel yükle açıklanamaz ve geçerli değildir. 0.3 sonrası PZEM 233.70 V / 0.4735 A / 110.70 W; BERO 233.8685 V / 0.511373 A / 21.3024 W / 119.6338 VA / PF 0.17806. PZEM PF entity'si CSV'de tek state olduğundan uzun dönem PZEM PF trendi kanıtlanmış sayılmaz.
+
+Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conversion/aperture zamanı ve MUX settling → V-I zaman eşlemesi → akım genlik kalibrasyonu. PF düzeltme katsayısı eklenmeyecek; önce ham V-I zaman damgalı veriler incelenecek. Güvenli izole düşük gerilim test düzeneği şart.
