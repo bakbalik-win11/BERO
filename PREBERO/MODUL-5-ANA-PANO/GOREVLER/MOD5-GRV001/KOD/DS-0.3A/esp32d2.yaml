@@ -15,11 +15,11 @@
 # - 2 ms zamanlayici araligini kesin kabul etmemek. Basarili okumalarin
 #   tamamlanma zamanlari arasindaki gercek dt degerini micros() ile olcmek;
 #   pencere boyunca ortalama, minimum, maksimum dt ve efektif SPS hesaplamak.
-# - Her yaklasik 1 saniyede bir 200 ms ham ornekleme penceresi calistirmak.
+# - Her yaklasik 200 ms'de bir 200 ms ham ornekleme penceresi calistirmak.
 #   Her ham pencerede DC biasi cikarilmis AC RMS hesaplamak ve filtresiz
 #   degeri yayinlamak.
-# - Son 5 ve son 25 olcum penceresinin sebeke gerilimi medyanini ve MAD
-#   (median absolute deviation / medyan mutlak sapma) degerini yayinlamak.
+# - Son 5 (yaklasik 1 s) ve son 25 (yaklasik 5 s) olcum penceresinin
+#   sebeke gerilimi medyanini ve MAD (median absolute deviation) degerini yayinlamak.
 #   Filtreler ham 200 ms pencere sonucunun yerine gecmez.
 #
 # KIMLIK / DOSYA
@@ -52,16 +52,17 @@
 # - CONFIG yalnizca bir kez yazilir. Surekli donusum ADC icinde devam eder.
 # - Her 2 ms scheduler tetiginde CONVERSION register icin write_readv()
 #   cagirilir. Bu tek combined I2C register-read islemidir; status polling yoktur.
-# - Gercek dt, ard arda basarili conversion register okumalarinin tamamlanma
-#   zamanlari arasindan hesaplanir. Efektif SPS=(N-1)/sample_time_span.
-# - Scheduler nominal 2 ms'dir; gercek dt=2 ms veya SPS=500 varsayilmaz.
+# - Efektif SPS, ADC'nin ic conversion hizi degil, ESP32'nin basarili conversion
+#   register okuma hizidir. dt, ard arda basarili register okumalarinin tamamlanma
+#   zamanlari arasindan hesaplanir: READ_SPS=(N-1)/sample_time_span.
+# - Scheduler nominal 2 ms'dir; gercek dt=2 ms veya READ_SPS=500 varsayilmaz.
 #
 # PENCERE VE ISTATISTIK
-# - Ham pencere: 200 ms; pencere baslangiclari yaklasik 1 saniye araliklidir.
+# - Ham pencere: 200 ms; pencere baslangiclari yaklasik 200 ms araliklidir.
 # - Her pencere DC-cikarilmis AC RMS uretir.
 # - BERO Sebeke Gerilimi, ham pencere RMS * K_RN sonucudur ve filtresizdir.
-# - Son 5 pencere medyani/MAD: yaklasik 5 saniyelik gecmis.
-# - Son 25 pencere medyani/MAD: yaklasik 25 saniyelik gecmis.
+# - Son 5 pencere medyani/MAD: yaklasik 1 saniyelik gecmis.
+# - Son 25 pencere medyani/MAD: yaklasik 5 saniyelik gecmis.
 # - MAD = median(abs(x_i - median(x))). Birim V'dur; robust sacilma olcusudur.
 # - Son N pencerenin hepsi gecerli degilse ilgili rolling sonuc NaN yayinlanir.
 # - Rolling istatistik, ADC ham orneklerinden yeniden RMS hesaplamaz; 200 ms
@@ -82,7 +83,7 @@
 # - BERO Sebeke Gerilimi Son 25 Pencere Medyan / MAD
 # Kalibrasyon / diagnostics:
 # - BERO RN Gerilim Olcek Carpani
-# - BERO RN Ornek Sayisi, Efektif SPS
+# - BERO RN Ornek Sayisi, Efektif Register Okuma Hizi (READ_SPS)
 # - BERO RN Okuma Araligi Ortalama / Minimum / Maksimum
 # - BERO RN Olcum Suresi, I2C Hata Sayisi, Olcum Gecerliligi
 # ADC min/max/mean, SCT tanilari ve busy counter entity'leri bu tek kanal
@@ -208,9 +209,9 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "BERO RN Efektif SPS"
+    name: "BERO RN Efektif Register Okuma Hizi"
     id: bero_rn_sample_rate
-    unit_of_measurement: "sample/s"
+    unit_of_measurement: "read/s"
     accuracy_decimals: 1
     entity_category: diagnostic
     update_interval: never
@@ -276,7 +277,7 @@ interval:
           constexpr float LSB_V = 2.048f / 32768.0f;
           constexpr float ADC_CLIP_LIMIT_V = 2.048f * 0.98f;
           constexpr uint32_t WINDOW_US = 200000U;
-          constexpr uint32_t WINDOW_PERIOD_US = 1000000U;
+          constexpr uint32_t WINDOW_PERIOD_US = 200000U;
           constexpr uint32_t STARTUP_SETTLE_US = 10000U;
           constexpr uint32_t MIN_SAMPLES = 30U;
           constexpr uint32_t HISTORY_SIZE = 25U;
@@ -398,7 +399,7 @@ interval:
             id(bero_rn_window_seconds).publish_state(window_elapsed_s);
             id(bero_rn_i2c_errors).publish_state(i2c_errors);
 
-            float effective_sps = NAN;
+            float effective_read_sps = NAN;
             float dt_avg_ms = NAN;
             float dt_min_ms = NAN;
             float dt_max_ms = NAN;
@@ -465,7 +466,7 @@ interval:
             publish_rolling();
 
             ESP_LOGI("bero_rn",
-              "N=%u SPS=%.1f DT_AVG=%.3fms DT_MIN=%.3fms DT_MAX=%.3fms "
+              "N=%u READ_SPS=%.1f DT_AVG=%.3fms DT_MIN=%.3fms DT_MAX=%.3fms "
               "WINDOW=%.3fs RN_RMS=%.6fV GRID_RAW=%.1fV "
               "MED5=%.2f MAD5=%.3f MED25=%.2f MAD25=%.3f "
               "I2C_ERR=%u VALID=%u MIN=%.4fV MAX=%.4fV",
@@ -504,7 +505,7 @@ interval:
 
           const uint32_t now_us = micros();
 
-          // Pencere aktif degilse bir sonraki 1 saniyelik pencereyi bekle.
+          // Pencere aktif degilse bir sonraki yaklasik 200 ms'lik pencere slotunu bekle.
           if (!window_active) {
             if (static_cast<int32_t>(now_us - next_window_us) < 0) return;
 
@@ -512,7 +513,7 @@ interval:
             window_start_us = now_us;
             reset_window();
 
-            // Takvimsel 1 saniye ritmini koru; gecikme olursa pencereyi
+            // Takvimsel 200 ms ritmini koru; gecikme olursa pencereyi
             // arka arkaya calistirmak yerine gelecekteki slota ilerle.
             do {
               next_window_us += WINDOW_PERIOD_US;
