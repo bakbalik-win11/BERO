@@ -1,3 +1,12 @@
+## MOD2-GRV002 — Osiloskop / ESP32 sabit yük karşılaştırması (2026-12-02)
+
+- Kullanıcı, FNIRSI osiloskop ile ESP32 + ADS1115 ölçümlerinin aynı sabit ve kararlı yükte karşılaştırılmasını istedi; deney planı ayrı kayıt olarak açıldı.
+- UT61E+ uygun düşük gerilim noktasında yardımcı bağımsız ölçüm referansı olarak kullanılabilir.
+- İlk deney güvenli, doğrulanmış düşük gerilim/izole sekonder tarafında yapılır. FNIRSI ground bağlantısı ve izolasyon doğrulanmadan şebeke tarafında ölçüm yapılmaz.
+- Aynı fiziksel büyüklük ve ölçüm noktası kıyaslanır; Vpp ile Vrms doğrudan karşılaştırılmaz. Ham ESP32 örnekleri, N, pencere, dt/SPS, PGA/MUX, clipping ve hata sayaçları saklanır.
+- **Durum:** Yalnız plan kaydedildi; fiziksel deney, derleme veya ölçüm sonucu yok.
+- Ayrıntı: [FNIRSI osiloskop + ESP32/ADS1115 sabit yük ölçüm karşılaştırması](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/OSILOSKOP-ESP32-SABIT-YUK-OLCUM-KARSILASTIRMASI-2026-12-02.md).
+
 # PREBERO — Güncel durum ve devam noktası
 
 ## MOD2-GRV002 — LUT10 geçici akım adayı / 2026-12-03 test planı
