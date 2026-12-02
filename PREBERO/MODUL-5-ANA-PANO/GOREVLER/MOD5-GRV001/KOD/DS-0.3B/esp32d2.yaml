@@ -1,0 +1,572 @@
+# ============================================================================
+# BERO – MOD5-GRV001 / ESP32D2 RN-ONLY GERILIM ORNEKLEME TESTI
+# DOSYA ADI: esp32d2.yaml
+# ESPHOME KIMLIGI: name=esp32d2, friendly_name=ESP32D2
+# SURUM: RN-ONLY-DS-0.3B
+#
+# AMAC
+# - RN130024 analog on ucundaki biasli AC+DC sinyali ADS1115 A2-GND
+#   girisinden tek kanal olarak okumak.
+# - SCT013 A0-A1 taramasini bu testte kapatmak; tek ADS1115 kanalinin
+#   ornekleme kapasitesini olcmek.
+# - ADS1115'i A2-GND / PGA +/-2.048 V / 860 SPS / continuous mode olarak
+#   bir kez yapilandirmak. Sonrasinda her nominal 2 ms scheduler tetiginde
+#   yalniz CONVERSION register icin tek combined I2C read islemi yapmak.
+# - 2 ms zamanlayici araligini kesin kabul etmemek. Basarili okumalarin
+#   tamamlanma zamanlari arasindaki gercek dt degerini micros() ile olcmek;
+#   pencere boyunca ortalama, minimum, maksimum dt ve efektif SPS hesaplamak.
+# - Her yaklasik 200 ms'de bir 200 ms ham ornekleme penceresi calistirmak.
+#   Her ham pencerede DC biasi cikarilmis AC RMS hesaplamak ve filtresiz
+#   degeri yayinlamak.
+# - Son 5 ve son 25 olcum penceresinin sebeke gerilimi medyanini ve MAD
+#   (median absolute deviation / medyan mutlak sapma) degerini yayinlamak.
+#   Filtreler ham 200 ms pencere sonucunun yerine gecmez.
+#
+# KIMLIK / DOSYA
+# - Dosya: esp32d2.yaml (DS-0.3B klasorunde).
+# - ESPHome name: esp32d2; friendly_name: ESP32D2; name_add_mac_suffix: false.
+# - Fiziksel cihaz ve hostname kimligi degistirilmemistir.
+#
+# DONANIM / BAGLANTILAR
+# ESP32D2 GPIO21 -> ADS1115 SDA
+# ESP32D2 GPIO22 -> ADS1115 SCL
+# ESP32D2 3.3V   -> ADS1115 VDD
+# ESP32D2 GND    -> ADS1115 GND
+# ADS1115 ADDR   -> GND (I2C adresi 0x48)
+# RN130024 analog on ucunun bias uzerine AC bindirilmis birlesik cikis
+#               dugumu -> ADS1115 A2
+# Analog on uc GND -> ADS1115 / ESP32 GND
+# ADS1115 A0/A1 -> bu DS-0.3B testinde kullanilmaz; SCT taramasi kapali.
+#
+# RN ON UCU
+# - Trafo: EL-KOM RN130024, fiziksel etiket 2 VA, 230 VAC / 0-12 VAC.
+# - Mevcut on uc: R1=33 kOhm, R2=5.6 kOhm, C1=10 uF, bias yaklasik 1.65 V.
+# - A2'ye yalniz bias noktasi degil, bias uzerine AC sinyali bindirilmis
+#   BIRLESIK cikis dugumu baglanir.
+# - Trafo sekonderi ADS1115'e dogrudan baglanmaz.
+#
+# ADS1115 / ZAMANLAMA
+# - I2C: 400 kHz; A2-GND; PGA +/-2.048 V; data rate 860 SPS.
+# - CONFIG=0x64E3: MUX A2-GND, PGA +/-2.048 V, continuous mode, 860 SPS,
+#   comparator disabled.
+# - CONFIG yalnizca bir kez yazilir. Surekli donusum ADC icinde devam eder.
+# - Her 2 ms scheduler tetiginde CONVERSION register icin write_readv()
+#   cagirilir. Bu tek combined I2C register-read islemidir; status polling yoktur.
+# - Gercek dt, ard arda basarili conversion register okumalarinin tamamlanma
+#   zamanlari arasindan hesaplanir. Efektif SPS=(N-1)/sample_time_span.
+# - Scheduler nominal 2 ms'dir; gercek dt=2 ms veya SPS=500 varsayilmaz.
+#
+# PENCERE VE ISTATISTIK
+# - Ham pencere: 200 ms; pencere baslangiclari yaklasik 200 ms araliklidir.
+# - Her pencere DC-cikarilmis AC RMS uretir.
+# - BERO Sebeke Gerilimi, ham pencere RMS * K_RN sonucudur ve filtresizdir.
+# - Son 5 pencere medyani/MAD: yaklasik 1 saniyelik gecmis.
+# - Son 25 pencere medyani/MAD: yaklasik 5 saniyelik gecmis.
+# - MAD = median(abs(x_i - median(x))). Birim V'dur; robust sacilma olcusudur.
+# - Son N pencerenin hepsi gecerli degilse ilgili rolling sonuc NaN yayinlanir.
+# - Rolling istatistik, ADC ham orneklerinden yeniden RMS hesaplamaz; 200 ms
+#   ham pencere gerilim sonuclarinin medyan/MAD degerini verir.
+#
+# GERILIM DONUSUMU
+# - BERO RN AC Ham RMS: ADC A2 girisindeki bias-cikarilmis AC RMS (V).
+# - BERO Sebeke Gerilimi: Ham RMS * K_RN.
+# - K_RN baslangic degeri 1420.4; onceki PZEM eslestirmesinden alinmistir.
+# - Katsayi bu analog on uc/trafo/ADC duzenine aittir; baska duzende
+#   yeniden kalibre edilmelidir. ZMPT101B K=644.8 kullanilmaz.
+#
+# HOME ASSISTANT SENSORLERI
+# Temel ve filtresiz:
+# - BERO RN AC Ham RMS
+# - BERO Sebeke Gerilimi
+# - BERO Sebeke Gerilimi Son 5 Pencere Medyan / MAD
+# - BERO Sebeke Gerilimi Son 25 Pencere Medyan / MAD
+# Kalibrasyon / diagnostics:
+# - BERO RN Gerilim Olcek Carpani
+# - BERO RN Ornek Sayisi, Efektif SPS
+# - BERO RN Okuma Araligi Ortalama / Minimum / Maksimum
+# - BERO RN Olcum Suresi, I2C Hata Sayisi, Olcum Gecerliligi
+# ADC min/max/mean, SCT tanilari ve busy counter entity'leri bu tek kanal
+# testinde yayinlanmaz. Ham 200 ms sonuc logda da kaydedilir.
+#
+# TEST DURUMU
+# - DS-0.3B, ESPHome 2026.11.1 ile derlenmis ve ESP32D2 uzerinde
+#   2026-12-02 tarihli OTA/API runtime kaydinda calisir halde gorulmustur.
+# - Ilk runtime kaydi 58 gecerli pencere ve sifir I2C hatasi icerir;
+#   uzun sureli kararlilik veya kalibrasyon kabul testi degildir.
+# - Bu test akim, VA, aktif guc, reaktif guc veya PF hesaplamaz.
+# ============================================================================
+
+esphome:
+  name: esp32d2
+  friendly_name: ESP32D2
+  min_version: 2026.4.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  id: bus_a
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 400kHz
+
+number:
+  - platform: template
+    name: "BERO RN Gerilim Olcek Carpani"
+    id: bero_rn_voltage_scale
+    min_value: 1300.0
+    max_value: 1500.0
+    step: 0.1
+    initial_value: 1420.4
+    optimistic: true
+    restore_value: true
+    entity_category: config
+
+sensor:
+  # Filtresiz 200 ms ham RMS ve ham sebekeye donusmus pencere sonucu.
+  - platform: template
+    name: "BERO RN AC Ham RMS"
+    id: bero_rn_ac_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Sebeke Gerilimi"
+    id: bero_grid_voltage_raw
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    force_update: true
+    update_interval: never
+
+  # Son 5 pencere (~1 s gecmis): medyan ve MAD.
+  - platform: template
+    name: "BERO Sebeke Gerilimi Son 5 Pencere Medyan"
+    id: bero_grid_median_5
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Sebeke Gerilimi Son 5 Pencere MAD"
+    id: bero_grid_mad_5
+    unit_of_measurement: "V"
+    state_class: measurement
+    accuracy_decimals: 3
+    force_update: true
+    update_interval: never
+
+  # Son 25 pencere (~5 s gecmis): medyan ve MAD.
+  - platform: template
+    name: "BERO Sebeke Gerilimi Son 25 Pencere Medyan"
+    id: bero_grid_median_25
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Sebeke Gerilimi Son 25 Pencere MAD"
+    id: bero_grid_mad_25
+    unit_of_measurement: "V"
+    state_class: measurement
+    accuracy_decimals: 3
+    force_update: true
+    update_interval: never
+
+  # Gercek okuma araligini ve efektif hizi gosteren diagnostics.
+  - platform: template
+    name: "BERO RN Ornek Sayisi"
+    id: bero_rn_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Efektif SPS"
+    id: bero_rn_sample_rate
+    unit_of_measurement: "sample/s"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Okuma Araligi Ortalama"
+    id: bero_rn_dt_avg_ms
+    unit_of_measurement: "ms"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Okuma Araligi Minimum"
+    id: bero_rn_dt_min_ms
+    unit_of_measurement: "ms"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Okuma Araligi Maksimum"
+    id: bero_rn_dt_max_ms
+    unit_of_measurement: "ms"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Olcum Suresi"
+    id: bero_rn_window_seconds
+    unit_of_measurement: "s"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN I2C Hata Sayisi"
+    id: bero_rn_i2c_errors
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Olcum Gecerliligi"
+    id: bero_rn_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+interval:
+  # Nominal 2 ms scheduler. Gercek read-to-read dt micros() ile hesaplanir.
+  - interval: 2ms
+    then:
+      - lambda: |-
+          constexpr uint8_t ADS_ADDR = 0x48;
+          constexpr uint8_t REG_CONVERSION = 0x00;
+          constexpr uint8_t REG_CONFIG = 0x01;
+
+          // A2-GND, PGA +/-2.048V, continuous mode, 860 SPS, comparator off.
+          constexpr uint16_t CONFIG_RN_A2_GND_CONTINUOUS = 0x64E3;
+
+          constexpr float LSB_V = 2.048f / 32768.0f;
+          constexpr float ADC_CLIP_LIMIT_V = 2.048f * 0.98f;
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t WINDOW_PERIOD_US = 200000U;
+          constexpr uint32_t STARTUP_SETTLE_US = 10000U;
+          constexpr uint32_t MIN_SAMPLES = 30U;
+          constexpr uint32_t HISTORY_SIZE = 25U;
+
+          static bool configured = false;
+          static bool window_active = false;
+
+          static uint32_t next_window_us = 0;
+          static uint32_t window_start_us = 0;
+
+          static uint32_t sample_count = 0;
+          static uint32_t i2c_errors = 0;
+          static uint32_t first_sample_us = 0;
+          static uint32_t last_sample_us = 0;
+          static uint64_t dt_sum_us = 0;
+          static uint32_t dt_min_us = 0xFFFFFFFFU;
+          static uint32_t dt_max_us = 0;
+
+          static double sample_sum = 0.0;
+          static double sample_sum2 = 0.0;
+          static float sample_min = 1000.0f;
+          static float sample_max = -1000.0f;
+
+          // Ring buffer: son 25 pencerenin filtresiz sebekeye cevrilmis gerilimi.
+          static float voltage_history[HISTORY_SIZE] = {
+            NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN,
+            NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN,
+            NAN, NAN, NAN, NAN, NAN
+          };
+          static uint32_t history_write = 0;
+          static uint32_t history_count = 0;
+
+          auto reset_window = [&]() {
+            sample_count = 0;
+            i2c_errors = 0;
+            first_sample_us = 0;
+            last_sample_us = 0;
+            dt_sum_us = 0;
+            dt_min_us = 0xFFFFFFFFU;
+            dt_max_us = 0;
+            sample_sum = 0.0;
+            sample_sum2 = 0.0;
+            sample_min = 1000.0f;
+            sample_max = -1000.0f;
+          };
+
+          auto sort_values = [&](float *values, uint32_t count) {
+            // N en fazla 25; dinamik bellek kullanmayan insertion sort.
+            for (uint32_t i = 1; i < count; i++) {
+              const float key = values[i];
+              int32_t j = static_cast<int32_t>(i) - 1;
+              while (j >= 0 && values[j] > key) {
+                values[j + 1] = values[j];
+                j--;
+              }
+              values[j + 1] = key;
+            }
+          };
+
+          auto calculate_rolling = [&](uint32_t required_count,
+                                       float *median_out,
+                                       float *mad_out) -> bool {
+            if (history_count < required_count) return false;
+
+            float values[HISTORY_SIZE];
+            const uint32_t start =
+              (history_write + HISTORY_SIZE - required_count) % HISTORY_SIZE;
+
+            for (uint32_t i = 0; i < required_count; i++) {
+              const uint32_t index = (start + i) % HISTORY_SIZE;
+              const float value = voltage_history[index];
+              if (!std::isfinite(value)) return false;
+              values[i] = value;
+            }
+
+            sort_values(values, required_count);
+            const float median = values[required_count / 2U];
+
+            float deviations[HISTORY_SIZE];
+            for (uint32_t i = 0; i < required_count; i++) {
+              deviations[i] = fabsf(values[i] - median);
+            }
+            sort_values(deviations, required_count);
+
+            *median_out = median;
+            *mad_out = deviations[required_count / 2U];
+            return true;
+          };
+
+          auto publish_rolling = [&]() {
+            float median5 = NAN;
+            float mad5 = NAN;
+            float median25 = NAN;
+            float mad25 = NAN;
+
+            if (calculate_rolling(5U, &median5, &mad5)) {
+              id(bero_grid_median_5).publish_state(median5);
+              id(bero_grid_mad_5).publish_state(mad5);
+            } else {
+              id(bero_grid_median_5).publish_state(NAN);
+              id(bero_grid_mad_5).publish_state(NAN);
+            }
+
+            if (calculate_rolling(25U, &median25, &mad25)) {
+              id(bero_grid_median_25).publish_state(median25);
+              id(bero_grid_mad_25).publish_state(mad25);
+            } else {
+              id(bero_grid_median_25).publish_state(NAN);
+              id(bero_grid_mad_25).publish_state(NAN);
+            }
+          };
+
+          auto finish_window = [&]() {
+            const uint32_t window_end_us = micros();
+            const uint32_t window_elapsed_us = window_end_us - window_start_us;
+            const float window_elapsed_s = window_elapsed_us / 1000000.0f;
+
+            id(bero_rn_sample_count).publish_state(sample_count);
+            id(bero_rn_window_seconds).publish_state(window_elapsed_s);
+            id(bero_rn_i2c_errors).publish_state(i2c_errors);
+
+            float effective_sps = NAN;
+            float dt_avg_ms = NAN;
+            float dt_min_ms = NAN;
+            float dt_max_ms = NAN;
+
+            if (sample_count >= 2U && last_sample_us > first_sample_us) {
+              const uint32_t sample_span_us = last_sample_us - first_sample_us;
+              effective_sps =
+                (static_cast<float>(sample_count - 1U) * 1000000.0f) /
+                static_cast<float>(sample_span_us);
+              const float dt_count = static_cast<float>(sample_count - 1U);
+              dt_avg_ms = (static_cast<float>(dt_sum_us) / dt_count) / 1000.0f;
+              dt_min_ms = static_cast<float>(dt_min_us) / 1000.0f;
+              dt_max_ms = static_cast<float>(dt_max_us) / 1000.0f;
+            }
+
+            id(bero_rn_sample_rate).publish_state(effective_sps);
+            id(bero_rn_dt_avg_ms).publish_state(dt_avg_ms);
+            id(bero_rn_dt_min_ms).publish_state(dt_min_ms);
+            id(bero_rn_dt_max_ms).publish_state(dt_max_ms);
+
+            const bool clipping =
+              sample_count > 0U &&
+              (sample_min < 0.0f || sample_max >= ADC_CLIP_LIMIT_V);
+            const bool valid =
+              sample_count >= MIN_SAMPLES &&
+              i2c_errors == 0U &&
+              !clipping;
+
+            float raw_rms_v = NAN;
+            float grid_voltage_v = NAN;
+
+            if (valid) {
+              const double mean = sample_sum / static_cast<double>(sample_count);
+              double variance =
+                sample_sum2 / static_cast<double>(sample_count) - mean * mean;
+              if (variance < 0.0) variance = 0.0;
+
+              raw_rms_v = sqrtf(static_cast<float>(variance));
+              const float scale = id(bero_rn_voltage_scale).state;
+              grid_voltage_v = raw_rms_v * scale;
+
+              if (!std::isfinite(raw_rms_v) ||
+                  !std::isfinite(grid_voltage_v) ||
+                  !std::isfinite(scale) || scale <= 0.0f) {
+                raw_rms_v = NAN;
+                grid_voltage_v = NAN;
+              }
+            }
+
+            if (std::isfinite(raw_rms_v) &&
+                std::isfinite(grid_voltage_v)) {
+              id(bero_rn_ac_rms).publish_state(raw_rms_v);
+              id(bero_grid_voltage_raw).publish_state(grid_voltage_v);
+              id(bero_rn_valid).publish_state(1.0f);
+              voltage_history[history_write] = grid_voltage_v;
+            } else {
+              id(bero_rn_ac_rms).publish_state(NAN);
+              id(bero_grid_voltage_raw).publish_state(NAN);
+              id(bero_rn_valid).publish_state(0.0f);
+              voltage_history[history_write] = NAN;
+            }
+
+            history_write = (history_write + 1U) % HISTORY_SIZE;
+            if (history_count < HISTORY_SIZE) history_count++;
+
+            publish_rolling();
+
+            ESP_LOGI("bero_rn",
+              "N=%u SPS=%.1f DT_AVG=%.3fms DT_MIN=%.3fms DT_MAX=%.3fms "
+              "WINDOW=%.3fs RN_RMS=%.6fV GRID_RAW=%.1fV "
+              "MED5=%.2f MAD5=%.3f MED25=%.2f MAD25=%.3f "
+              "I2C_ERR=%u VALID=%u MIN=%.4fV MAX=%.4fV",
+              static_cast<unsigned int>(sample_count),
+              effective_sps, dt_avg_ms, dt_min_ms, dt_max_ms,
+              window_elapsed_s, raw_rms_v, grid_voltage_v,
+              id(bero_grid_median_5).state, id(bero_grid_mad_5).state,
+              id(bero_grid_median_25).state, id(bero_grid_mad_25).state,
+              static_cast<unsigned int>(i2c_errors),
+              (std::isfinite(raw_rms_v) &&
+               std::isfinite(grid_voltage_v)) ? 1U : 0U,
+              sample_min, sample_max
+            );
+
+            window_active = false;
+          };
+
+          // ADS1115 continuous mode configurasyonu yalnizca bir kez yazilir.
+          if (!configured) {
+            const uint8_t config_write[3] = {
+              REG_CONFIG,
+              static_cast<uint8_t>(CONFIG_RN_A2_GND_CONTINUOUS >> 8),
+              static_cast<uint8_t>(CONFIG_RN_A2_GND_CONTINUOUS & 0xFF)
+            };
+
+            if (id(bus_a).write(ADS_ADDR, config_write, sizeof(config_write)) !=
+                esphome::i2c::ERROR_OK) {
+              ESP_LOGW("bero_rn", "ADS1115 continuous config write failed");
+              return;
+            }
+
+            configured = true;
+            next_window_us = micros() + STARTUP_SETTLE_US;
+            ESP_LOGI("bero_rn", "ADS1115 A2-GND continuous mode configured, 860 SPS");
+            return;
+          }
+
+          const uint32_t now_us = micros();
+
+          // Pencere aktif degilse bir sonraki 200 ms'lik pencereyi bekle.
+          if (!window_active) {
+            if (static_cast<int32_t>(now_us - next_window_us) < 0) return;
+
+            window_active = true;
+            window_start_us = now_us;
+            reset_window();
+
+            // Takvimsel 200 ms ritmini koru; gecikme olursa pencereleri
+            // arka arkaya calistirmak yerine gelecekteki slota ilerle.
+            do {
+              next_window_us += WINDOW_PERIOD_US;
+            } while (static_cast<int32_t>(now_us - next_window_us) >= 0);
+          }
+
+          // I2C arizasi devam etse bile pencere suresi dolunca kapat.
+          if ((micros() - window_start_us) >= WINDOW_US) {
+            finish_window();
+            return;
+          }
+
+          // Tek combined register-read islemi: conversion register 0x00.
+          const uint8_t conversion_register = REG_CONVERSION;
+          uint8_t raw_bytes[2] = {0, 0};
+
+          if (id(bus_a).write_readv(ADS_ADDR, &conversion_register, 1,
+                                    raw_bytes, sizeof(raw_bytes)) !=
+              esphome::i2c::ERROR_OK) {
+            i2c_errors++;
+            return;
+          }
+
+          const uint32_t sample_time_us = micros();
+          const uint32_t sample_elapsed_us = sample_time_us - window_start_us;
+
+          // Pencere sinirini asan okuma bu pencereye dahil edilmez.
+          if (sample_elapsed_us >= WINDOW_US) {
+            finish_window();
+            return;
+          }
+
+          const uint16_t raw_unsigned =
+            (static_cast<uint16_t>(raw_bytes[0]) << 8) | raw_bytes[1];
+          const int16_t raw_signed = static_cast<int16_t>(raw_unsigned);
+          const float sample_v = static_cast<float>(raw_signed) * LSB_V;
+
+          if (sample_count == 0U) {
+            first_sample_us = sample_time_us;
+            last_sample_us = sample_time_us;
+          } else {
+            const uint32_t dt_us = sample_time_us - last_sample_us;
+            dt_sum_us += dt_us;
+            if (dt_us < dt_min_us) dt_min_us = dt_us;
+            if (dt_us > dt_max_us) dt_max_us = dt_us;
+            last_sample_us = sample_time_us;
+          }
+
+          sample_sum += sample_v;
+          sample_sum2 += static_cast<double>(sample_v) * sample_v;
+          if (sample_v < sample_min) sample_min = sample_v;
+          if (sample_v > sample_max) sample_max = sample_v;
+          sample_count++;
