@@ -82,3 +82,12 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 - **Teknik karar:** DS-0.3A YAML içindeki sekiz finite kontrolü `std::isfinite()` yapıldı. Güncel kaynak GitHub'dan geri okunarak doğrulandı. 200 ms ölçüm / 200 ms nominal başlangıç ritmi ve 5/25 pencere süreleri değişmedi; `READ_SPS` ile `START_DT` açıkça ayrıldı.
 - **Kanıt sınırı:** Kaynak düzeltmesi doğrulandı. İkinci derleme, yükleme ve runtime henüz yapılmadı; başarılı sayılmaz.
 - **İlgili kayıtlar:** [DS-0.3A YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml); [başarısız derleme logu ve yorum](GOREVLER/MOD5-GRV001/LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt); [deney planı](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
+
+
+## 2026-12-02 — MOD5-GRV001 DS-0.3B ilk başarılı RN-only runtime
+
+DS-0.3B `esp32d2.yaml`, ESPHome 2026.11.1 firmware'iyle ESP32D2'de çalıştırıldı. OTA/API bağlantısı ve başarılı handshake loglandı. 58 RN-only ölçüm penceresinin tamamında `VALID=1`, `I2C_ERR=0`; pencere örnek sayısı 68–73 (ortalama 71.07), efektif conversion-register okuma hızı 340.0–361.7 read/s (ortalama 354.58), 200 ms pencere süresi 0.200–0.202 s aralığındadır. Ham AC RMS ortalaması 0.165013 V; ölçeklenmiş şebeke gerilimi ortalaması 234.38 V olarak loglanmıştır.
+
+Bu kayıt yaklaşık 11.7 saniye/58 pencere olduğu için ilk runtime smoke testidir; 120 pencere hedefi, uzun süreli kararlılık ve PZEM/DMM kalibrasyonu tamamlanmış değildir. DS-0.3B log formatında `START_DT` yoktur; gerçek ardışık pencere başlangıç aralığı ayrı telemetry alanıyla doğrulanmamıştır. 860 SPS ADS1115 iç conversion data-rate ayarıdır; logdaki SPS başarılı ESP32 register-okuma hızıdır. SCT/aktif güç/PF bu test kapsamında değildir.
+
+Kaynak: [DS-0.3B YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3B/esp32d2.yaml); [ham OTA/runtime logu](GOREVLER/MOD5-GRV001/LOG/DS-0.3B/2026-12-02-ESP32D2-DS-0.3B-RN-ONLY-RUNTIME-OTA.txt); [yorumlu runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3B/2026-12-02-DS-0.3B-RN-ONLY-RUNTIME-RAPORU.md).
