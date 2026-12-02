@@ -18,6 +18,6 @@ MOD5 bağımsız enerji ölçer ürün koludur. MOD2 masaüstü deneyleri burada
 
 ## Başlangıç durumu
 
-MOD5-GRV001 mimarisi V1.0 olarak kaydedilmiştir. RN130424 gerilim trafosu birincil gerilim algılama adayıdır; SCT013 akım kanalı sonraki aşamada eklenecektir. İlk geliştirme ekransız ESP32-P4 ile başlar; PREBERO ortamında Wi-Fi/Home Assistant, BERO saha mimarisinde RS485 kullanılır. Donanım doğrulaması ve uygulama henüz başlamamıştır.
+MOD5-GRV001 mimarisi V1.0 olarak kaydedilmiştir. Fiziksel etiket doğrulaması EL-KOM RN130024 / 2 VA / 0–12 VAC modelini esas alır. İlk prototip denemesi ESP32D2 + ADS1115 üzerinde RN A2-GND ve SCT A0-A1 kanallarını kullanan DS-0.2 runtime aşamasına ulaşmıştır; sonraki adım DS-0.3A RN-only örnekleme/gerilim kararlılığı testidir. Akım kalibrasyonu, aktif güç ve PF henüz doğrulanmamıştır. Nihai ürün hedefi ESP32-P4; PREBERO geliştirmesinde Wi-Fi/Home Assistant, saha mimarisinde RS485 olarak korunur.
 
 Yeni görevlerde ortak [görev şablonu](../SABLONLAR/GOREV-SABLONU.md), [deney raporu şablonu](../SABLONLAR/DENEY-RAPOR-SABLONU.md) ve [kod başlık şablonu](../SABLONLAR/KOD-BASLIK-SABLONU.md) kullanılır.
