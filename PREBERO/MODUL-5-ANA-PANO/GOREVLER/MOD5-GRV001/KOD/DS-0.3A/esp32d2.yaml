@@ -417,7 +417,7 @@ interval:
 
             if (sample_count >= 2U && last_sample_us > first_sample_us) {
               const uint32_t sample_span_us = last_sample_us - first_sample_us;
-              effective_sps =
+              effective_read_sps =
                 (static_cast<float>(sample_count - 1U) * 1000000.0f) /
                 static_cast<float>(sample_span_us);
               const float dt_count = static_cast<float>(sample_count - 1U);
@@ -426,7 +426,7 @@ interval:
               dt_max_ms = static_cast<float>(dt_max_us) / 1000.0f;
             }
 
-            id(bero_rn_sample_rate).publish_state(effective_sps);
+            id(bero_rn_sample_rate).publish_state(effective_read_sps);
             id(bero_rn_dt_avg_ms).publish_state(dt_avg_ms);
             id(bero_rn_dt_min_ms).publish_state(dt_min_ms);
             id(bero_rn_dt_max_ms).publish_state(dt_max_ms);
