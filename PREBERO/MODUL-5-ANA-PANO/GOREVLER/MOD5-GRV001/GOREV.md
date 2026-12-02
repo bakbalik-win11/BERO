@@ -150,14 +150,14 @@ R1=33 kΩ ile FNIRSI 2D15P ekranından okunan sonuç: Vrms=1,71 V (DC bias dâhi
 - **Açık:** Akım kalibrasyonu için aynı sabit yük zamanına ait PZEM akım kaydı gerekli. Yüklenen `history (76).csv` içindeki PZEM akım/güç/PF yalnızca sıfır başlangıç kaydı içeriyor; DS-0.2 yük platosuyla eşleşmiyor. PF/aktif güç henüz hesaplanmıyor.
 
 
-- **DS-0.3A kodu eklendi (2026-12-02):** [RN-only continuous ADS1115 firmware](KOD/DS-0.3A/esp32d2.yaml). ADS1115 A2-GND continuous mode 860 SPS bir kez yapilandirilir; nominal 2 ms aralikta conversion register tek I2C read ile okunur. Gercek dt/SPS olculur. 200 ms filtresiz RMS korunur; son 5/25 pencere icin sebekeye cevrilmis ham pencere serisinin medyani ve MAD degeri ayri yayinlanir. Bu surum henuz derlenmedi/yuklenmedi.
+- **DS-0.3A kodu eklendi (2026-12-02):** [RN-only continuous ADS1115 firmware](KOD/DS-0.3A/esp32d2.yaml). ADS1115 A2-GND continuous mode 860 SPS bir kez yapilandirilir; nominal 2 ms scheduler adiminda conversion register tek I2C read ile okunur. Olcum penceresi 200 ms, pencere baslangic hedef araligi da 200 ms'dir. Gercek register okuma dt/READ_SPS ve gercek pencere baslangic araligi START_DT olculur. 200 ms filtresiz RMS korunur; son 5 pencere yaklasik 1 saniye, son 25 pencere yaklasik 5 saniye kapsayan medyan/MAD istatistigini ayri yayinlar. Bu surum henuz derlenmedi/yuklenmedi.
 
 
 ## 15. DS-0.3A — RN-only örnekleme ve gerilim değerlendirme basamağı
 
 **Neden:** DS-0.2 runtime kaydında iki kanallı ADS1115 taraması sırasında kanal başına yaklaşık 212–244 SPS ve 200 ms pencerede yaklaşık 47 örnek görülmüştür. Bu yoğunluğun RN gerilim RMS sonucuna etkisini, SCT/MUX taramasını ayırarak incelemek gerekir. BERO'nun 200 ms pencereleri ile PZEM'in daha seyrek/yumuşatılmış yayınları aynı zaman metriği olmadığından, mevcut fark tek başına donanım kararsızlığı kanıtı değildir.
 
-**Amaç:** Yalnız ADS1115 A2-GND RN kanalında daha yüksek register-okuma hızı elde edilip edilmediğini gerçek `dt` ve efektif SPS ile ölçmek; filtresiz 200 ms RMS verisini koruyarak medyan/MAD istatistiklerini ayrıca değerlendirmek.
+**Amaç:** Yalnız ADS1115 A2-GND RN kanalında daha yüksek register-okuma hızı elde edilip edilmediğini gerçek `dt` ve `READ_SPS` ile ölçmek; filtresiz 200 ms RMS verisini koruyarak son 5 pencere (~1 s) ve son 25 pencere (~5 s) medyan/MAD istatistiklerini ayrıca değerlendirmek.
 
 **Kod:** [DS-0.3A YAML](KOD/DS-0.3A/esp32d2.yaml). **Deney basamakları ve kabul kapıları:** [DS-0.3A RN-only deney planı](RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
 
@@ -167,9 +167,11 @@ Uygulama sırası:
 3. ESP32D2'ye yükle; ADS1115 0x48 iletişimini ve continuous-mode konfigürasyonunu doğrula.
 4. SCT kapalıyken RN-only temel koşulda en az 120 pencere kaydet.
 5. Aynı bağlantı/firmware ile tek sabit yük koşulunda en az 120 pencere kaydet; yük geçişlerini kararlı veriden ayır.
-6. N, gerçek read-to-read dt/SPS, I2C hata, clipping, ham 200 ms RMS ve rolling medyan/MAD verisini DS-0.2 ile karşılaştır; PZEM eşleştirmesinde yayın zamanı/filtresini dikkate al.
+6. N, gerçek read-to-read dt/READ_SPS, gerçek pencere başlangıç aralığı START_DT, I2C hata, clipping, ham 200 ms RMS ve rolling medyan/MAD verisini DS-0.2 ile karşılaştır; PZEM eşleştirmesinde yayın zamanı/filtresini dikkate al.
 
-**Teknik sınır:** ADS1115'in 860 SPS data-rate ayarı, yazılımın gerçek örnekleme hızı değildir. Kod 2 ms nominal scheduler ile conversion register okur; gerçek okuma hızı `micros()` zaman damgalarından ölçülür ve nominal 500 okuma/s sınırı civarı çağrı tavanı 860 SPS diye raporlanmaz.
+**Zamanlama kararı:** `WINDOW_US=200000` ve `WINDOW_PERIOD_US=200000` olarak ayarlanmıştır. Ölçüm penceresi 200 ms sürer ve yeni pencere nominal olarak her 200 ms'de başlatılır. Gerçek başlangıçtan başlangıca süre `START_DT` alanında ölçülür; scheduler gecikmesi nedeniyle tam 200 ms varsayılmaz. Son 5 pencere yaklaşık 1 s, son 25 pencere yaklaşık 5 s kapsar.
+
+**Teknik sınır:** ADS1115'in 860 SPS data-rate ayarı, yazılımın gerçek okuma hızı değildir. Kod 2 ms nominal scheduler ile conversion register okur; `READ_SPS` ESP32'nin başarılı register okuma hızını `micros()` zaman damgalarından hesaplar. Nominal 2 ms scheduler yaklaşık 500 register okuma/saniyelik teorik çağrı tavanı getirir; 860 SPS yazılım okuma hızı diye raporlanmaz.
 
 **Bu basamakta kapsam dışı:** SCT/Irms kalibrasyonu, VA, aktif/reaktif güç, PF ve faz düzeltmesi. Bunlar ancak RN-only sonucu değerlendirildikten ve V-I zaman eşleme yeterliliği ayrıca ele alındıktan sonra yeni bir geçiş kapısına alınır.
 
