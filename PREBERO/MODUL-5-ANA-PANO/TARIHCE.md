@@ -91,3 +91,14 @@ DS-0.3B `esp32d2.yaml`, ESPHome 2026.11.1 firmware'iyle ESP32D2'de çalıştır�
 Bu kayıt yaklaşık 11.7 saniye/58 pencere olduğu için ilk runtime smoke testidir; 120 pencere hedefi, uzun süreli kararlılık ve PZEM/DMM kalibrasyonu tamamlanmış değildir. DS-0.3B log formatında `START_DT` yoktur; gerçek ardışık pencere başlangıç aralığı ayrı telemetry alanıyla doğrulanmamıştır. 860 SPS ADS1115 iç conversion data-rate ayarıdır; logdaki SPS başarılı ESP32 register-okuma hızıdır. SCT/aktif güç/PF bu test kapsamında değildir.
 
 Kaynak: [DS-0.3B YAML](GOREVLER/MOD5-GRV001/KOD/DS-0.3B/esp32d2.yaml); [ham OTA/runtime logu](GOREVLER/MOD5-GRV001/LOG/DS-0.3B/2026-12-02-ESP32D2-DS-0.3B-RN-ONLY-RUNTIME-OTA.txt); [yorumlu runtime raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3B/2026-12-02-DS-0.3B-RN-ONLY-RUNTIME-RAPORU.md).
+
+
+## 2026-12-02 — history (78).csv ile DS-0.2 / DS-0.3B öncesi-sonrası karşılaştırması
+
+- **Çalışma:** Home Assistant history (78) içindeki BERO 200 ms gerilim kayıtları, bir saniyelik dilimlerde ortalanarak DS-0.2 ve DS-0.3B dönemleri karşılaştırıldı. Geçiş, ilk yeni DS-0.3B BERO örneği olan 05:16:30.041 yerel saat üzerinden ayrıldı.
+- **Gözlenen sonuç:** BERO 1 s özetlerinin std sapması 2.097 V → 0.662 V (yaklaşık %68.4 azalma); BERO ortalaması 234.686 V → 234.271 V; PZEM ortalaması 234.613 V → 234.217 V. Efektif register okuma hızı medyanı 238.05 → 354.57 read/s; örnek sayısı medyanı 48 → 71.
+- **Rolling veriler:** DS-0.3B'de son 5 pencere medyan serisinin std sapması 0.702 V; son 25 pencere medyan serisinin std sapması 0.328 V. Ortalama değerler 234.280 V ve 234.294 V'tur.
+- **Sınırlama:** 47 ms maksimum okuma aralığı görüldü; her register okumasının yeni conversion sonucu olduğu doğrulanmadı. PZEM state update medyan aralığı yaklaşık 5.001 s; bu iç ortalama penceresi değildir. BERO/PZEM ortalama yakınlığı kalibrasyon doğruluğu kanıtı sayılmaz.
+- **Teknik karar:** DS-0.3B, örnekleme yoğunluğu ve 1 saniyelik ortalama serisinin saçılması bakımından olumlu sonuç verdi. Ham 200 ms gerilim, son 5 medyan, son 25 medyan ve PZEM ayrı seriler halinde izlenecek. 47 ms okuma aralığı ve I2C/validity alanları sonraki uzun kayıtta izlenecek.
+- **Veri gizliliği:** Ham history CSV GitHub'a kopyalanmadı; yalnızca toplu türetilmiş sayısal özet ve yöntem kaydedildi.
+- **Ayrıntı:** [history (78) önce/sonra analiz raporu](GOREVLER/MOD5-GRV001/RAPOR/DS-0.3B/2026-12-02-HISTORY-78-1S-ONCESI-SONRASI-ANALIZI.md).
