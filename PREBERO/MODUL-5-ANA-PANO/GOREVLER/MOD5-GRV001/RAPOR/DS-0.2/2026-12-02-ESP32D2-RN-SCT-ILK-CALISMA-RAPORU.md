@@ -39,24 +39,20 @@ Yük eklendikten sonra SCT kanalında iki ayrı sıfır-olmayan ölçüm seviyes
 
 İlk 155 pencerede SCT ham RMS sıfır olduğu halde örnek sayısı yeterli ve I2C hatasız olduğu için `I_OK=1` yayımlanmıştır. Dolayısıyla mevcut `I_OK` yalnızca pencerenin örnek/iletişim koşullarını ifade eder; yük varlığını veya akım ölçümünün kalibrasyonlu olduğunu ifade etmez. DS-0.3A gerilim-only testinde SCT entity ve durumları kaldırılacaktır.
 
-## 3. Gerilim ortalaması ve saçılma — ayrı analiz notu
+## 3. Gerilim ortalaması ve örnekleme farkı
 
 Kullanıcının ilettiği Codex değerlendirmesinde 229 eşleştirilmiş kayda göre:
 - BERO gerilim ortalaması: **234.77 V**
 - PZEM gerilim ortalaması: **234.67 V**
-- BERO standart sapması: **2.33 V**
-- PZEM standart sapması: **0.34 V**
+- BERO 200 ms pencere değerlerinin standart sapması: **2.33 V**
+- PZEM'in daha seyrek/ortalama yayın değerlerinin standart sapması: **0.34 V**
 - Eşleştirilmiş farkın standart sapması: yaklaşık **2.31 V**
 
-Ortalama farkının küçük olması, RN ölçek katsayısının PZEM ortalamasına göre ayarlanmış olmasının beklenen sonucudur; bağımsız doğruluk/kararlılık kanıtı değildir. BERO saçılması PZEM'e göre belirgin biçimde yüksektir. PZEM daha seyrek güncellendiğinden standart sapmalar bire bir aynı örnekleme koşulunun karşılaştırması değildir; buna rağmen BERO dalgalanmasının ayrıca araştırılması gerekir.
+Bu istatistikler iki cihazın aynı zaman filtresini ve aynı ölçüm penceresini kullandığı anlamına gelmez. BERO yaklaşık 200 ms pencere RMS değerini yayımlar; PZEM daha seyrek ve ortalama etkisi taşıyan değerler üretir. Bu nedenle PZEM'in düşük standart sapması, BERO'nun ölçüm yolunun kararsız olduğunu tek başına kanıtlamaz. Kullanıcı, gerilim yolunun kendi çalışma koşulunda kararlı olduğunu ve gözlenen farkın PZEM'in ortalama yayın davranışıyla ilişkili olabileceğini belirtti.
 
-Bu sayısal özet kullanıcı tarafından aktarılan Codex analizinden alınmıştır. Bu raporun yanında 229 eşleşmenin ham kaynak CSV'si bulunmadığından özet sayılar bağımsız olarak yeniden hesaplanmış sayılmaz.
+BERO'nun yaklaşık 2.33 V pencere saçılması yine de daha fazla örneklemenin etkisini araştırmak için teknik gerekçe sağlar. Buradaki hedef “arızalı/kararsız gerilimi düzeltmek” değil; 200 ms içinde daha çok örnek alarak RMS kestirimini yoğunlaştırmak ve örnekleme fazının etkisini karşılaştırmaktır.
 
-## 4. Örnekleme ve I2C kontrol akışı
-
-Yaklaşık 47 örnek / 200 ms = 235 SPS; 50 Hz'de yaklaşık 4.7 örnek/periyot. Örneklerin dalga üzerindeki faz konumu ve seyrek örnekleme, pencere RMS değerinin değişmesinde başlıca araştırılacak etkenlerdir. Bu veri tek başına nedeni kesinleştirmez.
-
-YAML yorumunda her 1 ms interval adımında en fazla bir kısa I2C işlemi yapıldığı belirtilmiştir. Ancak dönüşüm hazır görüldüğünde aynı lambda çağrısında önce CONFIG/status register, ardından CONVERSION register okunabilmektedir. Yani bazı interval çağrılarında **iki I2C işlemi** yapılabilir. Yorum ile gerçek kontrol akışı uyuşmamaktadır. Bu durum örnekleme ritmini etkileyebilir ve DS-0.3A'da açık state-machine adımlarına ayrılmalıdır.
+229 eşleşmenin ham CSV dosyası bu rapor yanında bulunmadığından bu sayılar kullanıcı tarafından iletilen Codex analiz özeti olarak kaydedilmiştir; bağımsız yeniden hesaplama değildir. Katsayı PZEM ortalamasından türetildiği için 234.77/234.67 V yakınlığı bağımsız kalibrasyon doğruluğu kanıtı sayılmaz.
 
 ## 5. Akım kalibrasyonu neden henüz yapılmadı?
 
