@@ -14,7 +14,8 @@
 #   yalniz CONVERSION register icin tek combined I2C read islemi yapmak.
 # - 2 ms zamanlayici araligini kesin kabul etmemek. Basarili okumalarin
 #   tamamlanma zamanlari arasindaki gercek dt degerini micros() ile olcmek;
-#   pencere boyunca ortalama, minimum, maksimum dt ve efektif SPS hesaplamak.
+#   pencere boyunca ortalama/minimum/maksimum dt ve efektif register okuma
+#   hizini (READ_SPS) hesaplamak.
 # - Her yaklasik 200 ms'de bir 200 ms ham ornekleme penceresi calistirmak.
 #   Her ham pencerede DC biasi cikarilmis AC RMS hesaplamak ve filtresiz
 #   degeri yayinlamak.
@@ -92,7 +93,7 @@
 # TEST DURUMU
 # - DS-0.3A yeni test kodudur; ESPHome derlemesi ve cihaz yuklemesi
 #   henuz dogrulanmamistir.
-# - 2 ms scheduler nominal tetigidir; gercek dt/SPS runtime loguyla dogrulanir.
+# - 2 ms scheduler nominal tetigidir; gercek dt ve READ_SPS runtime loguyla dogrulanir.
 # - Bu test akim, VA, aktif guc, reaktif guc veya PF hesaplamaz.
 # ============================================================================
 
