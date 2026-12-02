@@ -148,3 +148,6 @@ R1=33 kΩ ile FNIRSI 2D15P ekranından okunan sonuç: Vrms=1,71 V (DC bias dâhi
 - Kod incelemesinde hazır dönüşüm yolunda tek interval callback'i içinde önce status/config register sonra conversion register okunabildiği görüldü. Bu, “her 1 ms adımında en fazla bir I2C işlemi” yorumuyla uyuşmuyor.
 - **Sonraki adım:** DS-0.3A RN-only örnekleme kapasitesi testi; SCT taraması geçici kapatılacak, aynı ADS1115 A2-GND ve aynı koşullarda tek kanal örnek hızı ölçülecek. Amaç gerilim kararlılığı kanıtlamak değil, daha yüksek örnekleme hızının mümkün olup olmadığını ve RMS sonucuna etkisini görmek.
 - **Açık:** Akım kalibrasyonu için aynı sabit yük zamanına ait PZEM akım kaydı gerekli. Yüklenen `history (76).csv` içindeki PZEM akım/güç/PF yalnızca sıfır başlangıç kaydı içeriyor; DS-0.2 yük platosuyla eşleşmiyor. PF/aktif güç henüz hesaplanmıyor.
+
+
+- **DS-0.3A kodu eklendi (2026-12-02):** [RN-only continuous ADS1115 firmware](KOD/DS-0.3A/esp32d2.yaml). ADS1115 A2-GND continuous mode 860 SPS bir kez yapilandirilir; nominal 2 ms aralikta conversion register tek I2C read ile okunur. Gercek dt/SPS olculur. 200 ms filtresiz RMS korunur; son 5/25 pencere icin sebekeye cevrilmis ham pencere serisinin medyani ve MAD degeri ayri yayinlanir. Bu surum henuz derlenmedi/yuklenmedi.
