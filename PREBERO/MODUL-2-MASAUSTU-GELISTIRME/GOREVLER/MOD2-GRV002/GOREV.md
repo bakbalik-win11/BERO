@@ -1,7 +1,7 @@
 # MOD2-GRV002 – BERO bağımsız PF ve PF etkili akım ölçümü
 
 - **Açılış tarihi:** 2026-11-24
-- **Durum:** AÇIK – deney yaklaşımı 2026-11-25 tarihinde kullanıcıyla sadeleştirildi; fiziksel deney ve katsayı doğrulaması henüz yapılmadı.
+- **Durum:** AÇIK — 2026-12-02'de RN-SCT-VI-PF-0.2 ayrı deney kolu ESP32D2 üzerinde runtime telemetrisi üretti. RN ham gerilim RMS yolu başarılı; aktif güç/PF doğrulanmadı. ZMPT101B ana deney planı ve fiziksel PF doğrulaması açık kalır.
 - **İlgili donanım:** SCT013 akım ölçüm zinciri; satın alınmış ZMPT101B hazır modül; mevcut ESP32/ADS1115 deney altyapısı; FNIRSI 2D15P osiloskop.
 - **Referans:** MOD2-GRV001 V1.6 akım ölçüm modeli. V1.6 dosyaları değiştirilmez.
 
@@ -522,3 +522,25 @@ Ham history CSV dosyaları sohbet aktarımında ekli değildir. Bu nedenle rapor
 Tam istatistikler, veri sayıları, sınırlamalar ve karar: [V1.6 zamanlama teşhisi / history (70) — 2026-11-29](DENEYLER/V1-6-ZAMANLAMA-TESHISI-HISTORY-70-2026-11-29.md).
 
 **Karar:** V1.6 değiştirilmez; yalnız zamanlama teşhis deneyi olarak korunur. Katsayı, filtre veya PF formülü değiştirilmez. Bir sonraki teknik inceleme analog giriş davranışına yönelir. Ham CSV kaynak dosyası değiştirilmemiştir; rapor analiz çıktısıdır.
+
+
+## 2026-12-02 — RN-SCT-VI-PF-0.2 ayrı deney kolu
+
+MOD2-GRV002 kapsamında, ana ZMPT101B deney planını değiştirmeden RN130024 + SCT013 tabanlı ayrı bir kod kolu çalıştırıldı. Codex tarafından sağlanan `RN-SCT-VI-PF-0.2` YAML ve ESP32D2 runtime logu sürüm bazında depolandı.
+
+- **Kod:** [RN-SCT-VI-PF-0.2 esp32d2.yaml](KOD/RN-SCT-VI-PF-0.2/esp32d2.yaml)
+- **Ham log:** [2026-12-02 runtime logu](LOG/RN-SCT-VI-PF-0.2/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.2-RUNTIME.txt)
+- **Yorumlu rapor:** [RN-SCT-VI-PF-0.2 runtime ve öncesi/sonrası analizi](RAPOR/RN-SCT-VI-PF-0.2/2026-12-02-RN-SCT-VI-PF-0.2-RUNTIME-ANALIZI.md)
+
+### Sonuç özeti
+
+- Vrms için ham A2 örnekleri kullanıldı; enterpolasyonlu V dizisi yalnız V-I güç hesabında tutuldu.
+- Runtime logunda 38 pencere; ortalama Vrms 233.684 V, Irms 0.5105 A, aktif güç 18.108 W, görünür güç 119.295 VA ve PF 0.1519.
+- Tüm 38 pencerede I2C hata ve dönüşüm timeout sayısı 0; `VALID`, `I_VALID`, `PF_VALID` alanları 1. Bunlar yazılım kalite/eşik kontrolleridir, ölçüm doğruluğu kanıtı değildir.
+- Kullanıcının history (80) öncesi/sonrası özetinde Vrms 185.95 V → 233.53 V oldu; PZEM geçiş boyunca 233.57 → 233.43 V aralığında kaldı. Ham RN RMS 0.13092 → 0.16441 V oldu. Gerilim düzeltmesi başarılı kabul edildi.
+- Akım 0.512 A'da değişmedi. Aktif güç 17.03 → 18.60 W ve PF 0.179 → 0.155 kaldı; PZEM yaklaşık 110.5 W ve PF 1.00 gösterdi. Güç/PF sorunu çözülmedi.
+- Eşleşmiş hız log ortalaması 261.61 çift/s; 50 Hz'de yaklaşık 5.2 çift/çevrim. Ortalama çift aralığı yaklaşık 3.82 ms / 68.7° temel frekans fazı. Zaman damgası dönüşüm register okuması sonuna ait olduğundan gerçek ADC aperture zamanı değildir.
+
+**Karar:** `K_RN=1420.4` veya MOD2-GRV001 V1.6 akım modeli değiştirilmez. Aktif güç/PF çıktısı geçerli kabul edilmez. V-I zaman eşleme, örnekleme yoğunluğu/aliasing ve SCT analog faz davranışı ayrı incelenecek. `history (80).csv` ham dosyası bu oturumda yüklenmediği için yalnız kullanıcının sağladığı özet tablo kaydedildi; ham CSV'den bağımsız yeniden hesaplama yapılmadı.
+
+Bu RN kolu, MOD2-GRV002'nin ZMPT101B ana planını tamamlamaz, iptal etmez veya onun yerine geçmez.
