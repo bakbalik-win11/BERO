@@ -204,3 +204,13 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - **Kapsam dışı:** Bu aşamada SCT akımı, VA, aktif güç, reaktif güç, PF ve faz düzeltmesi hesaplanmaz.
 - **Ayrıntılı basamaklar/kabul ölçütleri:** [DS-0.3A RN-only deney planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md). [DS-0.3A YAML](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml).
 - **Durum:** Yalnız plan ve kod kaydı mevcut; derleme, yükleme ve runtime sonucu henüz yok.
+
+
+#### DS-0.3A ilk derleme hatası / kaynak düzeltmesi — 2026-12-02
+
+- Kullanıcının ESPHome 2026.11.1 / ESP-IDF 5.5.6 derlemesi `isfinite` sembolünün global alanda bulunmaması nedeniyle C++ aşamasında başarısız oldu.
+- DS-0.3A YAML'daki sekiz kullanım `std::isfinite()` olarak düzeltildi; GitHub'dan tekrar alınan kaynakta sekiz nitelikli çağrı ve sıfır niteliksiz çağrı doğrulandı.
+- 200 ms pencere / 200 ms pencere başlangıç hedefi, son 5 ≈1 s / son 25 ≈5 s geçmiş ve `READ_SPS` / `START_DT` terminolojisi korundu.
+- **Durum:** Kaynak düzeltildi; ikinci derleme henüz doğrulanmadı. Yükleme ve runtime yok.
+- **Log:** [İlk başarısız derleme ve düzeltme notu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/LOG/DS-0.3A/2026-12-02-DS-0.3A-COMPILE-FAIL-ISFINITE.txt).
+- **Güncel kod:** [DS-0.3A esp32d2.yaml](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml).
