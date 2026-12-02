@@ -129,3 +129,21 @@ Uygulama yöntemi:
 Fiziksel bağlantı öncesinde Codex kodundaki ADS1115 MUX/kanal ve PGA yapılandırması incelenecek. Tek ADS1115'in kanalları eşzamanlı örneklemediği unutulmayacak; ilk hedef yalnız ham sinyalin kararlı okunmasıdır. PF/aktif güç hesabı bu adımın kapsamında değildir.
 
 **Durum:** Son biaslı sinyal osiloskopta gözlendi; R1 optimizasyonu ve ADS1115 ham örnekleme deneyi henüz yapılmadı.
+
+
+## 10. R1=33 kΩ denemesi — 2026-12-02
+
+Kullanıcının 33 kΩ R1 ile paylaştığı FNIRSI 2D15P osiloskop görüntüsünden okunan değerler:
+
+| Parametre | Ekran değeri |
+|---|---:|
+| Vrms | **1,71 V** (DC bias dâhil; AC bileşen RMS'i değildir) |
+| Ortalama (Avg) | **1,73 V** |
+| Vpp | **566,67 mV** |
+| Vmax | **1,97 V** |
+| Vmin | **1,40 V** |
+| Frekans | Ekranda sayısal değer görünmüyor |
+
+Önceki R1=100 kΩ yakalamasında Vpp=200,00 mV idi. Ekran okumalarına göre 33 kΩ denemesinde Vpp yaklaşık **2,83 kat** artmıştır (566,67/200). 33 kΩ denemesinde gözlenen tepe değerleri 0–3,3 V aralığındadır. Görüntüde belirgin kırpılma seçilmiyor; ancak bu yalnız osiloskop ön gözlemidir ve ADC doğrulaması değildir. Avg=1,73 V, önceki 1,700 V ortalamadan biraz farklıdır; bias seviyesi sabit ve tam 1,65 V kabul edilmemelidir.
+
+**Deney durumu:** 33 kΩ ile genlik artışı gözlendi. 22 kΩ denemesi henüz yapılmadı. Sonraki direnç kararı yeni ölçüme göre verilecek; aynı ölçüm noktası ve mümkün olduğunca aynı osiloskop ayarları korunacak. ADS1115'e bağlantı/ham örnekleme henüz yapılmadı.
