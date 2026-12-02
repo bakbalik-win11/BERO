@@ -187,19 +187,20 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 - Daha yüksek örnekleme, 50 Hz dalgada 200 ms penceredeki yaklaşık 47 örneğin artırılması ve RMS kestiriminin örnekleme fazına duyarlılığının azaltılması için hedefleniyor. Bunun etkisi deney verisiyle gösterilecek.
 - Ana panel sadeleştirmesi: temel V/I/VA/W/PF değerleri; ham RMS ve kalibrasyon alanları kalibrasyon katmanında; SPS, pencere, I2C ve geçerlilik diagnostics olarak tutulacak. DS-0.3A RN-only testinde yalnız gerilim ve gerekli diagnostics yayınlanacak.
 - RN-only testten sonra SCT yeniden etkinleştirilecek; PZEM akım/güç/PF eş zamanlı sabit yük kaydıyla akım katsayısı, görünür güç, aktif güç ve PF geliştirmesine geçilecek.
-- Ayrıntılar: [DS-0.2 runtime raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A ve güç/PF planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/2026-12-02-DS-0.3A-RN-ONLY-VE-GUC-PF-PLANI.md).
+- Ayrıntılar: [DS-0.2 runtime raporu](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.2/2026-12-02-ESP32D2-RN-SCT-ILK-CALISMA-RAPORU.md), [DS-0.3A RN-only deney planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md).
 
 
-- **Yeni kod surumu:** [DS-0.3A RN-only continuous ADS1115](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml) depoya eklendi. Ham 200 ms RMS korunur; son 5/25 pencere medyani ve MAD ayri yayinlanir. Nominal 2 ms scheduler araligi varsayilmaz; gercek dt ve SPS olculur. Derleme ve cihaz testi bekliyor.
+- **Yeni kod surumu:** [DS-0.3A RN-only continuous ADS1115](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml) depoda. Olcum penceresi 200 ms, pencere baslangic hedef araligi da 200 ms olarak duzeltildi. Son 5 pencere yaklasik 1 s, son 25 pencere yaklasik 5 s kapsar. `READ_SPS` ESP32'nin basarili conversion-register okuma hizidir; ADC'nin 860 SPS ic conversion hizi degildir. `START_DT` gercek pencere baslangic araligini kaydeder. Filtresiz 200 ms RMS korunur. Derleme/yukleme/runtime testi bekliyor.
 
 
 ### MOD5 / MOD5-GRV001 — DS-0.3A sonraki basamak
 
 - **Neden:** DS-0.2'de iki kanallı ADS1115 akışında kanal başına yaklaşık 212–244 SPS görüldü. Yeni test, SCT/MUX taramasını kapatarak yalnız RN kanalında örnekleme yoğunluğunun RMS sonuçlarına etkisini ayırır. Bu, gerilim yolunun kararsız olduğuna dair bir hüküm değildir; BERO 200 ms pencereleri ve PZEM'in daha seyrek/yumuşatılmış yayınları farklı zaman ölçekleridir.
-- **Amaç:** A2-GND RN-only akışında gerçek register-okuma `dt` ve efektif SPS'yi ölçmek; filtresiz 200 ms RMS değerini korumak; son 5/25 pencerenin medyan/MAD değerlerini ek saçılma göstergeleri olarak değerlendirmek.
+- **Amaç:** A2-GND RN-only akışında gerçek register-okuma `dt`/`READ_SPS` ile pencere başlangıç aralığı `START_DT` değerlerini ölçmek; filtresiz 200 ms RMS değerini korumak; son 5 pencere (~1 s) ve son 25 pencere (~5 s) medyan/MAD değerlerini ek saçılma göstergeleri olarak değerlendirmek.
 - **Sıra:** (1) YAML/kimlik kontrolü, (2) ESPHome derleme ve tam log, (3) ESP32D2 yükleme ve ADS1115 0x48 doğrulaması, (4) SCT kapalı temel koşulda en az 120 pencere, (5) aynı kurulumda sabit yükte en az 120 pencere, (6) DS-0.2 ve zaman damgalı PZEM verisiyle analiz.
 - **Önemli:** 860 SPS ADS1115 data-rate ayarıdır; 2 ms nominal scheduler yaklaşık 500 register-okuma/saniyelik teorik üst sınır getirir. Gerçek hız logdaki read-to-read `dt` ile raporlanır; 860 SPS varsayılmaz.
-- **Geçiş kapısı:** Derleme, cihaz/ADC iletişimi, geçerli pencere oranı, N/SPS/DT, clipping ve I2C hataları doğrulanmadan sonraki kanala geçilmez. 200 ms ham RMS filtrelenmiş değerle değiştirilmez.
+- **Zamanlama kararı:** 200 ms ölçüm penceresi, nominal 200 ms pencere başlangıç aralığıyla tekrarlanır; `START_DT` gerçek başlangıçtan başlangıca aralığı raporlar. Scheduler nedeniyle tam 200 ms varsayılmaz.
+- **Geçiş kapısı:** Derleme, cihaz/ADC iletişimi, geçerli pencere oranı, N/READ_SPS/DT/START_DT, clipping ve I2C hataları doğrulanmadan sonraki kanala geçilmez. 200 ms ham RMS filtrelenmiş değerle değiştirilmez.
 - **Kapsam dışı:** Bu aşamada SCT akımı, VA, aktif güç, reaktif güç, PF ve faz düzeltmesi hesaplanmaz.
 - **Ayrıntılı basamaklar/kabul ölçütleri:** [DS-0.3A RN-only deney planı](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/RAPOR/DS-0.3A/2026-12-02-DS-0.3A-RN-ONLY-DENEY-PLANI.md). [DS-0.3A YAML](MODUL-5-ANA-PANO/GOREVLER/MOD5-GRV001/KOD/DS-0.3A/esp32d2.yaml).
 - **Durum:** Yalnız plan ve kod kaydı mevcut; derleme, yükleme ve runtime sonucu henüz yok.
