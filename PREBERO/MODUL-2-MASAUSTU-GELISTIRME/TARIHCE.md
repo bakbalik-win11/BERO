@@ -381,3 +381,10 @@ V1.6 YAML bu fonksiyonu parçalı bölge seçimi olmadan uygular; 30 mA ve altı
 - **Codex + ek yorum:** Gerilim eşleşmesi uzun dönem iyi; akım kararlı fakat PZEM'den yüksek; aktif güç/PF artışı küçük ve yetersiz. PZEM akım kayıtları 5/4, PF state satırı tek kayıt; `last_changed` sayıları gerçek poll adedi değildir.
 - **Teknik karar:** Aktif güç/PF başarısız/doğrulanmamış. `K_RN=1420.4`, MOD2-GRV001 V1.6 akım modeli ve PF trimsiz yaklaşım korunur. Sonraki adım SCT analog faz cevabı, ADS1115 conversion/aperture zamanı ve MUX settling araştırmasıdır. ZMPT101B ana deney planı açık kalır.
 - **Kayıtlar:** [Ham CSV](GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-100W-SABIT-YUK.csv), [birleştirilmiş rapor](GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-SABIT-100W-ONCESI-SONRASI-ANALIZI.md), [0.3 YAML](GOREVLER/MOD2-GRV002/KOD/RN-SCT-VI-PF-0.3/esp32d2.yaml), [ön runtime log](GOREVLER/MOD2-GRV002/LOG/RN-SCT-VI-PF-0.3/2026-12-02-ESP32D2-RN-SCT-VI-PF-0.3-ON-RUNTIME.txt).
+
+
+### 2026-12-02 — MOD2-GRV002 — 100 W akkor ampul PF fiziksel referans teyidi
+
+Kullanıcı, sabit 100 W akkor ampulün PF'sinin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul dirençsel yük olduğundan BERO PF=0.178 kabul edilemez; bu, ampulün düşük PF'si değildir. 0.3 sonrası PZEM: 233.70 V / 0.4735 A / 110.70 W; BERO: 233.8685 V / 0.511373 A / 21.3024 W / 119.6338 VA / PF 0.17806. PZEM PF state'i CSV'de tek kayıtlı olduğundan uzun dönem PF trendi iddiası yapılmaz; PF≈1 beklentisi yük fiziğine dayanır.
+
+Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversion/aperture zamanı ve MUX settling; V-I zaman eşlemesi/interpolasyon; akım genlik kalibrasyonu. PF trim/ampirik katsayı eklenmeyecek. Önce ham zaman damgalı V-I örnekleri, güvenli izole düşük gerilim düzeneğinde incelenecek. Ayrıntı: [history82 birleştirilmiş raporu](GOREVLER/MOD2-GRV002/RAPOR/RN-SCT-VI-PF-0.3/2026-12-02-HISTORY-82-SABIT-100W-ONCESI-SONRASI-ANALIZI.md).
