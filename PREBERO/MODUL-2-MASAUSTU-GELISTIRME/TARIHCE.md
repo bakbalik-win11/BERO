@@ -20,6 +20,15 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 
 ## Kronolojik kayıtlar
 
+### 2026-12-05 — MOD2-GRV003 — Deney 2: ZMCT103C ham sensör çıkışı
+
+- **Çalışma / deneme:** ZMCT103C kartının harici beslemesiz durumda tarif edilen çıkış noktalarından DMM AC mV ve FNIRSI osiloskop ölçümleri kaydedildi.
+- **Gözlenen sonuç:** DMM'de orta aralık oranları yaklaşık 97,88–98,35 mV/A; osiloskopta dört noktanın ortalama oranı yaklaşık 98,59 mV/A. 7,80 W ve 10,60 W LED noktaları yaklaşık 94,3 mV/A ile daha düşük çıktı.
+- **Edinilen tecrübe:** Sensörün orta aralık ham çıkışı yaklaşık 98 mV/A ölçeğinde tutarlı bir ön davranış gösteriyor. Düşük akım bölgesi ayrı tekrar istiyor.
+- **Teknik karar:** Bu veri ham sensör karakterizasyonu olarak saklanacak; ESP32/ADS1115 ham ADC ölçümü yapılmadan yazılım başarısı veya kalibrasyon sonucu ilan edilmeyecek.
+- **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-ZMCT103C-HAM-SENSOR-OKUMA-DENEY-2.md`; görev `GOREVLER/MOD2-GRV003/GOREV.md`.
+
+
 ### 2026-11-21 – MOD2-GRV001 – Masaüstü donanım düzeninin tanımlanması
 
 - **Çalışma / deneme:** ESP32-D geliştirme kartı ve ESP32 shield üzerine kurulu masaüstü düzenin donanım kapsamı netleştirildi. SCT013 30A/1V akım sensörü ve ADS1115 ara ADC sinyal zincirine dahil edildi.
