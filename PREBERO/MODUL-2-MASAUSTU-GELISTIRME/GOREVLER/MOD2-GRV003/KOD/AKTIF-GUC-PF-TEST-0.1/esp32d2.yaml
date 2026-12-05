@@ -1,0 +1,337 @@
+# ============================================================================
+# BERO MOD2-GRV003 - PZEM'SIZ AKTIF GUC / PF DENEYI
+# DOSYA: esp32d2.yaml
+# SURUM: AKTIF-GUC-PF-TEST-0.1 (DENEYSEL - DERLEME/DONANIM TESTI BEKLIYOR)
+#
+# AMAC
+# - Iki ADS1115'i tek 200 ms pencerede sirali okuyup zaman damgali V/I ornekleri toplamak.
+# - Vrms, Irms, gorunur guc VA, temel-bilesen aktif guc W ve PF hesaplamak.
+# - PZEM/Home Assistant bagimliligini tamamen kaldirmak.
+#
+# BAGLANTILAR
+# - ESP32 GPIO21 SDA, GPIO22 SCL; ortak 3.3V ve GND.
+# - Akim ADS1115 ADDR=GND, adres 0x48, A0-A1 diferansiyel SCT.
+# - Gerilim ADS1115 ADDR=3.3V, adres 0x49, A0-GND gerilim kosullandirma cikisi.
+# - Mevcut analog bias/koruma devreleri degistirilmez. ADS girisleri GND..VDD sinirinda kalmali.
+#
+# KALIBRASYON
+# - Akim: 27.0829 A/V (mevcut deneysel katsayi).
+# - Gerilim: 1420.4 (Home Assistant number ile ayarlanabilir).
+#
+# YONTEM / SINIR
+# - Her V/I cifti ard arda okunur; ornek zamanlari ayri kaydedilir.
+# - Her kanal 50 Hz temel bilesene least-squares fit edilir.
+# - VA = Vrms * Irms.
+# - W = V1_rms * I1_rms * cos(faz farki).
+# - PF = W / VA.
+# - Bu ilk surum temel bilesen aktif guc tahminidir; harmonik aktif gucu kapsamaz.
+#   Tam dalga gercek guc icin daha hizli/senkron ADC veya zaman eslemeli interpolasyon gerekir.
+# - ADS1115'ler donanimda eszamanli degildir; sirali okuma gecikmesi zaman damgalariyla
+#   fit hesabina dahil edilir. 200 ms pencerede en az 30 cift hedeflenir.
+# - Bu dosya deneysel taslaktir; derleme ve cihaz testi yapilmadan calisir kabul edilmez.
+# ============================================================================
+
+esphome:
+  name: esp32d2
+  friendly_name: ESP32D2
+  min_version: 2026.4.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  id: bus_a
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 400kHz
+
+number:
+  - platform: template
+    name: "BERO RN Gerilim Olcek Carpani"
+    id: bero_rn_voltage_scale
+    min_value: 1300.0
+    max_value: 1500.0
+    step: 0.1
+    initial_value: 1420.4
+    optimistic: true
+    restore_value: true
+    entity_category: config
+
+sensor:
+  - platform: template
+    name: "BERO Vrms"
+    id: bero_vrms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    name: "BERO Irms"
+    id: bero_irms
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: never
+  - platform: template
+    name: "BERO Gorunur Guc"
+    id: bero_va
+    unit_of_measurement: "VA"
+    device_class: apparent_power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    name: "BERO Aktif Guc"
+    id: bero_w
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    name: "BERO Guc Faktoru"
+    id: bero_pf
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: never
+  - platform: template
+    name: "BERO V Temel RMS"
+    id: bero_v1
+    unit_of_measurement: "V"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "BERO I Temel RMS"
+    id: bero_i1
+    unit_of_measurement: "A"
+    accuracy_decimals: 4
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "BERO Faz Farki"
+    id: bero_phase_deg
+    unit_of_measurement: "°"
+    accuracy_decimals: 2
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "BERO Ornek Cifti"
+    id: bero_pairs
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "BERO I2C Hata"
+    id: bero_i2c_err
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "BERO Olcum Gecerliligi"
+    id: bero_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          constexpr uint8_t REG_CONV = 0x00;
+          constexpr uint8_t REG_CFG = 0x01;
+          constexpr uint8_t ADDR_I = 0x48;
+          constexpr uint8_t ADDR_V = 0x49;
+          constexpr uint16_t CFG_I = 0x85E3;  // A0-A1, +/-2.048V, single shot, 860SPS
+          constexpr uint16_t CFG_V = 0xC5E3;  // A0-GND, +/-2.048V, single shot, 860SPS
+          constexpr float LSB = 2.048f / 32768.0f;
+          constexpr float K_I = 27.0829f;
+          constexpr float F_HZ = 50.0f;
+          constexpr float TWO_PI = 6.28318530718f;
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t MIN_WAIT_US = 1300U;
+          constexpr uint32_t TIMEOUT_US = 4000U;
+          constexpr int MAX_N = 100;
+          constexpr int MIN_N = 30;
+
+          auto read_ads = [&](uint8_t addr, uint16_t cfg, int16_t &sample,
+                              uint32_t &sample_us, uint32_t &errors) -> bool {
+            const uint8_t wr[3] = {REG_CFG, (uint8_t)(cfg >> 8), (uint8_t)(cfg & 0xFF)};
+            if (id(bus_a).write(addr, wr, 3) != esphome::i2c::ERROR_OK) {
+              errors++; return false;
+            }
+            const uint32_t t0 = micros();
+            const uint8_t reg = REG_CFG;
+            uint8_t st[2] = {0, 0};
+            bool ready = false;
+            while ((uint32_t)(micros() - t0) < TIMEOUT_US) {
+              if (id(bus_a).write_readv(addr, &reg, 1, st, 2) != esphome::i2c::ERROR_OK) {
+                errors++; return false;
+              }
+              if ((st[0] & 0x80U) && (uint32_t)(micros() - t0) >= MIN_WAIT_US) {
+                ready = true; break;
+              }
+              delayMicroseconds(40);
+            }
+            if (!ready) return false;
+            const uint8_t conv = REG_CONV;
+            uint8_t raw[2] = {0, 0};
+            if (id(bus_a).write_readv(addr, &conv, 1, raw, 2) != esphome::i2c::ERROR_OK) {
+              errors++; return false;
+            }
+            sample = (int16_t)(((uint16_t)raw[0] << 8) | raw[1]);
+            sample_us = micros();
+            return true;
+          };
+
+          auto invalidate = [&](int n, uint32_t errors) {
+            id(bero_vrms).publish_state(NAN);
+            id(bero_irms).publish_state(NAN);
+            id(bero_va).publish_state(NAN);
+            id(bero_w).publish_state(NAN);
+            id(bero_pf).publish_state(NAN);
+            id(bero_v1).publish_state(NAN);
+            id(bero_i1).publish_state(NAN);
+            id(bero_phase_deg).publish_state(NAN);
+            id(bero_pairs).publish_state(n);
+            id(bero_i2c_err).publish_state(errors);
+            id(bero_valid).publish_state(0);
+          };
+
+          float v[MAX_N], i[MAX_N];
+          uint32_t tv[MAX_N], ti[MAX_N];
+          int n = 0;
+          uint32_t errors = 0;
+          bool failed = false;
+          float vmin = 10.0f, vmax = -10.0f;
+          float imin = 10.0f, imax = -10.0f;
+          const uint32_t start = micros();
+
+          while ((uint32_t)(micros() - start) < WINDOW_US && n < MAX_N) {
+            int16_t ri = 0, rv = 0;
+            uint32_t t_i = 0, t_v = 0;
+            if (!read_ads(ADDR_I, CFG_I, ri, t_i, errors) ||
+                !read_ads(ADDR_V, CFG_V, rv, t_v, errors)) {
+              failed = true; break;
+            }
+            i[n] = (float)ri * LSB;
+            v[n] = (float)rv * LSB;
+            ti[n] = t_i - start;
+            tv[n] = t_v - start;
+            if (i[n] < imin) imin = i[n];
+            if (i[n] > imax) imax = i[n];
+            if (v[n] < vmin) vmin = v[n];
+            if (v[n] > vmax) vmax = v[n];
+            n++;
+          }
+
+          if (failed || n < MIN_N || errors != 0U ||
+              vmax >= 2.00f || vmin < 0.0f ||
+              imax >= 2.00f || imin <= -2.00f) {
+            invalidate(n, errors);
+            ESP_LOGW("bero_power", "INVALID N=%d I2C_ERR=%u VMIN=%.4f VMAX=%.4f IMIN=%.4f IMAX=%.4f",
+                     n, (unsigned)errors, vmin, vmax, imin, imax);
+            return;
+          }
+
+          // Akim DC biasini cikarip gercek RMS hesapla.
+          double imean = 0.0;
+          for (int k = 0; k < n; k++) imean += i[k];
+          imean /= n;
+          double isq = 0.0;
+          for (int k = 0; k < n; k++) {
+            const double x = (double)i[k] - imean;
+            isq += x * x;
+          }
+          const float irms_sensor = sqrtf((float)(isq / n));
+          const float irms = irms_sensor * K_I;
+
+          // Her kanal icin zaman damgali 50 Hz offset + cos + sin en kucuk kareler fit'i.
+          auto fit = [&](const float *y, const uint32_t *ts,
+                         double &a, double &b, double &offset) -> bool {
+            double sc=0, ss=0, scc=0, sss=0, scs=0, sy=0, syc=0, sys=0;
+            for (int k = 0; k < n; k++) {
+              const double t = (double)ts[k] / 1000000.0;
+              const double ang = (double)(TWO_PI * F_HZ) * t;
+              const double c = cos(ang), s = sin(ang), yy = y[k];
+              sc += c; ss += s; scc += c*c; sss += s*s; scs += c*s;
+              sy += yy; syc += yy*c; sys += yy*s;
+            }
+            double m[3][4] = {
+              {(double)n, sc, ss, sy},
+              {sc, scc, scs, syc},
+              {ss, scs, sss, sys}
+            };
+            for (int p = 0; p < 3; p++) {
+              int br = p;
+              for (int r = p + 1; r < 3; r++)
+                if (fabs(m[r][p]) > fabs(m[br][p])) br = r;
+              if (fabs(m[br][p]) < 1.0e-12) return false;
+              if (br != p) for (int c = p; c < 4; c++) {
+                const double z = m[p][c]; m[p][c] = m[br][c]; m[br][c] = z;
+              }
+              const double d = m[p][p];
+              for (int c = p; c < 4; c++) m[p][c] /= d;
+              for (int r = 0; r < 3; r++) if (r != p) {
+                const double f = m[r][p];
+                for (int c = p; c < 4; c++) m[r][c] -= f * m[p][c];
+              }
+            }
+            offset = m[0][3]; a = m[1][3]; b = m[2][3];
+            return true;
+          };
+
+          double va=0, vb=0, vo=0, ia=0, ib=0, io=0;
+          if (!fit(v, tv, va, vb, vo) || !fit(i, ti, ia, ib, io)) {
+            invalidate(n, errors); return;
+          }
+
+          const float scale_v = id(bero_rn_voltage_scale).state;
+          const float vrms = (float)(sqrt(0.5 * (va*va + vb*vb)) * scale_v);
+          const float i1rms = (float)(sqrt(0.5 * (ia*ia + ib*ib)) * K_I);
+          const float va_total = vrms * irms;
+          const double phase = atan2(ib, ia) - atan2(vb, va);
+          const float phase_deg = (float)(phase * 180.0 / 3.141592653589793);
+          const float watts = vrms * i1rms * cosf((float)phase);
+          const float pf = va_total > 0.0f ? watts / va_total : NAN;
+
+          if (!std::isfinite(vrms) || !std::isfinite(irms) ||
+              !std::isfinite(va_total) || !std::isfinite(watts) ||
+              !std::isfinite(pf) || vrms <= 0.0f || irms < 0.0f ||
+              pf < -1.0f || pf > 1.0f || scale_v <= 0.0f) {
+            invalidate(n, errors); return;
+          }
+
+          id(bero_vrms).publish_state(vrms);
+          id(bero_irms).publish_state(irms);
+          id(bero_va).publish_state(va_total);
+          id(bero_w).publish_state(watts);
+          id(bero_pf).publish_state(pf);
+          id(bero_v1).publish_state(vrms);
+          id(bero_i1).publish_state(i1rms);
+          id(bero_phase_deg).publish_state(phase_deg);
+          id(bero_pairs).publish_state(n);
+          id(bero_i2c_err).publish_state(errors);
+          id(bero_valid).publish_state(1);
+
+          ESP_LOGI("bero_power",
+            "N=%d Vrms=%.2f Irms=%.4f VA=%.2f W1=%.2f PF1=%.4f PHASE=%.2fdeg SCALE=%.1f",
+            n, vrms, irms, va_total, watts, pf, phase_deg, scale_v);
