@@ -8,11 +8,11 @@
 # - Birinci ADS1115 (0x48) ile SCT013-030 akım kanalını okumak; A0-A1 diferansiyel
 #   örneklerinden 200 ms ham RMS ve sabit K=27.0829 A/V ile Irms hesaplamak.
 # - İkinci ADS1115 (0x49) A0-GND girişinden gerilim koşullandırma devresinin
-#   sinyalini okumak ve 200 ms DC-ortalaması çıkarılmış ham AC RMS yayınlamak.
-# - Bu aşamada gerilim için şebeke voltajı kalibrasyonu veya ölçek dönüşümü yapmamak.
+#   sinyalini okumak; ham AC RMS'i ve eski koddan korunan 1420.4 katsayısıyla
+#   kalibre edilmiş BERO Vrms değerini yayınlamak.
 #
 # BİLİNÇLİ OLARAK YAPILMAYANLAR
-# - Gerilim kanalı yalnız ADC girişindeki ham AC RMS değerini verir; şebeke Vrms,
+# - Gerilim kanalı ham AC RMS ve kalibre edilmiş şebeke Vrms değerini verir;
 #   aktif güç, görünür güç ve PF hesaplanmaz.
 # - Faz açısı, faz düzeltmesi, sinüs fit veya V-I eşleştirmesi yapılmaz.
 # - MOD2-GRV001 V1.6 ve AKKOR-AMPUL-KALIBRASYON-0.1 dosyaları değiştirilmez.
@@ -36,15 +36,15 @@
 # - Gerilim ADC: 0x49, A0-GND single-ended, PGA ±2.048 V.
 # - Her iki ADC: 860 SPS single-shot; ayrı 200 ms pencereler, yaklaşık 1 s aralıkla.
 # - İki ADC aynı SDA/SCL hattını paylaşır; örnek pencereleri eşzamanlı değildir.
-# - Katsayı: 27.0829 A/V (2026-12-05 akkor ampul veri setinden türetildi)
+# - Akım katsayısı: 27.0829 A/V (2026-12-05 akkor ampul veri seti).
+# - Gerilim ölçek katsayısı: 1420.4 (eski çalışan koddan korundu).
 #
 # BEKLENEN DAVRANIŞ
 # - Akım kanalı mevcut SCT ham RMS ve katsayılı Irms değerlerini yayınlamayı sürdürür.
-# - Gerilim kanalı BERO Gerilim Ham RMS adıyla yalnız kendi ADC girişindeki AC RMS'i yayınlar.
+# - Gerilim kanalı BERO Gerilim Ham RMS ve BERO Vrms sensörlerini yayınlar.
 # - Örnek sayısı, efektif örnekleme hızı, I2C hata/timeout ve geçerlilik bayrağı
 #   tanı amaçlı yayınlanır.
-# - Gerilim ham RMS değeri, mevcut integratör/bias çıkışının ADC girişinde ölçülen
-#   AC bileşenidir; şebeke gerilimine çevrilmiş değildir.
+# - BERO Vrms = BERO Gerilim Ham RMS × 1420.4 olarak hesaplanır.
 # - İki interval ayrı yürütülür; ADC örnekleri zaman bakımından senkron değildir.
 #
 # SINIRLAR
@@ -166,6 +166,16 @@ sensor:
     device_class: voltage
     state_class: measurement
     accuracy_decimals: 6
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Vrms"
+    id: bero_voltage_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
     force_update: true
     update_interval: never
 
@@ -435,6 +445,8 @@ interval:
           constexpr uint16_t CFG_V = 0xC5E3;
           constexpr float LSB = 2.048f / 32768.0f;
           constexpr float CLIP_V = 2.048f * 0.98f;
+          // Eski çalışan koddan korunan gerilim ölçek katsayısı.
+          constexpr float VOLTAGE_SCALE = 1420.4f;
           constexpr uint32_t WINDOW_US = 200000U;
           constexpr uint32_t MIN_WAIT_US = 1300U;
           constexpr uint32_t TIMEOUT_US = 4000U;
@@ -443,6 +455,7 @@ interval:
 
           auto invalid = [&](uint32_t n, float sec, uint32_t err, uint32_t tout) {
             id(bero_voltage_raw_rms).publish_state(NAN);
+            id(bero_voltage_rms).publish_state(NAN);
             id(bero_voltage_sample_count).publish_state(n);
             id(bero_voltage_sample_rate).publish_state(sec > 0 ? n / sec : NAN);
             id(bero_voltage_window_seconds).publish_state(sec);
@@ -535,7 +548,15 @@ interval:
             invalid(n, sec, errors, timeouts);
             return;
           }
+          // Eski kalibrasyon zinciri: BERO Vrms = ham AC RMS × 1420.4.
+          const float voltage_rms = rms * VOLTAGE_SCALE;
+          if (!std::isfinite(voltage_rms) || voltage_rms <= 0.0f) {
+            invalid(n, sec, errors, timeouts);
+            return;
+          }
+
           id(bero_voltage_raw_rms).publish_state(rms);
+          id(bero_voltage_rms).publish_state(voltage_rms);
           id(bero_voltage_sample_count).publish_state(n);
           id(bero_voltage_sample_rate).publish_state(sps);
           id(bero_voltage_window_seconds).publish_state(sec);
@@ -543,6 +564,6 @@ interval:
           id(bero_voltage_conversion_timeouts).publish_state(timeouts);
           id(bero_voltage_measurement_valid).publish_state(1);
           ESP_LOGI("bero_voltage",
-            "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV VOLTAGE_RAW_RMS=%.6fV I2C_ERR=%u TIMEOUT=%u VALID=1",
-            n, sec, sps, vmin, vmax, rms,
+            "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV VRAW=%.6fV SCALE=%.1f Vrms=%.2fV I2C_ERR=%u TIMEOUT=%u VALID=1",
+            n, sec, sps, vmin, vmax, rms, VOLTAGE_SCALE, voltage_rms,
             static_cast<unsigned int>(errors), static_cast<unsigned int>(timeouts));
