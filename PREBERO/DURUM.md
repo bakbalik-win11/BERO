@@ -304,3 +304,13 @@ Modül 2 yeni indeks: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/
 Kullanıcı, history (82) karşılaştırmasındaki sabit yükün 100 W akkor ampul olduğunu ve PF'nin yaklaşık 1 olması gerektiğini teyit etti. Akkor flamanlı ampul dirençsel yüktür; bu nedenle BERO PF=0.178 fiziksel yükle açıklanamaz ve geçerli değildir. 0.3 sonrası PZEM 233.70 V / 0.4735 A / 110.70 W; BERO 233.8685 V / 0.511373 A / 21.3024 W / 119.6338 VA / PF 0.17806. PZEM PF entity'si CSV'de tek state olduğundan uzun dönem PZEM PF trendi kanıtlanmış sayılmaz.
 
 Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conversion/aperture zamanı ve MUX settling → V-I zaman eşlemesi → akım genlik kalibrasyonu. PF düzeltme katsayısı eklenmeyecek; önce ham V-I zaman damgalı veriler incelenecek. Güvenli izole düşük gerilim test düzeneği şart.
+
+
+## MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi (2026-12-05)
+
+- Yeni deney serisi açıldı: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md).
+- Ön gözlem raporu: [SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-SCT-AKIM-ARALIGI-SINYAL-KALITESI-ON-GOZLEM.md).
+- Kullanıcı gözlemi: mevcut yazılım bazı orta akım noktalarında PZEM'e yakın ölçüm üretiyor; mevcut SCT ile 100 W altı bölge net değil. Öncelik yazılım katsayısını değiştirmek değil, sinyal kalitesini incelemek.
+- **Sıradaki deney:** SCT 5 A ve 15 A aralıklarına uyarlandıktan sonra sıfır yük ve 100 W altı sabit yüklerde DMM AC mV, FNIRSI dalga biçimi, PZEM ve BERO IRMS değerlerini aynı zaman penceresinde kaydet.
+- Mevcut V1.6 K(x), YAML ve PF hesapları korunur; yeni kalibrasyon kararı verilmedi.
+- **Durum:** Ön gözlem ve görev kaydı depoya işlendi. 5 A / 15 A fiziksel modifikasyon, bağlantı teyidi, ölçüm, yeni log ve doğrulama henüz yapılmadı. MOD2-GRV003 AÇIK.
