@@ -76,3 +76,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Sınır:** Bu aşamada ESP32/ADS1115 ham ADC okuması, YAML, firmware veya kalibrasyon yapılmadı. PZEM referanstır, mutlak standart değildir. DMM ve osiloskop yük noktaları tam eşzamanlı değildir.
 - **Ayrıntılı rapor:** [Deney 2 — ZMCT103C ham sensör çıkışı](RAPOR/2026-12-05-ZMCT103C-HAM-SENSOR-OKUMA-DENEY-2.md).
 - **Sonraki adım:** Entegre parça numarasını/devre işlevini ve çıkış padlerini doğrula; güvenli ADC giriş koşullarını belirle; önce ham ESP32 ADC örneklerini al.
+
+## 9. Deney 3 — FNIRSI ile SCT / gerilim trafosu dalga ve yük gözlemleri
+
+- **Tarih:** 2026-12-05
+- **Çalışma:** FNIRSI 2D15P ile SCT çıkışı ve izole gerilim trafosu sinyali iki kanalda birlikte gözlendi. Amaç ham dalga biçimi ve görünür zaman ilişkisini incelemekti.
+- **Yük koşulları:** Kullanıcı kettle yükünü yaklaşık 0,682 A olarak bildirdi; kettle içinde elektronik devre bulunduğunu belirtti. Aynı temel düzeneğe daha sonra bir ampul eklenerek yük artırıldı.
+- **Gözlem:** Yük artışı sonrasındaki görüntüde SCT dalgasının gerilim referansına daha çok yaklaştığı yönündeki son yorum kullanıcı tarafından teyit edildi. Bu görsel ön gözlemdir; doğrulanmış faz veya doğruluk sonucu değildir.
+- **Prob koşulu:** Bir görüntüde probun çıktığı/temas sorunu yaşandığı, daha sonra SCT probunun çevrilip yeniden konumlandırıldığı belirtildi. Bu nedenle yakalamalar arası doğrudan genlik karşılaştırması sınırlıdır.
+- **Sınır:** Bu deneyde ADS1115/ESP32 okuması, PF hesabı, formül, katsayı veya kalibrasyon yapılmadı. Otomatik frekans ve imleç okumaları farklı yakalamalarda olduğundan faz/PF hesabına dönüştürülmedi.
+- **Karar:** Mevcut YAML, V1.6 K(x), PF hesabı ve kalibrasyon korunur. Sonraki tekrar için CH1/CH2 eşlemesi, prob x1/x10, kanal ölçekleri ve yük durumu açıkça kaydedilir.
+- **Ayrıntılı rapor:** [2026-12-05 FNIRSI SCT / trafo dalga ve yük gözlemleri](RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md).
