@@ -3,19 +3,20 @@
 - **Açılış tarihi:** 2026-12-05
 - **Durum:** AÇIK — ön gözlem raporu kaydedildi; 5 A ve 15 A SCT konfigürasyonlarının fiziksel testleri bekleniyor.
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
-- **İlgili donanım:** Mevcut SCT akım trafosu/analog ölçüm zinciri, ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı.
+- **İlgili donanım:** YHDC SCT013-030 (30 A / 1 V) akım trafosu/analog ölçüm zinciri, ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
 - **Ana rapor:** [2026-12-05 SCT sinyal kalitesi ön gözlem raporu](RAPOR/2026-12-05-SCT-AKIM-ARALIGI-SINYAL-KALITESI-ON-GOZLEM.md)
 
 ## 1. Amaç
 
-Mevcut SCT ölçüm zincirinde 100 W altındaki yüklerde sinyalin netliğini/kararlılığını incelemek; SCT ölçüm aralığı 5 A ve 15 A olarak düzenlendikten sonra düşük akım bölgesindeki okunabilirliğin değişip değişmediğini karşılaştırmak.
+YHDC SCT013-030 (30 A / 1 V) ölçüm zincirinde 100 W altındaki yüklerde sinyalin netliğini/kararlılığını incelemek; SCT ölçüm aralığı 5 A ve 15 A olarak düzenlendikten sonra düşük akım bölgesindeki okunabilirliğin değişip değişmediğini karşılaştırmak.
 
 Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sensör çıkışı, dalga biçimi ve ölçüm zincirinin sinyal davranışı gözlenecektir.
 
 ## 2. Kullanıcı ön gözlemi
 
-- Mevcut BERO yazılımı, mevcut sinyalle bazı yük noktalarında PZEM'e yakın ölçüm üretebilmektedir.
+- Bu görevdeki mevcut ölçümler YHDC SCT013-030 (30 A / 1 V) ile alınmıştır.
+- Mevcut BERO yazılımı, bu sensörden gelen sinyalle bazı yük noktalarında PZEM'e yakın ölçüm üretebilmektedir.
 - Kullanıcının değerlendirmesine göre 100 W altı bölge mevcut SCT ile net değildir.
 - Kullanıcı, SCT 5 A ve 15 A aralıklarına uyarlandığında düşük akım bölgesinin daha net görüleceğini beklemektedir.
 - Bu görüş, deney hipotezidir; henüz 5 A/15 A fiziksel test sonucu değildir.
