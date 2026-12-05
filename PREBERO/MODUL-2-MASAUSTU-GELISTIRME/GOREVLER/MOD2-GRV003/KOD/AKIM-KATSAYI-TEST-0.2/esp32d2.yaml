@@ -8,11 +8,11 @@
 # - Birinci ADS1115 (0x48) ile SCT013-030 akım kanalını okumak; A0-A1 diferansiyel
 #   örneklerinden 200 ms ham RMS ve sabit K=27.0829 A/V ile Irms hesaplamak.
 # - İkinci ADS1115 (0x49) A0-GND girişinden gerilim koşullandırma devresinin
-#   sinyalini okumak; ham AC RMS'i ve eski koddan korunan 1420.4 katsayısıyla
-#   kalibre edilmiş BERO Vrms değerini yayınlamak.
+#   sinyalini okumak; ham AC RMS'i, 50 Hz fit RMS'i ve eski koddan korunan
+#   ayarlanabilir BERO RN ölçek çarpanıyla kalibre edilmiş Vrms değerini yayınlamak.
 #
 # BİLİNÇLİ OLARAK YAPILMAYANLAR
-# - Gerilim kanalı ham AC RMS ve kalibre edilmiş şebeke Vrms değerini verir;
+# - Gerilim kanalı ham AC RMS, 50 Hz fit RMS ve kalibre edilmiş şebeke Vrms verir;
 #   aktif güç, görünür güç ve PF hesaplanmaz.
 # - Faz açısı, faz düzeltmesi veya V-I eşleştirmesi yapılmaz; gerilim kanalı
 #   yalnızca eski kalibrasyon kodundaki 50 Hz sinüs fit yöntemini kullanır.
