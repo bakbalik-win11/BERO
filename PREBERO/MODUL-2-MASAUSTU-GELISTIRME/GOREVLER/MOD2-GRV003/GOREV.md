@@ -133,3 +133,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Karar:** Ağ erişim sorunu aşılmıştır; firmware yüklemesi hâlâ başarısızdır. Kapasite taşması logla desteklenmiyor. Kesin neden için USB/seri cihaz logu gerekir.
 - **Sonraki adım:** USB seri logunu al; mümkünse USB üzerinden yükleme dene. Bu kanıt gelmeden YAML, partition veya katsayı değiştirme. Runtime ve ampul testi başlamadı.
 - Ayrıntı: [İkinci OTA flash yazma hatası raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
+
+## 14. AKIM-KATSAYI-TEST-0.2 — ilk runtime / geçersiz örnekler (2026-12-05)
+
+- ESP32D2 API bağlantısı başarılı; ESPHome 2026.11.2 firmware'i çalışıyor.
+- Kullanıcının paylaştığı 9 pencerede N=97–108, T=0.200–0.202 s, efektif hız 481.1–535.8 sample/s; I2C hata ve timeout sayaçları 0.
+- Buna rağmen ham RMS ve Irms `nan`, geçerlilik 0. Ölçüm geçerli değil; akkor ampul/PZEM deneyi başlamadı.
+- Kaynak YAML'daki geçerlilik şartları incelendi: örnek sayısı ve hata sayaçları uygun; clipping en güçlü şüphe. Mevcut runtime logu sample min/max göstermediğinden kesin teşhis yok.
+- 860 SPS ADC ayarı gerçek yazılım okuma hızını garanti etmez; mevcut 1.3 ms minimum bekleme ve I2C sorguları ile yaklaşık 500 sample/s görülmesi tek başına arıza değildir.
+- **Sonraki adım:** Ham ADC min/max veya örnek min/max tanısını görünür kıl; sonra A0/A1 pinlerinin mutlak gerilim ve diferansiyel aralığını güvenli biçimde kontrol et. Bu kanıt olmadan kablo, bias, PGA, K katsayısı veya partition değiştirme.
+- Ayrıntı: [İlk runtime logu ve teşhis raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
