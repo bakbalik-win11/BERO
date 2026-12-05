@@ -1,13 +1,12 @@
-## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 yükleme sonrası yarınki deney planı (2026-12-05)
+## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 ilk derleme sonucu (2026-12-05)
 
-- **Şu anki aşama:** Kullanıcı birinci kolun bağımsız akım YAML kodunu yükleyecek. Yükleme/derleme sonucu ve runtime henüz doğrulanmadı.
-- **Yarın ilk iş:** ESPHome logu ve Home Assistant entity'leri kontrol edilecek; geçerlilik, örnek sayısı, efektif SPS, I2C hata ve timeout değerleri incelenecek.
-- **Deney:** Akkor ampuller tek tek bağlanacak; her yükte BERO SCT ham RMS ve `Irms = RMS × 27.0829` çıktısı aynı zaman aralığındaki PZEM akımıyla karşılaştırılacak.
-- **Sapma:** `(BERO Irms - PZEM I) / PZEM I × 100`. Katsayı deney sırasında sabit tutulacak. Ölçüm kararlılığı ve hata sayaçları uygun değilse sonraki yüke geçilmeyecek.
-- **Sonraki aşama:** Akkor ampul doğrulaması geçerse aynı katsayı değiştirilmeden LED yükleri test edilecek; ampul ve LED sonuçları aynı grafikte ayrı veri grupları olacak.
-- **Mimari not:** İkinci ADS1115 ile deneysel gerilim/akım-güç/faz kolu daha sonra ayrı tasarlanacak; mevcut birinci kolun koduna eklenmeyecek.
-- **Durum:** Henüz başarılı derleme, yükleme, fiziksel ölçüm veya gerçek log yok. Sonuç iddiası yapılmadı.
+- ESPHome 2026.11.2 ve ESP-IDF 5.5.6 ile `Successfully compiled program`; firmware OTA dosyası üretildi.
+- Derleme bellek özeti: RAM %24,6 (44.396 / 180.736 byte), Flash %38,9 (714.191 / 1.835.008 byte); boyut sınırı aşılmadı.
+- OTA aşamasında `192.168.0.82:3232` bağlantısı `[Errno 113] No route to host` ile başarısız oldu. Paylaşılan çıktı 4/5 yeniden denemede kesiliyor; son deneme sonucu ve cihazın yüklemeyi alıp almadığı bilinmiyor.
+- **Karar:** Kaynak kod derleniyor. Cihaza yükleme ve runtime doğrulanmış değildir. Ampul testi başlamadı.
+- **Sonraki adım:** ESP32'nin güç/Wi-Fi bağlantısı ve Home Assistant ağından erişilebilirliği kontrol edilecek; OTA son deneme sonucu veya seri port logu alınacak. Yükleme doğrulanınca entity/ölçüm geçerliliği kontrol edilip akkor ampul-PZEM karşılaştırmasına geçilecek.
 - Ayrıntı: [AKIM-KATSAYI-TEST-0.2 yükleme sonrası deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
 
 ## MOD2-GRV003 — Bağımsız akım katsayısı testi 0.2 (2026-12-05)
 
