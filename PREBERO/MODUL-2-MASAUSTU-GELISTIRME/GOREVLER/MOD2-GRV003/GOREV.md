@@ -65,3 +65,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Yeni 5 A/15 A konfigürasyonlarının fiziksel testi yapılmadı.
 - Bu görev kapsamında yeni YAML, derleme, firmware yükleme veya runtime logu yoktur.
 - Görev AÇIK durumdadır.
+
+
+## 8. Deney 2 — ZMCT103C ham sensör çıkışı
+
+- **Tarih:** 2026-12-05
+- **Çalışma:** ZMCT103C entegreli akım sensörü kartının beslemesiz durumda tarif edilen çıkış padlerinden UNI-T UT61E+ AC mV ve FNIRSI 2D15P ile ham çıkış gözlemi.
+- **Gözlenen sonuç:** DMM'de 18,40–463,50 W etiketli noktalar yaklaşık 97,88–98,35 mV/A bandında; osiloskopta dört noktanın Vrms/PZEM akımı oran ortalaması yaklaşık 98,59 mV/A. 7,80 W ve 10,60 W LED noktalarında DMM oranları yaklaşık 94,3 mV/A.
+- **Yorum:** Orta aralıkta yaklaşık 98 mV/A ön ölçek ilişkisi tutarlı görünmektedir. Düşük akım LED noktaları farklılık gösterdiği için ayrıca tekrarlanmalıdır. Ölçüm noktalarının pad işlevi ve kart şeması doğrulanmış değildir.
+- **Sınır:** Bu aşamada ESP32/ADS1115 ham ADC okuması, YAML, firmware veya kalibrasyon yapılmadı. PZEM referanstır, mutlak standart değildir. DMM ve osiloskop yük noktaları tam eşzamanlı değildir.
+- **Ayrıntılı rapor:** [Deney 2 — ZMCT103C ham sensör çıkışı](RAPOR/2026-12-05-ZMCT103C-HAM-SENSOR-OKUMA-DENEY-2.md).
+- **Sonraki adım:** Entegre parça numarasını/devre işlevini ve çıkış padlerini doğrula; güvenli ADC giriş koşullarını belirle; önce ham ESP32 ADC örneklerini al.
