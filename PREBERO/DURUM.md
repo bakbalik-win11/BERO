@@ -1,3 +1,13 @@
+## MOD2-GRV003 — FNIRSI SCT / gerilim trafosu dalga ve yük gözlemleri (2026-12-05)
+
+- FNIRSI 2D15P ile SCT çıkışı ve izole gerilim trafosu sinyali iki kanalda birlikte gözlendi. Bu aşamada ADS1115/ESP32 ölçümü, PF hesabı, formül veya kalibrasyon yapılmadı; yalnızca kablo üzerindeki ham dalga şekilleri incelendi.
+- Kullanıcı kettle yükünün yaklaşık 0,682 A olduğunu ve kettle içinde elektronik devre bulunduğunu bildirdi. Aynı temel düzeneğe daha sonra bir ampul eklenerek yük artırıldı.
+- Kullanıcı, yük artırıldıktan sonraki görüntüde SCT dalgasının gerilim referansına daha çok yaklaştığı yönündeki son yorumu teyit etti. Bu, görsel ön gözlemdir; tekrarlı ölçümle doğrulanmış bir sensör karakteristiği değildir.
+- Probun bir yakalamada çıktığı/temas sorunu yaşandığı, daha sonra SCT probunun çevrilip yeniden konumlandırıldığı belirtildi. Bu nedenle farklı görüntülerdeki genlik ve dalga biçimleri doğrudan kıyaslanırken prob koşulu dikkate alınmalıdır.
+- Bazı ekranlarda frekans yaklaşık 50 Hz görünürken bazı otomatik ölçümlerde kararsız/uyumsuz değerler görüldü. İmleç farkları farklı yakalamalara ait olduğundan faz açısı/PF sonucu olarak kullanılmadı.
+- **Karar:** Kod, ADS1115 yapılandırması, V1.6 K(x), PF hesabı ve kalibrasyon katsayıları değiştirilmedi. Bir sonraki tekrarda CH1/CH2 sinyal eşlemesi, prob x1/x10 ayarı, kanal ölçekleri ve yük durumu açıkça kaydedilecek.
+- Ayrıntılı kayıt: [FNIRSI SCT / trafo dalga ve yük gözlemleri](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md).
+
 ## MOD2-GRV002 — Osiloskop / ESP32 sabit yük karşılaştırması (2026-12-02)
 
 - Kullanıcı, FNIRSI osiloskop ile ESP32 + ADS1115 ölçümlerinin aynı sabit ve kararlı yükte karşılaştırılmasını istedi; deney planı ayrı kayıt olarak açıldı.
