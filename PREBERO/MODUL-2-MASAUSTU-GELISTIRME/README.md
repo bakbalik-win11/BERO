@@ -17,6 +17,8 @@ MOD2-GRV001 ve MOD2-GRV002'nin tüm tarihsel kayıtları, kod sürümleri, YAML 
 - [Modül 2 tarihçesi](TARIHCE.md)
 - [MOD2-GRV001](GOREVLER/MOD2-GRV001/GOREV.md)
 - [MOD2-GRV002](GOREVLER/MOD2-GRV002/GOREV.md)
+
+- [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](GOREVLER/MOD2-GRV003/GOREV.md) — 2026-12-05'te açıldı; ön gözlem raporu mevcut, 5 A / 15 A fiziksel testleri bekliyor.
 - [PF deney planı](GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
 
 **Taşıma kaydı (2026-11-28):** Önceki klasör adındaki 89 dosya bu kalıcı klasöre taşındı. Görev kimlikleri, sürümler, dosya adları, ham CSV'ler, görseller ve tarihsel raporlar korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.
