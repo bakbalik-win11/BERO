@@ -1,3 +1,12 @@
+## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer KAPANDI (2026-12-05)
+
+- **Nihai karar:** SCT ham RMS × sabit `K=27.0829 A/V` formülüyle çalışan bağımsız akım ölçer kodu bulundu, derlendi, ESP32D2 üzerinde çalıştırıldı ve kullanıcı tarafından sağlanan 500 eşleşmiş PZEM kaydı ile farklı yük ekran görüntülerinde doğrulandı.
+- **Özet kapsam:** 2/3 LED, LED+vantilatör, vantilatör kademeleri ve ısı tabancası yükleri; PZEM akım bantlarına göre toplam 500 kayıt. Akım bantlarının bağıl hataları: -1,88%, +0,94%, -0,96%, +2,25%, -4,78%, +0,95%, -2,75%.
+- **PF:** Kullanıcının verdiği 21:54–22:14 zaman çizelgesi ve akım bandına göre PF ortalama/aralıkları kapanış raporuna eklendi. PF bu akım kodunun çıktısı değildir; PZEM referans bağlamıdır.
+- **Karar:** `K=27.0829 A/V` korunacak; katsayı arayışı durduruldu. Akım ölçer alt çalışması tamamlandı. PF/faz/güç algoritması tamamlandı olarak işaretlenmedi.
+- **Ana görev:** MOD2-GRV003 açık kalır; 5 A/15 A SCT fiziksel konfigürasyon testleri ve ZMCT103C araştırması bu kapanışın dışındadır.
+- **Ayrıntılı rapor:** [AKIM-KATSAYI-TEST-0.2 kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
 ## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 ilk runtime sonucu (2026-12-05)
 
 - ESP32D2 `192.168.0.82` API üzerinden çevrimiçi; ESPHome 2026.11.2 / ESP32 rev3.1 firmware çalışıyor.
