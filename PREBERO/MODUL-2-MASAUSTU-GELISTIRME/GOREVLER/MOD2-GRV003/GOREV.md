@@ -113,3 +113,13 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Ayrı gelecek kol:** İkinci ADS1115 ile deneysel gerilim/akım ve güç-faz çalışması daha sonra tasarlanacak; bu kodun kapsamına alınmayacak. ADC örnek zamanlarının eşlemesi ayrıca doğrulanacak.
 - **Durum:** Bu kayıt bir deney planıdır. Derleme, yükleme, fiziksel ölçüm ve başarılı log henüz kanıtlanmış değildir.
 - Ayrıntı: [Yükleme sonrası deney devam noktası](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
+
+## 12. AKIM-KATSAYI-TEST-0.2 — ilk derleme / OTA sonucu
+
+- 2026-12-05 21:26 +0300 logunda ESPHome 2026.11.2 + ESP-IDF 5.5.6 ile derleme başarılı: `Successfully compiled program`.
+- Firmware OTA dosyası üretildi. RAM %24,6, Flash %38,9; bellek/partition sınırı sorunu görünmüyor.
+- OTA hedefi `192.168.0.82:3232`; bağlantı `[Errno 113] No route to host` ile başarısız. Kullanıcının paylaştığı çıktı 4/5 denemede bitiyor; son durum bilinmiyor.
+- **Durum:** Derleme başarılı; OTA yükleme, cihaz runtime ve fiziksel ampul testi henüz doğrulanmadı.
+- **Sonraki adım:** ESP32 güç/Wi-Fi/IP erişimini kontrol et; OTA son logunu veya seri port boot logunu al. Firmware çalıştığı doğrulandıktan sonra ampul karşılaştırmasına geç.
+- Ayrıntı: [Derleme ve OTA ilk sonucu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
