@@ -8,7 +8,7 @@
 # - Yalnız SCT013-030 (30 A / 1 V) akım kanalını ADS1115 ile okumak.
 # - ADS1115 A0-A1 diferansiyel örneklerinden 200 ms ham RMS hesaplamak.
 # - Akımı sabit K=27.0829 A/V katsayısıyla hesaplamak.
-# - PZEM ile ampul yüklerinde karşılaştırılacak bağımsız bir akım çıktısı vermek.
+# - PZEM ile farklı yük türlerinde karşılaştırılmış bağımsız bir akım çıktısı vermek.
 #
 # BİLİNÇLİ OLARAK YAPILMAYANLAR
 # - Şebeke gerilimi, aktif güç, görünür güç ve PF hesaplanmaz.
