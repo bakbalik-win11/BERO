@@ -1,3 +1,12 @@
+## MOD2-GRV003 — Bağımsız akım katsayısı testi 0.2 (2026-12-05)
+
+- Önceki `AKKOR-AMPUL-KALIBRASYON-0.1/esp32d2.yaml` ve ön analiz raporu korunuyor; üzerine yazılmadı.
+- Yeni, PF/faz/güç hesabı içermeyen bağımsız YAML oluşturuldu: `AKIM-KATSAYI-TEST-0.2/esp32d2.yaml`.
+- Yeni kod yalnız ADS1115 A0-A1 SCT ham RMS ölçümü yapar ve `Irms = SCT_HAM_RMS × 27.0829` hesaplar. 200 ms pencere, yaklaşık 1 s yayın aralığı; örnek sayısı/SPS ve I2C/timeout tanıları bulunur.
+- **Durum:** Kaynak depoya kaydedildi. Derleme, cihaza yükleme ve fiziksel ampul doğrulaması bekleniyor. Gerçek runtime logu henüz yok.
+- **Sıradaki adım:** ESPHome 2026.11.1 ile derle; başarılı olursa önce akkor ampul basamaklarında PZEM ile karşılaştır. Ampul serisi doğrulandıktan sonra katsayıyı değiştirmeden LED serisine geç ve iki yük grubunu aynı grafikte göster.
+- Ayrıntı: [Bağımsız akım katsayısı testi 0.2 hazırlık raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-KOD-HAZIRLIK.md).
+
 ## MOD2-GRV003 — FNIRSI SCT / gerilim trafosu dalga ve yük gözlemleri (2026-12-05)
 
 - FNIRSI 2D15P ile SCT çıkışı ve izole gerilim trafosu sinyali iki kanalda birlikte gözlendi. Bu aşamada ADS1115/ESP32 ölçümü, PF hesabı, formül veya kalibrasyon yapılmadı; yalnızca kablo üzerindeki ham dalga şekilleri incelendi.
