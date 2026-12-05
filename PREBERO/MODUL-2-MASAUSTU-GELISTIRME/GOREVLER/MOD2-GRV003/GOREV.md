@@ -100,3 +100,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Test sırası:** Önce akkor ampullerle yeni kodun akım çıktısı PZEM ile doğrulanır. Sonra katsayı değiştirilmeden LED yükleri ölçülür. Ampul ve LED noktaları aynı grafikte farklı yük türü olarak gösterilir.
 - **Durum:** YAML depoya kaydedildi; derleme, yükleme ve fiziksel runtime henüz yapılmadı. Başarılı log yok; sonuç iddiası yok.
 - **Hazırlık raporu:** [Bağımsız akım katsayısı testi 0.2](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-KOD-HAZIRLIK.md).
+
+
+## 11. AKIM-KATSAYI-TEST-0.2 — yükleme sonrası ampul doğrulama sırası
+
+- **Çalışma noktası:** Kullanıcı birinci kol için `KOD/AKIM-KATSAYI-TEST-0.2/esp32d2.yaml` dosyasını yükleyecek. Bu kod yalnız SCT RMS ve sabit `K=27.0829 A/V` ile akım hesabı yapar; gerilim/güç/PF/faz hesabı içermez.
+- **İlk kontrol:** Firmware yükleme sonucu, ESPHome logu, HA entity'leri, `Olcum Gecerliligi`, örnek sayısı, efektif SPS, I2C hata ve timeout sayaçları.
+- **Fiziksel test:** Akkor ampuller tek tek bağlanacak. Her yük değişiminden sonra kararlı ölçüm beklenecek. BERO ham SCT RMS ve katsayılı akım, aynı zaman aralığındaki PZEM akımıyla kaydedilecek.
+- **Sapma hesabı:** `(BERO Irms - PZEM I) / PZEM I × 100`.
+- **Deney disiplini:** 27.0829 katsayısı test boyunca değiştirilmeyecek. Önce ampul ölçüm kararlılığı ve sapma değerlendirilecek. Sorun varsa LED testine geçilmeyecek.
+- **Sonraki aşama:** Ampul serisi doğrulanırsa aynı katsayıyla LED yükleri test edilecek; ampul ve LED noktaları aynı grafikte ayrı gruplar halinde gösterilecek.
+- **Ayrı gelecek kol:** İkinci ADS1115 ile deneysel gerilim/akım ve güç-faz çalışması daha sonra tasarlanacak; bu kodun kapsamına alınmayacak. ADC örnek zamanlarının eşlemesi ayrıca doğrulanacak.
+- **Durum:** Bu kayıt bir deney planıdır. Derleme, yükleme, fiziksel ölçüm ve başarılı log henüz kanıtlanmış değildir.
+- Ayrıntı: [Yükleme sonrası deney devam noktası](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
