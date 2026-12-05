@@ -29,7 +29,8 @@ Bu değerlendirme bir hipotez/ön gözlem olarak kaydedilmiştir; kesin kanıt v
 ## 2. Kod ve donanım
 
 - **Ölçüm yazılımı:** Mevcut BERO ESPHome/Home Assistant ölçüm zinciri; bu deney serisinde kod değiştirilmedi.
-- **Önceki sensör tanımı:** Depo ve önceki görev kayıtlarında SCT013 30 A / 1 V akım trafosu olarak geçmektedir. Yeni 5 A ve 15 A konfigürasyonlarının fiziksel modifikasyon ayrıntısı bu rapor açılırken henüz belirtilmemiştir.
+- **Bu rapordaki mevcut ölçümlerin sensörü:** YHDC SCT013-030, 30 A / 1 V (gerilim çıkışlı model). Bu rapordaki DMM, osiloskop ve mevcut ölçüm serisi bu sensörle alınmıştır. SCT013-000 (100 A / 50 mA) değildir.
+- **Sonraki deney konfigürasyonları:** Kullanıcının planı, SCT ölçüm aralığını 5 A ve 15 A olarak uyarlayıp aynı düşük akım testlerini tekrarlamaktır. Bu değişikliklerin fiziksel yöntemi henüz bu raporda tanımlanmamıştır.
 - **ADC/denetleyici:** Önceki masaüstü kayıtlarında ESP32D2 + ADS1115 No.10 (0x48), A0–A1 diferansiyel akım ölçüm yolu kullanılmıştır. Bu son ölçüm serisindeki her fiziksel bağlantı ve donanım revizyonu yeniden teyit edilmeden aynen aynı kabul edilmeyecektir.
 - **Osiloskop:** FNIRSI 2D15P.
 - **DMM:** UNI-T UT61E+.
@@ -39,9 +40,26 @@ Bu değerlendirme bir hipotez/ön gözlem olarak kaydedilmiştir; kesin kanıt v
 
 ## 3. Mevcut deney verilerinin özeti
 
-### 3.1 BERO yazılımı ve PZEM akım karşılaştırması
+### 3.1 BERO yazılımı, PZEM ve tam güç karşılaştırması
 
-Aşağıdaki değerler önceki konuşmada paylaşılan `history (100).csv` verisinin yük pencereleriyle eşleştirilmiş medyanlarıdır. Bazı satırlarda nominal yük etiketi ile CSV'deki gerçek PZEM güç medyanı farklıdır.
+Aşağıdaki değerler `history (100).csv` içinden kararlı yük pencerelerinin medyanlarıdır. 750 W ve 1509 W satırları önceki yakın yük kayıtlarıdır; son osiloskop ölçümleriyle eşzamanlı değildir.
+
+| Yük etiketi | CSV PZEM güç | PZEM akımı | BERO IRMS | BERO aktif güç | BERO görünür güç | BERO PF |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7,80 W | 7,8 W | 0,047 A* | 0,05576 A | 7,917 W | 12,866 VA | 0,6110 |
+| 10,60 W | 10,4 W | 0,061 A | 0,06675 A | 10,463 W | 14,427 VA | 0,6949 |
+| 17,90 W | 18,1 W | 0,079 A | 0,08656 A | 19,083 W | 19,780 VA | 0,97208 |
+| 42,90 W | 42,8 W | 0,188 A | 0,19298 A | 43,352 W | 44,097 VA | 0,9854 |
+| 57 W etiketi | 60,6 W | 0,266 A | 0,26982 A | 61,324 W | 61,774 VA | 0,99093 |
+| 100 W etiketi | 107 W | 0,469 A | 0,46567 A | 105,291 W | 106,173 VA | 0,99285 |
+| 101,10 W | 101,3 W | 0,449 A | 0,45041 A | 101,622 W | 102,269 VA | 0,99584 |
+| 208,10 W etiketi | 211 W | 0,922 A | 0,87826 A | 200,719 W | 201,143 VA | 0,99595 |
+| 750 W, önceki kayıt | 755,1 W | 3,6475 A | 3,30137 A | 685,333 W | 748,100 VA | 0,91825 |
+| 1509 W, önceki kayıt | 1508,35 W | 6,7315 A | 5,99559 A | 1341,949 W | 1346,965 VA | 0,99594 |
+
+* 7,80 W satırında CSV'de PZEM akım kaydı yoktur; 0,047 A değeri önceki konuşmadaki PZEM referansından alınmıştır. 57 W, 100 W ve 208 W etiketleri için CSV PZEM güç medyanları sırasıyla 60,6 W, 107 W ve 211 W'tır. 750 W ve 1509 W BERO değerleri son osiloskop çekimleriyle aynı zaman penceresine ait değildir.
+
+### 3.2 BERO akım farkı
 
 | Yük etiketi | PZEM akımı | BERO IRMS | BERO farkı |
 |---:|---:|---:|---:|
@@ -56,11 +74,9 @@ Aşağıdaki değerler önceki konuşmada paylaşılan `history (100).csv` veris
 | 750 W, önceki kayıt | 3,6475 A | 3,30137 A | −%9,49 |
 | 1509 W, önceki kayıt | 6,7315 A | 5,99559 A | −%10,93 |
 
-* 7,80 W satırında CSV'de PZEM akım kaydı yoktur; 0,047 A değeri önceki konuşmadaki PZEM referansından alınmıştır.
+* 7,80 W için PZEM akımı konuşmadaki referanstır; CSV'de akım kaydı yoktur.
 
-**Zaman eşleştirme sınırı:** 750 W ve 1509 W BERO IRMS değerleri, son osiloskop çekimlerinin yapıldığı zaman aralıklarıyla eşzamanlı değildir. Bunlar CSV'deki önceki yakın yük kayıtlarıdır; aynı test anının doğrudan karşılaştırması gibi kullanılmamalıdır. 57 W, 100 W ve 208 W etiketleri için CSV PZEM güç medyanları sırasıyla 60,6 W, 107 W ve 211 W'tır.
-
-### 3.2 DMM ile SCT çıkışı — ölçülen AC mV
+### 3.3 DMM ile SCT013-030 çıkışı — ölçülen AC mV
 
 | Yük | PZEM akımı | DMM AC çıkışı | Ortalama | Hesaplanan oran |
 |---:|---:|---:|---:|---:|
@@ -79,7 +95,7 @@ Aşağıdaki değerler önceki konuşmada paylaşılan `history (100).csv` veris
 
 Oran, DMM AC mV ortalamasının PZEM akımına bölünmesiyle hesaplanmıştır. UT61E+ overload olan 1506,20 W ölçümünden mV/A katsayısı türetilmemiştir. 1506,20 W ve 1509,30 W ayrı ölçüm kayıtlarıdır.
 
-### 3.3 Osiloskop ön gözlemleri
+### 3.4 Osiloskop ön gözlemleri
 
 Ayarlar kayıt notlarına göre: CH1, AC coupling, 1X prob, 5 ms/div; dikey kademe yüke göre 10/50/100/200 mV/div. Aşağıdaki otomatik frekans okumaları, dalga şekli temiz değilse gerçek şebeke frekansı kabul edilmemelidir.
 
