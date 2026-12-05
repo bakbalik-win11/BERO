@@ -30,3 +30,25 @@ Mevcut SCT analog/bias bağlantısı değiştirilmeden korunmalı. ADS1115 A0 ve
 
 ## Sonraki mimari adım (henüz uygulanmadı)
 Birinci akım kolu doğrulandıktan sonra ikinci ADS1115 ile gerilim/akım örneklerini kullanacak deneysel güç-faz kolu ayrıca tasarlanacak. Bu ikinci kol mevcut test koduna karıştırılmayacak. İki ADC ile örneklerin zaman eşlemesi ayrıca ele alınacak; faz/PF doğruluğu peşinen varsayılmayacak.
+
+
+## İlk derleme / OTA sonucu — 2026-12-05 21:26 +0300
+
+### Derleme
+- ESPHome: 2026.11.2
+- ESP-IDF: 5.5.6
+- Sonuç: `INFO Successfully compiled program.`
+- Üretilen dosya: `/data/build/esp32d2/build/firmware.ota.bin`
+- Firmware binary: 714.191 byte; Flash kullanımı %38,9; RAM kullanımı %24,6.
+- Derleme hatası veya bellek/partition taşması görünmüyor.
+
+### OTA
+- Hedef: `192.168.0.82:3232`
+- Hata: `[Errno 113] No route to host`
+- Paylaşılan log 4/5 denemede kesiliyor; beşinci denemenin sonucu görünmüyor.
+- Bu nedenle OTA yüklemesi başarılı sayılmaz; cihazın firmware'i aldığı doğrulanmış değildir.
+
+### Yorum ve devam
+Derleme aşaması geçti. Mevcut engel ağ/cihaz erişimi aşamasındadır; bu çıktı tek başına cihazın çevrimdışı olduğunu kesin kanıtlamaz. ESP32'nin enerjisi, Wi-Fi bağlantısı ve IP adresi kontrol edilmeli; Home Assistant/ESPHome tarafından aynı ağdan `192.168.0.82` erişimi doğrulanmalıdır. Gerekirse USB/seri yükleme ve boot logu kullanılmalıdır.
+
+**Deney durumu:** Fiziksel akkor ampul testi henüz başlamadı. Yükleme ve runtime logu doğrulandıktan sonra ampul-PZEM karşılaştırmasına geçilecek.
