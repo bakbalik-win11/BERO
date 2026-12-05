@@ -123,3 +123,13 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Durum:** Derleme başarılı; OTA yükleme, cihaz runtime ve fiziksel ampul testi henüz doğrulanmadı.
 - **Sonraki adım:** ESP32 güç/Wi-Fi/IP erişimini kontrol et; OTA son logunu veya seri port boot logunu al. Firmware çalıştığı doğrulandıktan sonra ampul karşılaştırmasına geç.
 - Ayrıntı: [Derleme ve OTA ilk sonucu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
+
+## 13. AKIM-KATSAYI-TEST-0.2 — ikinci OTA denemesi / flash yazma hatası
+
+- 2026-12-05 21:37:18 +0300 derlemesi başarılı; RAM %24,6, Flash %38,9 ve uygulama bölümünde %61 boş alan.
+- ESP32D2 `192.168.0.82:3232` adresinde bulundu; OTA v2 bağlantısı ve handshake tamamlandı.
+- Cihaz OTA verisini flash belleğe yazarken `Writing OTA data to flash memory failed` hatası verdi; ESPHome `Install failed` bildirdi.
+- **Karar:** Ağ erişim sorunu aşılmıştır; firmware yüklemesi hâlâ başarısızdır. Kapasite taşması logla desteklenmiyor. Kesin neden için USB/seri cihaz logu gerekir.
+- **Sonraki adım:** USB seri logunu al; mümkünse USB üzerinden yükleme dene. Bu kanıt gelmeden YAML, partition veya katsayı değiştirme. Runtime ve ampul testi başlamadı.
+- Ayrıntı: [İkinci OTA flash yazma hatası raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
