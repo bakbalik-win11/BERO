@@ -11,7 +11,7 @@
 # - Ham gerilim RMS'ini ve sinüs-fit RMS'ini ayri ayri yayinlamak.
 # - Akim orneklerini zaman damgalarinda fitted gerilim sinyaliyle eslestirmek.
 # - Akim kalibrasyonunda yalniz akkor ampul verilerinden cikarilan yeni katsayi kullanilir.
-# - Yeni akim modeli: Irms(A) = SCT_HAM_RMS(V) * 27.0814 (A/V).
+# - Yeni akim modeli: Irms(A) = SCT_HAM_RMS(V) * 27.0829 (A/V).
 # - Katsayi 2026-12-05 tarihli 8 kararlı ampul ölçüm noktasından,
 #   PZEM akımı referans alınarak orijinden geçen en küçük karelerle hesaplandı.
 # - PZEM yalnızca karşılaştırma referansıdır; mutlak laboratuvar standardı değildir.
@@ -719,9 +719,9 @@ interval:
 
           // AKKOR-AMPUL-KALIBRASYON-0.1:
           // Yeni sabit katsayi, SCT ham RMS gerilimini dogrudan ampere cevirir.
-          // Irms(A) = current_raw_rms(V) * 27.0814(A/V)
+          // Irms(A) = current_raw_rms(V) * 27.0829(A/V)
           // V1.6 K(x) modeli bu deney kolunda kullanilmaz.
-          constexpr float BULB_CURRENT_COEFFICIENT_A_PER_V = 27.0814f;
+          constexpr float BULB_CURRENT_COEFFICIENT_A_PER_V = 27.0829f;
           const float current_rms =
             current_raw_rms * BULB_CURRENT_COEFFICIENT_A_PER_V;
 
