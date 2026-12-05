@@ -44,10 +44,13 @@
 #
 # SINIRLAR
 # - K katsayısı akkor ampul verilerinden türetilmiş deneysel katsayıdır.
-# - İlk doğrulama akkor ampullerle yapılacaktır; LED verileri bu katsayıya
-#   başlangıçta katılmaz, aynı katsayıyla bağımsız test edilir.
+# - Aynı sabit katsayı LED, vantilatör ve ısı tabancası yüklerinde değiştirilmeden
+#   test edilmiştir.
+# - 2026-12-05 kapanışında 500 eşleşmiş PZEM kaydı ve farklı yük ekran
+#   görüntüleri üzerinden karşılaştırma yapılmıştır; ayrıntılar kapanış raporundadır.
+# - ESPHome 2026.11.2 / ESP-IDF 5.5.6 ile derleme başarılı; cihaz runtime'ında
+#   geçerli SCT RMS ve Irms değerleri gözlenmiştir.
 # - PZEM karşılaştırma referansıdır; laboratuvar standardı değildir.
-# - Bu YAML henüz derlenmiş veya cihaza yüklenmiş değildir.
 # ============================================================================
 
 esphome:
