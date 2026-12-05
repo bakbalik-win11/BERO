@@ -406,3 +406,15 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Edinilen tecrübe:** Yazılımın mevcut sinyalden pratikte PZEM'e yakın sonuç üretebildiği gözlemi, bütün aralıkta doğruluk kanıtı değildir. Düşük akım bölgesindeki belirsizlik sinyal kalitesine odaklanmayı gerektiriyor olabilir; kesin kök neden henüz belirlenmedi.
 - **Teknik karar:** Mevcut YAML, V1.6 K(x) ve PF hesabı bu ön gözlem nedeniyle değiştirilmez. Yeni deney serisi MOD2-GRV003 olarak açıldı. SCT 5 A ve 15 A aralıklarına uyarlandıktan sonra aynı düşük yük noktalarında DMM/osiloskop/PZEM/BERO karşılaştırması yapılacak. Fiziksel modifikasyon yöntemi ve pin bağlantıları deney öncesi kaydedilecek.
 - **İlgili kayıtlar:** `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md`; `PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-SCT-AKIM-ARALIGI-SINYAL-KALITESI-ON-GOZLEM.md`.
+
+
+### 2026-12-05 — MOD2-GRV003 — FNIRSI SCT / gerilim trafosu dalga ve yük gözlemleri
+
+- FNIRSI 2D15P ile SCT çıkışı ve izole gerilim trafosu sinyali iki kanalda birlikte gözlendi. Çalışmanın amacı dalga biçimlerini ve görünür zaman ilişkisini incelemekti; ADS1115/ESP32 ölçümü, PF hesabı, formül veya kalibrasyon yapılmadı.
+- Kullanıcı kettle yükünü yaklaşık 0,682 A olarak bildirdi ve kettle içinde elektronik devre bulunduğunu açıkladı. Aynı temel düzeneğe daha sonra bir ampul daha eklenerek yük artırıldı.
+- Yük artırımı sonrasındaki görüntüde SCT dalgasının gerilim referansına daha çok yaklaştığı yönündeki son gözlem kullanıcı tarafından teyit edildi. Bu yalnızca görsel ön gözlemdir; sensörün faz hatasının veya doğruluğunun iyileştiğini kanıtlamaz.
+- Probun bir yakalamada çıktığı/temas sorunu yaşandığı ve SCT probunun çevrilip yeniden konumlandırıldığı belirtildi. Prob koşulları sabit olmadığı için görüntüler arası genlik kıyasları sınırlıdır.
+- Bazı yakalamalarda yaklaşık 50 Hz görülürken otomatik frekans ölçümü bazı ekranlarda kararsız/uyumsuz değerler verdi. Farklı görüntülerdeki imleç zaman farkları tek bir faz sonucu olarak birleştirilmedi.
+- **Edinilen tecrübe:** Osiloskop ham dalga biçimini görünür kılıyor; yük tipi, yük seviyesi ve prob teması dalga gözlemini etkileyebilir. Kettle gibi elektronik devre içeren yük ile ampul yükü aynı dalga biçimini üretmek zorunda değildir.
+- **Karar:** Yazılım, ADS1115, V1.6 K(x), PF hesabı ve kalibrasyon değiştirilmedi. Sabit prob/kanal eşlemesiyle tekrarlı gözlem yapılacak.
+- **Ayrıntılı rapor:** [FNIRSI SCT / gerilim trafosu dalga ve yük gözlemleri](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md).
