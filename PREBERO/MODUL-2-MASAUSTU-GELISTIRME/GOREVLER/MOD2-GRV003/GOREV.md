@@ -87,3 +87,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Sınır:** Bu deneyde ADS1115/ESP32 okuması, PF hesabı, formül, katsayı veya kalibrasyon yapılmadı. Otomatik frekans ve imleç okumaları farklı yakalamalarda olduğundan faz/PF hesabına dönüştürülmedi.
 - **Karar:** Mevcut YAML, V1.6 K(x), PF hesabı ve kalibrasyon korunur. Sonraki tekrar için CH1/CH2 eşlemesi, prob x1/x10, kanal ölçekleri ve yük durumu açıkça kaydedilir.
 - **Ayrıntılı rapor:** [2026-12-05 FNIRSI SCT / trafo dalga ve yük gözlemleri](RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md).
+
+
+## 10. Bağımsız akım katsayısı testi 0.2
+
+- **Tarih:** 2026-12-05
+- **Amaç:** Akkor ampul verilerinden türetilen K=27.0829 A/V katsayısını PF/faz/güç hesapları içermeyen bağımsız bir SCT akım okuma kodunda doğrulamak.
+- **Eski kodun korunması:** `KOD/AKKOR-AMPUL-KALIBRASYON-0.1/esp32d2.yaml` değiştirilmedi. Ön analiz raporu da korunuyor.
+- **Yeni kod:** `KOD/AKIM-KATSAYI-TEST-0.2/esp32d2.yaml`. Yalnız ADS1115 A0-A1 SCT ham RMS okuması ve `Irms = SCT_HAM_RMS × 27.0829` hesabı yapar. Gerilim, güç, PF, faz açısı, sinüs fit ve V-I eşleştirmesi içermez.
+- **Donanım:** ESP32D2, ADS1115 0x48; GPIO21 SDA, GPIO22 SCL; SCT013-030 A0-A1 diferansiyel.
+- **Ölçüm:** 200 ms pencere, 860 SPS single-shot; RMS, katsayılı akım, örnek sayısı/SPS, I2C hata ve timeout tanıları yayınlanır.
+- **Test sırası:** Önce akkor ampullerle yeni kodun akım çıktısı PZEM ile doğrulanır. Sonra katsayı değiştirilmeden LED yükleri ölçülür. Ampul ve LED noktaları aynı grafikte farklı yük türü olarak gösterilir.
+- **Durum:** YAML depoya kaydedildi; derleme, yükleme ve fiziksel runtime henüz yapılmadı. Başarılı log yok; sonuç iddiası yok.
+- **Hazırlık raporu:** [Bağımsız akım katsayısı testi 0.2](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-KOD-HAZIRLIK.md).
