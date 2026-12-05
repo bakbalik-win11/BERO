@@ -341,3 +341,12 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - Aktif güç nokta oranları: 0,958401 ve 0,995787; iki noktalı ortak katsayı 0,989934. Güce bağımsız katsayı uygulanmayacak.
 - Yük noktaları arasında katsayı farkı olduğundan V1.6 K(x), aktif güç ve PF formülü değiştirilmedi. En az 4–5 yük basamağında eşzamanlı ve tekrarlı veri bekleniyor.
 - Ayrıntılı veri, eşleştirme yöntemi, istatistik ve karar: [42,8 W + 100 W birleşik katsayı ön analizi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-42W-100W-BIRLESIK-KATSAYI-ON-ANALIZI.md).
+
+## MOD2-GRV003 — Akkor ampul yeni akım kalibrasyonu 0.1 (2026-12-05)
+
+- Kullanıcının yalnız akkor ampul olarak tanımladığı kararlı yük bölümlerinden sekiz eşleşmiş SCT ham RMS / PZEM akımı noktası çıkarıldı: 42.7, 42.8, 60.1, 103.3, 108.0, 153.0, 209.2 ve 380.9 W.
+- Orijinden geçen en küçük kareler sabit katsayısı: **K=27.0829 A/V**; yeni aday formül: Irms = SCT_HAM_RMS × 27.0829.
+- Yeni bağımsız YAML: [AKKOR-AMPUL-KALIBRASYON-0.1](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/AKKOR-AMPUL-KALIBRASYON-0.1/esp32d2.yaml).
+- Hesap ve veri kaynakları: [Akkor ampul yeni akım katsayısı ön analizi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKKOR-AMPUL-YENI-AKIM-KATSAYISI-ON-ANALIZI.md).
+- Eski MOD2-GRV001 V1.6 YAML ve K(x) modeli değiştirilmedi. Elektronik yük/LED verileri bu modele katılmadı.
+- **Durum:** Kod depoya aday olarak eklendi; derleme, cihaza yükleme ve fiziksel runtime doğrulaması henüz yapılmadı. 18 W seviyesinde aynı yeni bağlantı düzenine ait eşleşmiş ham RMS/PZEM akım noktası doğrulanamadı.
