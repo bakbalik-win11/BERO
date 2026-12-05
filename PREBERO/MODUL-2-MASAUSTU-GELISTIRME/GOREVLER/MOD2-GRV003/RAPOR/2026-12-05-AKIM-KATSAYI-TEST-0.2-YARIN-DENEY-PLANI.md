@@ -52,3 +52,41 @@ Birinci akım kolu doğrulandıktan sonra ikinci ADS1115 ile gerilim/akım örne
 Derleme aşaması geçti. Mevcut engel ağ/cihaz erişimi aşamasındadır; bu çıktı tek başına cihazın çevrimdışı olduğunu kesin kanıtlamaz. ESP32'nin enerjisi, Wi-Fi bağlantısı ve IP adresi kontrol edilmeli; Home Assistant/ESPHome tarafından aynı ağdan `192.168.0.82` erişimi doğrulanmalıdır. Gerekirse USB/seri yükleme ve boot logu kullanılmalıdır.
 
 **Deney durumu:** Fiziksel akkor ampul testi henüz başlamadı. Yükleme ve runtime logu doğrulandıktan sonra ampul-PZEM karşılaştırmasına geçilecek.
+
+
+## İkinci OTA denemesi — flash yazma hatası (2026-12-05, kullanıcı logu)
+
+### Gerçek log özeti
+- Build: ESPHome 2026.11.2, ESP-IDF 5.5.6; `Successfully compiled program.`
+- Build zamanı: 2026-12-05 21:37:18 +0300; config hash: `0x4ad61464`.
+- Firmware: 714.191 byte (OTA aktarımındaki dosya 714.304 byte); RAM %24,6, Flash %38,9; uygulama bölümünde %61 boş alan.
+- OTA hedefi: `192.168.0.82:3232`.
+- Bağlantı kuruldu; OTA v2 desteklendi; sıkıştırılmış aktarım 492.381 byte; handshake ve hazırlık tamamlandı.
+- Sonuç: `ERROR receiving chunk result: Writing OTA data to flash memory failed. See USB logs for more information.`
+- ESPHome sonucu: `Install failed.`
+
+### Teknik yorum
+- İlk denemedeki `No route to host` engeli bu logda aşılmıştır; ESP32'ye ağ bağlantısı ve OTA handshake kurulmuştur.
+- Hata artık bağlantı aşamasında değil, cihazın OTA verisini flash belleğe yazma aşamasındadır.
+- Bellek tablosu ve partition kontrolü kapasite taşması göstermiyor. Bu nedenle yalnız bu loga dayanarak firmware boyutunun fazla olduğu söylenemez.
+- Hatanın kesin nedeni bu ağ/derleme logundan belirlenemez. ESP32'nin USB/seri logu gereklidir; cihazın hata anındaki boot/OTA çıktısı görülmeden flash donanımı, güç beslemesi veya OTA partition durumu hakkında kesin teşhis konulmayacaktır.
+- Firmware'in yeni sürümle güncellendiği doğrulanmadı; fiziksel ampul testi başlamadı.
+
+### Sonraki adım
+1. ESP32D2'yi USB üzerinden ESPHome seri loguna bağla ve OTA denemesindeki cihaz logunu al.
+2. Mümkünse aynı YAML'ı USB/seri port üzerinden yükle; USB yükleme sonucunu ve ilk açılış logunu sakla.
+3. Seri log görülmeden YAML, partition ayarı veya kalibrasyon katsayısı değiştirilmesin.
+4. Firmware'in açıldığı ve ADS1115 entity'lerinin geçerli ölçüm verdiği doğrulanınca akkor ampul-PZEM testi başlatılsın.
+
+### Ham hata satırı
+```text
+INFO Connected to 192.168.0.82
+INFO Uploading /data/build/esp32d2/build/esp32d2.bin (714304 bytes)
+INFO Connection established; device supports OTA version 2
+INFO Compressed to 492381 bytes (deflate)
+INFO Handshake complete
+INFO Preparing for upload took 0.01 seconds
+ERROR receiving chunk result: Writing OTA data to flash memory failed. See USB logs for more information.
+WARNING Failed to upload to ['192.168.0.82']
+Install failed.
+```
