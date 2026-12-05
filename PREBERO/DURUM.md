@@ -332,3 +332,12 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - **Sıradaki deney:** SCT 5 A ve 15 A aralıklarına uyarlandıktan sonra sıfır yük ve 100 W altı sabit yüklerde DMM AC mV, FNIRSI dalga biçimi, PZEM ve BERO IRMS değerlerini aynı zaman penceresinde kaydet.
 - Mevcut V1.6 K(x), YAML ve PF hesapları korunur; yeni kalibrasyon kararı verilmedi.
 - **Durum:** Ön gözlem ve görev kaydı depoya işlendi. 5 A / 15 A fiziksel modifikasyon, bağlantı teyidi, ölçüm, yeni log ve doğrulama henüz yapılmadı. MOD2-GRV003 AÇIK.
+
+
+## MOD2-GRV003 — 42,8 W + 100 W birleşik katsayı ön analizi (2026-12-05)
+
+- 42,8 W önceki deney özeti ile 5 Aralık 100 W akkor ampul CSV'si birleştirildi.
+- Akım nokta katsayıları: 42,8 W için 0,955495; ~108 W için 0,989640. İki nokta orijinden geçen en küçük kareler ortak katsayısı **0,984729**; yalnızca geçici adaydır.
+- Aktif güç nokta oranları: 0,958401 ve 0,995787; iki noktalı ortak katsayı 0,989934. Güce bağımsız katsayı uygulanmayacak.
+- Yük noktaları arasında katsayı farkı olduğundan V1.6 K(x), aktif güç ve PF formülü değiştirilmedi. En az 4–5 yük basamağında eşzamanlı ve tekrarlı veri bekleniyor.
+- Ayrıntılı veri, eşleştirme yöntemi, istatistik ve karar: [42,8 W + 100 W birleşik katsayı ön analizi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-42W-100W-BIRLESIK-KATSAYI-ON-ANALIZI.md).
