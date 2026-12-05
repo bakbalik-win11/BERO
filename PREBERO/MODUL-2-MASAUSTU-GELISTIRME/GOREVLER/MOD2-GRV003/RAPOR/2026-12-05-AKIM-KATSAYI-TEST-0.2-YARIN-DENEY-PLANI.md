@@ -125,3 +125,124 @@ N=97..108; window=0.200..0.202 s; effective rate=481.1..535.8 sample/s
 I2C errors=0; conversion timeouts=0
 SCT RMS=nan V; Irms=nan A; validity=0
 ```
+
+
+---
+
+# KAPANIŞ RAPORU — AKIM-KATSAYI-TEST-0.2 / 27.0829 A/V (2026-12-05)
+
+## 1. Nihai karar
+
+**AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçüm kodu bulundu, derlendi, cihazda çalıştırıldı ve kullanıcı tarafından sağlanan yük/PZEM karşılaştırmalarıyla doğrulandı. Bu alt çalışma KAPATILDI.**
+
+Kullanılan sabit dönüşüm:
+
+`Irms (A) = SCT Ham RMS (V) × 27.0829 (A/V)`
+
+**K=27.0829 A/V değiştirilmeden korunacaktır.** Bu kapanışta yeni katsayı türetilmemiş, yük türüne göre ayrı katsayı eklenmemiş ve PF düzeltmesi uygulanmamıştır.
+
+Bu karar yalnızca bağımsız SCT akım ölçüm kolu ve mevcut deney kapsamı içindir. PF ölçüm algoritması, aktif güç/enerji ölçümü veya MOD2-GRV003 içindeki diğer SCT aralığı/ZMCT103C araştırmaları tamamlanmış sayılmaz.
+
+## 2. Kod ve donanım kapsamı
+
+- Kaynak: `KOD/AKIM-KATSAYI-TEST-0.2/esp32d2.yaml`
+- Denetleyici: ESP32D2 / ESP32
+- ADC: ADS1115, I2C adresi 0x48
+- I2C: GPIO21 SDA, GPIO22 SCL
+- Akım sensörü: SCT013-030 (30 A / 1 V)
+- ADC girişi: A0-A1 diferansiyel
+- PGA: ±2.048 V
+- Örnekleme yapılandırması: 860 SPS single-shot; fiili pencere hızı yazılım/I2C süreleri nedeniyle yaklaşık 480–536 sample/s olarak gözlendi.
+- RMS penceresi: 200 ms
+- Çıkış: SCT ham RMS ve sabit katsayıyla Irms.
+
+Kod yalnız akım ölçer. Şebeke gerilimi, aktif güç W, görünür güç VA, PF, faz açısı, faz düzeltmesi, sinüs fit veya V-I eşleştirmesi yapmaz. Bu ayrım bilinçli olarak korunmuştur.
+
+Bağlantı ve güvenlik: ESP32 GPIO21/22 ADS1115 SDA/SCL; 3.3 V ve GND ortak; ADS1115 ADDR-GND ile 0x48; SCT analog diferansiyel çıkışı A0-A1. A0 ve A1 pinlerinin her birinin mutlak gerilimi ADS1115 GND–VDD sınırları içinde kalmalıdır. Şebeke gerilimi ESP32/ADS1115 girişlerine doğrudan bağlanmaz.
+
+## 3. Karşılaştırma veri seti — 500 eşleşmiş kayıt
+
+Aşağıdaki özet kullanıcı tarafından sağlanan akım bandı tablosundan aktarılmıştır. Ham CSV bu kapanışta sunulmadığı için bant istatistikleri bağımsız olarak yeniden hesaplanmamış; kullanıcı tablosundaki yuvarlanmış değerler korunmuştur.
+
+| PZEM akım bandı | Eşleşen kayıt | PZEM ort. (A) | ESP32D2 ort. (A) | Ort. fark (A) | Bağıl hata | PF ort. (aralık) |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–0,1 A | 12 | 0,054 | 0,053 | -0,000 | -1,88% | 0,63 (0,15–0,79) |
+| 0,1–0,5 A | 176 | 0,239 | 0,240 | +0,001 | +0,94% | 0,87 (0,73–1,00) |
+| 0,5–1,5 A | 68 | 0,970 | 0,960 | -0,009 | -0,96% | 0,99 (0,93–1,00) |
+| 1,5–4,5 A | 68 | 3,912 | 4,000 | +0,088 | +2,25% | 0,93 (0,92–0,99) |
+| 4,5–8 A | 76 | 7,027 | 6,703 | -0,324 | -4,78% | 1,00 (0,93–1,00) |
+| 8–12 A | 64 | 10,423 | 10,518 | +0,095 | +0,95% | 0,99 (0,93–1,00) |
+| >12 A | 36 | 13,803 | 13,486 | -0,317 | -2,75% | 1,00 (0,98–1,00) |
+| **Toplam** | **500** |  |  |  |  |  |
+
+### Bant sonuçlarının yorumu
+
+- 0,1–0,5 A: +0,94%; 176 kayıtla en geniş banttır.
+- 0,5–1,5 A: -0,96%.
+- 1,5–4,5 A: +2,25%.
+- 4,5–8 A: -4,78%; en belirgin bant sapmasıdır.
+- 8–12 A: +0,95%.
+- >12 A: -2,75%.
+- 0–0,1 A bandındaki PF aralığı 0,15–0,79'dur; düşük akım/boşta bölgesinde PF değerleri yük karakteristiği olarak yorumlanmamalıdır.
+
+Bantlar arasında hata yönü değişse de kullanıcı, mevcut doğruluk düzeyinin proje hedefini karşıladığına karar vermiştir. Bu nedenle 4,5–8 A bandındaki sapma ayrıca katsayı değişikliğine gerekçe yapılmayacaktır. Bu gözlem raporda saklanır; veri silinmez veya gizlenmez.
+
+## 4. Yük bazlı ekran görüntüsü karşılaştırmaları
+
+Kullanıcının Home Assistant grafiklerinden okunan son kararlı etiket değerleri:
+
+| Yük / deney | PZEM akımı (A) | BERO Irms (A) | Görsel karşılaştırma |
+|---|---:|---:|---|
+| 2 LED | 0,095 | 0,096 | Yakın |
+| 3 LED — ilk kayıt | 0,154 | 0,145 | BERO düşük |
+| 3 LED — ikinci kayıt | 0,157 | 0,158 | Çok yakın |
+| 3 LED + 1 vantilatör | 0,246 | 0,246 | Eşit |
+| Vantilatör 2 | 0,260 | 0,259 | Çok yakın |
+| Vantilatör 3 | 0,299 | 0,291 | Yakın |
+| Isı tabancası 1 | 3,924 | 3,947 | Yakın |
+| Isı tabancası 2 | 7,044 | 7,023 | Yakın |
+
+Ekran görüntülerinde görülen bazı ham RMS başlık değerleri: 3 LED kaydında 0,005827 V; vantilatör 2'de 0,009566 V; vantilatör 3'te 0,010762 V; ısı tabancası 1'de yaklaşık 0,145727 V; ısı tabancası 2'de 0,259302 V. Bu değerler, aynı sabit katsayıyla akım çıktısına dönüştürülmüştür.
+
+Grafiklerde yük geçişleri ve kararlı seviyeler genel olarak PZEM akımını takip etmektedir. Bunlar kullanıcı tarafından paylaşılan HA ekran görüntüleridir; ham history CSV dosyası bu kapanışta arşive eklenmemiştir.
+
+## 5. PF zaman çizelgesi — PZEM referans gözlemi
+
+PF değerleri kullanıcı tarafından aynı deneyin zaman serisi için sağlanan zaman aralıklarından aktarılmıştır:
+
+| Zaman (05 Aralık 2026) | PZEM PF |
+|---|---:|
+| 21:54:00–21:54:58 | 0,00 — yüksüz/başlangıç |
+| 21:54:58–22:00:38 | 0,73–0,75 |
+| 22:00:38–22:02:43 | 0,85–0,87 |
+| 22:02:43–22:05:53 | 0,92–0,93 |
+| 22:05:53–22:06:48 | 0,99–1,00 |
+| 22:06:48–22:07:13 | 0,92–0,93 |
+| 22:07:13–22:07:58 | 0,99–1,00 |
+| 22:07:58–22:08:48 | 0,92–0,93 |
+| 22:08:48–22:12:33 | 0,98–1,00 |
+| 22:12:33–22:13:08 | 0,92–0,93 |
+| 22:13:08–22:14:03 | 0,79–0,85 |
+| 22:14:03 sonrası | yaklaşık 0,15; düşük akım/boşta bölgesi |
+
+PF, bu kodun hesapladığı bir büyüklük değildir; tabloda yalnızca PZEM referansından gelen deney bağlamı olarak tutulur. Akım doğruluğu ile PF doğruluğu birbirinden ayrıdır. Düşük akımda görülen 0,15 değeri yükün normal PF'si olarak kabul edilmez. PF basamaklarının akım hatasına doğrudan neden olduğu kanıtlanmamıştır.
+
+## 6. Gerçek derleme ve çalışma kanıtı
+
+- ESPHome 2026.11.2 / ESP-IDF 5.5.6 ile derleme başarılıdır; gerçek derleme çıktısı önceki bölümde saklanmıştır.
+- İlk OTA denemesinde ağ erişim hatası, sonraki denemede flash yazma hatası yaşanmıştır; bu başarısız girişimler tarihsel kayıt olarak korunur.
+- Sonraki cihaz API/runtime kaydında ESP32D2 çevrimiçi, ESPHome 2026.11.2 ve ESP32 rev3.1 bilgisi görülmüştür. İlk runtime pencerelerinde geçersiz örnekler oluşmuş; bu teşhis süreci de raporda korunmuştur.
+- Kullanıcının sonraki Home Assistant ekran görüntülerinde BERO Irms ve PZEM akım eğrileri birlikte çalışır durumda ve birbirine yakın görünmektedir. Böylece ilk geçersiz runtime aşamasından sonra geçerli ölçüm ve fiziksel yük karşılaştırması elde edilmiştir.
+- Bu kapanış için kullanıcı tarafından ayrı bir ham ESPHome log metni veya CSV sunulmamıştır. Bu nedenle yeni log satırı ya da ham kayıt üretilmiş gibi gösterilmemiştir. Mevcut gerçek derleme/runtime logları önceki rapor bölümlerinde kalır; yeni kanıt türü HA grafik ekran görüntüsü ve kullanıcı tarafından sağlanan 500 kayıtlık özet tablodur.
+
+## 7. Nihai teknik karar ve kapsam
+
+1. `AKIM-KATSAYI-TEST-0.2/esp32d2.yaml` bağımsız SCT akım ölçer kodu olarak kabul edildi.
+2. `K=27.0829 A/V` sabit katsayısı korunacak; yeni katsayı veya PF düzeltmesi eklenmeyecek.
+3. Kodun kapsamı yalnız SCT RMS → Irms dönüşümüdür. PF, gerilim ve aktif güç hesaplamaz.
+4. Kullanıcı, mevcut 500 eşleşmiş kayıt ve farklı yük deneylerindeki PZEM uyumunu proje hedefi için yeterli kabul etti.
+5. **AKIM-KATSAYI-TEST-0.2 alt çalışması tamamlandı ve kapatıldı.**
+6. MOD2-GRV003 ana görevi, 5 A/15 A SCT fiziksel modifikasyonları ve ZMCT103C sensör araştırması gibi ayrı maddeler nedeniyle açık kalır. Bu kapanış ana görevin diğer deneylerini tamamlamaz.
+7. İleride ikinci ADS1115 ile gerilim/faz/güç/PF çalışması ayrı bir geliştirme kolu olarak açılabilir; bu akım koduna eklenmez.
+
+**Kapanış ifadesi:** BERO için sabit K=27.0829 A/V kullanan bağımsız SCT akım ölçer kodu bulunmuş, derlenmiş, cihazda çalıştırılmış ve 500 eşleşmiş PZEM kaydı ile farklı yük ekran görüntüleri üzerinden doğrulanmıştır. Akım ölçer kodu bu deney kapsamı için tamamlanmıştır.
