@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi
 
 - **Açılış tarihi:** 2026-12-05
-- **Durum:** AÇIK — ön gözlem raporu kaydedildi; 5 A ve 15 A SCT konfigürasyonlarının fiziksel testleri bekleniyor.
+- **Durum:** AÇIK — MOD2-GRV003 ana görevi 5 A/15 A SCT konfigürasyonlarının fiziksel testleri ve ZMCT103C araştırması için sürüyor. **AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer alt çalışması 2026-12-05 tarihinde tamamlandı ve kapatıldı.**
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
 - **İlgili donanım:** YHDC SCT013-030 (30 A / 1 V) akım trafosu/analog ölçüm zinciri, ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
@@ -144,3 +144,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - 860 SPS ADC ayarı gerçek yazılım okuma hızını garanti etmez; mevcut 1.3 ms minimum bekleme ve I2C sorguları ile yaklaşık 500 sample/s görülmesi tek başına arıza değildir.
 - **Sonraki adım:** Ham ADC min/max veya örnek min/max tanısını görünür kıl; sonra A0/A1 pinlerinin mutlak gerilim ve diferansiyel aralığını güvenli biçimde kontrol et. Bu kanıt olmadan kablo, bias, PGA, K katsayısı veya partition değiştirme.
 - Ayrıntı: [İlk runtime logu ve teşhis raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
+
+## 15. Kapanış — AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer kodu
+
+- **Karar tarihi:** 2026-12-05
+- **Durum:** TAMAMLANDI / ALT ÇALIŞMA KAPATILDI.
+- **Kod:** `KOD/AKIM-KATSAYI-TEST-0.2/esp32d2.yaml`
+- **Nihai formül:** `Irms = SCT Ham RMS × 27.0829 A/V`. Katsayı sabit tutuldu; PF düzeltmesi eklenmedi.
+- **Doğrulama:** Kullanıcının sağladığı 7 akım bandında toplam 500 eşleşmiş PZEM kaydı ve 2 LED, 3 LED, LED+vantilatör, farklı vantilatör kademeleri ve ısı tabancası yüklerine ait HA akım grafikleri.
+- **Kapsam:** Kod yalnız SCT RMS ve Irms üretir; gerilim, aktif güç, PF ve faz hesaplamaz.
+- **Sonuç:** Kullanıcı mevcut doğruluk ve yük takibini yeterli kabul etti. Yeni katsayı arayışı durduruldu; K=27.0829 korunacak.
+- **Ayrıntılı sonuç:** [AKIM-KATSAYI-TEST-0.2 kapanış raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+- **Ana görev durumu:** MOD2-GRV003 bütünüyle kapanmadı. 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması ayrı işler olarak açık kaldı.
