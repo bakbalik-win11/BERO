@@ -7,6 +7,14 @@
 - **Durum:** Yalnız plan kaydedildi; fiziksel deney, derleme veya ölçüm sonucu yok.
 - Ayrıntı: [FNIRSI osiloskop + ESP32/ADS1115 sabit yük ölçüm karşılaştırması](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV002/DENEYLER/OSILOSKOP-ESP32-SABIT-YUK-OLCUM-KARSILASTIRMASI-2026-12-02.md).
 
+## MOD2-GRV003 — Deney 2: ZMCT103C ham sensör çıkışı (2026-12-05)
+
+- ZMCT103C entegreli sensör kartının beslemesiz durumda tarif edilen çıkışından UNI-T UT61E+ AC mV ve FNIRSI 2D15P ile ham sinyal gözlemleri raporlandı.
+- DMM orta aralık noktaları yaklaşık 97,88–98,35 mV/A; osiloskopta dört noktanın ortalama oranı yaklaşık 98,59 mV/A. 7,80 W ve 10,60 W LED noktaları yaklaşık 94,3 mV/A; düşük akım tekrarı gerekli.
+- **Durum:** Ham sensör karakterizasyonu kaydedildi. ESP32/ADS1115 ham ADC okuması, YAML, firmware ve kalibrasyon henüz yapılmadı.
+- **Sıradaki adım:** Entegrenin parça numarası/devre işlevi ile ölçüm padlerini doğrula; ADC giriş koşullarını kontrol et; ardından ham ESP32 ADC örneklemesi yap.
+- Ayrıntı: [Deney 2 — ZMCT103C ham sensör çıkışı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-ZMCT103C-HAM-SENSOR-OKUMA-DENEY-2.md).
+
 # PREBERO — Güncel durum ve devam noktası
 
 ## MOD2-GRV002 — LUT10 geçici akım adayı / 2026-12-03 test planı
