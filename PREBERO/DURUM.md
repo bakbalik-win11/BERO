@@ -1,3 +1,12 @@
+## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 ilk runtime sonucu (2026-12-05)
+
+- ESP32D2 `192.168.0.82` API üzerinden çevrimiçi; ESPHome 2026.11.2 / ESP32 rev3.1 firmware çalışıyor.
+- 9 görünen ölçüm penceresinde N=97–108, süre=0.200–0.202 s, efektif hız=481.1–535.8 sample/s. I2C hatası=0 ve dönüşüm timeout=0.
+- Ancak SCT ham RMS ve katsayılı Irms `nan`, ölçüm geçerliliği=0. Geçerli akım ölçümü henüz yok; ampul/PZEM testi başlamadı.
+- Kaynak YAML'daki geçerlilik koşullarına göre clipping en güçlü şüphedir; min/max örnek tanısı olmadığı için kesinleşmemiştir. 860 SPS ADC ayarına karşı yaklaşık 500 sample/s yazılım/I2C okuma hızı tek başına hata değildir.
+- **Sonraki adım:** A0-A1 örnek min/max tanısını ekleyip gerçek giriş seviyesini doğrula. Bu kanıt gelmeden bağlantı, PGA, katsayı veya kalibrasyon değiştirme.
+- Ayrıntı ve gerçek log özeti: [AKIM-KATSAYI-TEST-0.2 runtime raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
 
 ## MOD2-GRV003 — Bağımsız akım katsayısı testi 0.2 (2026-12-05)
 
