@@ -5,13 +5,15 @@
 # ESPHome kimliği: esp32d2
 #
 # AMAÇ
-# - Yalnız SCT013-030 (30 A / 1 V) akım kanalını ADS1115 ile okumak.
-# - ADS1115 A0-A1 diferansiyel örneklerinden 200 ms ham RMS hesaplamak.
-# - Akımı sabit K=27.0829 A/V katsayısıyla hesaplamak.
-# - PZEM ile farklı yük türlerinde karşılaştırılmış bağımsız bir akım çıktısı vermek.
+# - Birinci ADS1115 (0x48) ile SCT013-030 akım kanalını okumak; A0-A1 diferansiyel
+#   örneklerinden 200 ms ham RMS ve sabit K=27.0829 A/V ile Irms hesaplamak.
+# - İkinci ADS1115 (0x49) A0-GND girişinden gerilim koşullandırma devresinin
+#   sinyalini okumak ve 200 ms DC-ortalaması çıkarılmış ham AC RMS yayınlamak.
+# - Bu aşamada gerilim için şebeke voltajı kalibrasyonu veya ölçek dönüşümü yapmamak.
 #
 # BİLİNÇLİ OLARAK YAPILMAYANLAR
-# - Şebeke gerilimi, aktif güç, görünür güç ve PF hesaplanmaz.
+# - Gerilim kanalı yalnız ADC girişindeki ham AC RMS değerini verir; şebeke Vrms,
+#   aktif güç, görünür güç ve PF hesaplanmaz.
 # - Faz açısı, faz düzeltmesi, sinüs fit veya V-I eşleştirmesi yapılmaz.
 # - MOD2-GRV001 V1.6 ve AKKOR-AMPUL-KALIBRASYON-0.1 dosyaları değiştirilmez.
 #
@@ -20,27 +22,30 @@
 # - ESP32D2 GPIO22 -> ADS1115 SCL
 # - ESP32 3.3 V -> ADS1115 VDD
 # - ESP32 GND -> ADS1115 GND
-# - ADS1115 ADDR -> GND (I2C adresi 0x48)
-# - SCT013-030 analog diferansiyel çıkışı -> ADS1115 A0 ve A1
+# - Akım ADS1115 ADDR -> GND (I2C adresi 0x48); SCT013-030 diferansiyel çıkışı -> A0/A1.
+# - İkinci gerilim ADS1115 ADDR -> 3.3 V (I2C adresi 0x49).
+# - Mevcut gerilim koşullandırma/integratör devresinin çıkışı -> ikinci ADS1115 A0;
+#   devrenin GND referansı -> ortak ESP32/ADS1115 GND.
 # - A0 ve A1 pinlerinin her birinin mutlak gerilimi ADS1115 GND-VDD sınırları
 #   içinde kalmalıdır. Diferansiyel PGA aralığı bu pin sınırlarını değiştirmez.
 # - Önceden kullanılan SCT bias/analog bağlantı düzeni korunmalıdır; kablo/pad
 #   bağlantısı değiştirilmeden önce gerçek kart üzerindeki bağlantı doğrulanmalıdır.
 #
 # ÖLÇÜM PARAMETRELERİ
-# - ADS1115 adresi: 0x48
-# - MUX: A0-A1 diferansiyel
-# - PGA: ±2.048 V
-# - Veri hızı: 860 SPS, single-shot
-# - Ölçüm penceresi: 200 ms; yeni pencere yaklaşık her 1 saniyede başlar.
+# - Akım ADC: 0x48, A0-A1 diferansiyel, PGA ±2.048 V.
+# - Gerilim ADC: 0x49, A0-GND single-ended, PGA ±2.048 V.
+# - Her iki ADC: 860 SPS single-shot; ayrı 200 ms pencereler, yaklaşık 1 s aralıkla.
+# - İki ADC aynı SDA/SCL hattını paylaşır; örnek pencereleri eşzamanlı değildir.
 # - Katsayı: 27.0829 A/V (2026-12-05 akkor ampul veri setinden türetildi)
 #
 # BEKLENEN DAVRANIŞ
-# - Her geçerli pencerede SCT ham RMS gerilimi ve katsayıyla hesaplanan Irms
-#   Home Assistant'a yayınlanır.
+# - Akım kanalı mevcut SCT ham RMS ve katsayılı Irms değerlerini yayınlamayı sürdürür.
+# - Gerilim kanalı BERO Gerilim Ham RMS adıyla yalnız kendi ADC girişindeki AC RMS'i yayınlar.
 # - Örnek sayısı, efektif örnekleme hızı, I2C hata/timeout ve geçerlilik bayrağı
 #   tanı amaçlı yayınlanır.
-# - Yük değişiminde akım yeni pencere ölçümüne göre güncellenir.
+# - Gerilim ham RMS değeri, mevcut integratör/bias çıkışının ADC girişinde ölçülen
+#   AC bileşenidir; şebeke gerilimine çevrilmiş değildir.
+# - İki interval ayrı yürütülür; ADC örnekleri zaman bakımından senkron değildir.
 #
 # SINIRLAR
 # - K katsayısı akkor ampul verilerinden türetilmiş deneysel katsayıdır.
