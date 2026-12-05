@@ -18,7 +18,7 @@ MOD2-GRV001 ve MOD2-GRV002'nin tüm tarihsel kayıtları, kod sürümleri, YAML 
 - [MOD2-GRV001](GOREVLER/MOD2-GRV001/GOREV.md)
 - [MOD2-GRV002](GOREVLER/MOD2-GRV002/GOREV.md)
 
-- [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](GOREVLER/MOD2-GRV003/GOREV.md) — 5 A / 15 A konfigürasyon testleri bekleniyor.
+- [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](GOREVLER/MOD2-GRV003/GOREV.md) — ana görev açık; 5 A / 15 A fiziksel konfigürasyon testleri bekleniyor. **AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer alt çalışması K=27.0829 A/V ile tamamlandı.** [Kapanış raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 - [MOD2-GRV003 — Deney 2: ZMCT103C ham sensör çıkışı](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-ZMCT103C-HAM-SENSOR-OKUMA-DENEY-2.md) — DMM ve osiloskopla ham analog çıkış gözlemi; ESP32/ADC aşaması henüz yapılmadı.
 - [MOD2-GRV003 — Deney 3: FNIRSI SCT / trafo dalga ve yük gözlemleri](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md) — iki kanallı ham dalga gözlemi; ADS1115/PF hesabı yapılmadı.
 - [PF deney planı](GOREVLER/MOD2-GRV002/PF-DENEY-PLANI-V1.0.md)
