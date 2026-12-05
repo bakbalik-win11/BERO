@@ -20,6 +20,17 @@ Başarısız, sonuçsuz veya henüz doğrulanmamış çalışmalar da kaydedilir
 
 ## Kronolojik kayıtlar
 
+### 2026-12-05 — MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer kapanışı
+
+- **Çalışma / deneme:** SCT013-030 + ADS1115 + ESP32D2 bağımsız akım kolu, sabit `K=27.0829 A/V` ile farklı yüklerde PZEM akımıyla karşılaştırıldı.
+- **Gözlenen sonuç:** Kullanıcının sağladığı akım bandı özetinde 7 bantta toplam 500 eşleşmiş kayıt vardır. Bağıl hatalar sırasıyla -1,88%, +0,94%, -0,96%, +2,25%, -4,78%, +0,95%, -2,75% olarak kaydedildi. LED, vantilatör ve ısı tabancası HA grafiklerinde BERO/PZEM akım eğrileri genel olarak yakın izlendi.
+- **PF gözlemi:** Aynı deney için 21:54–22:14 arası PZEM PF basamakları 0,73–1,00 aralığında değişti; düşük akım/boşta bölümünde yaklaşık 0,15 görüldü. PF, bağımsız akım kodunun hesabı değildir ve akım doğruluğu kanıtıyla karıştırılmadı.
+- **Edinilen tecrübe:** Sabit katsayı, test edilen yük çeşitleri ve akım aralıklarında proje hedefini karşılayan akım takibi verdi. Tek bir banttaki daha yüksek sapma kullanıcı tarafından kabul edildi; katsayıyı yeniden ayarlamak yerine sabit tutma kararı alındı.
+- **Teknik karar:** `Irms = SCT_HAM_RMS × 27.0829` kodu bulundu ve bu alt çalışma tamamlanarak kapatıldı. Kod PF, faz, gerilim veya aktif güç hesabı içermez. MOD2-GRV003 ana görevi 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması için açık kalır.
+- **Kanıt sınırı:** Akım bant tablosu ve yük/PF zaman çizelgesi kullanıcı tarafından sağlandı; ham CSV bu kapanışta sunulmadı. Bu nedenle rapor tablodaki özet değerleri kaynak beyanı olarak korur; ham CSV'den bağımsız yeniden hesaplama iddiası yoktur. Gerçek derleme/runtime logları önceki rapor bölümlerinde korunmuştur; ekran görüntüleri yeni grafik kanıtıdır.
+- **İlgili kayıtlar:** `GOREVLER/MOD2-GRV003/KOD/AKIM-KATSAYI-TEST-0.2/esp32d2.yaml`; `GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md`; `GOREVLER/MOD2-GRV003/GOREV.md`.
+
+
 ### 2026-12-05 — MOD2-GRV003 — Deney 2: ZMCT103C ham sensör çıkışı
 
 - **Çalışma / deneme:** ZMCT103C kartının harici beslemesiz durumda tarif edilen çıkış noktalarından DMM AC mV ve FNIRSI osiloskop ölçümleri kaydedildi.
