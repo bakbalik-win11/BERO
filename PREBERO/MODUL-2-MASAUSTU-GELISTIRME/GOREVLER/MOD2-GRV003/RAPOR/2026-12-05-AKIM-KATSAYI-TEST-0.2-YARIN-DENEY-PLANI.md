@@ -90,3 +90,38 @@ ERROR receiving chunk result: Writing OTA data to flash memory failed. See USB l
 WARNING Failed to upload to ['192.168.0.82']
 Install failed.
 ```
+
+
+## İlk cihaz runtime logu — 2026-12-05 21:39:56–21:40:05 +0300
+
+### Cihaz ve API
+- ESPHome logu `192.168.0.82` adresindeki `esp32d2` cihazından API üzerinden başarıyla alındı; çözümleme, bağlantı ve handshake başarılı.
+- Cihaz raporu: ESPHome 2026.11.2; derleme zamanı `2026-12-05 21:38:44 +0300`; ESP32 rev3.1, çift çekirdek.
+- Bu kayıt cihazın çevrimiçi olduğunu ve BERO SCT ölçüm döngüsünün çalıştığını gösterir.
+
+### Gözlenen runtime değerleri
+- 9 ardışık pencere: örnek sayısı 97–108; ölçüm süresi 0.200–0.202 s; efektif okuma hızı 481.1–535.8 sample/s.
+- Tüm görünen pencerelerde I2C hata sayısı 0, dönüşüm timeout sayısı 0.
+- Tüm görünen pencerelerde ham RMS `nan V`, katsayılı Irms `nan A`, ölçüm geçerliliği 0.
+- Dolayısıyla firmware çalışıyor ancak bu log aralığında geçerli akım ölçümü üretmiyor. Ampul/PZEM kalibrasyon deneyi başlamış sayılmaz.
+
+### Kaynak kodla karşılaştırma ve teknik yorum
+- Depodaki `AKIM-KATSAYI-TEST-0.2/esp32d2.yaml` geçerlilik koşulları: okuma hatası olmaması, en az 20 örnek, I2C/timeout sayacının sıfır olması ve A0-A1 diferansiyel örneklerinin `±2.048 V × 0.98` sınırını aşmaması.
+- Logda örnek sayısı ve hata sayaçları geçerlilik koşullarını karşılıyor. Bu nedenle mevcut kanıta göre en güçlü şüphe `clipping` koşuludur; ancak kaynak kod mevcut sürümde sample_min/sample_max değerlerini yayınlamadığı için clipping kesinleşmiş değildir.
+- Kod her dönüşüm için en az 1.3 ms bekliyor ve I2C sorguları da süre alıyor. Bu nedenle 860 SPS ADC yapılandırmasına rağmen gözlenen yaklaşık 480–536 sample/s register-okuma hızı tek başına hata kanıtı değildir.
+- Cihaz logundaki `flash_chip`, `minimum_chip_revision` ve `sram1_as_iram` mesajları uyarıdır; mevcut log bunları ölçümün geçersiz olmasının nedeni olarak göstermiyor. Şimdilik bu optimizasyonlar uygulanmayacak.
+
+### Sonraki teşhis adımı
+- YAML/katsayı/partition değiştirmeden önce A0-A1 örneklerinin minimum ve maksimum değerlerini (veya ham min/max ADC kodlarını) tanı amaçlı görünür kıl.
+- Clipping doğrulanırsa fiziksel SCT analog çıkışı/bias ve A0/A1 girişlerinin mutlak gerilimleri güvenli biçimde ölçülüp bağlantı doğrulanacak. Her iki ADS1115 girişinin de GND–VDD sınırları içinde kalması gerekir; diferansiyel PGA aralığı pinlerin mutlak gerilim sınırlarını değiştirmez.
+- Min/max tanısı görülmeden sensör kablosu, bias ağı, PGA, katsayı veya kalibrasyon değiştirilmesin.
+- Geçerlilik 1 olmadan akkor ampul/PZEM karşılaştırmasına geçilmesin.
+
+### Ham log özeti
+```text
+ESPHome 2026.11.2 compiled on 2026-12-05 21:38:44 +0300
+ESP32 Chip: ESP32 rev3.1, 2 core(s)
+N=97..108; window=0.200..0.202 s; effective rate=481.1..535.8 sample/s
+I2C errors=0; conversion timeouts=0
+SCT RMS=nan V; Irms=nan A; validity=0
+```
