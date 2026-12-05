@@ -475,8 +475,12 @@ interval:
           if (failed || sample_count < MIN_SAMPLES || errors_i || timeouts_i ||
               errors_v || timeouts_v || current_clipped || voltage_clipped) {
             invalidate(sample_count, elapsed_s, errors_i, timeouts_i, errors_v, timeouts_v);
-            ESP_LOGW("bero_power", "paired window invalid N=%d SPS=%.1f Ierr=%u Itimeout=%u Verr=%u Vtimeout=%u Iclip=%d Vclip=%d",
-              sample_count, sample_rate, errors_i, timeouts_i, errors_v, timeouts_v,
+            ESP_LOGW("bero_power", "paired window invalid N=%d SPS=%.1f Ierr=%lu Itimeout=%lu Verr=%lu Vtimeout=%lu Iclip=%d Vclip=%d",
+              sample_count, sample_rate,
+              static_cast<unsigned long>(errors_i),
+              static_cast<unsigned long>(timeouts_i),
+              static_cast<unsigned long>(errors_v),
+              static_cast<unsigned long>(timeouts_v),
               current_clipped, voltage_clipped);
             return;
           }
