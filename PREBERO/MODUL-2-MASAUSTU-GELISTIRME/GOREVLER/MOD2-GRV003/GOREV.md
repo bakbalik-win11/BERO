@@ -1,0 +1,66 @@
+# MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi
+
+- **Açılış tarihi:** 2026-12-05
+- **Durum:** AÇIK — ön gözlem raporu kaydedildi; 5 A ve 15 A SCT konfigürasyonlarının fiziksel testleri bekleniyor.
+- **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
+- **İlgili donanım:** Mevcut SCT akım trafosu/analog ölçüm zinciri, ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı.
+- **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
+- **Ana rapor:** [2026-12-05 SCT sinyal kalitesi ön gözlem raporu](RAPOR/2026-12-05-SCT-AKIM-ARALIGI-SINYAL-KALITESI-ON-GOZLEM.md)
+
+## 1. Amaç
+
+Mevcut SCT ölçüm zincirinde 100 W altındaki yüklerde sinyalin netliğini/kararlılığını incelemek; SCT ölçüm aralığı 5 A ve 15 A olarak düzenlendikten sonra düşük akım bölgesindeki okunabilirliğin değişip değişmediğini karşılaştırmak.
+
+Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sensör çıkışı, dalga biçimi ve ölçüm zincirinin sinyal davranışı gözlenecektir.
+
+## 2. Kullanıcı ön gözlemi
+
+- Mevcut BERO yazılımı, mevcut sinyalle bazı yük noktalarında PZEM'e yakın ölçüm üretebilmektedir.
+- Kullanıcının değerlendirmesine göre 100 W altı bölge mevcut SCT ile net değildir.
+- Kullanıcı, SCT 5 A ve 15 A aralıklarına uyarlandığında düşük akım bölgesinin daha net görüleceğini beklemektedir.
+- Bu görüş, deney hipotezidir; henüz 5 A/15 A fiziksel test sonucu değildir.
+
+## 3. Korunacaklar
+
+- MOD2-GRV001 V1.6 K(x) ve mevcut çalışan yazılım değiştirilmeyecek.
+- Bu görevde yeni katsayı veya PF düzeltmesi uygulanmayacak.
+- PZEM karşılaştırma referansıdır; mutlak ground truth değildir.
+- Eski ölçüm tabloları ve raporları tarihsel kanıt olarak korunur.
+- 5 A ve 15 A konfigürasyonlarının fiziksel bağlantı/modifikasyon yöntemi, uygulamadan önce fotoğraf ve ölçümle kaydedilir; henüz bilinmeyen bağlantı ayrıntısı varsayılmaz.
+
+## 4. Deney sırası
+
+1. Mevcut SCT konfigürasyonunu ve fiziksel bağlantılarını kaydet.
+2. Sıfır yükte DMM AC mV ve osiloskop taban/gürültü gözlemi al.
+3. 100 W altındaki birkaç sabit yükte DMM, osiloskop, PZEM ve BERO değerlerini aynı zaman penceresinde kaydet.
+4. SCT 5 A aralığına uyarlandıktan sonra aynı ölçüm basamaklarını tekrarla.
+5. SCT 15 A aralığına uyarlandıktan sonra aynı ölçüm basamaklarını tekrarla.
+6. 5 A / 15 A / mevcut düzen sonuçlarını aynı yükler ve aynı ölçüm yöntemiyle karşılaştır.
+7. Ham ADC/RMS ve BERO IRMS değerleri mevcutsa bunları analog DMM/osiloskop gözlemleriyle ilişkilendir.
+8. Sonuç yeterli tekrar ve kanıt içerirse ayrı kalibrasyon değerlendirmesi aç; mevcut V1.6 modelini doğrudan değiştirme.
+
+## 5. Her deneyde kaydedilecek veriler
+
+- Sensör tam modeli, dönüşüm/bağlantı değişikliği ve fotoğrafı.
+- Fiziksel ESP/ADS1115 kimliği ve gerçek pin/hat bağlantıları.
+- Yük tanımı, PZEM V/A/W/PF ve zaman damgası.
+- DMM AC mV değeri, kademe ve tekrar aralığı.
+- Osiloskop ayarları, Vrms, Vp-p, Vmax/Vmin, otomatik frekans ve sinyal şekli notu.
+- BERO ham ADC/RMS/IRMS çıktısı, pencere ve filtre bilgisi.
+- Gerçek ESPHome logu; log satırlarının alan alan yorumu.
+- Kararsız, geçersiz ve eşzamanlı olmayan ölçümlerin açık işareti.
+
+## 6. Başarı ölçütü
+
+5 A ve 15 A konfigürasyonları, aynı düşük yük noktalarında mevcut düzene göre daha büyük/okunabilir ve tekrarlanabilir sensör çıkışı üretiyor mu? Bu değişim BERO IRMS ile PZEM karşılaştırmasındaki saçılmayı/sapmayı azaltıyor mu?
+
+Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük koşulunda tekrarlı DMM/osiloskop ve BERO/PZEM karşılaştırması gerekir.
+
+## 7. Başlangıç durumu
+
+- Ön gözlem raporu yazıldı ve mevcut ölçüm tabloları özetlendi.
+- 100 W altı bölge mevcut SCT ile net değil şeklindeki kullanıcı gözlemi kaydedildi.
+- Mevcut yazılımın bazı orta akım noktalarında PZEM'e yakın sonuç ürettiği kaydedildi.
+- Yeni 5 A/15 A konfigürasyonlarının fiziksel testi yapılmadı.
+- Bu görev kapsamında yeni YAML, derleme, firmware yükleme veya runtime logu yoktur.
+- Görev AÇIK durumdadır.
