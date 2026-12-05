@@ -154,6 +154,66 @@ sensor:
     force_update: true
     update_interval: never
 
+  - platform: template
+    name: "BERO Gerilim Ham RMS"
+    id: bero_voltage_raw_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim Ornek Sayisi"
+    id: bero_voltage_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim Efektif Ornekleme Hizi"
+    id: bero_voltage_sample_rate
+    unit_of_measurement: "sample/s"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim Olcum Suresi"
+    id: bero_voltage_window_seconds
+    unit_of_measurement: "s"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim I2C Hata Sayisi"
+    id: bero_voltage_i2c_errors
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim Donusum Timeout Sayisi"
+    id: bero_voltage_conversion_timeouts
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO Gerilim Olcum Gecerliligi"
+    id: bero_voltage_measurement_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
 interval:
   - interval: 1s
     then:
@@ -356,3 +416,128 @@ interval:
             static_cast<unsigned int>(i2c_errors),
             static_cast<unsigned int>(timeouts)
           );
+
+
+  # İkinci ADS1115 (0x49): yalnız A0-GND gerilim ham RMS ölçümü.
+  # İkinci ADS1115 ADDR pini 3.3 V'a bağlı olmalıdır.
+  - interval: 1s
+    then:
+      - lambda: |-
+          constexpr uint8_t ADDR_V = 0x49;
+          constexpr uint8_t REG_CONV = 0x00;
+          constexpr uint8_t REG_CFG = 0x01;
+          // MUX A0-GND, PGA +/-2.048 V, single-shot, 860 SPS.
+          constexpr uint16_t CFG_V = 0xC5E3;
+          constexpr float LSB = 2.048f / 32768.0f;
+          constexpr float CLIP_V = 2.048f * 0.98f;
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t MIN_WAIT_US = 1300U;
+          constexpr uint32_t TIMEOUT_US = 4000U;
+          constexpr int MAX_N = 180;
+          constexpr int MIN_N = 20;
+
+          auto invalid = [&](uint32_t n, float sec, uint32_t err, uint32_t tout) {
+            id(bero_voltage_raw_rms).publish_state(NAN);
+            id(bero_voltage_sample_count).publish_state(n);
+            id(bero_voltage_sample_rate).publish_state(sec > 0 ? n / sec : NAN);
+            id(bero_voltage_window_seconds).publish_state(sec);
+            id(bero_voltage_i2c_errors).publish_state(err);
+            id(bero_voltage_conversion_timeouts).publish_state(tout);
+            id(bero_voltage_measurement_valid).publish_state(0);
+          };
+
+          auto read_adc = [&](int16_t &sample, uint32_t &err, uint32_t &tout) -> bool {
+            const uint8_t cfg[3] = {
+              REG_CFG, static_cast<uint8_t>(CFG_V >> 8),
+              static_cast<uint8_t>(CFG_V & 0xFF)
+            };
+            if (id(bus_a).write(ADDR_V, cfg, sizeof(cfg)) != esphome::i2c::ERROR_OK) {
+              err++;
+              return false;
+            }
+            const uint32_t t0 = micros();
+            const uint8_t reg = REG_CFG;
+            uint8_t status[2] = {0, 0};
+            bool ready = false;
+            while ((micros() - t0) < TIMEOUT_US) {
+              if (id(bus_a).write_readv(ADDR_V, &reg, 1, status, 2) != esphome::i2c::ERROR_OK) {
+                err++;
+                return false;
+              }
+              if ((status[0] & 0x80U) && (micros() - t0) >= MIN_WAIT_US) {
+                ready = true;
+                break;
+              }
+              delayMicroseconds(40);
+            }
+            if (!ready) {
+              tout++;
+              return false;
+            }
+            const uint8_t conv_reg = REG_CONV;
+            uint8_t raw[2] = {0, 0};
+            if (id(bus_a).write_readv(ADDR_V, &conv_reg, 1, raw, 2) != esphome::i2c::ERROR_OK) {
+              err++;
+              return false;
+            }
+            sample = static_cast<int16_t>(
+              (static_cast<uint16_t>(raw[0]) << 8) | raw[1]
+            );
+            return true;
+          };
+
+          float values[MAX_N];
+          int n = 0;
+          uint32_t errors = 0, timeouts = 0;
+          float vmin = 1000.0f, vmax = -1000.0f;
+          const uint32_t start = micros();
+          bool failed = false;
+          while ((micros() - start) < WINDOW_US && n < MAX_N) {
+            int16_t raw = 0;
+            if (!read_adc(raw, errors, timeouts)) {
+              failed = true;
+              break;
+            }
+            const float v = static_cast<float>(raw) * LSB;
+            values[n++] = v;
+            if (v < vmin) vmin = v;
+            if (v > vmax) vmax = v;
+          }
+          const float sec = static_cast<float>(micros() - start) / 1000000.0f;
+          const float sps = sec > 0 ? n / sec : NAN;
+          const bool clipped = n > 0 && (vmin < 0.0f || vmax >= CLIP_V);
+          const bool valid = !failed && n >= MIN_N && errors == 0 && timeouts == 0 && !clipped;
+          if (!valid) {
+            invalid(n, sec, errors, timeouts);
+            ESP_LOGW("bero_voltage",
+              "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV I2C_ERR=%u TIMEOUT=%u VALID=0",
+              n, sec, sps, vmin, vmax,
+              static_cast<unsigned int>(errors), static_cast<unsigned int>(timeouts));
+            return;
+          }
+
+          // DC bias/ortalama çıkarılır; yalnız AC bileşenin ham RMS'i hesaplanır.
+          double mean = 0.0;
+          for (int i = 0; i < n; i++) mean += values[i];
+          mean /= static_cast<double>(n);
+          double sum_sq = 0.0;
+          for (int i = 0; i < n; i++) {
+            const double ac = static_cast<double>(values[i]) - mean;
+            sum_sq += ac * ac;
+          }
+          const float rms = sqrtf(static_cast<float>(sum_sq / static_cast<double>(n)));
+          if (!std::isfinite(rms) || rms <= 0.0f) {
+            invalid(n, sec, errors, timeouts);
+            return;
+          }
+          id(bero_voltage_raw_rms).publish_state(rms);
+          id(bero_voltage_sample_count).publish_state(n);
+          id(bero_voltage_sample_rate).publish_state(sps);
+          id(bero_voltage_window_seconds).publish_state(sec);
+          id(bero_voltage_i2c_errors).publish_state(errors);
+          id(bero_voltage_conversion_timeouts).publish_state(timeouts);
+          id(bero_voltage_measurement_valid).publish_state(1);
+          ESP_LOGI("bero_voltage",
+            "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV VOLTAGE_RAW_RMS=%.6fV I2C_ERR=%u TIMEOUT=%u VALID=1",
+            n, sec, sps, vmin, vmax, rms,
+            static_cast<unsigned int>(errors), static_cast<unsigned int>(timeouts));
