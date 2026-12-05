@@ -14,7 +14,8 @@
 # BİLİNÇLİ OLARAK YAPILMAYANLAR
 # - Gerilim kanalı ham AC RMS ve kalibre edilmiş şebeke Vrms değerini verir;
 #   aktif güç, görünür güç ve PF hesaplanmaz.
-# - Faz açısı, faz düzeltmesi, sinüs fit veya V-I eşleştirmesi yapılmaz.
+# - Faz açısı, faz düzeltmesi veya V-I eşleştirmesi yapılmaz; gerilim kanalı
+#   yalnızca eski kalibrasyon kodundaki 50 Hz sinüs fit yöntemini kullanır.
 # - MOD2-GRV001 V1.6 ve AKKOR-AMPUL-KALIBRASYON-0.1 dosyaları değiştirilmez.
 #
 # DONANIM / BAĞLANTILAR
@@ -37,15 +38,18 @@
 # - Her iki ADC: 860 SPS single-shot; ayrı 200 ms pencereler, yaklaşık 1 s aralıkla.
 # - İki ADC aynı SDA/SCL hattını paylaşır; örnek pencereleri eşzamanlı değildir.
 # - Akım katsayısı: 27.0829 A/V (2026-12-05 akkor ampul veri seti).
-# - Gerilim ölçek katsayısı: 1420.4 (eski çalışan koddan korundu).
+# - Gerilim ölçek katsayısı: BERO RN Gerilim Olcek Carpani number varlığı;
+#   ilk değer 1420.4, kullanıcı tarafından Home Assistant'tan ayarlanabilir.
 #
 # BEKLENEN DAVRANIŞ
 # - Akım kanalı mevcut SCT ham RMS ve katsayılı Irms değerlerini yayınlamayı sürdürür.
 # - Gerilim kanalı BERO Gerilim Ham RMS ve BERO Vrms sensörlerini yayınlar.
 # - Örnek sayısı, efektif örnekleme hızı, I2C hata/timeout ve geçerlilik bayrağı
 #   tanı amaçlı yayınlanır.
-# - BERO Vrms = BERO Gerilim Ham RMS × 1420.4 olarak hesaplanır.
+# - BERO Vrms = 50 Hz Fit RMS × BERO RN Gerilim Olcek Carpani.
 # - İki interval ayrı yürütülür; ADC örnekleri zaman bakımından senkron değildir.
+# - Gerilim fit'i 50 Hz temel bileşeni esas alır; harmonik/distorsiyon bileşenlerini
+#   Vrms sonucuna dahil etmez. Fit hata RMS sensörü model uyumunu izlemek içindir.
 #
 # SINIRLAR
 # - K katsayısı akkor ampul verilerinden türetilmiş deneysel katsayıdır.
@@ -87,6 +91,18 @@ i2c:
   scl: GPIO22
   scan: true
   frequency: 400kHz
+
+number:
+  - platform: template
+    name: "BERO RN Gerilim Olcek Carpani"
+    id: bero_rn_voltage_scale
+    min_value: 1300.0
+    max_value: 1500.0
+    step: 0.1
+    initial_value: 1420.4
+    optimistic: true
+    restore_value: true
+    entity_category: config
 
 sensor:
   - platform: template
@@ -155,6 +171,28 @@ sensor:
     name: "BERO SCT Olcum Gecerliligi"
     id: bero_measurement_valid
     accuracy_decimals: 0
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN 50Hz Fit RMS"
+    id: bero_voltage_fit_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    entity_category: diagnostic
+    force_update: true
+    update_interval: never
+
+  - platform: template
+    name: "BERO RN Fit Hata RMS"
+    id: bero_voltage_fit_residual_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
     entity_category: diagnostic
     force_update: true
     update_interval: never
@@ -433,20 +471,20 @@ interval:
           );
 
 
-  # İkinci ADS1115 (0x49): yalnız A0-GND gerilim ham RMS ölçümü.
-  # İkinci ADS1115 ADDR pini 3.3 V'a bağlı olmalıdır.
+  # İkinci ADS1115 (0x49): A0-GND gerilim ölçümü ve eski 50 Hz fit kalibrasyon zinciri.
+  # ADDR=3.3 V, giriş A0; mevcut fiziksel bağlantı korunur.
   - interval: 1s
     then:
       - lambda: |-
           constexpr uint8_t ADDR_V = 0x49;
           constexpr uint8_t REG_CONV = 0x00;
           constexpr uint8_t REG_CFG = 0x01;
-          // MUX A0-GND, PGA +/-2.048 V, single-shot, 860 SPS.
+          // ADS1115 MUX A0-GND, PGA +/-2.048 V, single-shot, 860 SPS.
           constexpr uint16_t CFG_V = 0xC5E3;
           constexpr float LSB = 2.048f / 32768.0f;
           constexpr float CLIP_V = 2.048f * 0.98f;
-          // Eski çalışan koddan korunan gerilim ölçek katsayısı.
-          constexpr float VOLTAGE_SCALE = 1420.4f;
+          constexpr float MAINS_HZ = 50.0f;
+          constexpr float TWO_PI = 6.28318530718f;
           constexpr uint32_t WINDOW_US = 200000U;
           constexpr uint32_t MIN_WAIT_US = 1300U;
           constexpr uint32_t TIMEOUT_US = 4000U;
@@ -455,16 +493,19 @@ interval:
 
           auto invalid = [&](uint32_t n, float sec, uint32_t err, uint32_t tout) {
             id(bero_voltage_raw_rms).publish_state(NAN);
+            id(bero_voltage_fit_rms).publish_state(NAN);
+            id(bero_voltage_fit_residual_rms).publish_state(NAN);
             id(bero_voltage_rms).publish_state(NAN);
             id(bero_voltage_sample_count).publish_state(n);
-            id(bero_voltage_sample_rate).publish_state(sec > 0 ? n / sec : NAN);
+            id(bero_voltage_sample_rate).publish_state(sec > 0.0f ? n / sec : NAN);
             id(bero_voltage_window_seconds).publish_state(sec);
             id(bero_voltage_i2c_errors).publish_state(err);
             id(bero_voltage_conversion_timeouts).publish_state(tout);
             id(bero_voltage_measurement_valid).publish_state(0);
           };
 
-          auto read_adc = [&](int16_t &sample, uint32_t &err, uint32_t &tout) -> bool {
+          auto read_adc = [&](int16_t &sample, uint32_t &sample_time_us,
+                              uint32_t &err, uint32_t &tout) -> bool {
             const uint8_t cfg[3] = {
               REG_CFG, static_cast<uint8_t>(CFG_V >> 8),
               static_cast<uint8_t>(CFG_V & 0xFF)
@@ -501,61 +542,162 @@ interval:
             sample = static_cast<int16_t>(
               (static_cast<uint16_t>(raw[0]) << 8) | raw[1]
             );
+            sample_time_us = micros();
             return true;
           };
 
           float values[MAX_N];
+          uint32_t times_us[MAX_N];
           int n = 0;
-          uint32_t errors = 0, timeouts = 0;
-          float vmin = 1000.0f, vmax = -1000.0f;
+          uint32_t errors = 0;
+          uint32_t timeouts = 0;
+          float vmin = 1000.0f;
+          float vmax = -1000.0f;
           const uint32_t start = micros();
           bool failed = false;
+
           while ((micros() - start) < WINDOW_US && n < MAX_N) {
             int16_t raw = 0;
-            if (!read_adc(raw, errors, timeouts)) {
+            uint32_t sample_time_us = 0;
+            if (!read_adc(raw, sample_time_us, errors, timeouts)) {
               failed = true;
               break;
             }
             const float v = static_cast<float>(raw) * LSB;
-            values[n++] = v;
+            values[n] = v;
+            times_us[n] = sample_time_us;
+            n++;
             if (v < vmin) vmin = v;
             if (v > vmax) vmax = v;
           }
+
           const float sec = static_cast<float>(micros() - start) / 1000000.0f;
-          const float sps = sec > 0 ? n / sec : NAN;
+          const float sps = sec > 0.0f ? n / sec : NAN;
           const bool clipped = n > 0 && (vmin < 0.0f || vmax >= CLIP_V);
-          const bool valid = !failed && n >= MIN_N && errors == 0 && timeouts == 0 && !clipped;
+          const bool valid = !failed && n >= MIN_N && errors == 0U &&
+                             timeouts == 0U && !clipped;
           if (!valid) {
             invalid(n, sec, errors, timeouts);
             ESP_LOGW("bero_voltage",
               "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV I2C_ERR=%u TIMEOUT=%u VALID=0",
               n, sec, sps, vmin, vmax,
-              static_cast<unsigned int>(errors), static_cast<unsigned int>(timeouts));
+              static_cast<unsigned int>(errors),
+              static_cast<unsigned int>(timeouts));
             return;
           }
 
-          // DC bias/ortalama çıkarılır; yalnız AC bileşenin ham RMS'i hesaplanır.
+          // Ham AC RMS: örnek ortalaması/DC bias çıkarılır.
           double mean = 0.0;
           for (int i = 0; i < n; i++) mean += values[i];
           mean /= static_cast<double>(n);
-          double sum_sq = 0.0;
+          double raw_sq_sum = 0.0;
           for (int i = 0; i < n; i++) {
             const double ac = static_cast<double>(values[i]) - mean;
-            sum_sq += ac * ac;
+            raw_sq_sum += ac * ac;
           }
-          const float rms = sqrtf(static_cast<float>(sum_sq / static_cast<double>(n)));
-          if (!std::isfinite(rms) || rms <= 0.0f) {
-            invalid(n, sec, errors, timeouts);
-            return;
+          const float raw_rms = sqrtf(static_cast<float>(
+            raw_sq_sum / static_cast<double>(n)
+          ));
+
+          // Eski çalışan kodla aynı 50 Hz least-squares modeli:
+          // v(t) = offset + a*cos(wt) + b*sin(wt).
+          double sum_c = 0.0, sum_s = 0.0;
+          double sum_cc = 0.0, sum_ss = 0.0, sum_cs = 0.0;
+          double sum_y = 0.0, sum_yc = 0.0, sum_ys = 0.0;
+          for (int i = 0; i < n; i++) {
+            const uint32_t relative_us = times_us[i] - start;
+            const double t_s = static_cast<double>(relative_us) / 1000000.0;
+            const double angle = static_cast<double>(TWO_PI * MAINS_HZ) * t_s;
+            const double c = cos(angle);
+            const double sn = sin(angle);
+            const double y = values[i];
+            sum_c += c;
+            sum_s += sn;
+            sum_cc += c * c;
+            sum_ss += sn * sn;
+            sum_cs += c * sn;
+            sum_y += y;
+            sum_yc += y * c;
+            sum_ys += y * sn;
           }
-          // Eski kalibrasyon zinciri: BERO Vrms = ham AC RMS × 1420.4.
-          const float voltage_rms = rms * VOLTAGE_SCALE;
-          if (!std::isfinite(voltage_rms) || voltage_rms <= 0.0f) {
+
+          double matrix[3][4] = {
+            {static_cast<double>(n), sum_c, sum_s, sum_y},
+            {sum_c, sum_cc, sum_cs, sum_yc},
+            {sum_s, sum_cs, sum_ss, sum_ys}
+          };
+          bool fit_ok = true;
+          for (int pivot = 0; pivot < 3; pivot++) {
+            int best_row = pivot;
+            for (int row = pivot + 1; row < 3; row++) {
+              if (fabs(matrix[row][pivot]) > fabs(matrix[best_row][pivot])) {
+                best_row = row;
+              }
+            }
+            if (fabs(matrix[best_row][pivot]) < 1.0e-12) {
+              fit_ok = false;
+              break;
+            }
+            if (best_row != pivot) {
+              for (int col = pivot; col < 4; col++) {
+                const double temp = matrix[pivot][col];
+                matrix[pivot][col] = matrix[best_row][col];
+                matrix[best_row][col] = temp;
+              }
+            }
+            const double divisor = matrix[pivot][pivot];
+            for (int col = pivot; col < 4; col++) matrix[pivot][col] /= divisor;
+            for (int row = 0; row < 3; row++) {
+              if (row == pivot) continue;
+              const double factor = matrix[row][pivot];
+              for (int col = pivot; col < 4; col++) {
+                matrix[row][col] -= factor * matrix[pivot][col];
+              }
+            }
+          }
+
+          float fit_rms = NAN;
+          float fit_residual_rms = NAN;
+          if (fit_ok) {
+            const float fit_offset = static_cast<float>(matrix[0][3]);
+            const float fit_cos = static_cast<float>(matrix[1][3]);
+            const float fit_sin = static_cast<float>(matrix[2][3]);
+            fit_rms = sqrtf(0.5f * (fit_cos * fit_cos + fit_sin * fit_sin));
+            double residual_sq_sum = 0.0;
+            for (int i = 0; i < n; i++) {
+              const uint32_t relative_us = times_us[i] - start;
+              const double t_s = static_cast<double>(relative_us) / 1000000.0;
+              const double angle = static_cast<double>(TWO_PI * MAINS_HZ) * t_s;
+              const double predicted = fit_offset +
+                static_cast<double>(fit_cos) * cos(angle) +
+                static_cast<double>(fit_sin) * sin(angle);
+              const double residual = static_cast<double>(values[i]) - predicted;
+              residual_sq_sum += residual * residual;
+            }
+            fit_residual_rms = sqrtf(static_cast<float>(
+              residual_sq_sum / static_cast<double>(n)
+            ));
+          }
+
+          if (!std::isfinite(raw_rms) || raw_rms <= 0.0f ||
+              !fit_ok || !std::isfinite(fit_rms) || fit_rms <= 0.0f) {
             invalid(n, sec, errors, timeouts);
             return;
           }
 
-          id(bero_voltage_raw_rms).publish_state(rms);
+          // Eski kalibrasyon zinciri korunur:
+          // Önce 50 Hz fit RMS, sonra ayarlanabilir kalibrasyon çarpanı.
+          const float voltage_scale = id(bero_rn_voltage_scale).state;
+          const float voltage_rms = fit_rms * voltage_scale;
+          if (!std::isfinite(voltage_scale) || voltage_scale <= 0.0f ||
+              !std::isfinite(voltage_rms) || voltage_rms <= 0.0f) {
+            invalid(n, sec, errors, timeouts);
+            return;
+          }
+
+          id(bero_voltage_raw_rms).publish_state(raw_rms);
+          id(bero_voltage_fit_rms).publish_state(fit_rms);
+          id(bero_voltage_fit_residual_rms).publish_state(fit_residual_rms);
           id(bero_voltage_rms).publish_state(voltage_rms);
           id(bero_voltage_sample_count).publish_state(n);
           id(bero_voltage_sample_rate).publish_state(sps);
@@ -563,7 +705,12 @@ interval:
           id(bero_voltage_i2c_errors).publish_state(errors);
           id(bero_voltage_conversion_timeouts).publish_state(timeouts);
           id(bero_voltage_measurement_valid).publish_state(1);
+
           ESP_LOGI("bero_voltage",
-            "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV VRAW=%.6fV SCALE=%.1f Vrms=%.2fV I2C_ERR=%u TIMEOUT=%u VALID=1",
-            n, sec, sps, vmin, vmax, rms, VOLTAGE_SCALE, voltage_rms,
-            static_cast<unsigned int>(errors), static_cast<unsigned int>(timeouts));
+            "N=%d T=%.3fs SPS=%.1f A0_MIN=%.4fV A0_MAX=%.4fV "
+            "VRAW=%.6fV VFIT=%.6fV FIT_ERR=%.6fV SCALE=%.1f Vrms=%.2fV "
+            "I2C_ERR=%u TIMEOUT=%u VALID=1",
+            n, sec, sps, vmin, vmax, raw_rms, fit_rms,
+            fit_residual_rms, voltage_scale, voltage_rms,
+            static_cast<unsigned int>(errors),
+            static_cast<unsigned int>(timeouts));
