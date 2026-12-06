@@ -52,8 +52,7 @@ N=<sample_count> SPS=<sample_rate> Vrms=<voltage_rms>V Irms=<current_a>A Pphase=
 - ESPHome **2026.11.2**.
 - Firmware derleme zamanı: **2026-12-06 14:28:37 +0300**.
 - Cihaz: **ESP32 rev3.1**, 2 çekirdek.
-- OTA logunda API bağlantısı ve handshake başarılı.
-- Bu kayıt firmware'in derlenip cihaza yüklenerek çalıştığını gösteriyor.
+- API bağlantısı ve handshake başarılı; ölçüm satırları kayıt boyunca devam ediyor.
 
 ### Ölçüm özeti — boşta kaydı
 
@@ -69,26 +68,26 @@ N=<sample_count> SPS=<sample_rate> Vrms=<voltage_rms>V Irms=<current_a>A Pphase=
 | Vrms medyanı | 230.33 V |
 | Irms | 506/506 kayıtta 0.0000 A |
 | Pphase / Praw / VA | 506/506 kayıtta 0.00 |
+| Yayımlanan HA PF | 0.000 |
 | PF_VALID | 506/506 kayıtta 0 |
-| PFphase | 405 kayıtta nan; kalanlar sayısal ama geçersiz |
 
-### Yorum
+### Yorum ve önceki testlerle birlikte değerlendirme
 
-- Boşta davranış doğrulandı: akım, aktif güç ve görünür güç sıfır; PF_VALID=0.
-- Gerilim ölçümü çalışıyor; ortalama 230.28 V.
-- Örnekleme döngüsü sürekli çalışmış: ortalama N=54.91, SPS=271.22.
-- Sayısal PFphase değerleri geçerli PF ölçümü değildir; PF_VALID her satırda 0 olduğundan boşta gürültü/ara hesaplama çıktısı olarak değerlendirilmelidir.
-- Bu kayıt yük altında akım katsayısını, aktif gücü veya PF doğruluğunu kanıtlamaz.
+- Bu log **boşta davranışın runtime doğrulamasıdır**: yayımlanan Irms, aktif güç, görünür güç ve ana PF sıfır; PF_VALID=0.
+- Log satırındaki `PFphase` alanı 405 kayıtta `nan` görünürken HA ana PF sensörü 0.000 yayınlıyor. Bunlar aynı alan değildir: PFphase ara/hesaplanan tanı alanıdır; kullanıcıya yayımlanan ana PF ve geçerlilik bayrağı ayrı değerlendirilmelidir. Bu kayıtta ana PF'nin 0 olması ve PF_VALID=0 beklenen boşta davranışıdır.
+- Gerilim ölçümü çalışıyor; ortalama 230.28 V. Örnekleme döngüsü ortalama N=54.91 ve SPS=271.22 ile devam etmiş.
+- **Bu logun boşta olması, yük altında testlerin yapılmadığı anlamına gelmez.** Yük altı testleri 13:47–13:59 HA geçmişiyle daha önce tamamlandı ve [78.96° final test raporunda](2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md) 64 eşleşik aktif güç noktası, 71 gerilim, 44 akım ve 18 PF karşılaştırması olarak kayıtlıdır. O testin kabul sonuçları geçerliliğini korur.
+- Ayrıca 0.4 boşta PF davranışı raporunda ana PF=0 ve PF_VALID=0 no-load sentinel davranışı olarak açıklanmıştır. Bu yeni OTA logu, ana PF'nin boşta 0 yayınlandığını gerçek runtime kaydıyla destekler.
+- Dolayısıyla bu log, yük testi yerine geçmez; daha önce tamamlanan yük testlerini de geçersiz kılmaz. İki kayıt farklı test amaçlarını doğrular: yük altında ölçüm performansı ve boşta sıfırlama davranışı.
 
 ### Uyarılar
 
 - Üç ESPHome uyarısı optimizasyon önerisidir: `flash_chip: generic`, `minimum_chip_revision: "3.1"`, `sram1_as_iram: true`.
 - 14:29:23.538'de `esphome-device-builder` bağlantısında `CONNECTION_CLOSED errno=128` görülmüş; cihazın API bağlantısı başarılı olmuş ve ölçüm logları devam etmiştir.
-- Ham log saklanmıştır; sayısal özet ham dosyadan hesaplanmıştır.
 
 ### Sonuç
 
-**Derleme + OTA bağlantısı + boşta çalışma kaydı başarılı.** Kanıtlanan kapsam boşta ölçüm davranışıdır. Yük altında ölçüm kalibrasyonu ve PF doğrulaması tamamlanmış sayılmaz.
+**Bu kayıt, boşta Irms/W/VA/PF=0 ve PF_VALID=0 davranışını doğrulayan runtime kanıtıdır.** Yük altındaki ölçüm testleri daha önce tamamlanmış ve 78.96° final raporunda belgelenmiştir. Bu nedenle “yük altında testler henüz yapılmadı” şeklinde yorumlanmamalıdır.
 
 ## Koruma kararı
 
