@@ -1,3 +1,14 @@
+## 2026-12-06 — Modül 2 masaüstü referansı donduruldu: M2-REF-01
+
+- **Adı:** BERO Masaüstü Enerji Ölçüm Modülü.
+- **Karar:** Mevcut elektriksel ölçüm altyapısı Modül 2 masaüstü deneylerinde kullanılacak referans olarak donduruldu. Rutin yeni deneylerde akım/gerilim/güç/PF hesapları değiştirilmeden başlangıç platformu olarak kullanılacak.
+- **Kullanım alanı:** Yeni sensör, ADC, ses/titreşim algılama ve cihaz davranışı deneylerinde elektriksel referans ölçüm platformu.
+- **Ürün modülleri:** Modül 3 çamaşır makinesi; Modül 4 bulaşık makinesi. Bu ürünlerin ses/titreşim geliştirmeleri Modül 2'de ayrı deney kollarında yürütülecek.
+- **Referans kaydı:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md), [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
+- **Sürüm sınırı:** M2-REF-01 klasörüne derlenmiş olduğu kullanıcı tarafından teyit edilen 0.3 FINAL açıklama revizyonu kopyalandı. 0.4 boşta PF/polarite revizyonu tarihsel aday olarak korunuyor; derleme/runtime doğrulanmış gibi işaretlenmedi.
+
+---
+
 ## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer KAPANDI (2026-12-05)
 
 - **Nihai karar:** SCT ham RMS × sabit `K=27.0829 A/V` formülüyle çalışan bağımsız akım ölçer kodu bulundu, derlendi, ESP32D2 üzerinde çalıştırıldı ve kullanıcı tarafından sağlanan 500 eşleşmiş PZEM kaydı ile farklı yük ekran görüntülerinde doğrulandı.
