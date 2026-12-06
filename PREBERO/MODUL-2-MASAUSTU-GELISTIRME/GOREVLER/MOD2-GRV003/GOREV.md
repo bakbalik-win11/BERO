@@ -170,3 +170,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Rapor:** [78,96° final test sonuçları](RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md).
 - **Ham veri:** [HA history CSV](RAPOR/KAYIT/2026-12-06-BERO-FINAL-TEST-HISTORY.csv), [64 nokta eşleştirme](RAPOR/KAYIT/2026-12-06-BERO-FINAL-64-NOKTA-ESLESTIRILMIS-VERI.csv), [kademe özeti](RAPOR/KAYIT/2026-12-06-BERO-FINAL-YUK-KADEMESI-OZETI.csv).
 - **Sınır:** Ayrı ESPHome runtime log dosyası bu test için paylaşılmadı. MOD2-GRV003 ana görevi bu raporla kapatılmadı; yüksüz sıfırlama konusu açık kaldı.
+
+
+## 17. AKTIF-GUC-PF-TEST-0.4-FINAL — boşta PF=0 ve SCT polarite açıklaması (2026-12-06)
+
+- **Kod:** `KOD/AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE/esp32d2.yaml`.
+- **Rapor:** [0.4 boşta PF sıfır ve SCT polarite raporu](RAPOR/2026-12-06-AKTIF-GUC-PF-TEST-0.4-BOS-PF-SIFIR-SON-KOD.md).
+- **Kullanıcı gözlemi:** Boşta ana PF artık 1 değil 0 oldu. Kodda 5 VA altındaki görünür güçte ana PF=0.0, PF geçerliliği=0 ve ham PF=NAN davranışı açıklığa kavuşturuldu. PF=0 fiziksel PF ölçümü değil, no-load sentinel değeridir.
+- **SCT bağlantı kuralı:** Akım ADS1115 0x48 A0-A1 diferansiyel girişidir. Aynı SCT sekonder ucu daima A0, diğeri A1 üzerinde kalmalıdır. Uçlar ters çevrilirse RMS genliği değişmeyebilir; akım dalgasının işareti, aktif güç işareti ve faz düzeltme yönü değişebilir. PF mutlak oranla hesaplandığı için polarite hatasını gizleyebilir. Kablo renk/pad eşlemesi bilinmediğinden fiziksel bağlantı tahmin edilmedi; mevcut yön korunacak.
+- **Kod açıklama düzeltmeleri:** Gerilim fit dalgasının güç/PF hesabında kullanıldığı doğru yazıldı; 78,96° evrensel kalibrasyon değil deneysel aday olarak tanımlandı; 5 VA eşiğinin küçük gerçek yükleri de bastırabileceği belirtildi. Logda yayımlanan PF değerini göstermek için `published_pf` kullanıldı.
+- **Log/kanıt:** Kullanıcı PF=0 sonucunu bildirdi; bu oturumda ham runtime logu veya zaman damgalı HA CSV verilmedi. Rapor içindeki log satırı biçim şablonudur, gerçek log değildir.
+- **Doğrulama durumu:** Yeni 0.4 YAML'ın derlemesi ve cihaza yüklenmesi henüz yapılmadı. Önceki sürümlerin başarılı sonuçları 0.4'ün doğrulaması sayılmaz.
+- **Açık işler:** 0.4 derleme logu, cihaz runtime logu, boşta ve 5 VA eşik çevresi HA kaydı, mevcut SCT A0/A1 polaritesinin fiziksel teyidi.
+- **Ana görev:** MOD2-GRV003 AÇIK kalır; bu kod kaydı görevi kapatmaz.
