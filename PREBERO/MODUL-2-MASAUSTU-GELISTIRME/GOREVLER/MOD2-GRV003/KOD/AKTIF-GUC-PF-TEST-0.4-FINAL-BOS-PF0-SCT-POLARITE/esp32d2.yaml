@@ -1,5 +1,5 @@
 # ============================================================================
-# BERO – MOD2-GRV003 / BAĞIMSIZ SCT AKIM KATSAYISI TESTİ
+# BERO – MOD2-GRV003 / SCT AKIM, GERİLİM, AKTİF GÜÇ VE PF DENEYİ
 # DOSYA: esp32d2.yaml
 # SÜRÜM: AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE
 # ESPHome kimliği: esp32d2
@@ -33,8 +33,8 @@
 # - A0 ve A1 pinlerinin her birinin mutlak gerilimi ADS1115 GND-VDD sınırları
 #   içinde kalmalıdır. Diferansiyel PGA aralığı bu pin sınırlarını değiştirmez.
 # - SCT'nin iki sekonder ucu 0x48 üzerindeki A0 ve A1'e diferansiyel bağlanır.
-#   Mevcut kablo yönünü KORU: aynı SCT ucu daima A0'a, diğeri daima A1'e.
-#   Uçları ters çevirmek diferansiyel akım dalgasının işaretini ve V-I faz yönünü
+#   Mevcut fiziksel eşleşmeyi KORU: şu anda A0'a bağlı uç A0'da, A1'e bağlı
+#   uç A1'de kalmalı. Uçları ters çevirmek diferansiyel akım dalgasının işaretini ve V-I faz yönünü
 #   tersine çevirir. RMS/Irms genliği aynı kalabilir; aktif güç işareti ve 78,96°
 #   düzeltmenin yönü değişebilir. PF mutlak değerle hesaplandığından polarite
 #   hatasını gizleyebilir. Kablo renkleri/pad adları bu YAML'dan çıkarılamaz;
@@ -360,7 +360,7 @@ interval:
     then:
       - lambda: |-
           // SCT POLARITESI: 0x48 A0-A1 diferansiyel girişidir.
-          // Aynı fiziksel SCT sekonder ucunu daima A0, diğerini A1 yap.
+          // Mevcut A0 ucunu A0'da, mevcut A1 ucunu A1'de bırak; kabloları değiştirme.
           // Uçları değiştirmek akım dalgasının işaretini tersine çevirir:
           // RMS genliği aynı kalabilir, aktif güç işareti/faz düzeltme yönü değişir.
           // PF mutlak oran kullandığı için polarite hatasını tek başına yakalayamaz.
