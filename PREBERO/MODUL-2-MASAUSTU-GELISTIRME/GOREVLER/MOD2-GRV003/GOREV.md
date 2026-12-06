@@ -195,3 +195,13 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Rapor:** [0.3 final derleme kaydı](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md). Raporda YAML'ın beklenen ESP_LOGI biçimi ve alan yorumları, gerçek log olmadığı açıkça belirtilerek tutuldu.
 - **Koruma:** Önceki 0.3/0.4 kodları ve MOD2-GRV001 V1.6 değiştirilmedi.
 - **Ana görev:** MOD2-GRV003 açık kalır; 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması ayrı işlerdir.
+
+
+## 19. Gerçek ESP32D2 REV1 OTA boşta logu eklendi (2026-12-06)
+
+- Kullanıcının verdiği 3.556 satırlık gerçek OTA logu `LOG/2026-12-06-ESP32D2-REV1-OTA-LOG.txt` yolunda ham haliyle saklandı.
+- ESPHome 2026.11.2; firmware 14:28:37 +0300'de derlenmiş; ESP32 rev3.1; API bağlantısı/handshake başarılı.
+- 506 ölçüm satırı: Vrms ortalama 230.28 V, medyan 230.33 V; Irms tüm satırlarda 0; Pphase/Praw/VA tüm satırlarda 0; PF_VALID tüm satırlarda 0.
+- Ortalama SPS 271.22; N ortalama 54.91.
+- Kayıt boşta davranışını doğrular; yük altında akım katsayısı, güç ve PF kalibrasyonunu doğrulamaz.
+- Detaylı istatistik ve uyarı yorumu: [derleme ve test raporu](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md).
