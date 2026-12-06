@@ -455,3 +455,13 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Kullanıcı gözlemi rapora işlendi; bu oturumda ham runtime logu veya zaman damgalı HA CSV paylaşılmadığından gerçek log gibi sunulmadı. Log format örneği açıkça şablon olarak etiketlendi.
 - 0.4 YAML için derleme, yükleme ve runtime doğrulaması henüz yoktur. MOD2-GRV003 açık kalır.
 - **Kayıtlar:** [0.4 YAML](GOREVLER/MOD2-GRV003/KOD/AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE/esp32d2.yaml); [0.4 raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKTIF-GUC-PF-TEST-0.4-BOS-PF-SIFIR-SON-KOD.md).
+
+
+### 2026-12-06 — MODÜL 2 — M2-REF-01 masaüstü referans ölçüm modülü donduruldu
+
+- **Karar:** BERO elektriksel ölçüm altyapısı, Modül 2 masaüstü laboratuvarında tekrar kullanılacak sabit referans düzen olarak ayrıldı. Referans adı **BERO Masaüstü Enerji Ölçüm Modülü**, kimliği **M2-REF-01** olarak belirlendi.
+- **Kullanım:** Akım, gerilim, aktif güç, görünür güç ve PF ölçümlerinde yeni sensör/ADC/yazılım deneyleri için masaüstü karşılaştırma platformudur. PZEM harici referans olarak kalır; yüzde yüz birebir eşleşme zorunlu kabul ölçütü değildir.
+- **Kilit:** Test edilmiş katsayılar ve hesap yaklaşımı rutin deneyler için dondurulur. Değişiklik gerekirse yeni sürüm açılır; M2-REF-01'in mevcut YAML'ı üzerine yazılmaz.
+- **Ürün ayrımı:** Modül 2 laboratuvar ve ortak referans platformu olarak devam eder. Çamaşır makinesi Modül 3, bulaşık makinesi Modül 4 ürün hedefidir. Ses ve titreşim sensörleri bu ürünlere yönelik ayrı geliştirme kollarında ele alınacaktır.
+- **Kanıt sınırı:** Referans klasörüne derlenmiş olduğu kullanıcı tarafından teyit edilen 0.3 FINAL açıklama revizyonunun kopyası alındı. 0.4 boşta PF/polarite revizyonu ayrı tarihsel aday olarak korunur; bu kayıt 0.4'ün derleme/runtime doğrulamasını ileri sürmez.
+- **İlgili kayıt:** [M2-REF-01 README](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md); [YAML](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml); [0.3 derleme raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md); [yük testi raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md).
