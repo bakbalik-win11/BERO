@@ -429,3 +429,18 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Edinilen tecrübe:** Osiloskop ham dalga biçimini görünür kılıyor; yük tipi, yük seviyesi ve prob teması dalga gözlemini etkileyebilir. Kettle gibi elektronik devre içeren yük ile ampul yükü aynı dalga biçimini üretmek zorunda değildir.
 - **Karar:** Yazılım, ADS1115, V1.6 K(x), PF hesabı ve kalibrasyon değiştirilmedi. Sabit prob/kanal eşlemesiyle tekrarlı gözlem yapılacak.
 - **Ayrıntılı rapor:** [FNIRSI SCT / gerilim trafosu dalga ve yük gözlemleri](GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-FNIRSI-SCT-TRAFO-FAZ-VE-YUK-GOZLEMLERI.md).
+
+
+### 2026-12-06 — MOD2-GRV003 — 78,96° final test verisi ve raporu
+
+- **Test:** Kullanıcının cihazda çalıştırdığı 78,96° faz düzeltmeli, PF ayrıştırmalı ve tam sıfır RMS kabul eden firmware ile 13:47:00–13:59:59 TSİ Home Assistant kaydı incelendi.
+- **Kod:** `KOD/AKTIF-GUC-PF-TEST-0.3-FINAL/esp32d2.yaml`. K=27.0829 A/V, RN ölçeği 1420.4 ve faz=78.96° korundu. Küçük kod iyileştirmesi `current_raw_rms >= 0.0f` koşuludur.
+- **Güç:** 13:50:45–13:57:45 aralığında 64 yakın zaman eşleşmesinde PZEM ortalaması 74.531 W, BERO 75.369 W; fark +0.838 W (+%1.12 ortalama bias), korelasyon 0.9997.
+- **Gerilim:** 71 yakın zaman eşleşmesinde PZEM 229.801 V, BERO 229.667 V; fark −0.135 V.
+- **Akım:** 44 eşleşmede PZEM 0.3902 A, BERO 0.4074 A; ortalama fark +0.0172 A. Medyan fark +0.0012 A; bazı yüksek yük/geçiş örnekleri ortalamayı etkiliyor.
+- **PF:** 18 eşleşmede PZEM 0.8328, BERO 0.8448; ortalama mutlak fark 0.0188. 78.96° düzeltme yük PF değişimini iyi izliyor. PZEM PF örnek sayısı 64 güç noktasının tamamını karşılaştırmaya yetmiyor.
+- **VA:** PZEM'in V×I değerinden türetilen referansla 35 eşleşmede BERO VA ortalaması yakın çıktı; PZEM'de doğrudan VA sensörü bulunmadığından bu, türetilmiş karşılaştırmadır.
+- **Açık bulgu:** PZEM 0 W iken yüksüz bölümde BERO Irms ortalama 0.01315 A, VA ortalama 3.021 VA oldu. Mevcut 2 VA no-load eşiği bu gürültüyü bastırmaya yetmedi. Sıfır RMS'in geçerli sayılması düzeltmesi kodda bulunuyor, ancak analog gürültü tabanını tek başına sıfırlamıyor.
+- **Karar:** Vrms, W ve yük altı PF güçlü biçimde doğrulandı; Irms genel olarak yakın olmakla birlikte yüksek yük/geçiş sınırları raporda korundu. Yüksüz sıfır eşiği ayrı takip işi olarak açık kaldı; 2 VA eşiği bu testle başarılı kabul edilmedi. MOD2-GRV003 ana görevi kapatılmadı.
+- **Kayıtlar:** [Final test raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md); [ham HA geçmişi](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-TEST-HISTORY.csv); [64 nokta eşleştirilmiş veri](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-64-NOKTA-ESLESTIRILMIS-VERI.csv); [yük kademesi özeti](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-YUK-KADEMESI-OZETI.csv).
+- **Kanıt sınırı:** Bu final test koşusuna ait ayrı ESPHome runtime log dosyası paylaşılmadı; değerlendirme HA CSV geçmişine dayanıyor.
