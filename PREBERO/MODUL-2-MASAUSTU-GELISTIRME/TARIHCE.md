@@ -444,3 +444,14 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Karar:** Vrms, W ve yük altı PF güçlü biçimde doğrulandı; Irms genel olarak yakın olmakla birlikte yüksek yük/geçiş sınırları raporda korundu. Yüksüz sıfır eşiği ayrı takip işi olarak açık kaldı; 2 VA eşiği bu testle başarılı kabul edilmedi. MOD2-GRV003 ana görevi kapatılmadı.
 - **Kayıtlar:** [Final test raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md); [ham HA geçmişi](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-TEST-HISTORY.csv); [64 nokta eşleştirilmiş veri](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-64-NOKTA-ESLESTIRILMIS-VERI.csv); [yük kademesi özeti](GOREVLER/MOD2-GRV003/RAPOR/KAYIT/2026-12-06-BERO-FINAL-YUK-KADEMESI-OZETI.csv).
 - **Kanıt sınırı:** Bu final test koşusuna ait ayrı ESPHome runtime log dosyası paylaşılmadı; değerlendirme HA CSV geçmişine dayanıyor.
+
+
+### 2026-12-06 — MOD2-GRV003 — AKTIF-GUC-PF-TEST-0.4: no-load PF sentinel ve SCT polaritesi
+
+- Kullanıcı, boşta PF'nin 1 değil 0 olduğunu bildirdi. 5 VA altı no-load koşulunda ana PF sensörü 0.0 yayınlar; PF_VALID=0 kalır. Bu değer fiziksel PF ölçümü değildir.
+- Yeni kod sürümü `AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE` ayrı klasöre eklendi; önceki 0.3 final ve tarihsel adaylar korunur.
+- SCT 0x48 A0-A1 diferansiyel girişinin polarite kuralı kod içinde ve raporda açıklandı: aynı sekonder ucu A0, diğeri A1 olarak sabit kalmalıdır. Uç değişimi RMS'i koruyabilir ancak aktif güç işaretini/faz yönünü tersine çevirebilir; PF'nin mutlak oranı polarite hatasını maskeleyebilir.
+- Başlık açıklamalarında fit edilmiş gerilimin güç/PF hesabındaki gerçek rolü düzeltildi; 78,96° adayının evrensel kalibrasyon olmadığı ve 5 VA eşiğinin düşük gerçek yükleri de bastırabileceği belirtildi. Logda yayımlanan PF alanı kullanılacak şekilde `published_pf` eklendi.
+- Kullanıcı gözlemi rapora işlendi; bu oturumda ham runtime logu veya zaman damgalı HA CSV paylaşılmadığından gerçek log gibi sunulmadı. Log format örneği açıkça şablon olarak etiketlendi.
+- 0.4 YAML için derleme, yükleme ve runtime doğrulaması henüz yoktur. MOD2-GRV003 açık kalır.
+- **Kayıtlar:** [0.4 YAML](GOREVLER/MOD2-GRV003/KOD/AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE/esp32d2.yaml); [0.4 raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKTIF-GUC-PF-TEST-0.4-BOS-PF-SIFIR-SON-KOD.md).
