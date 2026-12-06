@@ -157,3 +157,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Sonuç:** Kullanıcı mevcut doğruluk ve yük takibini yeterli kabul etti. Yeni katsayı arayışı durduruldu; K=27.0829 korunacak.
 - **Ayrıntılı sonuç:** [AKIM-KATSAYI-TEST-0.2 kapanış raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 - **Ana görev durumu:** MOD2-GRV003 bütünüyle kapanmadı. 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması ayrı işler olarak açık kaldı.
+
+
+## 16. AKTIF-GUC-PF-TEST-0.3-FINAL — 78,96° final test (2026-12-06)
+
+- **Kod:** `KOD/AKTIF-GUC-PF-TEST-0.3-FINAL/esp32d2.yaml`. Önceki 78,96° adayı ve 80° çalışan snapshot değiştirilmedi.
+- **Kod iyileştirmesi:** `current_raw_rms > 0.0f` yerine `current_raw_rms >= 0.0f`; tam sıfır akım RMS tek başına pencereyi geçersiz kılmaz.
+- **Kalibrasyon sabitleri:** K=27.0829 A/V, RN ölçeği 1420.4, faz=78.96°.
+- **Test sonucu:** 13:50:45–13:57:45 ev yükü bölümündeki 64 eşleşik güç noktasında PZEM 74.531 W, BERO 75.369 W; ortalama fark +0.838 W (+%1.12). 71 Vrms, 44 Irms ve 18 PF eşleşmesiyle çapraz kontrol raporda verilmiştir.
+- **Kabul:** Vrms, ev yükü bölümünde aktif güç ve yük altı PF güçlü sonuç verdi. Irms genel olarak yakın, ancak yüksek akım ve kademe geçişlerinde farklar var. VA, PZEM V×I türetilmiş referansıyla kontrol edildi.
+- **Açık:** Yüksüz bölümde PZEM 0 W iken BERO ortalama Irms=0.01315 A ve VA=3.021 VA gösterdi. 2 VA no-load eşiği mevcut boşta gürültüsünü sıfırlamıyor. Sıfırlama eşiği, en küçük gerçek yükü yanlışlıkla sıfırlamayacak yeni veriyle belirlenmeli.
+- **Rapor:** [78,96° final test sonuçları](RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md).
+- **Ham veri:** [HA history CSV](RAPOR/KAYIT/2026-12-06-BERO-FINAL-TEST-HISTORY.csv), [64 nokta eşleştirme](RAPOR/KAYIT/2026-12-06-BERO-FINAL-64-NOKTA-ESLESTIRILMIS-VERI.csv), [kademe özeti](RAPOR/KAYIT/2026-12-06-BERO-FINAL-YUK-KADEMESI-OZETI.csv).
+- **Sınır:** Ayrı ESPHome runtime log dosyası bu test için paylaşılmadı. MOD2-GRV003 ana görevi bu raporla kapatılmadı; yüksüz sıfırlama konusu açık kaldı.
