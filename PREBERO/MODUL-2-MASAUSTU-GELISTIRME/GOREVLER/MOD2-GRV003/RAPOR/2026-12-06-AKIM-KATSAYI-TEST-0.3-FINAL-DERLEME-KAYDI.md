@@ -41,6 +41,55 @@ N=<sample_count> SPS=<sample_rate> Vrms=<voltage_rms>V Irms=<current_a>A Pphase=
 
 **Kayıt disiplini:** Ham build logu ve runtime logu geldiğinde bu rapora ayrı ayrı eklenmelidir. Şablon satır gerçek ölçüm kanıtı yerine kullanılamaz.
 
+
+
+## Gerçek cihaz logu — 2026-12-06 14:29:21–14:37:47 TSİ
+
+**Kaynak:** Kullanıcının yüklediği `Yapıştırılan metin(20261206-113753).txt`. 3.556 satır / 243.119 karakter. Ham dosya: [ESP32D2 OTA logu](../LOG/2026-12-06-ESP32D2-REV1-OTA-LOG.txt).
+
+### Derleme ve bağlantı kanıtı
+
+- ESPHome **2026.11.2**.
+- Firmware derleme zamanı: **2026-12-06 14:28:37 +0300**.
+- Cihaz: **ESP32 rev3.1**, 2 çekirdek.
+- OTA logunda API bağlantısı ve handshake başarılı.
+- Bu kayıt firmware'in derlenip cihaza yüklenerek çalıştığını gösteriyor.
+
+### Ölçüm özeti — boşta kaydı
+
+506 adet `bero_power` ölçüm satırı incelendi.
+
+| Alan | Sonuç |
+|---|---:|
+| Kayıt süresi | 8 dk 25 sn (14:29:22–14:37:47) |
+| Örnek sayısı N | 54–55, ortalama 54.91 |
+| Efektif SPS | 265.7–272.2, ortalama 271.22 |
+| Vrms | min 227.11 V / maks 233.23 V |
+| Vrms ortalaması | 230.28 V |
+| Vrms medyanı | 230.33 V |
+| Irms | 506/506 kayıtta 0.0000 A |
+| Pphase / Praw / VA | 506/506 kayıtta 0.00 |
+| PF_VALID | 506/506 kayıtta 0 |
+| PFphase | 405 kayıtta nan; kalanlar sayısal ama geçersiz |
+
+### Yorum
+
+- Boşta davranış doğrulandı: akım, aktif güç ve görünür güç sıfır; PF_VALID=0.
+- Gerilim ölçümü çalışıyor; ortalama 230.28 V.
+- Örnekleme döngüsü sürekli çalışmış: ortalama N=54.91, SPS=271.22.
+- Sayısal PFphase değerleri geçerli PF ölçümü değildir; PF_VALID her satırda 0 olduğundan boşta gürültü/ara hesaplama çıktısı olarak değerlendirilmelidir.
+- Bu kayıt yük altında akım katsayısını, aktif gücü veya PF doğruluğunu kanıtlamaz.
+
+### Uyarılar
+
+- Üç ESPHome uyarısı optimizasyon önerisidir: `flash_chip: generic`, `minimum_chip_revision: "3.1"`, `sram1_as_iram: true`.
+- 14:29:23.538'de `esphome-device-builder` bağlantısında `CONNECTION_CLOSED errno=128` görülmüş; cihazın API bağlantısı başarılı olmuş ve ölçüm logları devam etmiştir.
+- Ham log saklanmıştır; sayısal özet ham dosyadan hesaplanmıştır.
+
+### Sonuç
+
+**Derleme + OTA bağlantısı + boşta çalışma kaydı başarılı.** Kanıtlanan kapsam boşta ölçüm davranışıdır. Yük altında ölçüm kalibrasyonu ve PF doğrulaması tamamlanmış sayılmaz.
+
 ## Koruma kararı
 
 - MOD2-GRV001 V1.6, AKKOR-AMPUL-KALIBRASYON-0.1 ve önceki 0.3/0.4 deney dosyaları değiştirilmedi.
