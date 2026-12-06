@@ -201,7 +201,9 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 
 - Kullanıcının verdiği 3.556 satırlık gerçek OTA logu `LOG/2026-12-06-ESP32D2-REV1-OTA-LOG.txt` yolunda ham haliyle saklandı.
 - ESPHome 2026.11.2; firmware 14:28:37 +0300'de derlenmiş; ESP32 rev3.1; API bağlantısı/handshake başarılı.
-- 506 ölçüm satırı: Vrms ortalama 230.28 V, medyan 230.33 V; Irms tüm satırlarda 0; Pphase/Praw/VA tüm satırlarda 0; PF_VALID tüm satırlarda 0.
+- 506 ölçüm satırı: Vrms ortalama 230.28 V, medyan 230.33 V; Irms tüm satırlarda 0; Pphase/Praw/VA tüm satırlarda 0; HA ana PF tüm satırlarda 0.000; PF_VALID tüm satırlarda 0.
 - Ortalama SPS 271.22; N ortalama 54.91.
-- Kayıt boşta davranışını doğrular; yük altında akım katsayısı, güç ve PF kalibrasyonunu doğrulamaz.
-- Detaylı istatistik ve uyarı yorumu: [derleme ve test raporu](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md).
+- Bu kayıt boşta sıfırlama davranışını runtime seviyesinde doğrular. PFphase tanı alanındaki NAN değerleri, HA ana PF sensörünün 0 yayınlamasından ayrı bir alandır.
+- **Yük altı testleri tamamlanmıştır:** 2026-12-06 78.96° final testinde 64 aktif güç, 71 gerilim, 44 akım ve 18 PF eşleşmesi analiz edilmiştir. Ayrıntı: `RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md`.
+- Bu OTA boşta kaydı yük testinin yerine geçmez ve tamamlanmış yük testlerini açık/eksik hale getirmez. İki kanıt farklı koşulları doğrular.
+- Detaylı boşta log analizi: [derleme ve test raporu](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md).
