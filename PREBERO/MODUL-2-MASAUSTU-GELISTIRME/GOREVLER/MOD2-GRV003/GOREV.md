@@ -183,3 +183,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Doğrulama durumu:** Yeni 0.4 YAML'ın derlemesi ve cihaza yüklenmesi henüz yapılmadı. Önceki sürümlerin başarılı sonuçları 0.4'ün doğrulaması sayılmaz.
 - **Açık işler:** 0.4 derleme logu, cihaz runtime logu, boşta ve 5 VA eşik çevresi HA kaydı, mevcut SCT A0/A1 polaritesinin fiziksel teyidi.
 - **Ana görev:** MOD2-GRV003 AÇIK kalır; bu kod kaydı görevi kapatmaz.
+
+
+## 18. AKIM-KATSAYI-TEST-0.3-FINAL-ACIKLAMA-REV1 — derlenmiş final arşivi (2026-12-06)
+
+- **Kod:** `KOD/AKIM-KATSAYI-TEST-0.3-FINAL-ACIKLAMA-REV1/esp32d2.yaml`.
+- **Durum:** Kullanıcı bu onaylı REV1 YAML'ın derlendiğini teyit etti; derlenmiş final olarak ayrı klasöre kaydedildi.
+- **Değişiklik:** Yalnız açıklama/yorum metinleri düzenlendi; C++ hesaplama mantığı değiştirilmedi. Lambda içindeki 50 Hz fit açıklaması güç hesabındaki gerçek kullanımı yansıtacak şekilde düzeltildi.
+- **Derleme kanıt sınırı:** Ham build logu bu kayıt sırasında paylaşılmadı. Bu nedenle log satırı, ESPHome/ESP-IDF sürümü ve bellek kullanım bilgisi uydurulmadı.
+- **Runtime kanıt sınırı:** Bu onay derleme başarısını kapsar; yeni cihaz yükleme/runtime veya fiziksel test sonucu olarak yorumlanmaz.
+- **Rapor:** [0.3 final derleme kaydı](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md). Raporda YAML'ın beklenen ESP_LOGI biçimi ve alan yorumları, gerçek log olmadığı açıkça belirtilerek tutuldu.
+- **Koruma:** Önceki 0.3/0.4 kodları ve MOD2-GRV001 V1.6 değiştirilmedi.
+- **Ana görev:** MOD2-GRV003 açık kalır; 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması ayrı işlerdir.
