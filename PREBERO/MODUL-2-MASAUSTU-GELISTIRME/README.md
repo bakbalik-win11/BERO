@@ -34,3 +34,13 @@ Modül 2'ye özgü kod ve deney raporu şablonları aşağıdaki `SABLONLAR/` kl
 Modül 2'de her kod/YAML dosyası amacını, kapsamını, görev/sürüm/test kimliğini, donanım ve gerçek bağlantıları, parametreleri, beklenen davranışı ve sınırlamalarını kendi başlığında açıklar.
 
 Her test raporu deney amacını, test edilen kod sürümünü, donanım/bağlantı düzenini, yöntemi, ham veri ve log kaynaklarını, gerçek çıktıyı, çıktının yorumunu, sonucu, sınırlamaları ve alınan kararı içerir. Başarılı kodun temsili gerçek log örneği ve satır yorumları da saklanır. Başarısız ve sonuçsuz denemeler silinmez.
+
+
+## Dondurulmuş masaüstü referansı — M2-REF-01
+
+- **Adı:** BERO Masaüstü Enerji Ölçüm Modülü.
+- **Kimlik:** `M2-REF-01`.
+- **Kullanım:** Modül 2 masaüstü testlerinde sabit elektriksel ölçüm referansı olarak kullanılacaktır; yeni sensör ve algoritma deneyleri bununla karşılaştırılır.
+- **Durum:** Referans konfigürasyonu donduruldu. Akım/gerilim/güç/PF katsayıları rutin deneyler sırasında değiştirilmez.
+- **Kayıt:** [M2-REF-01 teknik tanımı ve YAML](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md).
+- **Ürün ayrımı:** Çamaşır makinesi Modül 3, bulaşık makinesi Modül 4 ürün hedefidir. Ses/titreşim geliştirmeleri önce Modül 2'de ayrı deney kollarında yürütülür.
