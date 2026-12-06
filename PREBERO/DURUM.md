@@ -759,3 +759,14 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - Hesap ve veri kaynakları: [Akkor ampul yeni akım katsayısı ön analizi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKKOR-AMPUL-YENI-AKIM-KATSAYISI-ON-ANALIZI.md).
 - Eski MOD2-GRV001 V1.6 YAML ve K(x) modeli değiştirilmedi. Elektronik yük/LED verileri bu modele katılmadı.
 - **Durum:** Kod depoya aday olarak eklendi; derleme, cihaza yükleme ve fiziksel runtime doğrulaması henüz yapılmadı. 18 W seviyesinde aynı yeni bağlantı düzenine ait eşleşmiş ham RMS/PZEM akım noktası doğrulanamadı.
+
+## MOD2-GRV003 — 2026-12-06 / AKTIF-GUC-PF-TEST-0.4-FINAL
+
+- Yeni kod sürümü: [AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/AKTIF-GUC-PF-TEST-0.4-FINAL-BOS-PF0-SCT-POLARITE/esp32d2.yaml).
+- Kullanıcı, boşta PF'nin 1 yerine 0 olduğunu bildirdi. Yazılım davranışı: 5 VA altı no-load durumunda ana PF=0.0 sentinel, PF_VALID=0; ham PF geçersiz/NAN. Bu 0, ölçülmüş fiziksel PF değildir.
+- SCT uç polaritesi kod başlığına eklendi: mevcut aynı uç A0'da, diğer uç A1'de sabit kalmalı. Uç değişimi RMS genliğini koruyabilir ancak aktif güç işaretini ve faz yönünü tersine çevirebilir; PF mutlak oranı bu hatayı gizleyebilir.
+- Açıklama düzeltmeleri ve yayımlanan PF ile log alanını eşitleyen küçük kod değişikliği raporda kayıtlı.
+- **Kanıt sınırı:** PF=0 kullanıcı gözlemidir; yeni sürümün ham runtime logu/HA CSV'si bu oturumda verilmedi. 0.4 derleme ve yükleme yapılmadı.
+- **Sonraki adım:** 0.4 derleme + tam log; cihaz runtime; boşta ve 5 VA eşik çevresi HA kaydı; SCT A0/A1 mevcut polarite teyidi.
+- **Durum:** Kod depoda; cihaz doğrulaması bekliyor. MOD2-GRV003 AÇIK.
+- **Rapor:** [2026-12-06 0.4 boşta PF ve SCT polarite kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKTIF-GUC-PF-TEST-0.4-BOS-PF-SIFIR-SON-KOD.md).
