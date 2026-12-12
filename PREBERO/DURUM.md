@@ -14,8 +14,9 @@
 
 1. İki SCT013 100 A / 1 V sensörü, mevcut 220 Ω ve 22 Ω SMD dirençleri birlikte söküp tek dirençle değiştirerek uyarlamak: 390 Ω ile 5–6 A / 1 V hedefli SCT-05/06; 120 Ω ile 15 A / 1 V hedefli SCT-15. Ardından güvenli elektriksel test ve hedef doğrulaması yapmak.
 2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
-3. ADC giriş koşulları ve güvenli bağlantı doğrulandıktan sonra ZMCT103C için ham ESP32 ADC örneklemesi yapılması.
-4. Bu deneylerin gerçek YAML/kod, log, ham veri ve rapor bağlantılarının ilgili görev klasörüne eklenmesi.
+3. ZMCT103C için entegre/pad işlevini ve ADC giriş koşullarını doğrulayıp ham ESP32 ADC örneklemesi yapmak.
+4. ZMCT116A ve ZMCT206-1500 akım trafolarını üretici pinout'u ve ADS1115 giriş uyumluluğu doğrulandıktan sonra mevcut BERO kodu + ADS1115 ile ayrı ayrı ham sinyal testine almak.
+5. Bu deneylerin gerçek YAML/kod, log, ham veri ve rapor bağlantılarını ilgili görev klasörüne eklemek.
 
 ## MOD2-GRV003 — açık SCT sensör üretim işi (2026-12-12)
 
@@ -27,10 +28,19 @@
 - Bu direnç değerleri ve hedefler kullanıcı tarafından belirlenen üretim planıdır; elektriksel testle henüz doğrulanmadı. Fiziksel modifikasyon yapılmadı.
 - Ayrıntılı iş sırası, güvenlik kontrolleri ve kabul ölçütleri: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2a-açık-üretim-işi--sct013-100-a-1-v-sensörlerin-direnç-değişimiyle-uyarlanması).
 
+## MOD2-GRV003 — açık ek sensör deneyi: ZMCT116A ve ZMCT206-1500 (2026-12-12)
+
+- Kullanıcı, aynı sensör geliştirme çalışması kapsamında ZMCT116A ve ZMCT206-1500 akım trafolarını da deneyeceğini bildirdi.
+- Kullanıcının belirttiği test platformu mevcut BERO akım ölçüm kodu ve mevcut ADS1115 donanımıdır.
+- Paylaşılan ürün listesi ekran görüntüsünde her model için 2 adet miktarı görünür; teslim alma veya fiziksel test tamamlanması anlamına gelmez.
+- Üretici pinout'u, sekonder/burden yapısı ve ADS1115 analog giriş uyumluluğu doğrulanmadan bağlantı yapılmayacak.
+- Deney planı açık; bu iki model için henüz bağlantı, ham ADC ölçümü, kod çalıştırma veya fiziksel test sonucu yok.
+- Ayrıntılı kontrol listesi: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2b-açık-karşılaştırmalı-sensör-deneyi--zmct116a-ve-zmct206-1500).
+
 ## Son tamamlanan alt çalışma
 
 - **AKIM-KATSAYI-TEST-0.2:** K=27.0829 A/V bağımsız akım ölçer alt çalışması kapatılmıştır.
-- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; SCT013 100 A / 1 V sensörlerden direnç değişimiyle 5–6 A / 1 V ve 15 A / 1 V sensör üretimi ile ZMCT103C işleri açık kalır.
+- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; SCT013 100 A / 1 V sensörlerden direnç değişimiyle 5–6 A / 1 V ve 15 A / 1 V sensör üretimi, ZMCT103C araştırması ve ZMCT116A/ZMCT206-1500 mevcut kod + ADS1115 deneyleri açık kalır.
 - **Ayrıntılı kayıt:** [Kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 
 ## Korunan referans ve kararlar
