@@ -22,9 +22,7 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
 2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (klasör: MODUL-2-MASAUSTU-GELISTIRME)
-3. Modül 3 – Çamaşır Makinesi
-4. Modül 4 – Bulaşık Makinesi (ürün hedefi tanımlı; ön geliştirme Modül 2'de, fiziksel ürünleştirme henüz başlamadı)
-5. Modül 5 – Ana Pano
+
 
 ## Destek ve referans birimleri
 
