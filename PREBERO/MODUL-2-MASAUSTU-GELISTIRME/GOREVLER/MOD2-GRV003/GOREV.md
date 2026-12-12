@@ -354,3 +354,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Ayrıntılı gerçek log ve yorum:** [ZMCT206-1500 75 Ω burden sonrası ilk runtime raporu](RAPOR/2026-12-12-ZMCT206-1500-ILK-RUNTIME-75R-BURDEN.md).
 - **Sonraki adım:** Önce yük kapalı baseline, sonra tek sabit yükte eşzamanlı PZEM akımı + ham RMS, tekrar ölçümü ve ardından ampul+ütü noktası. Birden fazla geçerli nokta olmadan K FINAL yapılmaz.
 - **Durum:** Ham RMS runtime doğrulandı; sabit yük testi, PZEM karşılaştırması, kalibrasyon ve nihai K tamamlanmadı.
+
+
+## 24. ZMCT206-1500 — PZEM ile ilk yük noktası eşleştirmesi (2026-12-12)
+
+- **Kaynak:** Kullanıcının Home Assistant history CSV dışa aktarımı `history - 2026-12-12T221650.728.csv`; zaman aralığı 19:15:00–19:16:50 UTC (Türkiye saati 22:15–22:16:50).
+- **PZEM:** Gerilim 229,2–231,0 V; güç 43,4–43,8 W; kaydedilen akım güncellemeleri 0,189–0,190 A; frekans 49,9–50,0 Hz.
+- **ZMCT:** Ham RMS 99 sayısal kayıt üzerinden 9,3516–9,5583 mV; ortalama 9,4520 mV; standart sapma 0,0495 mV. Efektif örnekleme ortalaması 362,8 SPS; ölçüm penceresi ortalaması 201,3 ms.
+- **Eşleştirme:** ±2 saniye zaman toleransında iki akım/RMS noktası: 0,189 A / 9,40 mV → 20,107 A/V; 0,190 A / 9,38 mV → 20,256 A/V. İki noktanın katsayı ortalaması yaklaşık **20,18 A/V**.
+- **Sınırlar:** CSV'de yükün fiziksel adı ve sıfır-yük bölümü yoktur. PZEM akımı yalnız üç kez güncellenmiştir; iki nokta eşleştirilebilmiştir. Bu nedenle 20,18 A/V yalnız geçici tek yük seviyeli gözlemdir, FINAL değildir.
+- **Yazılım kararı:** YAML içindeki K=0 değiştirilmedi; amper entity'si NAN kalır. Sıfır-yük baseline, birden fazla sabit yük, tekrar ve daha sık zaman eşleşmiş PZEM akım kayıtları beklenir.
+- **Ayrıntılı CSV analizi:** [ZMCT206-1500 PZEM ilk yük eşleştirme raporu](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
+- **Durum:** İlk PZEM yük noktası incelendi; kalibrasyon tamamlanmadı.
