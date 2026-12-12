@@ -118,3 +118,13 @@ Bunlar ideal oran hesabıdır; gerçek dalga biçimi, tolerans, faz/doğrusallı
 - ZMCT206-1500 için kullanılan 20,37 A/V katsayısı ZMCT116A'ya aktarılmaz.
 - SCT referansıyla aynı primer akım seviyelerinde eşleştirilmiş ölçümler alındıktan sonra ZMCT116A katsayısı hesaplanacaktır.
 - Derleme, OTA ve fiziksel ölçüm bu dokümantasyon kaydıyla doğrulanmış sayılmaz.
+
+
+## MOD2-GRV003 — ZMCT116A katsayı öncesi firmware açıklama sürümü (2026-12-13)
+
+- ZMCT116A için bağımsız ESP32-C3 test YAML'ının açıklamaları; sensör modeli, 2500:1 oran, pin 1-2 sekonder bağlantısı, pin 3-4 boş pinleri ve ölçülmüş 98,60 Ω burden değerine göre düzenlendi.
+- ADS1115 A0-A1 diferansiyel okuma, ±2,048 V PGA, 200 ms pencere, DC ortalama çıkarma ve AC RMS algoritması korunur.
+- Katsayı **K=0.0 A/V** bırakılmıştır. ZMCT206-1500 için kullanılan 20,37 A/V bu sensöre taşınmaz.
+- Sonraki aşamada aynı yük noktalarında referans akım (PZEM/SCT) ve ZMCT116A ham RMS zaman eşleştirmesi yapılarak K hesaplanacaktır. Tek nokta katsayısı nihai kabul için yeterli sayılmayacaktır.
+- ZMCT206-1500 YAML derlemesinin kullanıcı tarafından başarılı olduğu bildirilmiştir; bu teyit ZMCT116A YAML derlemesi anlamına gelmez.
+- **Durum:** Açıklamalar güncellendi; ZMCT116A katsayısı, derleme, OTA ve fiziksel ölçüm doğrulaması bekliyor.
