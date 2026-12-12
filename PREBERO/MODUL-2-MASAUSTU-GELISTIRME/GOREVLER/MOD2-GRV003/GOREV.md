@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi
 
 - **Açılış tarihi:** 2026-12-05
-- **Durum:** AÇIK — MOD2-GRV003 ana görevi 5 A/15 A SCT konfigürasyonlarının fiziksel testleri ve ZMCT103C araştırması için sürüyor. **AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer alt çalışması 2026-12-05 tarihinde tamamlandı ve kapatıldı.**
+- **Durum:** AÇIK — MOD2-GRV003 kapsamında yalnızca iki SCT013 modifikasyonunun fiziksel testleri kaldı: 5–6 A / 1 V hedefli 390 Ω modifikasyonu ve 15 A / 1 V hedefli 120 Ω modifikasyonu. **ZMCT206-1500 karşılaştırmalı sensör deneyi 2026-12-13 tarihinde tamamlandı ve OK kabul edildi (bkz. bölüm 33). AKIM-KATSAYI-TEST-0.2 alt çalışması 2026-12-05 tarihinde tamamlanıp kapatıldı.**
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
 - **İlgili donanım:** Daha önceki ölçüm kayıtlarında YHDC SCT013-030 (30 A / 1 V) kullanılmıştır. Yeni sensör üretim çalışmasının başlangıç donanımı YHDC SCT013 100 A / 1 V'tur. ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı da görev kapsamındadır.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
@@ -50,7 +50,7 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 - **Kabul ölçütü:** SCT-05/06 için hedeflenen 5–6 A primer akımda yaklaşık 1 V RMS; SCT-15 için hedeflenen 15 A primer akımda yaklaşık 1 V RMS çıkışın ölçümle gösterilmesi. Ara akım noktalarıyla doğrusallık ve tekrarlanabilirlik de kontrol edilecek.
 - Bu kayıt bir üretim planıdır. Modifikasyon, elektriksel test, hedef aralık doğrulaması ve BERO ile karşılaştırma henüz tamamlanmış olarak kabul edilmez.
 
-## 2B. Açık karşılaştırmalı sensör deneyi — ZMCT116A ve ZMCT206-1500
+## 2B. Tarihsel karşılaştırmalı sensör deneyi planı — ZMCT116A ve ZMCT206-1500
 
 ### Deney önceliği ve sıra
 
@@ -90,7 +90,7 @@ Bu sıralama yalnızca deney planı önceliğidir; ZMCT116A'nın test edildiği 
 - Deney adayları ve sırası: **1) ZMCT116A (ilk deney), 2) ZMCT206-1500 (ikinci deney).**
 - Ölçüm platformu: bağımsız ESP32-C3 (QFN32, revision v0.4) test kartı. ADC seçimi (dahili ADC / harici ADS1115) ve pin eşlemesi bağlantı tasarımında kesinleştirilecek.
 - Ön koşul: veri sayfası/pinout ve elektriksel giriş uyumluluğu doğrulaması.
-- **Durum:** Deney planı açık. ESP32-C3 QFN32 rev v0.4 bağımsız test kartı olarak belirlendi. ADC mimarisi, pin bağlantısı, burden/analog ön devre, firmware, derleme ve fiziksel test henüz yapılmadı. ZMCT116A katsayısı çıkarılmadı; BERO kod entegrasyonu yapılmadı. ZMCT206-1500 ikinci sırada bekliyor.
+- **Tarihsel durum notu:** Bu satır ilk deney planının oluşturulduğu tarihteki durumu kaydeder ve güncel iş listesi değildir. ZMCT206-1500 deneyi bölüm 33'te tamamlandı/OK olarak kapatılmıştır. Kullanıcının güncel kapsam kararına göre açık deney listesinde yalnız SCT013 5–6 A / 1 V ve 15 A / 1 V modifikasyon testleri bulunur. ZMCT116A'nın önceki sıfır-RMS teşhisi tarihsel kayıt olarak korunur; aktif açık deney olarak takip edilmez.
 - Sonuçlar geldikçe gerçek YAML sürümü, gerçek log, ham veri ve yorum ilgili görev klasörüne eklenecek.
 
 ## 3. Korunacaklar
@@ -232,7 +232,7 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Kapsam:** Kod yalnız SCT RMS ve Irms üretir; gerilim, aktif güç, PF ve faz hesaplamaz.
 - **Sonuç:** Kullanıcı mevcut doğruluk ve yük takibini yeterli kabul etti. Yeni katsayı arayışı durduruldu; K=27.0829 korunacak.
 - **Ayrıntılı sonuç:** [AKIM-KATSAYI-TEST-0.2 kapanış raporu](RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
-- **Ana görev durumu:** MOD2-GRV003 bütünüyle kapanmadı. 5 A/15 A SCT fiziksel testleri ve ZMCT103C araştırması ayrı işler olarak açık kaldı.
+- **Ana görev durumu:** MOD2-GRV003 bütünüyle kapanmadı. Güncel açık deneyler yalnız 5–6 A / 1 V ve 15 A / 1 V hedefli SCT013 direnç modifikasyonlarının fiziksel testleridir. Bu satırın önceki tarihsel kapsamı 2026-12-13 durum kaydıyla güncellenmiştir.
 
 
 ## 16. AKTIF-GUC-PF-TEST-0.3-FINAL — 78,96° final test (2026-12-06)
@@ -481,3 +481,26 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Sonraki adımlar: test anındaki yük/primer akımını doğrula; pin 1–2, 98,60 Ω burden ve boş pin 3–4 bağlantısını enerjisiz kontrol et; A0/A1 ile bias/koruma/ortak-mod koşullarını şema üzerinden doğrula; güvenli ölçümle diferansiyel sinyali kontrol et; gerekirse ADS1115 ham signed count değerlerini logla. Sıfırdan farklı ve tekrarlanabilir RMS görülmeden katsayı hesaplama.
 - Rapor: [ZMCT116A ilk OTA/RMS logu ve yorumu](RAPOR/2026-12-13-ZMCT116A-ILK-OTA-RMS-LOGU.md).
 - **Durum:** Derleme ve OTA/API runtime bağlantısı başarılı; I²C/ADS1115 adres keşfi başarılı; analog RMS ölçümü doğrulanmadı; kalibrasyon yapılmadı.
+
+
+## 33. ZMCT206-1500 karşılaştırmalı sensör deneyinin tamamlanması ve kabulü (2026-12-13)
+
+- **Kullanıcı kararı:** ZMCT206-1500 sensör deneyi tamamlandı; kullanıcı bu sensörü mevcut deney düzeneğinde **OK** olarak kabul etti.
+- **Son kaynak CSV:** `history - 2026-12-13T011736.929.csv`; 2.650 satır; Türkiye yerel zamanı 01:13:00–01:17:35.
+- **Ölçüm zinciri:** ZMCT206-1500 + 73,80 Ω ölçülmüş burden + ESP32-C3 rev0.4 + ADS1115 0x48; SDA GPIO5, SCL GPIO6; A0-A1 diferansiyel.
+- **Referanslar:** PZEM akımı ve mevcut SCT013-030 ölçüm zincirinin SCT akımı.
+- **Veri:** CSV'de 272 ZMCT ham RMS, 272 ZMCT akım, 27 PZEM akım güncellemesi ve 244 SCT akım kaydı bulunmaktadır.
+- **Eşleştirme:** ZMCT RMS zamanına en fazla 600 ms uzaklıktaki SCT örneği; son PZEM akım/güç değeri en fazla 7 saniye ileri taşındı. Geçişler çıkarılarak düşük/orta/yüksek üç kararlı aralıkta 70 eşleşmiş üçlü kullanıldı.
+- **Kararlı aralıklar:** yaklaşık 8,4–9,0 W (22 eşleşme), 46,6–47,2 W (27 eşleşme) ve 1.586–1.591 W (21 eşleşme). Kısa 3,86 A geçiş aralığı SCT saçılması yüksek olduğu için kalibrasyon setine alınmadı.
+- **Bağımsız katsayı hesabı:** PZEM regresyonu 25,39846 A/V; SCT regresyonu 25,47747 A/V; iki referansın eşit ağırlıklı birleşik regresyonu **25,43797 A/V** (yaklaşık 25,44 A/V).
+- **Çalışan firmware doğrulaması:** 271 zaman eşleşmiş ZMCT akım/ham RMS çiftinin oranı medyan olarak **25,469999 A/V** çıktı. Bu değer 25,47 A/V firmware katsayısını doğrular.
+- **Kabul edilen katsayı:** **K_ZMCT206_1500_A_PER_V = 25.47f**. Bağımsız birleşik regresyonla fark yaklaşık %0,13 olduğu için 25,47 A/V korundu.
+- **Kod:** [Deney klasöründeki ZMCT206-1500 YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml); aynı içerik [donanım arşivinde](../../../../DONANIM/ZMCT206-1500/KOD/esp32-c3-1.yaml) saklandı.
+- **Donanım kaydı:** [ZMCT206-1500 donanım sayfası](../../../../DONANIM/ZMCT206-1500/README.md).
+- **Kalibrasyon / test raporu:** [PZEM-SCT son doğrulama ve deney kapanış raporu](RAPOR/2026-12-13-ZMCT206-1500-PZEM-SCT-SON-DOGRULAMA.md).
+- **Yazılım kapsamı:** Yalnız K katsayısı ve açıklamalar güncellendi. ADS1115 okuma, 200 ms pencere, DC çıkarma ve AC RMS hesaplama algoritması korunmuştur.
+- **Kabul sınırı:** Bu kabul ZMCT206-1500, 73,80 Ω burden ve mevcut analog ön uç/ADS1115 düzeni ile test edilen yük noktaları içindir. Test edilen fiziksel parçanın envanter kimliği -01 veya -02 olarak atanmadı.
+- **Güncel MOD2-GRV003 açık deney listesi — yalnızca:**
+  1. SCT013 100 A / 1 V sensörünün iki mevcut direnci sökülerek tek 390 Ω dirençle 5–6 A / 1 V hedefi için modifikasyonu ve fiziksel doğrulaması.
+  2. İkinci SCT013 100 A / 1 V sensörünün iki mevcut direnci sökülerek tek 120 Ω dirençle 15 A / 1 V hedefi için modifikasyonu ve fiziksel doğrulaması.
+- **Durum:** ZMCT206-1500 sensör deneyi TAMAMLANDI / OK. MOD2-GRV003 ana görevi yalnız yukarıdaki iki SCT013 fiziksel testi nedeniyle AÇIK.
