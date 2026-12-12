@@ -55,3 +55,20 @@ PZEM akım kayıtları seyrek olduğundan yalnız iki akım noktası, ZMCT RMS i
 - Katsayı, sensör ve analog ön uç konfigürasyonuna özgüdür; başka sensöre aktarılmaz.
 
 **Durum:** İlk PZEM-yük verisiyle ham RMS eşleştirmesi yapıldı. Tek yük seviyesinde iki eşleşmiş nokta mevcut. K katsayısı FINAL değildir; firmware'e uygulanmamıştır.
+
+
+## PZEM referanslı katsayı hesabı — 99 RMS kaydı
+
+- **Kalibrasyon referansı:** `sensor.bero_modul_3_wroom_bero_pzem_akim`.
+- **Ham sensör:** `sensor.esp32_c3_1_zmct206_1500_ham_rms`.
+- **Yöntem:** PZEM akım güncellemeleri zaman damgasına göre ileri taşınarak (bir sonraki PZEM güncellemesine kadar son bilinen akım geçerli kabul edilerek) 99 sayısal RMS kaydına eşleştirildi.
+- **PZEM akım zaman serisi:** 19:15:00 UTC = 0,190 A; 19:15:49.046 UTC = 0,189 A; 19:15:54.060 UTC = 0,190 A.
+- **Eşleşen RMS kayıtları:** 99.
+- **RMS ortalaması:** 0,009451971 V.
+- **Eşleşmiş PZEM akım ortalaması:** 0,18994949 A.
+- **Orijinden geçen en küçük kareler:** (K=\sum(V_i I_i)/\sum(V_i^2)=20,0957461\;A/V).
+- **Uygulanan firmware katsayısı:** **20,10 A/V** (iki ondalık basamağa yuvarlandı).
+- **Sınır:** Bu kayıt tek yük koşuluna aittir (PZEM yaklaşık 43,4–43,8 W, yaklaşık 0,189–0,190 A). PZEM akımı yalnız üç kez güncellendiği için aradaki RMS satırlarına son bilinen akım atandı. Bu yöntem sabit yük varsayımına uygundur, fakat dinamik yük geçişi kalibrasyonu değildir.
+- **Kalibrasyon sınıfı:** İlk PZEM referanslı tek-yük kalibrasyonu; çok noktalı/çok aralıklı doğruluk onayı değildir.
+- **Yazılım kararı:** Bağımsız ZMCT206-1500 test YAML'ındaki K sabiti 0.0'dan 20.10 A/V değerine alındı. Bu katsayı yalnız ZMCT206-1500 + mevcut 73,80 Ω ölçülmüş burden ve mevcut analog ön uç/ADS1115 düzeni için ilk deneysel katsayıdır; başka sensöre veya donanıma aktarılmaz.
+- **Derleme/OTA:** GitHub dosyasının güncellenmesi derleme veya cihaza OTA yükleme kanıtı değildir. Güncellenmiş YAML henüz ESPHome'da derlenip cihaza yüklenmiş olarak kabul edilmez; yeni firmware runtime akımının PZEM ile doğrulanması gerekir.
