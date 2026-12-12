@@ -450,3 +450,20 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Her iki deney YAML'ında da ESPHome template sensor ID'leri pointer döndürdüğü için C++ çağrıları `.publish_state()` yerine `->publish_state()` biçimine düzeltildi. Ölçüm algoritması, ADS1115 register ayarı, örnekleme penceresi ve RMS hesabı değiştirilmedi.
 - ZMCT116A donanım sayfasına gerçek burden ölçümü, pin bağlantısı ve teorik 2500:1 hesapları eklendi.
 - **Doğrulama sınırı:** GitHub içerik güncellemesi yapıldı; ESPHome derlemesi, OTA yüklemesi ve yeni sensörün fiziksel RMS ölçümü henüz doğrulanmadı.
+
+
+## 31. ZMCT206-1500 derleme teyidi ve ZMCT116A katsayı öncesi hazırlık (2026-12-13)
+
+### ZMCT206-1500 — kullanıcı derleme teyidi
+- Kullanıcı, önceki ZMCT206-1500 ESP32-C3 test YAML sürümünün derlendiğini açıkça teyit etti.
+- İlgili dosya: [ZMCT206-1500 test YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
+- Donanım kaydı: [ZMCT206-1500](../../../../DONANIM/ZMCT206-1500/README.md).
+- Ham derleme logu henüz arşivlenmedi; bu nedenle yalnız kullanıcı teyidi kaydedilmiştir. Derleme başarısı OTA, runtime veya ölçüm doğruluğu anlamına gelmez.
+
+### ZMCT116A — açıklamalar sensöre uyarlandı
+- Bağımsız [ZMCT116A test YAML](KOD/ZMCT116A-ESP32-C3-TEST-0.1/esp32-c3-1.yaml) başlık ve inline açıklamaları ZMCT116A'ya göre düzenlendi.
+- Donanım tanımı: 2500:1; sekonder pin 1-2; pin 3-4 boş; nominal 100 Ω burden, kullanıcı ölçümü 98,60 Ω.
+- ADS1115 ve RMS ölçüm algoritması değiştirilmedi; değişiklik açıklama/metin katmanıyla sınırlıdır.
+- **K_ZMCT116A = 0.0 A/V** olarak kalır. ZMCT206-1500 için kullanılan 20,37 A/V aktarılmaz.
+- Sonraki adım: ZMCT116A YAML'ını ayrıca derlemek, kontrollü yüklerde ham RMS ve örnekleme tanılarını kaydetmek; aynı anda PZEM/SCT referans akımını almak; çok noktalı eşleştirmeden ZMCT116A katsayısını hesaplamak.
+- **Durum:** ZMCT206-1500 derlemesi kullanıcı tarafından teyit edildi. ZMCT116A için derleme, OTA, runtime ve katsayı kalibrasyonu henüz doğrulanmadı.
