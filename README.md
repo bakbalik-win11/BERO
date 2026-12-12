@@ -25,6 +25,6 @@ Donanım ve envanter kayıtları merkezi tutulur; modüller bu bilgileri kopyala
 GitHub Actions, `main` dalına yapılan push ve pull request işlemlerinde yerel Markdown dosya/klasör bağlantılarını ve YAML sözdizimini otomatik kontrol eder.
 
 - İş akışı: [Repository integrity](.github/workflows/repository-integrity.yml)
-- Denetim betiği: [check_repo_integrity.py](scripts/check_repo_integrity.py)
+
 
 Bu kontrol ESPHome firmware derlemesi, harici web bağlantılarının erişilebilirliği, Markdown başlık bağlantıları veya fiziksel donanım davranışı için PASS anlamına gelmez. Bu doğrulamalar ayrı yapılır.
