@@ -271,3 +271,17 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Yük altı testleri tamamlanmıştır:** 2026-12-06 78.96° final testinde 64 aktif güç, 71 gerilim, 44 akım ve 18 PF eşleşmesi analiz edilmiştir. Ayrıntı: `RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md`.
 - Bu OTA boşta kaydı yük testinin yerine geçmez ve tamamlanmış yük testlerini açık/eksik hale getirmez. İki kanıt farklı koşulları doğrular.
 - Detaylı boşta log analizi: [derleme ve test raporu](RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md).
+
+
+## 20. Yeni sensörlerde akım katsayısı kalibrasyon yöntemi — akkor ampul + ütü
+
+- **Karar:** Diğer akım sensörleri için yazılım başlangıç noktası, donanım referans arşivindeki [SCT013-030 1 V final YAML](../../REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/DONANIM/SCT013-030-1V/FINAL/esp32d2.yaml) olacaktır. Bu dosya korunur; yeni sensör denemeleri ayrı sensör adı ve ayrı sürüm dosyasıyla yürütülür.
+- **Değiştirilecek alanlar:** Yeni sensöre ait açıklama/kimlik bilgileri ve o sensörün ölçümünden hesaplanacak akım dönüşüm katsayısı. Sensör bağlantısı veya ADC kanalı farklıysa ilgili donanım tanımı ayrıca doğrulanır; aynı olduğu varsayılmaz.
+- **Korunacak hesaplama davranışı:** Kullanıcı aksini ayrıca istemedikçe mevcut final YAML'ın gerilim ölçümü/ölçeği, faz düzeltme yaklaşımı, güç ve PF hesaplama akışı, polarite davranışı, no-load mantığı, tanı alanları ve tüketim gücünü pozitif yayımlama davranışı değiştirilmez. Bu koruma, yeni sensörde fiziksel doğrulama gereğini ortadan kaldırmaz.
+- **Kalibrasyon yük düzeni:** Sabit akkor ampul temel yük olarak kullanılacak. Ardından ütü aynı düzeneğe eklenerek ikinci, daha yüksek yük noktası oluşturulacak. Böylece yalnız ampul ve ampul+ütü koşulları karşılaştırılacak; yüklerin gerçek elektriksel değerleri ölçümle kaydedilecek, nominal etiket değerleri gerçek akım yerine kullanılmayacak.
+- **Her yük noktasında kaydedilecekler:** Sensörün tam modeli ve donanım revizyonu; ham SCT RMS gerilimi; PZEM referans akımı; aynı zaman aralığına ait gerilim/güç/PF; ölçüm penceresi ve örnekleme tanıları; yükün bağlanma durumu; tarih/saat ve gerçek ESPHome log satırları.
+- **Katsayı hesabı:** Her eşleşmiş nokta için K_i = I_PZEM / V_SCT_HAM_RMS hesaplanır. Ampul ve ampul+ütü noktaları birlikte değerlendirilerek orijinden geçen en küçük kareler katsayısı K = Σ(V_i × I_i) / Σ(V_i²) bulunur. Tek nokta oranı doğrudan final katsayı ilan edilmez; iki noktanın uyumu, tekrar ölçümleri ve saçılma kontrol edilir.
+- **Ayrıştırma:** Katsayı sensör donanımına özgüdür. Bir sensörün katsayısı başka SCT/ZMCT modeline veya direnç modifikasyonu yapılmış başka bir örneğe otomatik aktarılmaz. Yeni sensörün katsayısı ölçüm verisiyle hesaplanır.
+- **Dosya adlandırma:** Yeni YAML, sensörün tam modeli/akım aralığı ve kalibrasyon yöntemini belirten ayrı bir adla saklanır. Mevcut SCT013-030 final dosyasının adı veya içeriği değiştirilmez.
+- **Kabul kapısı:** Ampul ve ampul+ütü koşullarında tekrarlı, eşzamanlı PZEM/BERO kayıtları alınmadan katsayı FINAL olarak işaretlenmez. Derleme, cihaz yükleme ve fiziksel runtime sonuçları ayrı ayrı kanıtlanır; gerçek log ve alan alan yorumuyla birlikte ilgili sensörün DONANIM arşivine eklenir.
+- **Durum:** Bu bölüm kalibrasyon yöntemini ve kod değişikliği sınırını tanımlar. Yeni sensörün fiziksel ölçümü, katsayı hesabı, yeni YAML, derleme, yükleme ve runtime doğrulaması henüz bu kayıtla tamamlanmış sayılmaz.
