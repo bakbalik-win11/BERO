@@ -72,3 +72,20 @@ PZEM akım kayıtları seyrek olduğundan yalnız iki akım noktası, ZMCT RMS i
 - **Kalibrasyon sınıfı:** İlk PZEM referanslı tek-yük kalibrasyonu; çok noktalı/çok aralıklı doğruluk onayı değildir.
 - **Yazılım kararı:** Bağımsız ZMCT206-1500 test YAML'ındaki K sabiti 0.0'dan 20.10 A/V değerine alındı. Bu katsayı yalnız ZMCT206-1500 + mevcut 73,80 Ω ölçülmüş burden ve mevcut analog ön uç/ADS1115 düzeni için ilk deneysel katsayıdır; başka sensöre veya donanıma aktarılmaz.
 - **Derleme/OTA:** GitHub dosyasının güncellenmesi derleme veya cihaza OTA yükleme kanıtı değildir. Güncellenmiş YAML henüz ESPHome'da derlenip cihaza yüklenmiş olarak kabul edilmez; yeni firmware runtime akımının PZEM ile doğrulanması gerekir.
+
+
+## İkinci çalışma kaydı — 62 W civarı yükte üç sistem karşılaştırması (2026-12-12)
+
+- **Kaynak:** Kullanıcının `history - 2026-12-12T223126.600.csv` dosyası; 855 satır, 2026-12-12 19:30:00–19:31:26 UTC aralığı.
+- **PZEM akım güncellemeleri:** Başlangıçta 0 A; ardından 0,269 A, 0,268 A, 0,267 A ve 0,266 A.
+- **PZEM güç:** 61,0–62,2 W aralığında (ilk sıfır başlangıç kaydı hariç).
+- **Eşleştirme:** Başlangıçtaki sıfır/başlatma değerleri hariç tutuldu. Son bilinen PZEM akımı, bir sonraki PZEM güncellemesine kadar geçerli kabul edilerek 78 ZMCT206 akım/RMS kaydıyla zaman sırasına göre eşleştirildi.
+- **PZEM eşleşmiş ortalama akım:** 0,2670897 A.
+- **ZMCT206-1500 ortalama akım (mevcut 20,10 A/V ile):** 0,2647108 A. PZEM'e göre yaklaşık -%0,89.
+- **ESP32D2 Irms ortalama akım:** 0,2650252 A. PZEM'e göre yaklaşık -%0,78.
+- **Ham RMS ortalaması:** 0,01316969 V.
+- **78 eşleşme için orijinden geçen en küçük kareler katsayısı:** (K=\sum(V_i I_i)/\sum(V_i^2)=20,2801957\;A/V).
+- **Yorum:** 20,10 A/V katsayısı bu yaklaşık 0,267 A çalışma noktasında PZEM'e göre düşük okuyor. 20,28 A/V bu veri seti için hesaplanan yeni aday katsayıdır; firmware'e henüz uygulanmadı.
+- **Sınırlamalar:** PZEM akımı bu kısa kayıtta yalnız birkaç kez güncellendi; son değer taşıma yöntemi yükün iki güncelleme arasında sabit kaldığı varsayımına dayanır. Bu tek yük/tek çalışma aralığıdır; çok noktalı kalibrasyon veya tüm aralıkta doğruluk kanıtı değildir.
+- **Ek karşılaştırma:** PZEM gerilimi 229,3–231,5 V; frekans yaklaşık 49,9–50,0 Hz. PZEM gücü 61,0–62,2 W.
+- **Yazılım kararı:** Firmware katsayısı 20,10 A/V olarak bırakıldı. 20,28 A/V yalnız adaydır; yeni katsayıyı uygulamadan önce başka yük noktası ve tekrar ölçümü alınmalıdır.
