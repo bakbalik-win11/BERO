@@ -66,6 +66,7 @@ Bu sıralama yalnızca deney planı önceliğidir; ZMCT116A'nın test edildiği 
   - **ZMCT206-1500 akım trafosu**
 - Kullanıcının paylaştığı ürün listesi ekran görüntüsünde her iki model için de 2 adet miktarı görünmektedir. Bu ekran görüntüsü tek başına parçaların teslim alındığını veya fiziksel testin yapıldığını kanıtlamaz.
 - **ZMCT116A Deney 1 platformu:** Ana BERO ölçüm ESP'sinden bağımsız bir ESP32-C3 (QFN32, revision v0.4) kullanılacaktır. Bu kart kullanıcı tarafından deney ESP'si olarak belirlenmiştir.
+- **Deney kartı ağ kimliği (kullanıcı bildirimi):** Host adı `esp32-c3-1`; MAC `90-64-9B-E8-6C-04`; IPv4 `192.168.0.83`. Bu bilgiler deney kartını HA/ESPHome ağı üzerinde ayırt etmek için kaydedilmiştir; ağ erişimi veya cihazın çevrimiçi olduğu ayrıca doğrulanmış değildir.
 - ZMCT116A için bağımsız firmware/YAML geliştirilecek; amaç ham sinyal gözleminin yanında sensöre özgü akım katsayısını çıkarmak ve doğrulandıktan sonra BERO ölçüm koduna entegre ederek iyileştirmektir.
 - SCT013-030/1V ana BERO ESP'sinde ve mevcut final YAML'da korunacaktır. ZMCT116A test kodu bu dosyayı değiştirmeyecek.
 - ZMCT116A analog okuma yolu (ESP32-C3 dahili ADC veya harici ADS1115) henüz kesinleştirilmedi. ADS1115 kullanılırsa modül kimliği, I²C adresi ve giriş devresi ayrıca kaydedilecektir.
