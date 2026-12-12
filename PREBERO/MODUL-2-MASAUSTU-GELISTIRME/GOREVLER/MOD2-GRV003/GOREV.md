@@ -313,3 +313,28 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Temel ESPHome YAML:** [esp32-c3-1.yaml](KOD/ZMCT116A-ESP32-C3-TEST-0.1/esp32-c3-1.yaml). Kullanıcı onayıyla cihaz adı `esp32-c3-1` korunarak I²C pinleri SDA=GPIO5, SCL=GPIO6 olarak güncellendi; I²C taraması etkin. Bu yalnızca I²C veri yolunu tanımlar; ADS1115 bileşeni/ADC ölçümü henüz eklenmedi. GPIO5/GPIO6'nın bu kartın fiziksel pinlerine çıkarıldığı ve başka işlevle kullanılmadığı kablolamadan önce teyit edilecek.
 - **Durum:** Temel YAML depoya eklendi. Derleme, firmware yükleme, Wi-Fi/API runtime doğrulaması, fiziksel bağlantı ve ölçüm henüz yapılmadı.
 - **Donanım kaydı:** [ZMCT116A envanter ve karakterizasyon kaydı](../../../../DONANIM/ZMCT116A/README.md).
+
+## 22. ZMCT116A ESP32-C3 ilk OTA bağlantı logu ve RMS hesaplama adımı (2026-12-12)
+
+### Gerçek kullanıcı logu — ESP32-C3-1 OTA
+
+- **ESPHome:** 2026.11.3; firmware derleme zamanı 2026-12-12 21:38:58 +0300.
+- **Kart:** ESP32-C3 rev0.4; tek çekirdek.
+- **OTA/API:** 192.168.0.83 adresinde cihaz çözümlendi, API bağlantısı ve handshake başarılı.
+- **I²C:** SDA GPIO5, SCL GPIO6, 100 kHz; bus recovery başarılı; taramada ADS1115 adresi **0x48** bulundu.
+- **Ağ:** Wi-Fi bağlı; MAC 90:64:9B:E8:6C:04; IP 192.168.0.83; hostname esp32-c3-1.
+- **HA sensörü:** ZMCT116A Akım entity yapılandırması görüldü; her saniye NAN A yayınladı.
+- **Yorum:** OTA/API, ESP32-C3 ve I²C veri yolu ile 0x48 adresli cihazın haberleşme/varlık kontrolü başarılıdır. Bu log ADS1115 dönüşüm register'ından örnek okunduğunu, ZMCT116A analog sinyalinin bulunduğunu veya akım ölçümünün çalıştığını kanıtlamaz. NAN, önceki test YAML'ındaki açık placeholder davranışıdır.
+- **Log sınırı:** Kullanıcının paylaştığı log gerçek runtime kanıtıdır; ham logun tam metni konuşmada bulunur. Bu kayıt yalnız doğrulanan satırların özetidir.
+
+### Hesaplama firmware'i eklendi
+
+- **Dosya:** `KOD/ZMCT116A-ESP32-C3-TEST-0.1/esp32-c3-1.yaml`.
+- **Yeni işlev:** ADS1115 0x48, A0-A1 diferansiyel, ±2.048 V PGA, 860 SPS single-shot okuma; 200 ms pencere; DC ortalama çıkarma; AC ham RMS hesabı.
+- **Formül:** `Vsample = signed_count × (2.048 / 32768)`; `V_AC_RMS = sqrt(Σ(Vsample − mean)^2 / N)`.
+- **Tanılar:** örnek sayısı, efektif SPS, ölçüm süresi, I²C hata sayısı, dönüşüm timeout sayısı, clipping ve ölçüm geçerliliği.
+- **Akım katsayısı:** `K_ZMCT116A_A_PER_V = 0.0` bırakıldı. ZMCT116A'ya özgü K henüz gerçek PZEM eşleşmiş yük ölçümlerinden çıkarılmadı. Bu nedenle ham RMS yayınlanabilir; ZMCT116A Akım entity'si K belirlenene kadar NAN kalır. Başka sensörün katsayısı kullanılmaz.
+- **Kapsam:** Yalnız akım sensörü örnekleme/RMS hazırlığıdır. Gerilim, güç, PF, faz, sinüs fit ve V-I eşleştirmesi yoktur.
+- **Güvenlik/ön koşul:** A0/A1 analog ön uç bağlantısı, burden, bias/koruma ve ADS1115 giriş/ortak-mod sınırları doğrulanmadan fiziksel sensör sinyali uygulanmamalıdır. I²C taramasında 0x48 görülmesi analog giriş bağlantısının güvenli veya doğru olduğunu kanıtlamaz.
+- **Doğrulama durumu:** YAML GitHub'a eklendi; bu yeni sürüm için derleme, OTA yükleme ve ham RMS runtime logu henüz alınmadı. Önceki OTA logu yalnız temel bağlantı sürümüne aittir; yeni ölçüm kodunun doğrulaması sayılmaz.
+- **Sonraki adım:** Analog ön uç/pin bağlantısını doğrula; yeni YAML'ı derle ve yükle; boşta ve kontrollü sabit yük altında ham RMS, örnek sayısı/SPS, hata/timeout ve clipping loglarını al. Sonra akkor ampul ve ampul+ütü ölçümlerinden K hesabına geç.
