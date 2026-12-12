@@ -287,3 +287,31 @@ Her test raporu **deneyin amacı ve cevaplamak istediği soru; test edilen kod s
 Çamaşır makinesi geliştirmesi şu anda Modül 2'de yürütülür ve olgunlaşınca Modül 3 ürününe gelişim raporuyla devredilir. Bulaşık makinesinin nihai ürün hedefi Modül 4 olarak tanımlanmıştır; ön geliştirme Modül 2 içinde ayrı bir kolda sürer. Modül 4'te fiziksel imalat, aktif görev ve saha kabulü henüz başlamamıştır.
 
 **Klasör geçişi tamamlandı (2026-11-28):** Modül 2'nin tüm görevleri, kod sürümleri, YAML dosyaları, loglar, CSV verileri, raporlar, görseller, imalat kaydı ve tarihçesi `MODUL-2-MASAUSTU-GELISTIRME/` altına taşındı. Görev kimlikleri, sürüm numaraları ve tarihsel dosya adları korundu. Depo içindeki eski klasör yolu referansları yeni konuma güncellendi.
+
+
+## Kontrollü proje hafızası ve oturum yönetimi
+
+Bu depo, BERO çalışmalarının kalıcı ve denetlenebilir proje hafızasıdır. Çalışma oturumları aşağıdaki kaynak sırasına göre yürütülür:
+
+1. `PREBERO/DURUM.md`: Aktif modül, görev, son kayıt, açık işler ve devam noktası.
+2. İlgili modülün `TARIHCE.md`: Önceki deneylerden edinilen tecrübe ve teknik kararlar.
+3. İlgili görevin `GOREV.md`: Kapsam, bağımlılıklar, iş adımları ve görev durumu.
+4. İlgili kod/YAML sürümü ile o sürümün LOG, VERI ve RAPOR kayıtları: Çalışmanın teknik kaynağı ve kanıtı.
+
+### Güncelleme ve onay sınırı
+
+- Yeni çalışma kaydı, yalnızca gerçekten elde edilmiş kullanıcı girdisi, dosya, ölçüm veya loga dayanır. Eksik bilgi tahmin edilmez; bekliyor veya bilinmiyor olarak işaretlenir.
+- Görev durumu, kabul ölçütleri ve mevcut kanıtla uyumlu tutulur. Bir alt çalışma tamamlandığında ana görev ayrıca değerlendirilir.
+- Oturum sonunda görev kaydı, modül tarihçesi ve `DURUM.md` birbiriyle tutarlı biçimde güncellenir. Değişiklik yapılamadıysa kapanışta eksik güncelleme açıkça bildirilir.
+- Yeni YAML/kod, deney raporu ve loglar ilgili görev/sürüm klasörüne eklenir. Önceki sürümler ve tarihsel kayıtlar üzerine yazılmaz.
+- Referans YAML, donanım bağlantı standardı, kalibrasyon, mimari, görev kapsamı veya teknik karar değişikliği öncesinde kullanıcı onayı alınır. Rutin ilerleme ve kanıt indeksleme, onaylanmış kurallar içinde yürütülür.
+- GitHub'a yazma işleminden önce hedef dosyanın güncel sürümü okunur. Her dosya değişikliği ayrı ve açıklayıcı commit mesajıyla kaydedilir; aynı dosyada eşzamanlı yazma yapılmaz.
+- Yazma sonrasında dosya GitHub'dan tekrar okunarak içerik ve bağlantılar kontrol edilir. Commit sonucu ve doğrulanamayan noktalar kullanıcıya bildirilir.
+
+### Durum ve kayıt bütünlüğü
+
+- `DURUM.md` tek güncel proje takip noktasıdır. Aynı amaçla ikinci bir paralel durum dosyası oluşturulmaz.
+- Modül `TARIHCE.md` dosyaları kronolojik teknik hafızadır; görev raporlarının kopyası değildir.
+- Görev `GOREV.md` dosyaları görev kapsamı, açık adımlar, bağımlılıklar, sonuç ve sonraki adımın kaynağıdır.
+- YAML/kod, gerçek log, ham veri ve rapor kendi görev ve sürüm alanında tutulur; üst seviye dosyalar bunlara bağlantı verir.
+- Depo durum özeti güncellendiğinde son kayıt tarihi belirtilir. Eski kayıtların güncel fiziksel durumu temsil ettiği varsayılmaz; kullanıcıdan gelen yeni bilgiyle uzlaştırılır.
