@@ -106,3 +106,16 @@ PZEM akım kayıtları seyrek olduğundan yalnız iki akım noktası, ZMCT RMS i
 - **Yazılım kararı:** Bağımsız ZMCT206-1500 test YAML'ındaki katsayı 20,10'dan **20,15 A/V** değerine güncellendi. SCT013-030 BERO firmware'i değiştirilmedi.
 - **Test talimatı:** Kullanıcı aynı yük seviyelerini yeniden çalıştırıp yeni CSV/log sağlayacak. Yeni testte PZEM ve ZMCT akım değerleri karşılaştırılacak; katsayının sapması yeniden değerlendirilecek.
 - **Durum:** Katsayı GitHub YAML'ına yazıldı ve içerik doğrulaması bekleniyor; ESPHome derleme/OTA ve yeni test sonucu henüz yok.
+
+
+## 20,15 A/V firmware OTA başlangıç kaydı (2026-12-12 22:46 +03)
+
+- **Katsayı:** Firmware logunda `K=20.1500A/V` açıkça görüldü; güncel YAML'daki katsayı ile uyumlu.
+- **Derleme:** ESPHome 2026.11.3, derleme zamanı 2026-12-12 22:45:58 +03.
+- **Bağlantı:** OTA/API bağlantısı 192.168.0.83 adresinde başarılı; ESP32-C3 rev0.4.
+- **I2C:** SDA GPIO5, SCL GPIO6, 100 kHz; bus recovery başarılı; ADS1115 0x48 bulundu.
+- **Başlangıç örnekleri:** N=72–73, SPS=356,7–364,7, pencere 0,200–0,202 s; I2C hata=0, conversion timeout=0.
+- **Bu kısa log bölümündeki ölçüm:** Ham RMS=0,000000 V, akım=0,000 A.
+- **Önemli yazılım gözlemi:** RMS sıfır olmasına rağmen `Olcum Gecerliligi=1` yayınlanıyor. Mevcut valid bayrağı yalnız örnekleme/iletişim hata kontrollerini yansıtıyor; sinyal varlığını veya ölçümün fiziksel geçerliliğini garanti etmiyor.
+- **Yorum:** OTA ve ADC haberleşme başlatması başarılıdır; bu log kesiti yük akımı ölçümünü doğrulamaz. Önceki testte de ilk saniyelerde sıfır değerlerden sonra AC sinyal görünmüştü. Yük altında daha uzun runtime logu gerekir.
+- **Kalibrasyon kararı:** 20,15 A/V aktif katsayı olarak kalır; bu başlangıç kesitinden katsayı doğruluğu hakkında sonuç çıkarılmaz.
