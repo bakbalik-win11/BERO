@@ -3,13 +3,13 @@
 - **Açılış tarihi:** 2026-12-05
 - **Durum:** AÇIK — MOD2-GRV003 ana görevi 5 A/15 A SCT konfigürasyonlarının fiziksel testleri ve ZMCT103C araştırması için sürüyor. **AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer alt çalışması 2026-12-05 tarihinde tamamlandı ve kapatıldı.**
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
-- **İlgili donanım:** YHDC SCT013-030 (30 A / 1 V) akım trafosu/analog ölçüm zinciri, ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı.
+- **İlgili donanım:** Daha önceki ölçüm kayıtlarında YHDC SCT013-030 (30 A / 1 V) kullanılmıştır. Yeni sensör üretim çalışmasının başlangıç donanımı YHDC SCT013 100 A / 1 V'tur. ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı da görev kapsamındadır.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
 - **Ana rapor:** [2026-12-05 SCT sinyal kalitesi ön gözlem raporu](RAPOR/2026-12-05-SCT-AKIM-ARALIGI-SINYAL-KALITESI-ON-GOZLEM.md)
 
 ## 1. Amaç
 
-YHDC SCT013-030 (30 A / 1 V) ölçüm zincirinde 100 W altındaki yüklerde sinyalin netliğini/kararlılığını incelemek; SCT ölçüm aralığı 5 A ve 15 A olarak düzenlendikten sonra düşük akım bölgesindeki okunabilirliğin değişip değişmediğini karşılaştırmak.
+Önceki YHDC SCT013-030 (30 A / 1 V) ölçümlerinden ayrı olarak, başlangıç donanımı YHDC SCT013 100 A / 1 V olan iki akım trafosunu yalnız direnç değişikliğiyle daha düşük akım aralıklarında çalışacak şekilde uyarlamak; 100 W altındaki yüklerde sinyalin netliğini/kararlılığını incelemek ve üretilen 5–6 A / 1 V ile 15 A / 1 V hedefli sensörleri aynı ölçüm yöntemiyle karşılaştırmak.
 
 Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sensör çıkışı, dalga biçimi ve ölçüm zincirinin sinyal davranışı gözlenecektir.
 
@@ -20,6 +20,35 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 - Kullanıcının değerlendirmesine göre 100 W altı bölge mevcut SCT ile net değildir.
 - Kullanıcı, SCT 5 A ve 15 A aralıklarına uyarlandığında düşük akım bölgesinin daha net görüleceğini beklemektedir.
 - Bu görüş, deney hipotezidir; henüz 5 A/15 A fiziksel test sonucu değildir.
+
+## 2A. Açık üretim işi — SCT013 100 A / 1 V sensörlerin direnç değişimiyle uyarlanması
+
+### Kullanıcının bildirdiği üretim yaklaşımı
+
+- Türkiye'de hazır 5 A ve 15 A / 1 V SCT sensör bulunmadığı için bu aralıklar BERO çalışması kapsamında mevcut SCT013 100 A / 1 V sensörlerden üretilecektir.
+- Başlangıç sensörünün çekirdeği ve sarım sayısı korunacaktır; kullanıcı, üreticinin de aynı sarım sayısına sahip sensörlerde aralığı direnç değiştirerek oluşturduğunu belirtmiştir.
+- Kart üzerindeki iki mevcut SMD direnç birlikte sökülecek ve bunların yerine tek bir yeni direnç takılacaktır. Fotoğrafta mevcut direnç işaretleri **2200 (220 Ω)** ve **22R0 (22 Ω)** olarak okunmuştur.
+- **SCT-05/06 hedefi:** iki mevcut direnç yerine tek **390 Ω, 1206, ¼ W** direnç takılarak 5–6 A / 1 V hedefli sensör oluşturmak.
+- **SCT-15 hedefi:** iki mevcut direnç yerine tek **120 Ω, 1206, ¼ W** direnç takılarak 15 A / 1 V hedefli sensör oluşturmak.
+- Yeni dirençler kullanıcı tarafından temin edilmiştir. Bu değerler üretim adayları/hedef tasarımıdır; ölçümle kabul edilene kadar doğrulanmış sensör aralığı olarak yazılmayacaktır.
+- Bu işte primer/sekonder sarım sayısı veya manyetik çekirdek değiştirilmeyecektir; planlanan değişiklik direnç değişimidir.
+
+### Üretim ve doğrulama adımları
+
+1. İki ayrı SCT013 100 A / 1 V sensörün başlangıç durumunu, etiketini ve kart fotoğraflarını kaydet.
+2. Her sensörde mevcut 220 Ω ve 22 Ω dirençleri birlikte sök; ilgili sensör için yalnız tek yeni direnç tak: SCT-05/06 için 390 Ω, SCT-15 için 120 Ω.
+3. Lehimleme sonrası kısa devre, lehim köprüsü, pad hasarı ve direnç değerini enerjisiz durumda kontrol et.
+4. Akım trafosunun sekonder yük/burden yolunun kesintisiz ve güvenli olduğunu doğrula. Primerden akım geçerken sekonderi açık devre bırakma.
+5. İlk elektriksel doğrulamayı güvenli, akım sınırlı ve uygun izolasyonlu test düzeneğinde yap; her iki sensörde bilinen primer akım basamaklarında sekonder çıkış RMS gerilimini ölç.
+6. 5–6 A / 1 V ve 15 A / 1 V hedeflerine karşı gerçek V/A oranını, doğrusallığı, tekrarlanabilirliği ve direnç/komponent ısınmasını kaydet.
+7. Hedef aralık doğrulanmadan sensörü BERO ölçüm zincirine nihai sensör olarak alma; mevcut yazılım ve V1.6 K(x) modelini bu donanım deneyi nedeniyle değiştirme.
+
+### Kayıt ve kabul
+
+- Her sensörün seri/ayırt edici etiketi, orijinal 100 A / 1 V bilgisi, sökülen dirençler, takılan direnç, kartın önce/sonra fotoğrafları ve ölçüm noktaları kaydedilecek.
+- Her test noktasında primer akım referansı, sekonder Vrms, frekans, ölçüm cihazı/kademe, süre ve sıcaklık/gözlem notu tutulacak.
+- **Kabul ölçütü:** SCT-05/06 için hedeflenen 5–6 A primer akımda yaklaşık 1 V RMS; SCT-15 için hedeflenen 15 A primer akımda yaklaşık 1 V RMS çıkışın ölçümle gösterilmesi. Ara akım noktalarıyla doğrusallık ve tekrarlanabilirlik de kontrol edilecek.
+- Bu kayıt bir üretim planıdır. Modifikasyon, elektriksel test, hedef aralık doğrulaması ve BERO ile karşılaştırma henüz tamamlanmış olarak kabul edilmez.
 
 ## 3. Korunacaklar
 
@@ -34,11 +63,12 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 1. Mevcut SCT konfigürasyonunu ve fiziksel bağlantılarını kaydet.
 2. Sıfır yükte DMM AC mV ve osiloskop taban/gürültü gözlemi al.
 3. 100 W altındaki birkaç sabit yükte DMM, osiloskop, PZEM ve BERO değerlerini aynı zaman penceresinde kaydet.
-4. SCT 5 A aralığına uyarlandıktan sonra aynı ölçüm basamaklarını tekrarla.
-5. SCT 15 A aralığına uyarlandıktan sonra aynı ölçüm basamaklarını tekrarla.
-6. 5 A / 15 A / mevcut düzen sonuçlarını aynı yükler ve aynı ölçüm yöntemiyle karşılaştır.
-7. Ham ADC/RMS ve BERO IRMS değerleri mevcutsa bunları analog DMM/osiloskop gözlemleriyle ilişkilendir.
-8. Sonuç yeterli tekrar ve kanıt içerirse ayrı kalibrasyon değerlendirmesi aç; mevcut V1.6 modelini doğrudan değiştirme.
+4. SCT013 100 A / 1 V sensörlerden ilkini iki mevcut direnç yerine tek 390 Ω dirençle 5–6 A / 1 V hedefi için uyarla; güvenli elektriksel kontrolleri yap.
+5. İkinci SCT013 100 A / 1 V sensörü iki mevcut direnç yerine tek 120 Ω dirençle 15 A / 1 V hedefi için uyarla; güvenli elektriksel kontrolleri yap.
+6. Her iki sensörün hedef akım noktalarında sekonder çıkış RMS gerilimini ölç; 1 V hedefini, doğrusallığı ve tekrarlanabilirliği kontrol et.
+7. Mevcut SCT, 5–6 A hedefli ve 15 A hedefli sensör sonuçlarını aynı yükler ve aynı ölçüm yöntemiyle karşılaştır.
+8. Ham ADC/RMS ve BERO IRMS değerleri mevcutsa bunları analog DMM/osiloskop gözlemleriyle ilişkilendir.
+9. Sonuç yeterli tekrar ve kanıt içerirse ayrı kalibrasyon değerlendirmesi aç; mevcut V1.6 modelini doğrudan değiştirme.
 
 ## 5. Her deneyde kaydedilecek veriler
 
@@ -62,8 +92,11 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Ön gözlem raporu yazıldı ve mevcut ölçüm tabloları özetlendi.
 - 100 W altı bölge mevcut SCT ile net değil şeklindeki kullanıcı gözlemi kaydedildi.
 - Mevcut yazılımın bazı orta akım noktalarında PZEM'e yakın sonuç ürettiği kaydedildi.
-- Yeni 5 A/15 A konfigürasyonlarının fiziksel testi yapılmadı.
-- Bu görev kapsamında yeni YAML, derleme, firmware yükleme veya runtime logu yoktur.
+- Kullanıcı, üretim başlangıç sensörlerinin SCT013 100 A / 1 V olduğunu ve 5–6 A / 1 V ile 15 A / 1 V hedefli iki sensörün direnç değişimiyle üretileceğini bildirdi.
+- Mevcut kart fotoğrafında iki direnç 2200 (220 Ω) ve 22R0 (22 Ω) olarak okundu; ikisi birlikte sökülerek tek direnç takılması planlanıyor.
+- Temin edilen dirençler: 390 Ω (1206, ¼ W) ve 120 Ω (1206, ¼ W). 390 Ω, 5–6 A / 1 V; 120 Ω, 15 A / 1 V hedefi için ayrıldı.
+- Modifikasyon ve elektriksel doğrulama henüz yapılmadı; hedefler ölçümle kabul edilmedi.
+- Bu görev kapsamında yeni YAML, derleme, firmware yükleme veya yeni runtime logu yoktur.
 - Görev AÇIK durumdadır.
 
 
