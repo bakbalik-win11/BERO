@@ -12,6 +12,22 @@
 
 > İki adet bilgisi kullanıcı bildirimiyle kaydedilmiştir. Fiziksel teslim, üst işaretleme, gövde revizyonu ve pin yönü ayrıca doğrulanmalıdır.
 
+## Tedarikçi kaydı — Direnc.net
+
+Kullanıcının paylaştığı ürün bağlantısı, envanterdeki ZMCT206-1500 model adıyla eşleşmektedir:
+
+- **Tedarikçi:** Direnc.net
+- **Tedarikçi stok kodu / barkod:** DSTK6008
+- **Marka / menşei alanı:** Zeming
+- **Ürün sayfasında belirtilen primer nominal akım:** 10 A
+- **Ürün sayfasında belirtilen izolasyon gerilimi:** 4000 V
+- **Montaj:** THT
+- **Çalışma sıcaklığı:** −40 °C … +85 °C
+- **Tedarikçi ürün sayfası:** https://www.direnc.net/zmct206-1500-akim-trafosu
+- **Sayfaya bağlı veri sayfası:** https://pdf.direnc.net/upload/zmct206-1500-akim-trafosu-datasheet.pdf
+
+Direnc.net bağlantısındaki veri sayfası, ZMCT206-1500 için 10 A primer akımda 75 Ω yük üzerinde 500 mV ±1 çıkış gerilimi belirtir. Aynı çizimde sekonder uçlar 1 ve 3 olarak gösterilir. Bu tedarikçi kaydı, envanterdeki iki fiziksel parçanın aynı parti/revizyon olduğunun tek başına kanıtı değildir; üst baskı, gövde ve pin yönü fiziksel olarak eşleştirilmelidir.
+
 ## Üretici dokümanlarından teknik bilgiler
 
 ZMCT206-1500 için bulunan üretici dokümanlarında 1500:1 dönüşüm oranı, 50/60 Hz çalışma ve 4 kV primer-sekonder izolasyon bilgileri yer almaktadır. Aynı model ailesi için yayımlanan doküman revizyonlarında yük direnci ve nominal çalışma noktası sunumu farklılaşabildiğinden, gerçek parça ve kullanılacak veri sayfası eşleştirilmeden tek bir burden değeri kesin kabul edilmemelidir.
@@ -60,6 +76,9 @@ ZMCT206-1500, MOD2-GRV003 karşılaştırmalı sensör deneyi kapsamına daha ö
 Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı, burden değeri ve toleransı, sekonder RMS gerilimi/akımı, frekans, faz ilişkisi, ölçüm cihazı, analog ön koşullandırma ve gerçek ESPHome logları saklanmalıdır. Tek nokta katsayısı nihai kalibrasyon kabul edilmemelidir.
 
 ## Üretici ve teknik kaynaklar
+
+- [Direnc.net — ZMCT206-1500 ürün sayfası, stok kodu DSTK6008](https://www.direnc.net/zmct206-1500-akim-trafosu)
+- [Direnc.net — ZMCT206-1500 veri sayfası (10 A / 75 Ω / 500 mV)](https://pdf.direnc.net/upload/zmct206-1500-akim-trafosu-datasheet.pdf)
 
 - [ZEMING — ZMCT206-1500A üretici veri sayfası](https://www.megasan.com/Product/DownloadFile?downloadId=465446)
 - [ZEMING — ZMCT206-1500 veri sayfası (Özdisan)](https://cdn.ozdisan.com/ETicaret_Dosya/473372_8973998.pdf)
