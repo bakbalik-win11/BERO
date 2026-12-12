@@ -379,3 +379,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Doğrulama kapısı:** YAML'ın GitHub'a kaydedilmesi derleme/OTA/runtime doğrulaması değildir. Güncel YAML ESPHome'da derlenmeli ve ESP32-C3'e yüklenmeli; yeni akım entity'si aynı sabit yükte PZEM ile karşılaştırılmalıdır.
 - **Sonraki adım:** Derleme + OTA; aynı yükte yeni firmware akımı/PZEM karşılaştırması; ardından ikinci ve üçüncü sabit yük noktalarıyla çok noktalı katsayı değerlendirmesi.
 - **Durum:** İlk katsayı hesaplandı ve YAML'a uygulandı; derleme, OTA ve yeni runtime doğrulaması bekliyor.
+
+
+## 26. ZMCT206-1500 — 62 W civarı yükte PZEM ve ESP32D2 karşılaştırması (2026-12-12)
+
+- Kaynak CSV: `history - 2026-12-12T223126.600.csv` (855 satır; 19:30:00–19:31:26 UTC).
+- PZEM akımı, başlangıç 0 A kaydı hariç, 0,269 → 0,268 → 0,267 → 0,266 A olarak güncellendi; PZEM güç 61,0–62,2 W.
+- Son bilinen PZEM akımı ileri taşınarak 78 ZMCT206 kaydı eşleştirildi.
+- Eşleşmiş ortalamalar: PZEM 0,26709 A; ZMCT206 0,26471 A; ESP32D2 Irms 0,26503 A.
+- Mevcut 20,10 A/V katsayısıyla ZMCT206 sapması yaklaşık -%0,89.
+- 78 eşleşmede en küçük kareler katsayısı 20,28020 A/V çıktı.
+- **Karar:** Firmware katsayısı değiştirilmedi; 20,28 A/V yeni aday olarak kaydedildi. Tek yük aralığı ve PZEM'in seyrek güncellemesi nedeniyle çok noktalı kalibrasyon tamamlanmış sayılmaz.
+- Ayrıntı: [62 W civarı yükte üç sistem karşılaştırması](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
