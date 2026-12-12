@@ -59,6 +59,12 @@ Veri sayfası ZMCT116A sekonder çıkışını 1 ve 2 numaralı pinlerde tanıml
 
 BERO deneyinden önce üretici pinout'u gerçek parçayla eşleştirilmeli, uygun ve güvenli örnekleme devresi kurulmalı, akım sınırlı/izole test düzeneğinde ham sekonder dalga biçimi ölçülmelidir. ADS1115 bağlantı uyumluluğu ayrıca doğrulanacaktır.
 
+## Deney önceliği — MOD2-GRV003 Deney 1
+
+ZMCT116A, MOD2-GRV003 kapsamındaki ZMCT sensörleri arasında **ilk fiziksel deney** olarak planlanmıştır. İlk örnek olarak ZMCT116A-01 kullanılacaktır; ZMCT116A-02 yedek/karşılaştırma örneği olarak korunacaktır. Bu öncelik bir plan kararıdır; fiziksel testin yapıldığını veya sensörün çalıştığının doğrulandığını göstermez.
+
+İlk deney kaydı ve adımlar: [MOD2-GRV003 — Deney 1: ZMCT116A](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md).
+
 ## BERO deney bağlantısı
 
 Bu sensör MOD2-GRV003 karşılaştırmalı sensör deneyi kapsamına daha önce alınmıştır. Deney amacı, ZMCT116A ham çıkış davranışını mevcut BERO kodu ve ADS1115 ölçüm zincirinde güvenli analog ön koşullandırma sonrasında incelemek ve SCT tabanlı ölçümle karşılaştırmaktır. Deneyin açılmış olması fiziksel bağlantı veya testin tamamlandığı anlamına gelmez.
