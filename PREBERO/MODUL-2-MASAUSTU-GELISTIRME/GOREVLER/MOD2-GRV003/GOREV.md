@@ -467,3 +467,17 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **K_ZMCT116A = 0.0 A/V** olarak kalır. ZMCT206-1500 için kullanılan 20,37 A/V aktarılmaz.
 - Sonraki adım: ZMCT116A YAML'ını ayrıca derlemek, kontrollü yüklerde ham RMS ve örnekleme tanılarını kaydetmek; aynı anda PZEM/SCT referans akımını almak; çok noktalı eşleştirmeden ZMCT116A katsayısını hesaplamak.
 - **Durum:** ZMCT206-1500 derlemesi kullanıcı tarafından teyit edildi. ZMCT116A için derleme, OTA, runtime ve katsayı kalibrasyonu henüz doğrulanmadı.
+
+
+## 32. ZMCT116A — ilk derleme/OTA ve sıfır ham RMS runtime incelemesi (2026-12-13)
+
+- Kullanıcı, ZMCT116A YAML'ın derlendiğini bildirdi ve aynı oturuma gerçek OTA/runtime logunu ekledi. Logda ESPHome 2026.11.3 firmware derleme zamanı 2026-12-13 00:45:34 +0300 görünür.
+- ESP32-C3 rev0.4; cihaz 192.168.0.83 adresinde çözümlendi, API bağlantısı ve handshake başarılı.
+- I²C SDA=GPIO5, SCL=GPIO6, 100 kHz; bus recovery başarılı; ADS1115 0x48 bulundu.
+- Ölçüm döngüsü yaklaşık 200–203 ms; örnek sayısı 70–74; efektif hız yaklaşık 347–366 sample/s; I²C hata=0 ve timeout=0.
+- **Kritik sonuç:** Görünen ölçüm satırlarında raw_min=0.000000 V, raw_max=0.000000 V, DC=0.000000 V ve AC_RMS=0.000000 V. Yazılım pencere kontrolleri geçtiği için VALID/ölçüm geçerliliği=1 yayınlıyor. Bu bayrak analog sinyal varlığını veya ölçüm doğruluğunu kanıtlamıyor.
+- ZMCT116A Akım entity'sinin NAN olması K=0.0 A/V nedeniyle beklenen davranıştır. K kalibre edilmedi ve ZMCT206-1500 katsayısı aktarılmayacak.
+- 0x48 I²C keşfi ADC analog girişlerinin doğru bağlandığını veya dönüşüm değerinin değiştiğini kanıtlamaz. Sensör arızası sonucu çıkarılmadı; yük/primer akımı ve A0/A1 analog bağlantı koşulları henüz logdan anlaşılamıyor.
+- Sonraki adımlar: test anındaki yük/primer akımını doğrula; pin 1–2, 98,60 Ω burden ve boş pin 3–4 bağlantısını enerjisiz kontrol et; A0/A1 ile bias/koruma/ortak-mod koşullarını şema üzerinden doğrula; güvenli ölçümle diferansiyel sinyali kontrol et; gerekirse ADS1115 ham signed count değerlerini logla. Sıfırdan farklı ve tekrarlanabilir RMS görülmeden katsayı hesaplama.
+- Rapor: [ZMCT116A ilk OTA/RMS logu ve yorumu](RAPOR/2026-12-13-ZMCT116A-ILK-OTA-RMS-LOGU.md).
+- **Durum:** Derleme ve OTA/API runtime bağlantısı başarılı; I²C/ADS1115 adres keşfi başarılı; analog RMS ölçümü doğrulanmadı; kalibrasyon yapılmadı.
