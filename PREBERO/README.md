@@ -271,8 +271,7 @@ Amaç, modül fiziksel olarak sökülse veya başka bir ESP'ye taşınsa bile im
 
 ## Güncel Modül 2 geliştirme indeksi
 
-Yeni laboratuvar adı ve aktif çalışma alanları: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/README.md). Bu indeks altında [Çamaşır Makinesi / Modül 3 geliştirmesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/CAMASIR-MAKINESI/README.md) ve [Bulaşık Makinesi ön geliştirmesi](MODUL-2-MASAUSTU-GELISTIRME/CALISMA-ALANLARI/BULASIK-MAKINESI/README.md) ayrılmıştır.
-
+Yeni laboratuvar adı ve aktif çalışma alanları: [MODUL-2-MASAUSTU-GELISTIRME](MODUL-2-MASAUSTU-GELISTIRME/README.md). 
 Kod ve rapor hazırlarken kullanılacak şablonlar:
 - [Kod/YAML başlık şablonu](MODUL-2-MASAUSTU-GELISTIRME/SABLONLAR/KOD-BASLIK-SABLONU.md)
 - [Deney/test raporu şablonu](MODUL-2-MASAUSTU-GELISTIRME/SABLONLAR/DENEY-RAPOR-SABLONU.md)
