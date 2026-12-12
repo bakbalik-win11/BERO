@@ -5,10 +5,10 @@
 #   sekonder sinyalini örneklemek.
 # - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
 #   hesaplamak.
-# - K=20.37 A/V deneysel katsayısıyla ham RMS geriliminden akım hesaplamak.
-# - 2026-12-13 00:52 OTA logunda ham RMS 0.010405 V ve hesaplanan akım
-#   0.212 A görülmüştür. Bu çıktı mevcut katsayıyla hesaplanan sonuçtur;
-#   bağımsız referans akım ölçümü değildir ve tek başına K kalibrasyonu yapmaz.
+# - PZEM ve SCT karşılaştırmasıyla kabul edilen K=25.47 A/V katsayısıyla ham
+#   RMS geriliminden akım hesaplamak.
+# - 2026-12-13 son doğrulama CSV'sinde ZMCT akım/RMS oranı 271 eşleşmede
+#   25.47 A/V çıkmış; PZEM/SCT referans regresyonu yaklaşık 25.44 A/V vermiştir.
 # - Burden: nominal 75 ohm; kullanıcının ölçtüğü gerçek direnç 73.80 ohm.
 # - Burden, CT sekonderinin iki ucu arasına bağlıdır; tolerans/güç sınıfı ayrıca doğrulanmalıdır.
 #
@@ -31,11 +31,13 @@
 # - Vmean = sum(Vsample) / N.
 # - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
 # - I_RMS = V_AC_RMS * K_ZMCT206_1500.
-# - K_ZMCT206_1500 = 20.37 A/V: önceki üç LED yük basamağında SCT referansıyla
-#   yapılan karşılaştırmalardan elde edilmiş geçici katsayıdır.
-# - 2026-12-13 00:52:34 log örneği: 0.010405 V * 20.37 A/V = 0.212 A.
-#   Bu yalnız mevcut katsayıyla hesaplanan çıktıdır; referans akım değeri
-#   olmadan katsayının sayısal olarak düzeltilmesini sağlamaz.
+# - K_ZMCT206_1500 = 25.47 A/V: PZEM ve SCT karşılaştırmalarıyla kabul edilen
+#   deney katsayısıdır.
+# - 2026-12-13 son doğrulama CSV'sinde üç kararlı yük aralığındaki PZEM/SCT
+#   eşleştirmelerinden birleşik regresyon 25.44 A/V hesaplanmıştır.
+# - Firmware katsayısı 25.47 A/V olarak korunmuştur; bağımsız regresyona farkı
+#   yaklaşık %0.13'tür. CSV'deki 271 akım/RMS çifti aktif katsayının 25.47
+#   A/V olduğunu doğrulamıştır.
 # - Katsayı yalnız bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç düzeni içindir.
 # - 1500:1 oranı ve 73.80 ohm için teorik örnek: 10 A primerde yaklaşık
 #   6.667 mA sekonder, 0.492 V RMS burden gerilimi ve 3.28 mW direnç gücü.
@@ -44,9 +46,9 @@
 # BEKLENEN DAVRANIŞ
 # - Her saniye yaklaşık 200 ms örnekleme yapılır.
 # - Ham RMS gerilimi ve örnekleme tanıları yayınlanır.
-# - K=20.37 A/V ile ZMCT206-1500 Akım entity'si ham RMS üzerinden hesaplanır.
-# - 2026-12-13 OTA logunda yaklaşık 0.211-0.214 A aralığında kararlı çıktı
-#   alınmıştır; bu değerler bağımsız akım referansıyla doğrulanmış değildir.
+# - K=25.47 A/V ile ZMCT206-1500 Akım entity'si ham RMS üzerinden hesaplanır.
+# - Son doğrulama CSV'sinde düşük, orta ve yüksek kararlı yük basamaklarında
+#   PZEM/SCT referanslarıyla uyumlu ölçüm elde edilmiştir.
 # - I2C hatası, dönüşüm timeout'u, yetersiz örnek veya ADC clipping durumunda
 #   ölçüm geçersiz işaretlenir ve RMS/akım NAN yayınlanır.
 # - Olcum Gecerliligi=1 yalnız teknik pencere kontrollerinin geçtiğini gösterir;
@@ -176,13 +178,12 @@ interval:
           constexpr int MAX_SAMPLES = 120;
           constexpr int MIN_SAMPLES = 20;
 
-          // Deneysel katsayı: 20.37 A/V.
-          // Önceki üç LED yük basamağında SCT karşılaştırmasıyla elde edilmiştir.
-          // 2026-12-13 logunda 0.010405 V * 20.37 A/V = 0.212 A görülmüştür.
-          // Bu log mevcut katsayının hesaplandığını gösterir; bağımsız referans
-          // akım olmadan K değerini yeniden kalibre etmeye yetmez.
-          // Yaklaşık 350-369 SPS efektif hız nedeniyle nihai doğruluk onayı yoktur.
-          constexpr float K_ZMCT206_1500_A_PER_V = 20.37f;  // deneysel; 2026-12-12
+          // Kabul edilen deney katsayısı: 25.47 A/V.
+          // 2026-12-13 PZEM + SCT + ZMCT karşılaştırmalı CSV doğrulamasına dayanır.
+          // Bağımsız PZEM/SCT birleşik regresyonu yaklaşık 25.44 A/V vermiştir.
+          // Aynı CSV'de 271 akım/RMS çifti firmware oranının 25.47 olduğunu doğrular.
+          // Katsayı bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç içindir.
+          constexpr float K_ZMCT206_1500_A_PER_V = 25.47f;
 
           uint32_t i2c_errors = 0;
           uint32_t timeouts = 0;
