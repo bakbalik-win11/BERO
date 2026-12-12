@@ -366,3 +366,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Yazılım kararı:** YAML içindeki K=0 değiştirilmedi; amper entity'si NAN kalır. Sıfır-yük baseline, birden fazla sabit yük, tekrar ve daha sık zaman eşleşmiş PZEM akım kayıtları beklenir.
 - **Ayrıntılı CSV analizi:** [ZMCT206-1500 PZEM ilk yük eşleştirme raporu](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
 - **Durum:** İlk PZEM yük noktası incelendi; kalibrasyon tamamlanmadı.
+
+
+## 25. ZMCT206-1500 — PZEM referanslı ilk katsayının firmware'e uygulanması (2026-12-12)
+
+- **Kaynak CSV:** Kullanıcının `history - 2026-12-12T221650.728.csv` dosyası.
+- **Eşleştirme:** PZEM akım entity'sinin üç zaman damgalı güncellemesi (0,190 A → 0,189 A → 0,190 A), bir sonraki güncellemeye kadar geçerli kabul edilerek 99 sayısal ZMCT206-1500 ham RMS kaydına zaman sırasıyla eşleştirildi.
+- **Hesap:** (K=\sum(V_i I_i)/\sum(V_i^2)=20,0957461\;A/V). Firmware için 20,10 A/V olarak yuvarlandı.
+- **Yük kapsamı:** Tek kararlı yük seviyesi; PZEM yaklaşık 43,4–43,8 W ve 0,189–0,190 A gösteriyor. Bu nedenle katsayı ilk tek-yük PZEM kalibrasyonudur; çok noktalı doğruluk onayı değildir.
+- **Firmware değişikliği:** [ZMCT206-1500 test YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml) içindeki `K_ZMCT206_1500_A_PER_V` sabiti 0.0'dan 20.10 A/V'ye güncellendi. Yalnız bağımsız ZMCT206-1500 deney YAML'ı değiştirildi; mevcut SCT013-030 BERO firmware'i değiştirilmedi.
+- **Kalibrasyon raporu:** [PZEM ilk yük eşleştirmesi ve katsayı hesabı](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
+- **Doğrulama kapısı:** YAML'ın GitHub'a kaydedilmesi derleme/OTA/runtime doğrulaması değildir. Güncel YAML ESPHome'da derlenmeli ve ESP32-C3'e yüklenmeli; yeni akım entity'si aynı sabit yükte PZEM ile karşılaştırılmalıdır.
+- **Sonraki adım:** Derleme + OTA; aynı yükte yeni firmware akımı/PZEM karşılaştırması; ardından ikinci ve üçüncü sabit yük noktalarıyla çok noktalı katsayı değerlendirmesi.
+- **Durum:** İlk katsayı hesaplandı ve YAML'a uygulandı; derleme, OTA ve yeni runtime doğrulaması bekliyor.
