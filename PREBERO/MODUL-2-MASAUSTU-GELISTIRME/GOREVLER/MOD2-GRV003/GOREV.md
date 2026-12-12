@@ -50,6 +50,37 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 - **Kabul ölçütü:** SCT-05/06 için hedeflenen 5–6 A primer akımda yaklaşık 1 V RMS; SCT-15 için hedeflenen 15 A primer akımda yaklaşık 1 V RMS çıkışın ölçümle gösterilmesi. Ara akım noktalarıyla doğrusallık ve tekrarlanabilirlik de kontrol edilecek.
 - Bu kayıt bir üretim planıdır. Modifikasyon, elektriksel test, hedef aralık doğrulaması ve BERO ile karşılaştırma henüz tamamlanmış olarak kabul edilmez.
 
+## 2B. Açık karşılaştırmalı sensör deneyi — ZMCT116A ve ZMCT206-1500
+
+### Kullanıcının bildirdiği deney kapsamı
+
+- Aynı MOD2-GRV003 sensör geliştirme/karakterizasyon çalışmasına iki ek akım trafosu modeli dahil edilmiştir:
+  - **ZMCT116A akım trafosu**
+  - **ZMCT206-1500 akım trafosu**
+- Kullanıcının paylaştığı ürün listesi ekran görüntüsünde her iki model için de 2 adet miktarı görünmektedir. Bu ekran görüntüsü tek başına parçaların teslim alındığını veya fiziksel testin yapıldığını kanıtlamaz.
+- Bu iki sensör, mevcut BERO akım ölçüm kodu ve mevcut ADS1115 donanımı kullanılarak denenecektir.
+- Amaç, sensörlerin ham çıkış davranışını mevcut ölçüm zincirinde gözlemlemek ve SCT tabanlı ölçümle karşılaştırılabilir veri toplamaktır.
+- Bu kayıt, ZMCT116A veya ZMCT206-1500 için pin dizilimi, dönüşüm oranı, dahili burden direnci, akım aralığı ya da doğrudan ADS1115 bağlantı uyumluluğu hakkında doğrulanmamış teknik özellik varsaymaz.
+
+### Deney öncesi zorunlu kontrol
+
+1. Her iki modelin üretici veri sayfası ve tam parça işaretlemesi bulunup doğrulanacak.
+2. Pin dizilimi, primer/sekonder uçları, sekonder çıkış tipi, dahili burden durumu ve izin verilen çalışma koşulları belirlenecek.
+3. Sekonder çıkışın mevcut ADS1115 giriş aralığına ve mevcut analog ön koşullandırma devresine uygunluğu bağlantıdan önce kontrol edilecek. Doğrudan bağlantı uyumluluğu varsayılmayacak.
+4. Sekonderin açık devre kalma riski ve gerekli yükleme/burden koşulu belirlenecek; primerden akım geçerken sekonder açık bırakılmayacak.
+5. Elektriksel uyumluluk doğrulanırsa her sensör ayrı ayrı mevcut ESP32 + ADS1115 düzeninde, mevcut kodun ham ölçüm/diagnostik çıktıları izlenerek denenecek.
+6. İlk aşamada mevcut yazılım katsayısı, V1.6 K(x), PF düzeltmesi ve diğer kalibrasyonlar değiştirilmeden yalnız ham ADC/RMS davranışı kaydedilecek.
+7. Her sensör için sıfır yük ve kontrollü akım basamaklarında ham ADC min/max, RMS, örnek sayısı, efektif SPS, clipping/geçerlilik durumu, I2C/timeout sayaçları ve referans akım kaydedilecek.
+8. Sensörler arasında karşılaştırma yapılırken aynı primer akım, aynı ölçüm düzeneği ve aynı ADS1115 ayarları kullanılacak.
+
+### Kayıt ve durum
+
+- Deney adayları: ZMCT116A ve ZMCT206-1500.
+- Ölçüm platformu: mevcut BERO ESP32 + ADS1115 donanımı ve mevcut akım ölçüm kodu.
+- Ön koşul: veri sayfası/pinout ve elektriksel giriş uyumluluğu doğrulaması.
+- **Durum:** Deney planı açık. Bu iki sensör için bağlantı, ham ADC ölçümü, kod çalıştırma, derleme veya fiziksel test sonucu henüz kaydedilmedi.
+- Sonuçlar geldikçe gerçek YAML sürümü, gerçek log, ham veri ve yorum ilgili görev klasörüne eklenecek.
+
 ## 3. Korunacaklar
 
 - MOD2-GRV001 V1.6 K(x) ve mevcut çalışan yazılım değiştirilmeyecek.
