@@ -162,7 +162,7 @@ interval:
 
           // ZMCT206-1500'ya özgü katsayı henüz ölçülmedi.
           // PZEM ile ampul ve ampul+ütü ölçümleri tamamlanınca hesaplanacak.
-          constexpr float K_ZMCT206_1500_A_PER_V = 0.0f;
+          constexpr float K_ZMCT206_1500_A_PER_V = 20.10f;  // PZEM tek-yuk kalibrasyonu; 2026-12-12
 
           uint32_t i2c_errors = 0;
           uint32_t timeouts = 0;
