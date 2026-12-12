@@ -1,3 +1,53 @@
+# BERO / PREBERO — Kontrollü güncel durum
+
+> **Son depo durum kaydı:** 2026-12-06. Bu özet, depoda bulunan en son açık görev ve teknik kayıtlarından derlenmiştir. 2026-12-12 itibarıyla fiziksel çalışma alanındaki daha yeni gelişmeler kullanıcı tarafından henüz teyit edilmedi; teyit edilene kadar aşağıdaki bilgiler "depoda kayıtlı son durum" olarak okunmalıdır.
+
+## Aktif çalışma noktası
+
+- **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
+- **Depoda kayıtlı aktif görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md).
+- **Ana görev durumu:** AÇIK.
+- **Son tamamlanan alt çalışma:** AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer çalışması; kapanış kaydı 2026-12-05.
+- **Korunan referans:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md) ve [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
+
+## Açık işler ve bilinen sonraki adımlar
+
+1. 5 A ve 15 A SCT fiziksel konfigürasyonlarının mevcut düzenle aynı ölçüm yöntemiyle denenmesi; fiziksel bağlantı/modifikasyon ayrıntılarının önceden kaydedilmesi.
+2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
+3. ADC giriş koşulları ve güvenli bağlantı doğrulandıktan sonra ZMCT103C için ham ESP32 ADC örneklemesi yapılması.
+4. Bu deneylerin gerçek YAML/kod, log, ham veri ve rapor bağlantılarının ilgili görev klasörüne eklenmesi.
+
+## Son tamamlanan alt çalışma
+
+- **AKIM-KATSAYI-TEST-0.2:** K=27.0829 A/V bağımsız akım ölçer alt çalışması kapatılmıştır.
+- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; 5 A/15 A ve ZMCT103C işleri açık kalır.
+- **Ayrıntılı kayıt:** [Kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
+
+## Korunan referans ve kararlar
+
+- M2-REF-01, Modül 2 masaüstü deneyleri için dondurulmuş referans olarak korunur.
+- M2-REF-01 içindeki 0.4 boşta PF/polarite revizyonu tarihsel aday olarak kalır; yeni kanıt olmadan referans sürüme taşınmaz.
+- MOD2-GRV003 kapsamında V1.6 K(x) ve mevcut çalışan yazılım korunur; 5 A/15 A deneyleri öncesinde görevdeki kapsam ve kararlar yeniden okunur.
+- PF/faz/aktif güç algoritması için tamamlanma kararı kayıtlı değildir.
+
+## Oturum açılış kontrolü
+
+1. Bu güncel özetin tarihini ve aktif görevini kontrol et.
+2. İlgili modülün `TARIHCE.md` dosyasını oku.
+3. Aktif görevin `GOREV.md`, son YAML/kod sürümü ve ilgili LOG/RAPOR dosyalarını incele.
+4. Depodaki son kayıt ile kullanıcının bildirdiği fiziksel güncel durumu karşılaştır. Fark varsa dosya değiştirmeden önce netleştir.
+
+## Oturum kapanış kontrolü
+
+- [ ] Yapılan değişiklikler ve yeni dosyalar doğru görev/sürüm klasörüne kaydedildi.
+- [ ] Gerçek log, ham veri ve rapor bağlantıları eklendi; mevcut olmayan kanıt üretilmedi.
+- [ ] Görev durumu ve sonraki somut adım güncellendi.
+- [ ] İlgili modül tarihçesine öğrenilenler ve kararlar eklendi.
+- [ ] Bu dosyanın güncel özeti ve son kayıt tarihi yenilendi.
+- [ ] GitHub commit sonucu ve değişen dosyalar kullanıcıya bildirildi.
+
+---
+
 ## 2026-12-06 — Modül 2 masaüstü referansı donduruldu: M2-REF-01
 
 - **Adı:** BERO Masaüstü Enerji Ölçüm Modülü.
