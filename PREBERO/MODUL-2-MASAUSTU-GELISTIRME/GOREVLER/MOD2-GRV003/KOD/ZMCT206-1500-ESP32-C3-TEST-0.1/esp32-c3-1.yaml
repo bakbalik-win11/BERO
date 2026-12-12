@@ -33,9 +33,9 @@
 # - I_RMS = V_AC_RMS * K_ZMCT206_1500.
 # - K_ZMCT206_1500 = 20.37 A/V: önceki üç LED yük basamağında SCT referansıyla
 #   yapılan karşılaştırmalardan elde edilmiş geçici katsayıdır.
-# - 2026-12-13 00:52:34 log örneği: 0.010405 V * 20.37 A/V = 0.212 V? Hayır:
-#   sonuç 0.212 A'dir. Bu yalnız mevcut katsayının çalışma çıktısını doğrular;
-#   referans akım değeri olmadan katsayının sayısal olarak düzeltilmesini sağlamaz.
+# - 2026-12-13 00:52:34 log örneği: 0.010405 V * 20.37 A/V = 0.212 A.
+#   Bu yalnız mevcut katsayıyla hesaplanan çıktıdır; referans akım değeri
+#   olmadan katsayının sayısal olarak düzeltilmesini sağlamaz.
 # - Katsayı yalnız bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç düzeni içindir.
 # - 1500:1 oranı ve 73.80 ohm için teorik örnek: 10 A primerde yaklaşık
 #   6.667 mA sekonder, 0.492 V RMS burden gerilimi ve 3.28 mW direnç gücü.
@@ -328,7 +328,7 @@ interval:
 
           id(zmct206_1500_ham_rms)->publish_state(raw_rms_v);
 
-          // K=0 iken amper değeri özellikle NAN kalır; sahte 0 A yayımlanmaz.
+          // Katsayı pozitif olduğu için ham RMS üzerinden hesaplanan akım yayımlanır.
           if (K_ZMCT206_1500_A_PER_V > 0.0f) {
             const float current_a = raw_rms_v * K_ZMCT206_1500_A_PER_V;
             id(zmct206_1500_akim)->publish_state(current_a);
