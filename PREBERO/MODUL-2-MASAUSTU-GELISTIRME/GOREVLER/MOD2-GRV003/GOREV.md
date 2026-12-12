@@ -428,3 +428,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Bağımsız ZMCT206-1500 test YAML katsayısı **20,37 A/V** olarak güncellendi. Örnekleme hızı/algoritma değiştirilmedi. Mevcut SCT013-030 final firmware'i değiştirilmedi.
 - Ayrıntı: [ZMCT206-1500 LED yük testi raporu](RAPOR/2026-12-12-ZMCT206-1500-LED-YUK-TESTI.md).
 - **Durum:** CSV analizi ve YAML katsayı güncellemesi tamamlandı; ESPHome derleme/OTA ve farklı yük testleri bekliyor.
+
+
+## 29. ZMCT206-1500 — burden açıklaması ve deney YAML sürüm kaydı (2026-12-12)
+
+- Kullanıcının ölçtüğü nominal 75 Ω burden direncinin gerçek değeri **73,80 Ω** olarak firmware ve donanım sayfasında açıkça kaydedildi.
+- 73,80 Ω burden'ın CT sekonderinin iki ucu arasına bağlandığı kullanıcı bildirimi olarak korunur. Direnç toleransı/güç sınıfı ve analog ön uç güvenliği ayrıca doğrulanmış kabul edilmez.
+- Firmware açıklamalarında eski 20,10 A/V metinleri temizlendi; **20,37 A/V** deneysel katsayısı, LED yük basamaklarında SCT karşılaştırmasıyla tutarlı geçici değer olarak belgelendi.
+- YAML'da ölçüm penceresi, ADS1115 register ayarı, gerçek efektif örnekleme sınırı, RMS yöntemi, bağlantılar, burden hesabı ve geçerlilik bayrağının kapsamı açıklandı. Örnekleme algoritması değiştirilmedi.
+- Teorik hesap: 1500:1 oran ve 73,80 Ω için 10 A primerde yaklaşık 6,667 mA sekonder, 0,492 V RMS burden gerilimi ve 3,28 mW burden gücü. Bu hesap analog ön uç güvenliğini kanıtlamaz.
+- Güncel YAML: [ZMCT206-1500 ESP32-C3 test YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
+- Donanım kaydı: [ZMCT206-1500 donanım sayfası](../../../../DONANIM/ZMCT206-1500/README.md).
+- **Durum:** GitHub dosyaları güncellendiğinde kayıt tamamlanmış sayılır; bu commit derleme, OTA veya yeni runtime doğrulaması değildir. K=20,37 A/V deneysel kalır; nominal 10 A üzeri çalışma doğrulanmış değildir.
