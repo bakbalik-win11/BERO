@@ -12,6 +12,23 @@
 
 > Adet bilgisi kullanıcı bildirimiyle kaydedilmiştir. İki parçanın fiziksel teslimi, üst işaretlemesi ve pin yönü fotoğraf/ölçümle ayrıca doğrulanmalıdır.
 
+## Tedarikçi kaydı — Direnc.net
+
+Kullanıcının paylaştığı bağlantı ZMCT116A ürün sayfasıdır:
+
+- **Tedarikçi:** Direnc.net
+- **Tedarikçi stok kodu / barkod:** DSTK6007
+- **Marka / menşei alanı:** Zeming
+- **Primer nominal akım:** 5 A
+- **Sekonder nominal akım:** 2 mA
+- **Dönüşüm oranı:** 2500:1
+- **Doğrusal aralık:** 100 Ω örnekleme direnciyle 0–70 A
+- **İzolasyon gerilimi:** 4500 V
+- **Montaj:** THT
+- **Ürün sayfası:** https://www.direnc.net/zmct116a-akim-trafosu
+
+**Sıcaklık verisi notu:** Direnc.net ürün sayfası −40 °C … +70 °C aralığını listelerken ZEMING üretici veri sayfası −40 °C … +85 °C belirtmektedir. Bu fark çözülmüş kabul edilmemiştir. Fiziksel parçayla eşleşen üretici revizyonu veya tedarikçi teyidi bulunana kadar tasarım sınırı olarak daha geniş sıcaklık aralığı varsayılmamalıdır.
+
 ## Üretici veri sayfasından teknik bilgiler
 
 | Özellik | Veri sayfası bilgisi |
@@ -57,7 +74,9 @@ Bu sensör MOD2-GRV003 karşılaştırmalı sensör deneyi kapsamına daha önce
 
 Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı, burden değeri/toleransı, sekonder RMS gerilimi/akımı, frekans, faz ilişkisi, ölçüm cihazı, örnekleme devresi ve gerçek ESPHome logları saklanmalıdır. Katsayı veya nihai YAML, tekrarlı ölçüm ve doğrulama olmadan FINAL olarak işaretlenmemelidir.
 
-## Üretici kaynakları
+## Üretici ve tedarikçi kaynakları
+
+- [Direnc.net — ZMCT116A ürün sayfası, stok kodu DSTK6007](https://www.direnc.net/zmct116a-akim-trafosu)
 
 - [ZEMING — ZMCT116A ürün sayfası ve üretici veri sayfası](https://www.micro-transformer.com/pcb-mounting-current-transformer-zmct116a.html)
 - [ZMCT116A veri sayfası PDF](https://cdn.ozdisan.com/ETicaret_Dosya/473374_743918.pdf)
