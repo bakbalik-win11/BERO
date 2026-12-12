@@ -6,6 +6,8 @@
 # - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
 #   hesaplamak.
 # - Sensöre özel K (A/V) henüz ölçülmediği için kalibre akımı üretmemek.
+# - Burden direnci: nominal 100 ohm; multimetreyle ölçülen gerçek değer 98.60 ohm.
+# - Burden, ZMCT116A sekonder pin 1 ve pin 2 arasına bağlanır; pin 3 ve 4 boş bırakılır.
 #
 # KAPSAM DIŞI
 # - Şebeke gerilimi ölçümü, gerilim ADC'si/ölçeği, sinüs fit, faz düzeltmesi,
@@ -15,6 +17,9 @@
 # DONANIM / BAĞLANTILAR
 # - ESP32-C3 QFN32 rev v0.4; cihaz adı esp32-c3-1.
 # - I2C: SDA GPIO5, SCL GPIO6, 100 kHz.
+# - ZMCT116A sekonder uçları: pin 1 ve pin 2; burden: 98.60 ohm (ölçülmüş).
+# - Pin 3 ve pin 4 kullanılmaz. Sekonder/bias/koruma ve ADS1115 ortak-mod
+#   koşulları devre üzerinde doğrulanmadan analog giriş bağlantısı yapılmamalıdır.
 # - ADS1115 I2C adresi: 0x48 (kullanıcının 2026-12-12 OTA logunda taramada görüldü).
 # - Akım girişi: ADS1115 A0-A1 diferansiyel; PGA +/-2.048 V; 860 SPS single-shot.
 # - A0/A1 ve ZMCT116A sekonder/burden/bias/koruma bağlantısı, gerçek devre
@@ -26,7 +31,11 @@
 # - Vmean = sum(Vsample) / N.
 # - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
 # - I_RMS = V_AC_RMS * K_ZMCT116A.
-# - K_ZMCT116A şu an 0.0 bırakılmıştır; gerçek PZEM eşleşmiş yük ölçümleriyle
+# - K_ZMCT116A şu an 0.0 bırakılmıştır; 20.37 A/V ZMCT206-1500 katsayısıdır,
+#   ZMCT116A'ya aktarılmaz. 98.60 ohm burden ile yeni SCT eşleştirmesi gerekir.
+# - Üretici oranı 2500:1 varsayımıyla 5 A primerde 2 mA sekonder ve
+#   98.60 ohm üzerinde yaklaşık 0.1972 V RMS teorik değer beklenir.
+# - K_ZMCT116A gerçek PZEM eşleşmiş yük ölçümleriyle
 #   çıkarılana kadar kalibre akım sensörü NAN yayınlar. Başka sensörün K değeri
 #   buraya kopyalanmaz.
 #
@@ -262,16 +271,16 @@ interval:
             sample_count >= MIN_SAMPLES &&
             i2c_errors == 0 && timeouts == 0 && !clipped;
 
-          id(zmct116a_sample_count).publish_state(sample_count);
-          id(zmct116a_sample_rate).publish_state(sample_rate);
-          id(zmct116a_window_seconds).publish_state(elapsed_s);
-          id(zmct116a_i2c_errors).publish_state(i2c_errors);
-          id(zmct116a_conversion_timeouts).publish_state(timeouts);
+          id(zmct116a_sample_count)->publish_state(sample_count);
+          id(zmct116a_sample_rate)->publish_state(sample_rate);
+          id(zmct116a_window_seconds)->publish_state(elapsed_s);
+          id(zmct116a_i2c_errors)->publish_state(i2c_errors);
+          id(zmct116a_conversion_timeouts)->publish_state(timeouts);
 
           if (!valid_window) {
-            id(zmct116a_ham_rms).publish_state(NAN);
-            id(zmct116a_akim).publish_state(NAN);
-            id(zmct116a_measurement_valid).publish_state(0);
+            id(zmct116a_ham_rms)->publish_state(NAN);
+            id(zmct116a_akim)->publish_state(NAN);
+            id(zmct116a_measurement_valid)->publish_state(0);
             ESP_LOGW("zmct116a",
               "INVALID N=%d SPS=%.1f I2Cerr=%u timeout=%u clip=%d",
               sample_count, sample_rate,
@@ -299,24 +308,24 @@ interval:
             raw_rms_v >= 0.0f;
 
           if (!rms_valid) {
-            id(zmct116a_ham_rms).publish_state(NAN);
-            id(zmct116a_akim).publish_state(NAN);
-            id(zmct116a_measurement_valid).publish_state(0);
+            id(zmct116a_ham_rms)->publish_state(NAN);
+            id(zmct116a_akim)->publish_state(NAN);
+            id(zmct116a_measurement_valid)->publish_state(0);
             ESP_LOGW("zmct116a", "INVALID RMS calculation");
             return;
           }
 
-          id(zmct116a_ham_rms).publish_state(raw_rms_v);
+          id(zmct116a_ham_rms)->publish_state(raw_rms_v);
 
           // K=0 iken amper değeri özellikle NAN kalır; sahte 0 A yayımlanmaz.
           if (K_ZMCT116A_A_PER_V > 0.0f) {
             const float current_a = raw_rms_v * K_ZMCT116A_A_PER_V;
-            id(zmct116a_akim).publish_state(current_a);
+            id(zmct116a_akim)->publish_state(current_a);
           } else {
-            id(zmct116a_akim).publish_state(NAN);
+            id(zmct116a_akim)->publish_state(NAN);
           }
 
-          id(zmct116a_measurement_valid).publish_state(1);
+          id(zmct116a_measurement_valid)->publish_state(1);
           ESP_LOGI("zmct116a",
             "VALID N=%d SPS=%.1f window=%.3fs raw_min=%.6fV raw_max=%.6fV DC=%.6fV AC_RMS=%.6fV K=%.4fA/V",
             sample_count, sample_rate, elapsed_s,
