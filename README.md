@@ -5,8 +5,6 @@ BERO deposunun ana çalışma alanları:
 - [DONANIM](DONANIM/): Ortak sensör, bileşen ve donanım kayıtları.
 - [ENVANTER](ENVANTER/): Fiziksel bileşen ve modüllerin mevcut/yaşam döngüsü durumu.
 - [PREBERO](PREBERO/): Hazırlık, masaüstü deneyleri, modül ve görev takibi.
-- [OGRENME](OGRENME/): Ekipman ve teknik konularda bağımsız öğrenme kayıtları.
-- [docs/decisions](docs/decisions/): Depo genelindeki karar kayıtları.
 
 ## Bilginin sensörden nihai modüle ilerlemesi
 
