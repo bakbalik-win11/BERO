@@ -1,0 +1,345 @@
+# MOD2-GRV003 / Deney 1 — ZMCT206-1500 bağımsız akım ölçer
+#
+# AMAÇ
+# - ESP32-C3-1 + ADS1115 üzerinden ZMCT206-1500 akım trafosunun diferansiyel
+#   sekonder sinyalini örneklemek.
+# - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
+#   hesaplamak.
+# - PZEM ve SCT karşılaştırmasıyla kabul edilen K=25.47 A/V katsayısıyla ham
+#   RMS geriliminden akım hesaplamak.
+# - 2026-12-13 son doğrulama CSV'sinde ZMCT akım/RMS oranı 271 eşleşmede
+#   25.47 A/V çıkmış; PZEM/SCT referans regresyonu yaklaşık 25.44 A/V vermiştir.
+# - Burden: nominal 75 ohm; kullanıcının ölçtüğü gerçek direnç 73.80 ohm.
+# - Burden, CT sekonderinin iki ucu arasına bağlıdır; tolerans/güç sınıfı ayrıca doğrulanmalıdır.
+#
+# KAPSAM DIŞI
+# - Şebeke gerilimi ölçümü, gerilim ADC'si/ölçeği, sinüs fit, faz düzeltmesi,
+#   aktif/reaktif/görünür güç, PF ve V-I eşleştirmesi YOKTUR.
+# - Mevcut BERO SCT013-030 final firmware'i ve YAML'ı değiştirilmez.
+#
+# DONANIM / BAĞLANTILAR
+# - ESP32-C3 QFN32 rev v0.4; cihaz adı esp32-c3-1.
+# - I2C: SDA GPIO5, SCL GPIO6, 100 kHz.
+# - ADS1115 I2C adresi: 0x48 (kullanıcının 2026-12-12 OTA logunda taramada görüldü).
+# - Akım girişi: ADS1115 A0-A1 diferansiyel; PGA +/-2.048 V; 860 SPS single-shot.
+# - A0/A1 ve ZMCT206-1500 sekonder/burden/bias/koruma bağlantısı, gerçek devre
+#   şemasıyla doğrulanmadan bağlanmamalıdır. Bu YAML bağlantı güvenliğini kanıtlamaz.
+# - CT primerinden akım geçerken sekonder açık devre bırakılmaz.
+#
+# HESAPLAMA
+# - Vsample = signed_ADC_count * (2.048 / 32768).
+# - Vmean = sum(Vsample) / N.
+# - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
+# - I_RMS = V_AC_RMS * K_ZMCT206_1500.
+# - K_ZMCT206_1500 = 25.47 A/V: PZEM ve SCT karşılaştırmalarıyla kabul edilen
+#   deney katsayısıdır.
+# - 2026-12-13 son doğrulama CSV'sinde üç kararlı yük aralığındaki PZEM/SCT
+#   eşleştirmelerinden birleşik regresyon 25.44 A/V hesaplanmıştır.
+# - Firmware katsayısı 25.47 A/V olarak korunmuştur; bağımsız regresyona farkı
+#   yaklaşık %0.13'tür. CSV'deki 271 akım/RMS çifti aktif katsayının 25.47
+#   A/V olduğunu doğrulamıştır.
+# - Katsayı yalnız bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç düzeni içindir.
+# - 1500:1 oranı ve 73.80 ohm için teorik örnek: 10 A primerde yaklaşık
+#   6.667 mA sekonder, 0.492 V RMS burden gerilimi ve 3.28 mW direnç gücü.
+#   Bu teorik hesap gerçek bağlantı/güvenlik doğrulaması değildir.
+#
+# BEKLENEN DAVRANIŞ
+# - Her saniye yaklaşık 200 ms örnekleme yapılır.
+# - Ham RMS gerilimi ve örnekleme tanıları yayınlanır.
+# - K=25.47 A/V ile ZMCT206-1500 Akım entity'si ham RMS üzerinden hesaplanır.
+# - Son doğrulama CSV'sinde düşük, orta ve yüksek kararlı yük basamaklarında
+#   PZEM/SCT referanslarıyla uyumlu ölçüm elde edilmiştir.
+# - I2C hatası, dönüşüm timeout'u, yetersiz örnek veya ADC clipping durumunda
+#   ölçüm geçersiz işaretlenir ve RMS/akım NAN yayınlanır.
+# - Olcum Gecerliligi=1 yalnız teknik pencere kontrollerinin geçtiğini gösterir;
+#   fiziksel doğruluk veya doğru dalga şekli örneklemesi garantisi değildir.
+# - Gerçek efektif örnekleme önceki runtime kayıtlarında yaklaşık 350-369 SPS'tir.
+#
+# KİMLİK
+# - ESP32-C3: MAC 90-64-9B-E8-6C-04; kullanıcı bildirimi IP 192.168.0.83.
+# - Bu YAML statik IP atamaz; DHCP/ağ yapılandırması kullanılır.
+
+esphome:
+  name: esp32-c3-1
+  friendly_name: ESP32-C3-1
+  min_version: 2026.4.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  id: bus_a
+  sda: GPIO5
+  scl: GPIO6
+  scan: true
+  frequency: 100kHz
+
+sensor:
+  - platform: template
+    name: "ZMCT206-1500 Akım"
+    id: zmct206_1500_akim
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Ham RMS"
+    id: zmct206_1500_ham_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Ornek Sayisi"
+    id: zmct206_1500_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Efektif Ornekleme Hizi"
+    id: zmct206_1500_sample_rate
+    unit_of_measurement: "sample/s"
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Olcum Suresi"
+    id: zmct206_1500_window_seconds
+    unit_of_measurement: "s"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 I2C Hata Sayisi"
+    id: zmct206_1500_i2c_errors
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Donusum Timeout Sayisi"
+    id: zmct206_1500_conversion_timeouts
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT206-1500 Olcum Gecerliligi"
+    id: zmct206_1500_measurement_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          // ADS1115 tek-atımlı A0-A1 diferansiyel okuma ayarları.
+          constexpr uint8_t ADS_ADDR = 0x48;
+          constexpr uint8_t REG_CONVERSION = 0x00;
+          constexpr uint8_t REG_CONFIG = 0x01;
+          constexpr uint16_t ADS_CONFIG = 0x85E3;  // OS=1, A0-A1, +/-2.048V, single-shot, 860SPS
+          constexpr float ADS_LSB_V = 2.048f / 32768.0f;
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t CONVERSION_TIMEOUT_US = 4000U;
+          constexpr uint32_t MIN_CONVERSION_US = 1300U;
+          constexpr int MAX_SAMPLES = 120;
+          constexpr int MIN_SAMPLES = 20;
+
+          // Kabul edilen deney katsayısı: 25.47 A/V.
+          // 2026-12-13 PZEM + SCT + ZMCT karşılaştırmalı CSV doğrulamasına dayanır.
+          // Bağımsız PZEM/SCT birleşik regresyonu yaklaşık 25.44 A/V vermiştir.
+          // Aynı CSV'de 271 akım/RMS çifti firmware oranının 25.47 olduğunu doğrular.
+          // Katsayı bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç içindir.
+          constexpr float K_ZMCT206_1500_A_PER_V = 25.47f;
+
+          uint32_t i2c_errors = 0;
+          uint32_t timeouts = 0;
+          float samples[MAX_SAMPLES];
+          int sample_count = 0;
+          float sample_min = 0.0f;
+          float sample_max = 0.0f;
+          bool failed = false;
+
+          auto read_ads1115 = [&](int16_t &sample) -> bool {
+            const uint8_t config_data[3] = {
+              REG_CONFIG,
+              static_cast<uint8_t>(ADS_CONFIG >> 8),
+              static_cast<uint8_t>(ADS_CONFIG & 0xFF)
+            };
+            const auto write_result = id(bus_a).write(ADS_ADDR, config_data, sizeof(config_data));
+            if (write_result != esphome::i2c::ERROR_OK) {
+              i2c_errors++;
+              ESP_LOGE("zmct206_1500", "ADS1115 config write error=%d",
+                static_cast<int>(write_result));
+              return false;
+            }
+
+            const uint32_t conversion_start = micros();
+            const uint8_t config_register = REG_CONFIG;
+            uint8_t status[2] = {0, 0};
+            bool ready = false;
+
+            while ((micros() - conversion_start) < CONVERSION_TIMEOUT_US) {
+              const auto status_result =
+                id(bus_a).write_readv(ADS_ADDR, &config_register, 1, status, 2);
+              if (status_result != esphome::i2c::ERROR_OK) {
+                i2c_errors++;
+                ESP_LOGE("zmct206_1500", "ADS1115 status read error=%d",
+                  static_cast<int>(status_result));
+                return false;
+              }
+              if ((status[0] & 0x80U) != 0U &&
+                  (micros() - conversion_start) >= MIN_CONVERSION_US) {
+                ready = true;
+                break;
+              }
+              delayMicroseconds(40);
+            }
+
+            if (!ready) {
+              timeouts++;
+              return false;
+            }
+
+            const uint8_t conversion_register = REG_CONVERSION;
+            uint8_t raw[2] = {0, 0};
+            const auto read_result =
+              id(bus_a).write_readv(ADS_ADDR, &conversion_register, 1, raw, 2);
+            if (read_result != esphome::i2c::ERROR_OK) {
+              i2c_errors++;
+              ESP_LOGE("zmct206_1500", "ADS1115 conversion read error=%d",
+                static_cast<int>(read_result));
+              return false;
+            }
+
+            sample = static_cast<int16_t>(
+              (static_cast<uint16_t>(raw[0]) << 8) | raw[1]);
+            return true;
+          };
+
+          const uint32_t window_start = micros();
+          while ((micros() - window_start) < WINDOW_US &&
+                 sample_count < MAX_SAMPLES) {
+            int16_t raw = 0;
+            if (!read_ads1115(raw)) {
+              failed = true;
+              break;
+            }
+            const float volts = static_cast<float>(raw) * ADS_LSB_V;
+            samples[sample_count] = volts;
+            if (sample_count == 0) {
+              sample_min = volts;
+              sample_max = volts;
+            } else {
+              if (volts < sample_min) sample_min = volts;
+              if (volts > sample_max) sample_max = volts;
+            }
+            sample_count++;
+          }
+
+          const float elapsed_s =
+            static_cast<float>(micros() - window_start) / 1000000.0f;
+          const float sample_rate =
+            elapsed_s > 0.0f ? sample_count / elapsed_s : NAN;
+
+          const bool clipped = sample_count > 0 &&
+            (sample_min <= -2.048f * 0.98f ||
+             sample_max >= 2.048f * 0.98f);
+
+          const bool valid_window = !failed &&
+            sample_count >= MIN_SAMPLES &&
+            i2c_errors == 0 && timeouts == 0 && !clipped;
+
+          id(zmct206_1500_sample_count)->publish_state(sample_count);
+          id(zmct206_1500_sample_rate)->publish_state(sample_rate);
+          id(zmct206_1500_window_seconds)->publish_state(elapsed_s);
+          id(zmct206_1500_i2c_errors)->publish_state(i2c_errors);
+          id(zmct206_1500_conversion_timeouts)->publish_state(timeouts);
+
+          if (!valid_window) {
+            id(zmct206_1500_ham_rms)->publish_state(NAN);
+            id(zmct206_1500_akim)->publish_state(NAN);
+            id(zmct206_1500_measurement_valid)->publish_state(0);
+            ESP_LOGW("zmct206_1500",
+              "INVALID N=%d SPS=%.1f I2Cerr=%u timeout=%u clip=%d",
+              sample_count, sample_rate,
+              static_cast<unsigned int>(i2c_errors),
+              static_cast<unsigned int>(timeouts), clipped ? 1 : 0);
+            return;
+          }
+
+          // ADC örneklerinin DC bileşenini çıkar.
+          double mean = 0.0;
+          for (int i = 0; i < sample_count; i++)
+            mean += samples[i];
+          mean /= sample_count;
+
+          // AC RMS = sqrt(mean((sample - DC_mean)^2)).
+          double sum_squared = 0.0;
+          for (int i = 0; i < sample_count; i++) {
+            const double ac = static_cast<double>(samples[i]) - mean;
+            sum_squared += ac * ac;
+          }
+          const float raw_rms_v =
+            sqrtf(static_cast<float>(sum_squared / sample_count));
+
+          const bool rms_valid = std::isfinite(raw_rms_v) &&
+            raw_rms_v >= 0.0f;
+
+          if (!rms_valid) {
+            id(zmct206_1500_ham_rms)->publish_state(NAN);
+            id(zmct206_1500_akim)->publish_state(NAN);
+            id(zmct206_1500_measurement_valid)->publish_state(0);
+            ESP_LOGW("zmct206_1500", "INVALID RMS calculation");
+            return;
+          }
+
+          id(zmct206_1500_ham_rms)->publish_state(raw_rms_v);
+
+          // Katsayı pozitif olduğu için ham RMS üzerinden hesaplanan akım yayımlanır.
+          if (K_ZMCT206_1500_A_PER_V > 0.0f) {
+            const float current_a = raw_rms_v * K_ZMCT206_1500_A_PER_V;
+            id(zmct206_1500_akim)->publish_state(current_a);
+          } else {
+            id(zmct206_1500_akim)->publish_state(NAN);
+          }
+
+          id(zmct206_1500_measurement_valid)->publish_state(1);
+          ESP_LOGI("zmct206_1500",
+            "VALID N=%d SPS=%.1f window=%.3fs raw_min=%.6fV raw_max=%.6fV DC=%.6fV AC_RMS=%.6fV K=%.4fA/V",
+            sample_count, sample_rate, elapsed_s,
+            sample_min, sample_max, static_cast<float>(mean),
+            raw_rms_v, K_ZMCT206_1500_A_PER_V);
