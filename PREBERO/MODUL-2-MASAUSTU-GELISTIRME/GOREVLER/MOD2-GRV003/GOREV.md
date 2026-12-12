@@ -338,3 +338,19 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Güvenlik/ön koşul:** A0/A1 analog ön uç bağlantısı, burden, bias/koruma ve ADS1115 giriş/ortak-mod sınırları doğrulanmadan fiziksel sensör sinyali uygulanmamalıdır. I²C taramasında 0x48 görülmesi analog giriş bağlantısının güvenli veya doğru olduğunu kanıtlamaz.
 - **Doğrulama durumu:** YAML GitHub'a eklendi; bu yeni sürüm için derleme, OTA yükleme ve ham RMS runtime logu henüz alınmadı. Önceki OTA logu yalnız temel bağlantı sürümüne aittir; yeni ölçüm kodunun doğrulaması sayılmaz.
 - **Sonraki adım:** Analog ön uç/pin bağlantısını doğrula; yeni YAML'ı derle ve yükle; boşta ve kontrollü sabit yük altında ham RMS, örnek sayısı/SPS, hata/timeout ve clipping loglarını al. Sonra akkor ampul ve ampul+ütü ölçümlerinden K hesabına geç.
+
+
+## 23. Deney 1 — ZMCT206-1500 75 Ω burden sonrası ilk RMS runtime doğrulaması (2026-12-12)
+
+- **Sensör düzeltmesi:** Fiziksel deney sensörünün ZMCT116A değil, kullanıcının açıklamasına göre ZMCT206-1500 olduğu netleştirildi. Önceki ZMCT116A başlıkları tarihsel yanlış tanımlama olarak korunur; ZMCT116A için test yapıldığı anlamına gelmez.
+- **Burden:** Kullanıcı nominal 75 Ω işaretli direnci ölçerek 73,80 Ω bulduğunu bildirdi ve direnci ZMCT206-1500 sekonderinin iki ucu arasına burden olarak bağladı.
+- **Firmware:** [ZMCT206-1500 ESP32-C3 test YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml). Önceden depoya eklenen YAML değiştirilmedi; bu kayıt onun runtime kanıtını ekler.
+- **Gerçek runtime kanıtı:** Kullanıcının 2026-12-12 tarihli logunda ESPHome 2026.11.3; ESP32-C3 rev0.4; OTA/API bağlantı ve handshake başarılı; I²C SDA GPIO5/SCL GPIO6, 100 kHz; ADS1115 0x48 bulundu; Wi-Fi bağlantısı başarılı.
+- **Ölçüm:** Örnek satırlarda pencere 200–202 ms, N=72–74, efektif SPS=356,4–366,1; ham AC RMS=9,433–9,517 mV; DC ortalama −0,014 ila −0,153 mV; I²C hata=0; timeout=0; ölçüm geçerliliği=1.
+- **Akım katsayısı:** K=0,0000 A/V olarak bırakıldı; amper entity'sinin NAN olması beklenen davranış. Henüz PZEM eşleşmiş yük verisi ve K kalibrasyonu yok.
+- **Önceki logla karşılaştırma:** Önceki logdaki ham RMS 3,633–4,330 mV iken yeni logda yaklaşık 9,4–9,5 mV gözlendi. Yük durumu ve aynı koşulda referans ölçüm bulunmadığından fark yalnızca daha yüksek AC bileşen gözlemi olarak kaydedilir; kalibrasyon veya doğruluk kanıtı değildir.
+- **Önemli sınırlama:** 860 SPS konfigürasyonuna rağmen gerçek efektif hız yaklaşık 360 SPS'tir. 50 Hz'de yaklaşık 7,2 örnek/çevrim eder. Performans optimizasyonu ve doğruluk kabulü açık kalır.
+- **Güvenlik sınırı:** I²C/RMS runtime başarısı burden, bias, koruma ve ADS1115 ortak-mod/giriş sınırlarının fiziksel olarak güvenli olduğunu tek başına kanıtlamaz. Analog ön uç güvenlik kontrolü ayrı kabul kapısıdır.
+- **Ayrıntılı gerçek log ve yorum:** [ZMCT206-1500 75 Ω burden sonrası ilk runtime raporu](RAPOR/2026-12-12-ZMCT206-1500-ILK-RUNTIME-75R-BURDEN.md).
+- **Sonraki adım:** Önce yük kapalı baseline, sonra tek sabit yükte eşzamanlı PZEM akımı + ham RMS, tekrar ölçümü ve ardından ampul+ütü noktası. Birden fazla geçerli nokta olmadan K FINAL yapılmaz.
+- **Durum:** Ham RMS runtime doğrulandı; sabit yük testi, PZEM karşılaştırması, kalibrasyon ve nihai K tamamlanmadı.
