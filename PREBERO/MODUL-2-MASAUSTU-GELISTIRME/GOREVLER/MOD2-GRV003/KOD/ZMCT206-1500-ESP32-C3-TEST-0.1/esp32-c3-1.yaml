@@ -271,16 +271,16 @@ interval:
             sample_count >= MIN_SAMPLES &&
             i2c_errors == 0 && timeouts == 0 && !clipped;
 
-          id(zmct206_1500_sample_count).publish_state(sample_count);
-          id(zmct206_1500_sample_rate).publish_state(sample_rate);
-          id(zmct206_1500_window_seconds).publish_state(elapsed_s);
-          id(zmct206_1500_i2c_errors).publish_state(i2c_errors);
-          id(zmct206_1500_conversion_timeouts).publish_state(timeouts);
+          id(zmct206_1500_sample_count)->publish_state(sample_count);
+          id(zmct206_1500_sample_rate)->publish_state(sample_rate);
+          id(zmct206_1500_window_seconds)->publish_state(elapsed_s);
+          id(zmct206_1500_i2c_errors)->publish_state(i2c_errors);
+          id(zmct206_1500_conversion_timeouts)->publish_state(timeouts);
 
           if (!valid_window) {
-            id(zmct206_1500_ham_rms).publish_state(NAN);
-            id(zmct206_1500_akim).publish_state(NAN);
-            id(zmct206_1500_measurement_valid).publish_state(0);
+            id(zmct206_1500_ham_rms)->publish_state(NAN);
+            id(zmct206_1500_akim)->publish_state(NAN);
+            id(zmct206_1500_measurement_valid)->publish_state(0);
             ESP_LOGW("zmct206_1500",
               "INVALID N=%d SPS=%.1f I2Cerr=%u timeout=%u clip=%d",
               sample_count, sample_rate,
@@ -308,24 +308,24 @@ interval:
             raw_rms_v >= 0.0f;
 
           if (!rms_valid) {
-            id(zmct206_1500_ham_rms).publish_state(NAN);
-            id(zmct206_1500_akim).publish_state(NAN);
-            id(zmct206_1500_measurement_valid).publish_state(0);
+            id(zmct206_1500_ham_rms)->publish_state(NAN);
+            id(zmct206_1500_akim)->publish_state(NAN);
+            id(zmct206_1500_measurement_valid)->publish_state(0);
             ESP_LOGW("zmct206_1500", "INVALID RMS calculation");
             return;
           }
 
-          id(zmct206_1500_ham_rms).publish_state(raw_rms_v);
+          id(zmct206_1500_ham_rms)->publish_state(raw_rms_v);
 
           // K=0 iken amper değeri özellikle NAN kalır; sahte 0 A yayımlanmaz.
           if (K_ZMCT206_1500_A_PER_V > 0.0f) {
             const float current_a = raw_rms_v * K_ZMCT206_1500_A_PER_V;
-            id(zmct206_1500_akim).publish_state(current_a);
+            id(zmct206_1500_akim)->publish_state(current_a);
           } else {
-            id(zmct206_1500_akim).publish_state(NAN);
+            id(zmct206_1500_akim)->publish_state(NAN);
           }
 
-          id(zmct206_1500_measurement_valid).publish_state(1);
+          id(zmct206_1500_measurement_valid)->publish_state(1);
           ESP_LOGI("zmct206_1500",
             "VALID N=%d SPS=%.1f window=%.3fs raw_min=%.6fV raw_max=%.6fV DC=%.6fV AC_RMS=%.6fV K=%.4fA/V",
             sample_count, sample_rate, elapsed_s,
