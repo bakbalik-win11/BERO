@@ -65,8 +65,12 @@ Bu sıralama yalnızca deney planı önceliğidir; ZMCT116A'nın test edildiği 
   - **ZMCT116A akım trafosu**
   - **ZMCT206-1500 akım trafosu**
 - Kullanıcının paylaştığı ürün listesi ekran görüntüsünde her iki model için de 2 adet miktarı görünmektedir. Bu ekran görüntüsü tek başına parçaların teslim alındığını veya fiziksel testin yapıldığını kanıtlamaz.
-- Bu iki sensör, mevcut BERO akım ölçüm kodu ve mevcut ADS1115 donanımı kullanılarak denenecektir.
-- Amaç, sensörlerin ham çıkış davranışını mevcut ölçüm zincirinde gözlemlemek ve SCT tabanlı ölçümle karşılaştırılabilir veri toplamaktır.
+- **ZMCT116A Deney 1 platformu:** Ana BERO ölçüm ESP'sinden bağımsız bir ESP32-C3 (QFN32, revision v0.4) kullanılacaktır. Bu kart kullanıcı tarafından deney ESP'si olarak belirlenmiştir.
+- ZMCT116A için bağımsız firmware/YAML geliştirilecek; amaç ham sinyal gözleminin yanında sensöre özgü akım katsayısını çıkarmak ve doğrulandıktan sonra BERO ölçüm koduna entegre ederek iyileştirmektir.
+- SCT013-030/1V ana BERO ESP'sinde ve mevcut final YAML'da korunacaktır. ZMCT116A test kodu bu dosyayı değiştirmeyecek.
+- ZMCT116A analog okuma yolu (ESP32-C3 dahili ADC veya harici ADS1115) henüz kesinleştirilmedi. ADS1115 kullanılırsa modül kimliği, I²C adresi ve giriş devresi ayrıca kaydedilecektir.
+- PZEM referans ölçüm cihazı; SCT013-030/1V mevcut BERO yazılımının karşılaştırma noktası olacaktır.
+- Sabit yüklerle katsayı/algoritma çalışması yapılacak; gerçek ölçüm kayıtları kalibrasyon raporunda saklanacaktır.
 - Bu kayıt, ZMCT116A veya ZMCT206-1500 için pin dizilimi, dönüşüm oranı, dahili burden direnci, akım aralığı ya da doğrudan ADS1115 bağlantı uyumluluğu hakkında doğrulanmamış teknik özellik varsaymaz.
 
 ### Deney öncesi zorunlu kontrol
@@ -83,9 +87,9 @@ Bu sıralama yalnızca deney planı önceliğidir; ZMCT116A'nın test edildiği 
 ### Kayıt ve durum
 
 - Deney adayları ve sırası: **1) ZMCT116A (ilk deney), 2) ZMCT206-1500 (ikinci deney).**
-- Ölçüm platformu: mevcut BERO ESP32 + ADS1115 donanımı ve mevcut akım ölçüm kodu.
+- Ölçüm platformu: bağımsız ESP32-C3 (QFN32, revision v0.4) test kartı. ADC seçimi (dahili ADC / harici ADS1115) ve pin eşlemesi bağlantı tasarımında kesinleştirilecek.
 - Ön koşul: veri sayfası/pinout ve elektriksel giriş uyumluluğu doğrulaması.
-- **Durum:** Deney planı açık. İlk sıradaki ZMCT116A için bağlantı, ham ADC ölçümü, kod çalıştırma, derleme veya fiziksel test sonucu henüz kaydedilmedi. ZMCT206-1500 ikinci sırada bekliyor.
+- **Durum:** Deney planı açık. ESP32-C3 QFN32 rev v0.4 bağımsız test kartı olarak belirlendi. ADC mimarisi, pin bağlantısı, burden/analog ön devre, firmware, derleme ve fiziksel test henüz yapılmadı. ZMCT116A katsayısı çıkarılmadı; BERO kod entegrasyonu yapılmadı. ZMCT206-1500 ikinci sırada bekliyor.
 - Sonuçlar geldikçe gerçek YAML sürümü, gerçek log, ham veri ve yorum ilgili görev klasörüne eklenecek.
 
 ## 3. Korunacaklar
