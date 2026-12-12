@@ -52,6 +52,13 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 
 ## 2B. Açık karşılaştırmalı sensör deneyi — ZMCT116A ve ZMCT206-1500
 
+### Deney önceliği ve sıra
+
+1. **Deney 1 — ZMCT116A:** İlk fiziksel sensör deneyi olarak seçildi. Önce tek bir ZMCT116A örneği (tercihen ZMCT116A-01) veri sayfası/pinout ve güvenli sekonder yükleme koşulları doğrulandıktan sonra karakterize edilecek.
+2. **Deney 2 — ZMCT206-1500:** ZMCT116A deneyinin güvenli bağlantı ve ham sinyal kayıt aşaması tamamlandıktan sonra aynı ölçüm disipliniyle ele alınacak.
+
+Bu sıralama yalnızca deney planı önceliğidir; ZMCT116A'nın test edildiği veya başarılı sonuç verdiği anlamına gelmez.
+
 ### Kullanıcının bildirdiği deney kapsamı
 
 - Aynı MOD2-GRV003 sensör geliştirme/karakterizasyon çalışmasına iki ek akım trafosu modeli dahil edilmiştir:
@@ -75,10 +82,10 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 
 ### Kayıt ve durum
 
-- Deney adayları: ZMCT116A ve ZMCT206-1500.
+- Deney adayları ve sırası: **1) ZMCT116A (ilk deney), 2) ZMCT206-1500 (ikinci deney).**
 - Ölçüm platformu: mevcut BERO ESP32 + ADS1115 donanımı ve mevcut akım ölçüm kodu.
 - Ön koşul: veri sayfası/pinout ve elektriksel giriş uyumluluğu doğrulaması.
-- **Durum:** Deney planı açık. Bu iki sensör için bağlantı, ham ADC ölçümü, kod çalıştırma, derleme veya fiziksel test sonucu henüz kaydedilmedi.
+- **Durum:** Deney planı açık. İlk sıradaki ZMCT116A için bağlantı, ham ADC ölçümü, kod çalıştırma, derleme veya fiziksel test sonucu henüz kaydedilmedi. ZMCT206-1500 ikinci sırada bekliyor.
 - Sonuçlar geldikçe gerçek YAML sürümü, gerçek log, ham veri ve yorum ilgili görev klasörüne eklenecek.
 
 ## 3. Korunacaklar
@@ -285,3 +292,18 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Dosya adlandırma:** Yeni YAML, sensörün tam modeli/akım aralığı ve kalibrasyon yöntemini belirten ayrı bir adla saklanır. Mevcut SCT013-030 final dosyasının adı veya içeriği değiştirilmez.
 - **Kabul kapısı:** Ampul ve ampul+ütü koşullarında tekrarlı, eşzamanlı PZEM/BERO kayıtları alınmadan katsayı FINAL olarak işaretlenmez. Derleme, cihaz yükleme ve fiziksel runtime sonuçları ayrı ayrı kanıtlanır; gerçek log ve alan alan yorumuyla birlikte ilgili sensörün DONANIM arşivine eklenir.
 - **Durum:** Bu bölüm kalibrasyon yöntemini ve kod değişikliği sınırını tanımlar. Yeni sensörün fiziksel ölçümü, katsayı hesabı, yeni YAML, derleme, yükleme ve runtime doğrulaması henüz bu kayıtla tamamlanmış sayılmaz.
+
+
+## 21. Deney 1 — ZMCT116A ilk sensör deneyi (2026-12-12)
+
+- **Öncelik:** MOD2-GRV003 kapsamındaki yeni akım trafoları arasında ilk fiziksel deney ZMCT116A ile yapılacak.
+- **İlk örnek:** Envanter kimliği ZMCT116A-01. İkinci örnek ZMCT116A-02 yedek/karşılaştırma için korunacak; kullanıcı farklı bir örnek seçerse kimlik kaydı güncellenecek.
+- **Başlangıç yaklaşımı:** Mevcut BERO ESP32 + ADS1115 ve mevcut ölçüm kodu korunacak. İlk aşamada kalibrasyon katsayısı, PF/faz düzeltmesi ve çalışan SCT referans YAML'ı değiştirilmeyecek.
+- **Zorunlu ön kontrol:** Üretici pinout'u gerçek parçayla eşleştirilecek; sekonder pinleri 1–2, kullanılmayan 3–4 pinlerinin bağlantı durumu doğrulanacak. Burden direncinin kart üzerinde dahili olduğu varsayılmayacak. Uygun burden, bias/koruma ve ADS1115 giriş/ortak-mod sınırları hesaplanıp kontrol edilmeden ESP32/ADS1115 bağlantısı yapılmayacak.
+- **Güvenlik:** Primer akım varken sekonder açık devre bırakılmayacak. İlk test kontrollü, akım sınırlı ve uygun izolasyonlu düzenekte yapılacak.
+- **Ölçüm sırası:** (1) Parça işaretlemesi ve pin yönü fotoğrafı; (2) sekonder/burden devresinin enerjisiz kontrolü; (3) güvenli düşük akımda DMM/osiloskop ile ham sekonder sinyali; (4) giriş koşulları doğrulandıktan sonra ADS1115 ham ADC/RMS gözlemi; (5) aynı akım noktasında PZEM referansıyla karşılaştırma; (6) tekrar ölçümleri ve sensör ısınma/gözlem notları.
+- **Her ölçümde kaydedilecekler:** Tarih/saat, ZMCT116A kimliği, primer akım referansı, gerilim, burden değeri/toleransı/gücü, sekonder RMS ve tepe değerleri, frekans, osiloskop ayarları, ADS1115 PGA/SPS/kanal ve ham min/max/RMS, örnek sayısı, efektif SPS, I²C hata/timeout sayaçları, gerçek ESPHome logu ve alan alan yorumu.
+- **Kabul kapısı:** Önce elektriksel güvenlik ve giriş aralığı; sonra kararlı ham sinyal; ardından tekrarlanabilir ADC verisi. Tek nokta ölçümü kalibrasyon katsayısı veya FINAL sensör kabulü için yeterli değildir.
+- **İkinci deney geçişi:** ZMCT116A'nın ilk karakterizasyon kayıtları tamamlandıktan sonra ZMCT206-1500 deneyine geçilecek. ZMCT116A sonucu ZMCT206-1500 için otomatik parametre/katsayı oluşturmaz.
+- **Durum:** PLANLANDI — henüz fiziksel bağlantı, ölçüm, derleme, firmware yükleme veya runtime sonucu yoktur.
+- **Donanım kaydı:** [ZMCT116A envanter ve karakterizasyon kaydı](../../../../DONANIM/ZMCT116A/README.md).
