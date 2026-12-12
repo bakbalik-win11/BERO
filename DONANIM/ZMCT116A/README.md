@@ -88,3 +88,33 @@ Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı
 - [ZMCT116A veri sayfası PDF](https://cdn.ozdisan.com/ETicaret_Dosya/473374_743918.pdf)
 
 **Kayıt sınırı:** Teknik değerler üretici dokümanından alınmıştır. İki adet stok bilgisi kullanıcı bildirimidir. Fiziksel pin doğrulaması, burden devresi, ADS1115 uyumluluğu ve BERO ölçüm performansı henüz test edilmemiştir.
+
+## MOD2-GRV003 — ZMCT116A deney bağlantısı ve burden ölçümü (2026-12-13)
+
+### Deneyde kullanılacak fiziksel bağlantı
+
+- Sensör: ZMCT116A.
+- Sekonder uçlar: üretici veri sayfasına göre pin 1 ve pin 2.
+- Pin 3 ve pin 4: boş bırakılır; GND'ye bağlanmaz.
+- Burden: karttaki nominal 100 Ω direnç; kullanıcı multimetreyle gerçek değerini **98,60 Ω** ölçtüğünü bildirdi.
+- Burden, sekonder pin 1 ve pin 2 arasına bağlanacaktır.
+- Bu kayıt, burden'ın ölçülen direnç değerini belgelendirir; ADS1115 girişine doğrudan bağlantının güvenli olduğunu tek başına onaylamaz. Bias, koruma, ortak-mod ve mutlak giriş sınırları devre üzerinden ayrıca doğrulanmalıdır.
+- Primer akım varken sekonder açık devre bırakılmaz.
+
+### Teorik referans hesabı
+
+Üretici dönüşüm oranı 2500:1 ve ölçülen burden 98,60 Ω kabul edilirse:
+
+- 1 A primer akım → 0,4 mA sekonder → yaklaşık 39,44 mV RMS burden gerilimi.
+- 5 A primer akım → 2 mA sekonder → yaklaşık 197,2 mV RMS burden gerilimi.
+
+Bunlar ideal oran hesabıdır; gerçek dalga biçimi, tolerans, faz/doğrusallık ve analog ön uç etkilerini içermez.
+
+### Firmware ve kalibrasyon sınırı
+
+- ZMCT116A için bağımsız YAML: [ZMCT116A ESP32-C3 test YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT116A-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
+- İlk deneyde mevcut 200 ms RMS örnekleme algoritması ve ADS1115 ayarları korunur.
+- ZMCT116A katsayısı **K=0.0 A/V** bırakılır; ham RMS gözlemi yapılır ve akım entity'si NAN yayınlar.
+- ZMCT206-1500 için kullanılan 20,37 A/V katsayısı ZMCT116A'ya aktarılmaz.
+- SCT referansıyla aynı primer akım seviyelerinde eşleştirilmiş ölçümler alındıktan sonra ZMCT116A katsayısı hesaplanacaktır.
+- Derleme, OTA ve fiziksel ölçüm bu dokümantasyon kaydıyla doğrulanmış sayılmaz.
