@@ -128,3 +128,16 @@ Bunlar ideal oran hesabıdır; gerçek dalga biçimi, tolerans, faz/doğrusallı
 - Sonraki aşamada aynı yük noktalarında referans akım (PZEM/SCT) ve ZMCT116A ham RMS zaman eşleştirmesi yapılarak K hesaplanacaktır. Tek nokta katsayısı nihai kabul için yeterli sayılmayacaktır.
 - ZMCT206-1500 YAML derlemesinin kullanıcı tarafından başarılı olduğu bildirilmiştir; bu teyit ZMCT116A YAML derlemesi anlamına gelmez.
 - **Durum:** Açıklamalar güncellendi; ZMCT116A katsayısı, derleme, OTA ve fiziksel ölçüm doğrulaması bekliyor.
+
+
+## MOD2-GRV003 — ilk ZMCT116A derleme/OTA ve sıfır RMS logu (2026-12-13)
+
+- Kullanıcının paylaştığı ESPHome 2026.11.3 logunda firmware derleme zamanı 2026-12-13 00:45:34 +0300 olarak görülür; cihaz 192.168.0.83 adresinde API bağlantısı ve handshake kurmuştur.
+- ESP32-C3 rev0.4 çalışır; I²C SDA=GPIO5/SCL=GPIO6, 100 kHz; bus recovery başarılı ve ADS1115 0x48 adresinde bulunmuştur.
+- Ölçüm döngüsü yaklaşık 200–203 ms pencerede N=70–74 örnek ve yaklaşık 347–366 sample/s efektif hızla çalışmıştır; I²C hata ve dönüşüm timeout sayıları sıfırdır.
+- **Kritik bulgu:** Log kesitinde raw_min, raw_max, DC ve AC_RMS değerleri sürekli 0.000000 V'tur. Yazılım buna rağmen pencere kontrollerini geçirdiği için ölçüm geçerliliği=1 yayınlar. Bu bayrak sinyal varlığını veya akım doğruluğunu kanıtlamaz.
+- K_ZMCT116A=0.0 A/V olduğundan akım entity'sinin NAN yayınlaması beklenen davranıştır. Kalibrasyona geçilmez.
+- I²C taramasında 0x48 bulunması yalnız adres yanıtını doğrular; analog sinyalin ADC'ye ulaştığını kanıtlamaz. Sensör arızası sonucu çıkarmak için veri yetersizdir.
+- Teşhis sırası: test anında primer akım/yük durumunu kaydet; pin 1–2 ve 98,60 Ω burden bağlantısını enerjisiz doğrula; A0/A1, bias/koruma ve ortak-mod sınırlarını şema üzerinden kontrol et; güvenli ölçümle diferansiyel sinyali doğrula; gerekirse ADC ham signed count değerlerini logla.
+- Ayrıntılı log özeti ve temsilî gerçek satırlar: [ZMCT116A ilk OTA/RMS raporu](../RAPOR/2026-12-13-ZMCT116A-ILK-OTA-RMS-LOGU.md).
+- **Durum:** Derleme/firmware ve OTA/API bağlantısı başarılı; I²C ADS1115 adres keşfi başarılı; analog sinyal/ham RMS doğrulanmadı; katsayı kalibrasyonu yapılmadı.
