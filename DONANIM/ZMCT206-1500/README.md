@@ -105,25 +105,25 @@ Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı
 
 ### Deneysel katsayı ve yazılım
 
-- Kullanılan geçici katsayı: **K = 20,37 A/V**.
-- Katsayı, mevcut ZMCT206-1500 + 73,80 Ω burden + analog ön uç düzenine özgüdür.
-- 2026-12-12 LED yük testindeki üç kararlı basamakta SCT ile karşılaştırmalı noktasal K medyanları 20,395; 20,257 ve 20,341 A/V olarak raporlandı. Bu karşılaştırma tutarlılık göstergesidir; SCT mutlak referans kabulü veya dalga biçiminden bağımsız doğruluk kanıtı değildir.
-- Fan ve ısı tabancası yüklerinde kullanıcı ölçüm davranışının değiştiğini bildirdi. Bu yüklerde örnekleme/dalga biçimi etkileşimi henüz tam açıklanmadı.
-- **K=20,37 A/V FINAL kalibrasyon değildir.** Ütü/fan ve diğer yüklerdeki kayıtlar deneysel doğrulamayı genişletmek için saklanacaktır.
-- Firmware: [ZMCT206-1500 ESP32-C3 test YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
-- Deney raporu: [LED yük testi ve 20,37 A/V katsayı denemesi](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-12-ZMCT206-1500-LED-YUK-TESTI.md).
+- **Kabul edilen deney katsayısı:** **K = 25,47 A/V**.
+- **Kalibrasyon düzeni:** ZMCT206-1500 + kullanıcı tarafından ölçülen 73,80 Ω burden + mevcut analog ön uç + ESP32-C3/ADS1115 (0x48).
+- **Referanslar:** PZEM akımı ve mevcut SCT013-030 ölçüm zincirinin SCT akımı.
+- **Son doğrulama CSV'si:** `history - 2026-12-13T011736.929.csv`; 2.650 satır.
+- Üç kararlı yük aralığında 70 eşleşmiş ZMCT RMS / PZEM / SCT noktası analiz edildi. PZEM'e göre OLS K=25,39846 A/V; SCT'ye göre OLS K=25,47747 A/V; iki referansın eşit ağırlıklı birleşik OLS sonucu **25,43797 A/V** oldu.
+- Birleşik sonuç 25,44 A/V'ye yuvarlandığında, kabul edilen 25,47 A/V firmware katsayısından yaklaşık %0,13 farklıdır.
+- CSV'de ZMCT akım ve ham RMS serilerinin 271 zaman eşleşmiş çiftinde akım/RMS oranının medyanı **25,469999 A/V** olarak bulundu. Bu, çalışan firmware'in 25,47 katsayısını uyguladığını doğrular; bağımsız kalibrasyon hesabı ise PZEM/SCT regresyonudur.
+- Kararlı aralıklar: yaklaşık 8,4–9,0 W (22 eşleşme), 46,6–47,2 W (27 eşleşme) ve 1.586–1.591 W (21 eşleşme). Kısa 3,86 A geçiş bölümü SCT saçılması yüksek olduğu için kararlı kalibrasyon setine alınmadı.
+- **Yazılım:** 200 ms pencere, ADS1115 single-shot okuma, DC ortalama çıkarma ve AC RMS algoritması korundu. Bu kapanışta yalnız katsayı ve açıklamalar güncellendi.
+- Deney kodu: [MOD2-GRV003 deney YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
+- Donanım klasöründeki kod kopyası: [ZMCT206-1500 ESP32-C3 YAML](KOD/esp32-c3-1.yaml).
+- Son doğrulama raporu: [PZEM/SCT son doğrulaması ve deney kapanışı](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-13-ZMCT206-1500-PZEM-SCT-SON-DOGRULAMA.md).
 
 ### Doğrulama durumu ve sınırlar
 
-- Kullanıcının paylaştığı önceki runtime loglarında ESP32-C3 OTA/API bağlantısı, I²C iletişimi ve ADS1115 0x48 adresinin bulunması doğrulanmıştır.
-- Bu kayıt, yeni açıklama sürümünün derlendiğini veya OTA yüklendiğini kanıtlamaz.
-- Ölçüm geçerliliği bayrağı I²C/timeout/örnek sayısı/clipping gibi yazılım kontrollerini ifade eder; akımın fiziksel doğruluğunu garanti etmez.
-- Üretici nominal primer aralığı 0,05–10 A olarak kayıtlıdır. 10 A üzerindeki deneyler nominal aralık dışındadır; sensörün doğruluğu ve güvenliği bu aralıkta garanti edilmiş değildir.
-
-
-## MOD2-GRV003 — ZMCT206-1500 deney YAML derleme teyidi (2026-12-13)
-
-- Kullanıcı, bu donanım kaydına bağlı [ZMCT206-1500 ESP32-C3 test YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml) sürümünün ESPHome derlemesinin başarılı olduğunu bildirdi.
-- Bu kayıt kullanıcı teyidine dayanır; derleme konsolunun ham çıktısı henüz arşivlenmedi.
-- Derleme teyidi yalnız ZMCT206-1500 YAML sürümüne aittir. OTA yükleme, çalışma zamanı ölçümü ve kalibrasyon doğruluğu bu teyitle otomatik olarak kanıtlanmış sayılmaz.
-- ZMCT116A ayrı YAML ve ayrı sensör olduğundan kendi derlemesi ayrıca yapılmalıdır.
+- Kullanıcının paylaştığı ESPHome OTA/runtime loglarında ESP32-C3 bağlantısı, I²C iletişimi ve ADS1115 0x48 adresinin bulunması doğrulanmıştır.
+- 2026-12-13 son CSV'si ZMCT ham RMS, ZMCT akım, PZEM akımı ve SCT akım serilerini birlikte içerir. 271 ZMCT akım/RMS eşleşmesinde aktif firmware katsayısı 25,47 A/V olarak doğrulanmıştır.
+- PZEM ve SCT referanslarıyla düşük, orta ve yüksek kararlı yük aralıklarında yapılan karşılaştırma 25,44 A/V birleşik katsayı sonucu vermiştir. 25,47 A/V kabul edilen firmware değeri olarak korunmuştur.
+- Kullanıcı, ZMCT206-1500 deneyini tamamlanmış ve sensörü bu düzenekte **OK** olarak kabul ettiğini bildirmiştir.
+- Gerçek efektif örnekleme CSV/runtime kayıtlarında yaklaşık 350–369 sample/s aralığındadır. Test sonucu bu ölçüm zinciri ve kaydedilen yük noktaları için geçerlidir; tüm dalga şekilleri, tüm akım aralığı veya laboratuvar sertifikasyonu anlamına gelmez.
+- Test edilen fiziksel parçanın envanterdeki ZMCT206-1500-01 veya -02 kimliğiyle eşleştirilmesi ayrıca yapılmadı; parça numarası ataması yapılmamıştır.
+- **Donanım kabul durumu:** ZMCT206-1500 sensör modeli deney düzeneğinde OK; MOD2-GRV003 içindeki açık kalan işler yalnız SCT013 5–6 A / 1 V ve 15 A / 1 V direnç modifikasyonlarının fiziksel testleridir.
