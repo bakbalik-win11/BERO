@@ -6,6 +6,8 @@
 # - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
 #   hesaplamak.
 # - Deneysel katsayı K=20.37 A/V ile akım üretmek; bu katsayı henüz nihai kabul değildir.
+# - Burden: nominal 75 ohm; kullanıcının ölçtüğü gerçek direnç 73.80 ohm.
+# - Burden, CT sekonderinin iki ucu arasına bağlıdır; tolerans/güç sınıfı ayrıca doğrulanmalıdır.
 #
 # KAPSAM DIŞI
 # - Şebeke gerilimi ölçümü, gerilim ADC'si/ölçeği, sinüs fit, faz düzeltmesi,
@@ -26,9 +28,12 @@
 # - Vmean = sum(Vsample) / N.
 # - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
 # - I_RMS = V_AC_RMS * K_ZMCT206_1500.
-# - K_ZMCT206_1500 şu an 20.37 A/V deneysel katsayısıdır; LED yük testi dahil
-#   SCT karşılaştırmalarıyla geçici olarak seçilmiştir. Nihai kalibrasyon değildir.
-#   Katsayı yalnız bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç düzeni içindir.
+# - K_ZMCT206_1500 şu an 20.37 A/V deneysel katsayısıdır; üç LED yük
+#   basamağında SCT karşılaştırmasıyla tutarlı bulunmuştur. Nihai kalibrasyon değildir.
+# - Katsayı yalnız bu ZMCT206-1500 + 73.80 ohm burden + analog ön uç düzeni içindir.
+# - 1500:1 oranı ve 73.80 ohm için teorik örnek: 10 A primerde yaklaşık
+#   6.667 mA sekonder, 0.492 V RMS burden gerilimi ve 3.28 mW direnç gücü.
+#   Bu teorik hesap gerçek bağlantı/güvenlik doğrulaması değildir.
 #
 # BEKLENEN DAVRANIŞ
 # - Her saniye yaklaşık 200 ms örnekleme yapılır.
@@ -36,6 +41,9 @@
 # - K=20.37 A/V ile ZMCT206-1500 Akım entity'si ham RMS üzerinden hesaplanır.
 # - I2C hatası, dönüşüm timeout'u, yetersiz örnek veya ADC clipping durumunda
 #   ölçüm geçersiz işaretlenir ve RMS/akım NAN yayınlanır.
+# - Olcum Gecerliligi=1 yalnız teknik pencere kontrollerinin geçtiğini gösterir;
+#   fiziksel doğruluk veya doğru dalga şekli örneklemesi garantisi değildir.
+# - Gerçek efektif örnekleme önceki runtime kayıtlarında yaklaşık 350-369 SPS'tir.
 #
 # KİMLİK
 # - ESP32-C3: MAC 90-64-9B-E8-6C-04; kullanıcı bildirimi IP 192.168.0.83.
@@ -161,8 +169,8 @@ interval:
           constexpr int MIN_SAMPLES = 20;
 
           // Deneysel katsayı: 20.37 A/V.
-          // 2026-12-12 SCT/ ZMCT eşleştirmesi ve LED yük testinde geçici değer.
-          // LED'de dalga şekli bozulması ve ~360 SPS örnekleme nedeniyle FINAL değildir.
+          // LED yük basamaklarında SCT karşılaştırmasıyla tutarlı geçici değer.
+          // Yaklaşık 360 SPS etkin örnekleme nedeniyle FINAL değildir.
           constexpr float K_ZMCT206_1500_A_PER_V = 20.37f;  // deneysel; 2026-12-12
 
           uint32_t i2c_errors = 0;
