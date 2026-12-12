@@ -391,3 +391,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - 78 eşleşmede en küçük kareler katsayısı 20,28020 A/V çıktı.
 - **Karar:** Firmware katsayısı değiştirilmedi; 20,28 A/V yeni aday olarak kaydedildi. Tek yük aralığı ve PZEM'in seyrek güncellemesi nedeniyle çok noktalı kalibrasyon tamamlanmış sayılmaz.
 - Ayrıntı: [62 W civarı yükte üç sistem karşılaştırması](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
+
+
+## 27. ZMCT206-1500 — Genişletilmiş PZEM verisiyle katsayı güncellemesi (2026-12-12)
+
+- Kaynak: `history - 2026-12-12T224312.815.csv` (7.275 satır; 19:30:00–19:43:12 UTC).
+- PZEM son bilinen akım değeri, en fazla 8 saniyelik eşleştirme toleransıyla ZMCT ham RMS kayıtlarına taşındı; sıfır/başlangıç kayıtları çıkarıldı.
+- 443 eşleşmiş örnek; PZEM akımı 0,192–10,664 A; ZMCT ham RMS 0,0004875–0,5275708 V.
+- Orijinden geçen en küçük kareler sonucu (K=20,1483868\;A/V); firmware katsayısı **20,15 A/V** olarak güncellendi.
+- Bağımsız ZMCT206-1500 test YAML'ı değiştirildi; SCT013-030 BERO firmware'ine dokunulmadı.
+- Bu veri zaman damgası taşıma varsayımına ve 8 saniye toleransına bağlıdır; nihai laboratuvar kalibrasyonu değildir.
+- Ayrıntı: [Genişletilmiş PZEM karşılaştırması ve katsayı güncellemesi](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
+- Sonraki adım: Kullanıcı yeni katsayıyla aynı yük noktalarını tekrar test edecek; ESPHome derleme/OTA ve tekrar ölçüm sonucu beklenecek.
