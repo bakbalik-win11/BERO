@@ -1,50 +1,55 @@
 # MOD2-GRV003 / Deney 1 — ZMCT116A bağımsız akım ölçer
 #
 # AMAÇ
-# - ESP32-C3-1 + ADS1115 üzerinden ZMCT116A akım trafosunun diferansiyel
-#   sekonder sinyalini örneklemek.
-# - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
-#   hesaplamak.
-# - Sensöre özel K (A/V) henüz ölçülmediği için kalibre akımı üretmemek.
-# - Burden direnci: nominal 100 ohm; multimetreyle ölçülen gerçek değer 98.60 ohm.
-# - Burden, ZMCT116A sekonder pin 1 ve pin 2 arasına bağlanır; pin 3 ve 4 boş bırakılır.
+# - ESP32-C3-1 + ADS1115 ile ZMCT116A sekonderinden alınan diferansiyel
+#   sinyali örneklemek; DC bileşenini çıkarıp AC ham RMS gerilimini hesaplamak.
+# - İlk aşamada sensörün ham RMS davranışını karakterize etmek; ZMCT116A'ya
+#   özel akım katsayısını (K, A/V) eşzamanlı referans ölçümlerinden çıkarmak.
+# - K belirlenene kadar amper entity'sini NAN tutmak; başka sensörün katsayısını
+#   kesinlikle kullanmamak.
+# - Burden: nominal 100 ohm, multimetreyle ölçülen değer 98.60 ohm.
+# - Burden, ZMCT116A sekonder pin 1 ve pin 2 arasındadır; pin 3 ve 4 boş kalır.
 #
 # KAPSAM DIŞI
-# - Şebeke gerilimi ölçümü, gerilim ADC'si/ölçeği, sinüs fit, faz düzeltmesi,
-#   aktif/reaktif/görünür güç, PF ve V-I eşleştirmesi YOKTUR.
-# - Mevcut BERO SCT013-030 final firmware'i ve YAML'ı değiştirilmez.
+# - Şebeke gerilimi, gerilim ADC'si, sinüs fit, faz düzeltmesi,
+#   aktif/reaktif/görünür güç, PF ve V-I eşleştirmesi bu testte yoktur.
+# - Mevcut BERO SCT013-030 final firmware'i ve ZMCT206-1500 deney YAML'ı değiştirilmez.
 #
 # DONANIM / BAĞLANTILAR
 # - ESP32-C3 QFN32 rev v0.4; cihaz adı esp32-c3-1.
-# - I2C: SDA GPIO5, SCL GPIO6, 100 kHz.
-# - ZMCT116A sekonder uçları: pin 1 ve pin 2; burden: 98.60 ohm (ölçülmüş).
-# - Pin 3 ve pin 4 kullanılmaz. Sekonder/bias/koruma ve ADS1115 ortak-mod
-#   koşulları devre üzerinde doğrulanmadan analog giriş bağlantısı yapılmamalıdır.
-# - ADS1115 I2C adresi: 0x48 (kullanıcının 2026-12-12 OTA logunda taramada görüldü).
-# - Akım girişi: ADS1115 A0-A1 diferansiyel; PGA +/-2.048 V; 860 SPS single-shot.
-# - A0/A1 ve ZMCT116A sekonder/burden/bias/koruma bağlantısı, gerçek devre
-#   şemasıyla doğrulanmadan bağlanmamalıdır. Bu YAML bağlantı güvenliğini kanıtlamaz.
-# - CT primerinden akım geçerken sekonder açık devre bırakılmaz.
+# - I2C: SDA GPIO5, SCL GPIO6, 100 kHz; ADS1115 adresi 0x48.
+# - ADS1115: A0-A1 diferansiyel, PGA +/-2.048 V, single-shot register ayarı 860 SPS.
+# - ZMCT116A sekonder pinleri 1-2; ölçülmüş burden 98.60 ohm bu iki pin arasındadır.
+# - Pin 3 ve 4 kullanılmaz ve GND'ye bağlanmaz.
+# - Sekonder/burden/bias/koruma devresi ve ADS1115 ortak-mod/mutlak giriş
+#   sınırları gerçek şemada doğrulanmadan analog giriş bağlantısı yapılmamalıdır.
+# - Primer akım varken CT sekonderi açık devre bırakılmaz.
 #
 # HESAPLAMA
 # - Vsample = signed_ADC_count * (2.048 / 32768).
 # - Vmean = sum(Vsample) / N.
 # - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
 # - I_RMS = V_AC_RMS * K_ZMCT116A.
-# - K_ZMCT116A şu an 0.0 bırakılmıştır; 20.37 A/V ZMCT206-1500 katsayısıdır,
-#   ZMCT116A'ya aktarılmaz. 98.60 ohm burden ile yeni SCT eşleştirmesi gerekir.
-# - Üretici oranı 2500:1 varsayımıyla 5 A primerde 2 mA sekonder ve
-#   98.60 ohm üzerinde yaklaşık 0.1972 V RMS teorik değer beklenir.
-# - K_ZMCT116A gerçek PZEM eşleşmiş yük ölçümleriyle
-#   çıkarılana kadar kalibre akım sensörü NAN yayınlar. Başka sensörün K değeri
-#   buraya kopyalanmaz.
+# - Üretici dönüşüm oranı 2500:1; 98.60 ohm burden ile ideal teorik değer:
+#   1 A primer -> 0.4 mA sekonder -> 39.44 mV RMS; 5 A -> 2 mA -> 197.2 mV RMS.
+# - Bu teorik değerler gerçek dalga biçimi, tolerans ve analog ön uç etkilerini
+#   içermez; ADS1115 bağlantı güvenliğini kanıtlamaz.
+# - K_ZMCT116A = 0.0 A/V başlangıç değeridir. PZEM/SCT referansıyla aynı yük
+#   koşullarında zaman eşleştirilmiş ham RMS ve akım kayıtları alınarak hesaplanır.
+# - Katsayı yalnız bu ZMCT116A örneği + 98.60 ohm burden + analog ön uç içindir.
 #
-# BEKLENEN DAVRANIŞ
-# - Her saniye yaklaşık 200 ms örnekleme yapılır.
-# - Ham RMS gerilimi ve örnekleme tanıları yayınlanır.
-# - K henüz tanımlı olmadığı için ZMCT116A Akım entity'si NAN kalır.
-# - I2C hatası, dönüşüm timeout'u, yetersiz örnek veya ADC clipping durumunda
-#   ölçüm geçersiz işaretlenir ve RMS/akım NAN yayınlanır.
+# ÖLÇÜM VE BEKLENEN DAVRANIŞ
+# - Her saniye yaklaşık 200 ms örnekleme penceresi çalışır.
+# - ADS1115'in register ayarı 860 SPS olsa da önceki aynı yazılım/donanım
+#   düzenindeki runtime efektif hızı yaklaşık 350-369 sample/s idi.
+#   ZMCT116A için gerçek hız ayrıca logdan doğrulanacaktır.
+# - Ham RMS, örnek sayısı, efektif örnekleme hızı, pencere süresi, I2C hata,
+#   timeout ve yazılım ölçüm geçerliliği tanıları yayınlanır.
+# - K=0 iken ZMCT116A Akım entity'si NAN kalır; ham RMS ölçümü devam eder.
+# - Hata, timeout, yetersiz örnek veya clipping halinde RMS/akım NAN ve
+#   ölçüm geçerliliği 0 yayınlanır.
+# - Ölçüm geçerliliği 1 yalnız yazılım pencere kontrollerinin geçtiğini belirtir;
+#   sinyal varlığını, analog güvenliği veya akım doğruluğunu kanıtlamaz.
 #
 # KİMLİK
 # - ESP32-C3: MAC 90-64-9B-E8-6C-04; kullanıcı bildirimi IP 192.168.0.83.
@@ -169,8 +174,9 @@ interval:
           constexpr int MAX_SAMPLES = 120;
           constexpr int MIN_SAMPLES = 20;
 
-          // ZMCT116A'ya özgü katsayı henüz ölçülmedi.
-          // PZEM ile ampul ve ampul+ütü ölçümleri tamamlanınca hesaplanacak.
+          // ZMCT116A katsayısı henüz kalibre edilmedi.
+          // Aynı yükte eşzamanlı referans akımı ve ham RMS kayıtlarından hesaplanacak.
+          // ZMCT206-1500 katsayısı bu sensöre aktarılmaz.
           constexpr float K_ZMCT116A_A_PER_V = 0.0f;
 
           uint32_t i2c_errors = 0;
