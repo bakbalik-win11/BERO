@@ -1,34 +1,45 @@
-# MOD2-GRV003 / Deney 1 — ZMCT116A bağımsız ESP32-C3 test kartı
+# MOD2-GRV003 / Deney 1 — ZMCT116A bağımsız akım ölçer
 #
-# Amaç:
-# - ESP32-C3 test kartını ESPHome ağına temel seviyede dahil etmek.
-# - Sonraki aşamada ZMCT116A ham sinyal/ADC ölçüm bileşenlerinin ekleneceği
-#   bağımsız test firmware'inin başlangıç dosyası olmak.
+# AMAÇ
+# - ESP32-C3-1 + ADS1115 üzerinden ZMCT116A akım trafosunun diferansiyel
+#   sekonder sinyalini örneklemek.
+# - 200 ms ölçüm penceresinde DC ortalamayı çıkarmak ve AC ham RMS gerilimini
+#   hesaplamak.
+# - Sensöre özel K (A/V) henüz ölçülmediği için kalibre akımı üretmemek.
 #
-# Bağlantılar:
-# - Wi-Fi kimlik bilgileri secrets.yaml içindeki wifi_ssid ve wifi_password
-#   anahtarlarından alınır.
-# - Home Assistant bağlantısı ESPHome Native API üzerinden yapılır.
-# - OTA güncellemesi etkin.
-# - I²C için SDA=GPIO5, SCL=GPIO6 atanmıştır (ADS1115 vb. harici I²C ADC için).
-# - Henüz ZMCT116A, burden, bias/koruma devresi veya ADC ölçüm bileşeni tanımlı değildir.
-# - GPIO5/GPIO6'nın fiziksel kart pinlerine çıkarıldığı ve başka işlevle
-#   kullanılmadığı kablolama öncesinde kart üzerinde doğrulanmalıdır.
+# KAPSAM DIŞI
+# - Şebeke gerilimi ölçümü, gerilim ADC'si/ölçeği, sinüs fit, faz düzeltmesi,
+#   aktif/reaktif/görünür güç, PF ve V-I eşleştirmesi YOKTUR.
+# - Mevcut BERO SCT013-030 final firmware'i ve YAML'ı değiştirilmez.
 #
-# Beklenen davranış:
-# - Cihaz ağda "esp32-c3-1" adıyla görünür.
-# - ESPHome logger, API ve OTA servisleri çalışır.
-# - I²C taraması GPIO5 (SDA) ve GPIO6 (SCL) hattını kullanır.
-# - Bu temel YAML tek başına akım ölçümü veya sensör verisi üretmez.
+# DONANIM / BAĞLANTILAR
+# - ESP32-C3 QFN32 rev v0.4; cihaz adı esp32-c3-1.
+# - I2C: SDA GPIO5, SCL GPIO6, 100 kHz.
+# - ADS1115 I2C adresi: 0x48 (kullanıcının 2026-12-12 OTA logunda taramada görüldü).
+# - Akım girişi: ADS1115 A0-A1 diferansiyel; PGA +/-2.048 V; 860 SPS single-shot.
+# - A0/A1 ve ZMCT116A sekonder/burden/bias/koruma bağlantısı, gerçek devre
+#   şemasıyla doğrulanmadan bağlanmamalıdır. Bu YAML bağlantı güvenliğini kanıtlamaz.
+# - CT primerinden akım geçerken sekonder açık devre bırakılmaz.
 #
-# Donanım kimliği (kullanıcı bildirimi):
-# - ESP32-C3 (QFN32), revision v0.4
-# - MAC: 90-64-9B-E8-6C-04
-# - IPv4: 192.168.0.83 (ağ kimliği kaydı; bu YAML'da statik IP tanımlanmamıştır)
+# HESAPLAMA
+# - Vsample = signed_ADC_count * (2.048 / 32768).
+# - Vmean = sum(Vsample) / N.
+# - V_AC_RMS = sqrt(sum((Vsample - Vmean)^2) / N).
+# - I_RMS = V_AC_RMS * K_ZMCT116A.
+# - K_ZMCT116A şu an 0.0 bırakılmıştır; gerçek PZEM eşleşmiş yük ölçümleriyle
+#   çıkarılana kadar kalibre akım sensörü NAN yayınlar. Başka sensörün K değeri
+#   buraya kopyalanmaz.
 #
-# Güvenlik:
-# - ZMCT116A sekonderi ve analog ön uç doğrulanmadan sensör bağlantısı yapılmaz.
-# - Primer akım varken CT sekonderi açık devre bırakılmaz.
+# BEKLENEN DAVRANIŞ
+# - Her saniye yaklaşık 200 ms örnekleme yapılır.
+# - Ham RMS gerilimi ve örnekleme tanıları yayınlanır.
+# - K henüz tanımlı olmadığı için ZMCT116A Akım entity'si NAN kalır.
+# - I2C hatası, dönüşüm timeout'u, yetersiz örnek veya ADC clipping durumunda
+#   ölçüm geçersiz işaretlenir ve RMS/akım NAN yayınlanır.
+#
+# KİMLİK
+# - ESP32-C3: MAC 90-64-9B-E8-6C-04; kullanıcı bildirimi IP 192.168.0.83.
+# - Bu YAML statik IP atamaz; DHCP/ağ yapılandırması kullanılır.
 
 esphome:
   name: esp32-c3-1
@@ -41,13 +52,11 @@ esp32:
   framework:
     type: esp-idf
 
-# Enable logging
 logger:
+  level: DEBUG
 
-# Enable Home Assistant API
 api:
 
-# Allow Over-The-Air updates
 ota:
   - platform: esphome
 
@@ -55,10 +64,261 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
-# I2C bus for a future external ADC (e.g. ADS1115).
-# Verify GPIO5/GPIO6 are exposed and unused on the exact ESP32-C3 board.
 i2c:
+  id: bus_a
   sda: GPIO5
   scl: GPIO6
   scan: true
   frequency: 100kHz
+
+sensor:
+  - platform: template
+    name: "ZMCT116A Akım"
+    id: zmct116a_akim
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Ham RMS"
+    id: zmct116a_ham_rms
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 6
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Ornek Sayisi"
+    id: zmct116a_sample_count
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Efektif Ornekleme Hizi"
+    id: zmct116a_sample_rate
+    unit_of_measurement: "sample/s"
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Olcum Suresi"
+    id: zmct116a_window_seconds
+    unit_of_measurement: "s"
+    accuracy_decimals: 3
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A I2C Hata Sayisi"
+    id: zmct116a_i2c_errors
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Donusum Timeout Sayisi"
+    id: zmct116a_conversion_timeouts
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+  - platform: template
+    name: "ZMCT116A Olcum Gecerliligi"
+    id: zmct116a_measurement_valid
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: never
+    force_update: true
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          // ADS1115 tek-atımlı A0-A1 diferansiyel okuma ayarları.
+          constexpr uint8_t ADS_ADDR = 0x48;
+          constexpr uint8_t REG_CONVERSION = 0x00;
+          constexpr uint8_t REG_CONFIG = 0x01;
+          constexpr uint16_t ADS_CONFIG = 0x85E3;  // OS=1, A0-A1, +/-2.048V, single-shot, 860SPS
+          constexpr float ADS_LSB_V = 2.048f / 32768.0f;
+          constexpr uint32_t WINDOW_US = 200000U;
+          constexpr uint32_t CONVERSION_TIMEOUT_US = 4000U;
+          constexpr uint32_t MIN_CONVERSION_US = 1300U;
+          constexpr int MAX_SAMPLES = 120;
+          constexpr int MIN_SAMPLES = 20;
+
+          // ZMCT116A'ya özgü katsayı henüz ölçülmedi.
+          // PZEM ile ampul ve ampul+ütü ölçümleri tamamlanınca hesaplanacak.
+          constexpr float K_ZMCT116A_A_PER_V = 0.0f;
+
+          uint32_t i2c_errors = 0;
+          uint32_t timeouts = 0;
+          float samples[MAX_SAMPLES];
+          int sample_count = 0;
+          float sample_min = 0.0f;
+          float sample_max = 0.0f;
+          bool failed = false;
+
+          auto read_ads1115 = [&](int16_t &sample) -> bool {
+            const uint8_t config_data[3] = {
+              REG_CONFIG,
+              static_cast<uint8_t>(ADS_CONFIG >> 8),
+              static_cast<uint8_t>(ADS_CONFIG & 0xFF)
+            };
+            const auto write_result = id(bus_a).write(ADS_ADDR, config_data, sizeof(config_data));
+            if (write_result != esphome::i2c::ERROR_OK) {
+              i2c_errors++;
+              ESP_LOGE("zmct116a", "ADS1115 config write error=%d",
+                static_cast<int>(write_result));
+              return false;
+            }
+
+            const uint32_t conversion_start = micros();
+            const uint8_t config_register = REG_CONFIG;
+            uint8_t status[2] = {0, 0};
+            bool ready = false;
+
+            while ((micros() - conversion_start) < CONVERSION_TIMEOUT_US) {
+              const auto status_result =
+                id(bus_a).write_readv(ADS_ADDR, &config_register, 1, status, 2);
+              if (status_result != esphome::i2c::ERROR_OK) {
+                i2c_errors++;
+                ESP_LOGE("zmct116a", "ADS1115 status read error=%d",
+                  static_cast<int>(status_result));
+                return false;
+              }
+              if ((status[0] & 0x80U) != 0U &&
+                  (micros() - conversion_start) >= MIN_CONVERSION_US) {
+                ready = true;
+                break;
+              }
+              delayMicroseconds(40);
+            }
+
+            if (!ready) {
+              timeouts++;
+              return false;
+            }
+
+            const uint8_t conversion_register = REG_CONVERSION;
+            uint8_t raw[2] = {0, 0};
+            const auto read_result =
+              id(bus_a).write_readv(ADS_ADDR, &conversion_register, 1, raw, 2);
+            if (read_result != esphome::i2c::ERROR_OK) {
+              i2c_errors++;
+              ESP_LOGE("zmct116a", "ADS1115 conversion read error=%d",
+                static_cast<int>(read_result));
+              return false;
+            }
+
+            sample = static_cast<int16_t>(
+              (static_cast<uint16_t>(raw[0]) << 8) | raw[1]);
+            return true;
+          };
+
+          const uint32_t window_start = micros();
+          while ((micros() - window_start) < WINDOW_US &&
+                 sample_count < MAX_SAMPLES) {
+            int16_t raw = 0;
+            if (!read_ads1115(raw)) {
+              failed = true;
+              break;
+            }
+            const float volts = static_cast<float>(raw) * ADS_LSB_V;
+            samples[sample_count] = volts;
+            if (sample_count == 0) {
+              sample_min = volts;
+              sample_max = volts;
+            } else {
+              if (volts < sample_min) sample_min = volts;
+              if (volts > sample_max) sample_max = volts;
+            }
+            sample_count++;
+          }
+
+          const float elapsed_s =
+            static_cast<float>(micros() - window_start) / 1000000.0f;
+          const float sample_rate =
+            elapsed_s > 0.0f ? sample_count / elapsed_s : NAN;
+
+          const bool clipped = sample_count > 0 &&
+            (sample_min <= -2.048f * 0.98f ||
+             sample_max >= 2.048f * 0.98f);
+
+          const bool valid_window = !failed &&
+            sample_count >= MIN_SAMPLES &&
+            i2c_errors == 0 && timeouts == 0 && !clipped;
+
+          id(zmct116a_sample_count).publish_state(sample_count);
+          id(zmct116a_sample_rate).publish_state(sample_rate);
+          id(zmct116a_window_seconds).publish_state(elapsed_s);
+          id(zmct116a_i2c_errors).publish_state(i2c_errors);
+          id(zmct116a_conversion_timeouts).publish_state(timeouts);
+
+          if (!valid_window) {
+            id(zmct116a_ham_rms).publish_state(NAN);
+            id(zmct116a_akim).publish_state(NAN);
+            id(zmct116a_measurement_valid).publish_state(0);
+            ESP_LOGW("zmct116a",
+              "INVALID N=%d SPS=%.1f I2Cerr=%u timeout=%u clip=%d",
+              sample_count, sample_rate,
+              static_cast<unsigned int>(i2c_errors),
+              static_cast<unsigned int>(timeouts), clipped ? 1 : 0);
+            return;
+          }
+
+          // ADC örneklerinin DC bileşenini çıkar.
+          double mean = 0.0;
+          for (int i = 0; i < sample_count; i++)
+            mean += samples[i];
+          mean /= sample_count;
+
+          // AC RMS = sqrt(mean((sample - DC_mean)^2)).
+          double sum_squared = 0.0;
+          for (int i = 0; i < sample_count; i++) {
+            const double ac = static_cast<double>(samples[i]) - mean;
+            sum_squared += ac * ac;
+          }
+          const float raw_rms_v =
+            sqrtf(static_cast<float>(sum_squared / sample_count));
+
+          const bool rms_valid = std::isfinite(raw_rms_v) &&
+            raw_rms_v >= 0.0f;
+
+          if (!rms_valid) {
+            id(zmct116a_ham_rms).publish_state(NAN);
+            id(zmct116a_akim).publish_state(NAN);
+            id(zmct116a_measurement_valid).publish_state(0);
+            ESP_LOGW("zmct116a", "INVALID RMS calculation");
+            return;
+          }
+
+          id(zmct116a_ham_rms).publish_state(raw_rms_v);
+
+          // K=0 iken amper değeri özellikle NAN kalır; sahte 0 A yayımlanmaz.
+          if (K_ZMCT116A_A_PER_V > 0.0f) {
+            const float current_a = raw_rms_v * K_ZMCT116A_A_PER_V;
+            id(zmct116a_akim).publish_state(current_a);
+          } else {
+            id(zmct116a_akim).publish_state(NAN);
+          }
+
+          id(zmct116a_measurement_valid).publish_state(1);
+          ESP_LOGI("zmct116a",
+            "VALID N=%d SPS=%.1f window=%.3fs raw_min=%.6fV raw_max=%.6fV DC=%.6fV AC_RMS=%.6fV K=%.4fA/V",
+            sample_count, sample_rate, elapsed_s,
+            sample_min, sample_max, static_cast<float>(mean),
+            raw_rms_v, K_ZMCT116A_A_PER_V);
