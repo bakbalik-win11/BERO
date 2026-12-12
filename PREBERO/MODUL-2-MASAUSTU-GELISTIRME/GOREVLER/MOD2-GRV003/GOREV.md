@@ -440,3 +440,13 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Güncel YAML: [ZMCT206-1500 ESP32-C3 test YAML](KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
 - Donanım kaydı: [ZMCT206-1500 donanım sayfası](../../../../DONANIM/ZMCT206-1500/README.md).
 - **Durum:** GitHub dosyaları güncellendiğinde kayıt tamamlanmış sayılır; bu commit derleme, OTA veya yeni runtime doğrulaması değildir. K=20,37 A/V deneysel kalır; nominal 10 A üzeri çalışma doğrulanmış değildir.
+
+
+## 30. ZMCT116A — 98,60 Ω burden ve derleme düzeltmesi (2026-12-13)
+
+- Kullanıcı, nominal 100 Ω burden direncini multimetreyle **98,60 Ω** ölçtüğünü bildirdi.
+- ZMCT116A sekonder bağlantısı üretici pinout'una göre pin 1–2 arasındadır; pin 3–4 boş bırakılır.
+- ZMCT116A firmware'inde katsayı **K=0.0 A/V** kalır. ZMCT206-1500 için kullanılan 20,37 A/V değeri ZMCT116A'ya taşınmaz.
+- Her iki deney YAML'ında da ESPHome template sensor ID'leri pointer döndürdüğü için C++ çağrıları `.publish_state()` yerine `->publish_state()` biçimine düzeltildi. Ölçüm algoritması, ADS1115 register ayarı, örnekleme penceresi ve RMS hesabı değiştirilmedi.
+- ZMCT116A donanım sayfasına gerçek burden ölçümü, pin bağlantısı ve teorik 2500:1 hesapları eklendi.
+- **Doğrulama sınırı:** GitHub içerik güncellemesi yapıldı; ESPHome derlemesi, OTA yüklemesi ve yeni sensörün fiziksel RMS ölçümü henüz doğrulanmadı.
