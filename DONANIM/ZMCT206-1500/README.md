@@ -119,3 +119,11 @@ Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı
 - Bu kayıt, yeni açıklama sürümünün derlendiğini veya OTA yüklendiğini kanıtlamaz.
 - Ölçüm geçerliliği bayrağı I²C/timeout/örnek sayısı/clipping gibi yazılım kontrollerini ifade eder; akımın fiziksel doğruluğunu garanti etmez.
 - Üretici nominal primer aralığı 0,05–10 A olarak kayıtlıdır. 10 A üzerindeki deneyler nominal aralık dışındadır; sensörün doğruluğu ve güvenliği bu aralıkta garanti edilmiş değildir.
+
+
+## MOD2-GRV003 — ZMCT206-1500 deney YAML derleme teyidi (2026-12-13)
+
+- Kullanıcı, bu donanım kaydına bağlı [ZMCT206-1500 ESP32-C3 test YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml) sürümünün ESPHome derlemesinin başarılı olduğunu bildirdi.
+- Bu kayıt kullanıcı teyidine dayanır; derleme konsolunun ham çıktısı henüz arşivlenmedi.
+- Derleme teyidi yalnız ZMCT206-1500 YAML sürümüne aittir. OTA yükleme, çalışma zamanı ölçümü ve kalibrasyon doğruluğu bu teyitle otomatik olarak kanıtlanmış sayılmaz.
+- ZMCT116A ayrı YAML ve ayrı sensör olduğundan kendi derlemesi ayrıca yapılmalıdır.
