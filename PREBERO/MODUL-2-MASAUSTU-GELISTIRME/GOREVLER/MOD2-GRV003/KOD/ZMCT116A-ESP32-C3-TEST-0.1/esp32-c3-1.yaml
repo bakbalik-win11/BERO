@@ -10,13 +10,15 @@
 #   anahtarlarından alınır.
 # - Home Assistant bağlantısı ESPHome Native API üzerinden yapılır.
 # - OTA güncellemesi etkin.
-# - I²C için SDA=GPIO4, SCL=GPIO5 atanmıştır (ADS1115 vb. harici I²C ADC için).
+# - I²C için SDA=GPIO5, SCL=GPIO6 atanmıştır (ADS1115 vb. harici I²C ADC için).
 # - Henüz ZMCT116A, burden, bias/koruma devresi veya ADC ölçüm bileşeni tanımlı değildir.
-# - GPIO4/GPIO5'in fiziksel kart pinlerine çıkarıldığı bağlantı öncesinde doğrulanmalıdır.
+# - GPIO5/GPIO6'nın fiziksel kart pinlerine çıkarıldığı ve başka işlevle
+#   kullanılmadığı kablolama öncesinde kart üzerinde doğrulanmalıdır.
 #
 # Beklenen davranış:
 # - Cihaz ağda "esp32-c3-1" adıyla görünür.
 # - ESPHome logger, API ve OTA servisleri çalışır.
+# - I²C taraması GPIO5 (SDA) ve GPIO6 (SCL) hattını kullanır.
 # - Bu temel YAML tek başına akım ölçümü veya sensör verisi üretmez.
 #
 # Donanım kimliği (kullanıcı bildirimi):
@@ -54,9 +56,9 @@ wifi:
   password: !secret wifi_password
 
 # I2C bus for a future external ADC (e.g. ADS1115).
-# Verify GPIO4/GPIO5 are exposed on the exact ESP32-C3 board before wiring.
+# Verify GPIO5/GPIO6 are exposed and unused on the exact ESP32-C3 board.
 i2c:
-  sda: GPIO4
-  scl: GPIO5
+  sda: GPIO5
+  scl: GPIO6
   scan: true
   frequency: 100kHz
