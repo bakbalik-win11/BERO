@@ -4,12 +4,12 @@
 
 - **Bileşen:** TCA9548A tabanlı I²C multiplexer / switch breakout kartı.
 - **Adet:** 2 adet.
-- **Stok durumu:** Sipariş edildi; teslimat bekleniyor (kullanıcı bildirimi).
+- **Stok durumu:** Kullanıcı bildirimiyle mevcut / elde (2 adet). Fiziksel adet, kart revizyonu ve entegre işareti henüz fotoğraf veya teslim alma kontrolüyle doğrulanmadı.
 - **Üretici entegresi:** Texas Instruments TCA9548A.
 - **Breakout kartı üreticisi / satıcı / SKU / PCB revizyonu:** Teslimatta kart üzerindeki işaret ve ürün bilgisiyle doğrulanacak.
 - **Kullanım amacı:** Aynı I²C veri yolunda aynı adrese sahip birden fazla cihazı ayrı kanallara ayırarak erişilebilir kılmak. BERO'da özellikle birden fazla ADS1115 modülünü aynı ESP32 I²C hattında kullanma olasılığını değerlendirmek.
 
-## Üretici entegresi — TCA9548A
+## Güncel envanter durumu\n\nKullanıcı 2026-12-12 tarihinde TCA9548A modüllerinin artık elinde bulunduğunu bildirdi. Bu nedenle önceki “sipariş edildi / teslimat bekleniyor” durumu güncellendi. Donanım envanterinde 2 adet mevcut olarak izlenecek. Kartların fiziksel kontrolü ve BERO bağlantı testi ayrı doğrulama adımlarıdır.\n\n## Üretici entegresi — TCA9548A
 
 TCA9548A, Texas Instruments üretimi, I²C/SMBus uyumlu, 8 kanallı, çift yönlü I²C anahtarıdır. Ana taraftaki SDA/SCL hattını seçilen aşağı-akış kanallarından bir veya birkaçına bağlar.
 
