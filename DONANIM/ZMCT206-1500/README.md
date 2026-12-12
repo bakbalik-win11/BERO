@@ -85,3 +85,37 @@ Her sensör ayrı kimlikle test edilmelidir. Kayıtlarda primer referans akımı
 - [LCSC — ZMCT206-1500 ürün kaydı ve parça bilgisi](https://www.lcsc.com/product-detail/Current-Transformers_Qingxian-Zeming-Langxi-Elec_C3034717.html)
 
 **Kayıt sınırı:** İki adet stok bilgisi kullanıcı bildirimidir. Teknik parametreler üretici dokümanlarından derlenmiştir; doküman revizyonları arasındaki farklılıklar özellikle korunmuştur. Fiziksel pin doğrulaması, burden devresi, ADS1115 uyumluluğu ve BERO ölçüm performansı henüz test edilmemiştir.
+
+## MOD2-GRV003 — ESP32-C3 / ADS1115 deney düzeneği ve burden kaydı (2026-12-12)
+
+### Fiziksel burden ve hesaplama
+
+- Kullanıcı, nominal 75 Ω burden direncini multimetreyle **73,80 Ω** ölçtüğünü ve ZMCT206-1500 sekonderinin iki ucu arasına bağladığını bildirdi.
+- Bu değer, deney firmware'inin açıklamalarında kullanılan gerçek burden değeridir. Direncin toleransı, güç sınıfı, sıcaklık katsayısı ve bağlantı güvenliği ayrıca doğrulanmış değildir.
+- 1500:1 dönüşüm oranı varsayımıyla teorik 10 A primer akımında sekonder akımı yaklaşık 6,667 mA; 73,80 Ω üzerinde burden gerilimi yaklaşık 0,492 V RMS; direnç gücü yaklaşık 3,28 mW olur. Bu yalnız teorik hesaplamadır, analog ön uç güvenlik onayı değildir.
+- CT sekonderi primer akım varken açık devre bırakılmaz. ADS1115 girişine bağlantıdan önce burden, bias, koruma, diferansiyel/ortak-mod sınırları ve ADC mutlak giriş sınırları doğrulanmalıdır.
+
+### Deneysel ölçüm düzeneği
+
+- Deney kartı: ESP32-C3 QFN32 rev v0.4; cihaz adı `esp32-c3-1`.
+- I²C: SDA GPIO5, SCL GPIO6, 100 kHz; ADS1115 adresi 0x48.
+- ADC kanalı A0-A1 diferansiyel; PGA ±2,048 V; single-shot register ayarı 860 SPS.
+- Ölçüm yazılımı: 200 ms pencere, DC ortalama çıkarma ve AC RMS hesabı.
+- Gerçek runtime kayıtlarında etkin örnekleme yaklaşık 350–369 sample/s aralığında gözlendi; register'daki 860 SPS ayarı gerçek örnekleme hızının 860 SPS olduğunu göstermez.
+
+### Deneysel katsayı ve yazılım
+
+- Kullanılan geçici katsayı: **K = 20,37 A/V**.
+- Katsayı, mevcut ZMCT206-1500 + 73,80 Ω burden + analog ön uç düzenine özgüdür.
+- 2026-12-12 LED yük testindeki üç kararlı basamakta SCT ile karşılaştırmalı noktasal K medyanları 20,395; 20,257 ve 20,341 A/V olarak raporlandı. Bu karşılaştırma tutarlılık göstergesidir; SCT mutlak referans kabulü veya dalga biçiminden bağımsız doğruluk kanıtı değildir.
+- Fan ve ısı tabancası yüklerinde kullanıcı ölçüm davranışının değiştiğini bildirdi. Bu yüklerde örnekleme/dalga biçimi etkileşimi henüz tam açıklanmadı.
+- **K=20,37 A/V FINAL kalibrasyon değildir.** Ütü/fan ve diğer yüklerdeki kayıtlar deneysel doğrulamayı genişletmek için saklanacaktır.
+- Firmware: [ZMCT206-1500 ESP32-C3 test YAML](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/KOD/ZMCT206-1500-ESP32-C3-TEST-0.1/esp32-c3-1.yaml).
+- Deney raporu: [LED yük testi ve 20,37 A/V katsayı denemesi](../../PREBERO/MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-12-ZMCT206-1500-LED-YUK-TESTI.md).
+
+### Doğrulama durumu ve sınırlar
+
+- Kullanıcının paylaştığı önceki runtime loglarında ESP32-C3 OTA/API bağlantısı, I²C iletişimi ve ADS1115 0x48 adresinin bulunması doğrulanmıştır.
+- Bu kayıt, yeni açıklama sürümünün derlendiğini veya OTA yüklendiğini kanıtlamaz.
+- Ölçüm geçerliliği bayrağı I²C/timeout/örnek sayısı/clipping gibi yazılım kontrollerini ifade eder; akımın fiziksel doğruluğunu garanti etmez.
+- Üretici nominal primer aralığı 0,05–10 A olarak kayıtlıdır. 10 A üzerindeki deneyler nominal aralık dışındadır; sensörün doğruluğu ve güvenliği bu aralıkta garanti edilmiş değildir.
