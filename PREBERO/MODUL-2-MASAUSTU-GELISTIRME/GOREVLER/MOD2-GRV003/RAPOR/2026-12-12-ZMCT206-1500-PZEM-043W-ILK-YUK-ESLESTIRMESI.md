@@ -89,3 +89,20 @@ PZEM akım kayıtları seyrek olduğundan yalnız iki akım noktası, ZMCT RMS i
 - **Sınırlamalar:** PZEM akımı bu kısa kayıtta yalnız birkaç kez güncellendi; son değer taşıma yöntemi yükün iki güncelleme arasında sabit kaldığı varsayımına dayanır. Bu tek yük/tek çalışma aralığıdır; çok noktalı kalibrasyon veya tüm aralıkta doğruluk kanıtı değildir.
 - **Ek karşılaştırma:** PZEM gerilimi 229,3–231,5 V; frekans yaklaşık 49,9–50,0 Hz. PZEM gücü 61,0–62,2 W.
 - **Yazılım kararı:** Firmware katsayısı 20,10 A/V olarak bırakıldı. 20,28 A/V yalnız adaydır; yeni katsayıyı uygulamadan önce başka yük noktası ve tekrar ölçümü alınmalıdır.
+
+
+## Genişletilmiş PZEM karşılaştırması ve katsayı güncellemesi (2026-12-12)
+
+- **Kaynak CSV:** Kullanıcının `history - 2026-12-12T224312.815.csv` dosyası; 7.275 satır, 2026-12-12 19:30:00–19:43:12 UTC.
+- **Kapsam:** PZEM akımının 0 A olmayan güncel değerleri ile ZMCT206 ham RMS kayıtları zaman sırasına göre eşleştirildi. Son bilinen PZEM akımı ileri taşındı; eşleştirmede en fazla 8 saniyelik zaman toleransı kullanıldı. Başlangıç/sıfır geçişleri ve sıfır RMS değerleri dışarıda bırakıldı.
+- **Eşleşme sayısı:** 443 örnek.
+- **PZEM akım aralığı:** 0,192–10,664 A.
+- **ZMCT ham RMS aralığı:** 0,0004875–0,5275708 V.
+- **Orijinden geçen en küçük kareler katsayısı:** (K=\sum(V_i I_i)/\sum(V_i^2)=20,1483868\;A/V).
+- **Firmware'e yuvarlanmış katsayı:** **20,15 A/V**.
+- **Önceki katsayı:** 20,10 A/V. Güncelleme yaklaşık +%0,24'tür.
+- **Veri notu:** Bu genişletilmiş CSV içinde yaklaşık 0,2–1,6 A ve 9–10,7 A seviyelerinde kayıtlar vardır; arada belirgin yük değişimleri ve PZEM akım güncelleme aralıkları bulunur. PZEM son-değer taşıma ve 8 saniye toleransı varsayımı nedeniyle bu, referans laboratuvar kalibrasyonu değildir.
+- **İstatistik notu:** Ham nokta oranlarının ortalaması yerine RMS ağırlıklı orijinden geçen en küçük kareler katsayısı kullanıldı. Bu, yüksek RMS noktalarına daha fazla ağırlık verir. Veride PZEM ve RMS zaman güncellemeleri bire bir eşzamanlı değildir.
+- **Yazılım kararı:** Bağımsız ZMCT206-1500 test YAML'ındaki katsayı 20,10'dan **20,15 A/V** değerine güncellendi. SCT013-030 BERO firmware'i değiştirilmedi.
+- **Test talimatı:** Kullanıcı aynı yük seviyelerini yeniden çalıştırıp yeni CSV/log sağlayacak. Yeni testte PZEM ve ZMCT akım değerleri karşılaştırılacak; katsayının sapması yeniden değerlendirilecek.
+- **Durum:** Katsayı GitHub YAML'ına yazıldı ve içerik doğrulaması bekleniyor; ESPHome derleme/OTA ve yeni test sonucu henüz yok.
