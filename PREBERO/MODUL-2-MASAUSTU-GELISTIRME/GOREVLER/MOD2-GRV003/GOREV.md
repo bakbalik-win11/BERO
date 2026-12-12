@@ -403,3 +403,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Bu veri zaman damgası taşıma varsayımına ve 8 saniye toleransına bağlıdır; nihai laboratuvar kalibrasyonu değildir.
 - Ayrıntı: [Genişletilmiş PZEM karşılaştırması ve katsayı güncellemesi](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
 - Sonraki adım: Kullanıcı yeni katsayıyla aynı yük noktalarını tekrar test edecek; ESPHome derleme/OTA ve tekrar ölçüm sonucu beklenecek.
+
+
+## 27. ZMCT206-1500 — 20,15 A/V OTA başlangıç logu (2026-12-12)
+
+- ESPHome 2026.11.3; derleme 22:45:58 +03; OTA/API 192.168.0.83 bağlantısı başarılı.
+- ESP32-C3 rev0.4; I2C GPIO5/GPIO6, 100 kHz; ADS1115 0x48 bulundu.
+- Logda katsayı `K=20.1500A/V` olarak görüldü.
+- İlk örneklerde N=72–73, SPS=356,7–364,7, pencere 0,200–0,202 s; I2C hata ve timeout sıfır.
+- Aynı kesitte ham RMS=0,000000 V ve akım=0,000 A. Buna rağmen valid bayrağı 1; bayrak sinyal varlığını kanıtlamıyor.
+- **Durum:** OTA ve I2C başlangıcı başarılı; yük altında ölçüm ve 20,15 katsayısı henüz bu log kesitiyle doğrulanmadı. Daha uzun yük-altı logu bekleniyor.
+- Ayrıntı: [OTA başlangıç logu ve yorum](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
