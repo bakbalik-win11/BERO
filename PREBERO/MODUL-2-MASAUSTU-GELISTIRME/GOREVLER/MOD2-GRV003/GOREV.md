@@ -414,3 +414,17 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Aynı kesitte ham RMS=0,000000 V ve akım=0,000 A. Buna rağmen valid bayrağı 1; bayrak sinyal varlığını kanıtlamıyor.
 - **Durum:** OTA ve I2C başlangıcı başarılı; yük altında ölçüm ve 20,15 katsayısı henüz bu log kesitiyle doğrulanmadı. Daha uzun yük-altı logu bekleniyor.
 - Ayrıntı: [OTA başlangıç logu ve yorum](RAPOR/2026-12-12-ZMCT206-1500-PZEM-043W-ILK-YUK-ESLESTIRMESI.md).
+
+
+## 28. ZMCT206-1500 — LED yük testi ve 20,37 A/V katsayısı (2026-12-12)
+
+- Kaynak CSV: `history - 2026-12-12T231941.378.csv` (6.915 satır; 20:07:00–20:19:41 UTC).
+- Kullanıcının bildirdiği LED yük testinde PZEM güç seviyeleri yaklaşık 8,4 W, 16,2 W ve 26,7 W basamakları oluşturuyor.
+- ZMCT ham RMS 0–8,349 mV; efektif örnekleme 350,4–369,0 SPS; pencere 200–203 ms; I²C hata=0 ve timeout=0.
+- SCT–ZMCT ham RMS eşleştirmesinde 300 ms toleransla 638 örnek bulundu. Kararlı yük basamaklarında SCT akımı / ZMCT ham RMS noktasal K medyanları sırasıyla 20,395; 20,257 ve 20,341 A/V.
+- **Yorum:** 20,37 A/V bu üç LED yük basamağındaki SCT karşılaştırmasıyla uyumlu geçici katsayıdır. Mutlak doğruluk veya LED dalga biçiminde doğru RMS örnekleme kanıtı değildir.
+- Kullanıcı gözlemi: LED yükte ölçüm genliği değişiyor/artıyor; bozulmuş akım dalga şeklinin ADS1115 tarafından farklı noktalardan örneklenmesi olası hata kaynağıdır.
+- Etkin örnekleme yaklaşık 360 SPS (~7,2 örnek/50 Hz çevrimi). Dar LED akım darbeleri için örnekleme kaynaklı RMS hatası olasılığı açık kalır. CSV ham ADC örnek dizisi içermediğinden harmonik/tepe faktörü hesaplanmadı.
+- Bağımsız ZMCT206-1500 test YAML katsayısı **20,37 A/V** olarak güncellendi. Örnekleme hızı/algoritma değiştirilmedi. Mevcut SCT013-030 final firmware'i değiştirilmedi.
+- Ayrıntı: [ZMCT206-1500 LED yük testi raporu](RAPOR/2026-12-12-ZMCT206-1500-LED-YUK-TESTI.md).
+- **Durum:** CSV analizi ve YAML katsayı güncellemesi tamamlandı; ESPHome derleme/OTA ve farklı yük testleri bekliyor.
