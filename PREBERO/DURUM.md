@@ -1,6 +1,6 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-06. Bu özet, depoda bulunan en son açık görev ve teknik kayıtlarından derlenmiştir. 2026-12-12 itibarıyla fiziksel çalışma alanındaki daha yeni gelişmeler kullanıcı tarafından henüz teyit edilmedi; teyit edilene kadar aşağıdaki bilgiler "depoda kayıtlı son durum" olarak okunmalıdır.
+> **Son depo durum kaydı:** 2026-12-12. Bu özet, depoda bulunan açık görev ve teknik kayıtlara ek olarak kullanıcının 2026-12-12 tarihinde bildirdiği SCT013 100 A / 1 V direnç modifikasyonu üretim planını içerir. Fiziksel modifikasyon ve elektriksel doğrulama henüz yapılmamıştır.
 
 ## Aktif çalışma noktası
 
@@ -12,15 +12,25 @@
 
 ## Açık işler ve bilinen sonraki adımlar
 
-1. 5 A ve 15 A SCT fiziksel konfigürasyonlarının mevcut düzenle aynı ölçüm yöntemiyle denenmesi; fiziksel bağlantı/modifikasyon ayrıntılarının önceden kaydedilmesi.
+1. İki SCT013 100 A / 1 V sensörü, mevcut 220 Ω ve 22 Ω SMD dirençleri birlikte söküp tek dirençle değiştirerek uyarlamak: 390 Ω ile 5–6 A / 1 V hedefli SCT-05/06; 120 Ω ile 15 A / 1 V hedefli SCT-15. Ardından güvenli elektriksel test ve hedef doğrulaması yapmak.
 2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
 3. ADC giriş koşulları ve güvenli bağlantı doğrulandıktan sonra ZMCT103C için ham ESP32 ADC örneklemesi yapılması.
 4. Bu deneylerin gerçek YAML/kod, log, ham veri ve rapor bağlantılarının ilgili görev klasörüne eklenmesi.
 
+## MOD2-GRV003 — açık SCT sensör üretim işi (2026-12-12)
+
+- Başlangıç sensörü: SCT013 100 A / 1 V. Kullanıcı, hazır 5 A ve 15 A / 1 V ürünleri Türkiye'de bulamadığı için bu aralıkları mevcut sensörleri modifiye ederek üreteceklerini bildirdi.
+- Kullanıcının belirttiği yöntem: çekirdek ve sarım sayısı korunacak; kart üzerindeki iki mevcut SMD direnç birlikte sökülerek yerine tek direnç takılacak.
+- Fotoğrafta mevcut dirençler 2200 = 220 Ω ve 22R0 = 22 Ω olarak okundu.
+- SCT-05/06 üretim adayı: 390 Ω, 1206, ¼ W; hedef 5–6 A / 1 V.
+- SCT-15 üretim adayı: 120 Ω, 1206, ¼ W; hedef 15 A / 1 V.
+- Bu direnç değerleri ve hedefler kullanıcı tarafından belirlenen üretim planıdır; elektriksel testle henüz doğrulanmadı. Fiziksel modifikasyon yapılmadı.
+- Ayrıntılı iş sırası, güvenlik kontrolleri ve kabul ölçütleri: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2a-açık-üretim-işi--sct013-100-a-1-v-sensörlerin-direnç-değişimiyle-uyarlanması).
+
 ## Son tamamlanan alt çalışma
 
 - **AKIM-KATSAYI-TEST-0.2:** K=27.0829 A/V bağımsız akım ölçer alt çalışması kapatılmıştır.
-- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; 5 A/15 A ve ZMCT103C işleri açık kalır.
+- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; SCT013 100 A / 1 V sensörlerden direnç değişimiyle 5–6 A / 1 V ve 15 A / 1 V sensör üretimi ile ZMCT103C işleri açık kalır.
 - **Ayrıntılı kayıt:** [Kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 
 ## Korunan referans ve kararlar
