@@ -64,3 +64,11 @@ Testte ayrı ayrı kaydedilecek durumlar:
 **Güvenlik sınırı:** ESP32 GPIO'su 5 V'a doğrudan bağlanmayacak. 5 V tetik seviyesi gerçekten gerekiyorsa, uygun transistor veya seviye dönüştürücü arayüzü ayrıca tasarlanacak. Şebeke yükü bağlanmadan önce düşük gerilimli, izole masa testi yapılacak.
 
 Test sonucu alınana kadar VCC=5 V ve GPIO=3,3 V kombinasyonunun çalıştığı veya çalışmadığı iddia edilmeyecek. Bu kayıt geçmişte yaşandığı hatırlanan sorunu kaybetmemek ve kontrollü biçimde yeniden sınamak içindir.
+
+
+## Envanter miktarı — 2026-12-13
+
+- **Kullanıcının bildirdiği miktar:** 7 adet 5V 2 Kanal Solid State Röle Kartı.
+- **Envanter durumu:** Kullanıcının elinde olduğu / envantere eklenmesi istendiği bildirildi.
+- **Toplam kanal kapasitesi:** 14 SSR kanalı.
+- Bu miktar kullanıcı beyanına dayanır; fiziksel sayım yapılmadı.
