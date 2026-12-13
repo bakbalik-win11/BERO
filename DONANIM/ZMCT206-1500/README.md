@@ -3,8 +3,8 @@
 ## Kimlik ve envanter
 
 - **Bileşen:** ZEMING ZMCT206-1500 akım trafosu.
-- **Adet:** 2 adet.
-- **Stok durumu:** Mevcut / elde; kullanıcı bildirimi (2026-12-12).
+- **Adet:** 4 adet (önceki envanter 2 + yeni sipariş 2).
+- **Stok durumu:** Önceki 2 adet mevcut/elde olarak bildirilmişti; yeni 2 adet sipariş satırı ayrıca bildirildi. Yeni siparişin teslimi doğrulanmadı.
 - **Envanter kimlikleri:** ZMCT206-1500-01 ve ZMCT206-1500-02.
 - **Montaj:** PCB montaj, THT; iki sekonder bağlantı pini.
 - **Kullanım amacı:** BERO akım ölçüm zincirinde alternatif akım trafosu olarak ham sekonder sinyal karakterizasyonu ve SCT/ZMCT116A sensörleriyle karşılaştırma.
