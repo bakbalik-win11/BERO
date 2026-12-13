@@ -3,8 +3,8 @@
 ## Kimlik ve envanter
 
 - **Bileşen:** ZEMING ZMCT116A PCB montajlı akım trafosu.
-- **Adet:** 2 adet.
-- **Stok durumu:** Mevcut / elde; kullanıcı bildirimi (2026-12-12).
+- **Adet:** 4 adet (önceki envanter 2 + yeni sipariş 2).
+- **Stok durumu:** Önceki 2 adet mevcut/elde olarak bildirilmişti; yeni 2 adet sipariş satırı ayrıca bildirildi. Yeni siparişin teslimi doğrulanmadı.
 - **Envanter kimlikleri:** ZMCT116A-01 ve ZMCT116A-02.
 - **Montaj:** THT, 4 pinli PCB montaj.
 - **Kullanım amacı:** BERO akım ölçüm zincirinde alternatif akım trafosu olarak ham sekonder sinyal karakterizasyonu ve mevcut SCT tabanlı ölçüm zinciriyle karşılaştırma.
