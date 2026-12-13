@@ -2,8 +2,8 @@
 
 - **Tedarikçi:** Robotistan
 - **Ürün sayfası:** https://www.robotistan.com/esp32-oled-modulu
-- **Miktar:** 2 adet
-- **Paylaşılan tutar:** 843,55 TL
+- **Miktar:** 4 adet (iki ayrı paylaşılan sipariş satırında 2'şer adet)
+- **Paylaşılan tutarlar:** 843,55 TL + 908,57 TL = 1.752,12 TL
 - **Kaynak:** Kullanıcının paylaştığı Robotistan sipariş satırı
 - **Teslim durumu:** Paylaşılan metinde belirtilmemiş.
 
