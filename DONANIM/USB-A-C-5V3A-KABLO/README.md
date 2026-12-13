@@ -3,7 +3,7 @@
 - **Miktar:** 4 adet
 - **Paylaşılan tutar:** 909,24 TL
 - **Kaynak:** Kullanıcının paylaştığı sipariş listesi
-- **Teslim durumu:** Kullanıcı sipariş ekranında bu grubun teslim edildiğini bildirdi.
+- **Teslim durumu:** Bu ürün satırları teslim edildi ibaresinden sonra ayrı listelenmiş; teslim durumu belirtilmedi.
 
 ## BERO kullanım / amaç
 USB-C girişli geliştirme kartları ve 5 V besleme bağlantıları; kablo başına akım/gerilim düşümü doğrulanacak.
