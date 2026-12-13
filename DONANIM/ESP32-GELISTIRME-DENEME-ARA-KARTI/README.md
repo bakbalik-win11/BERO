@@ -1,7 +1,7 @@
 # ESP32 Geliştirme / Deneme Ara Kartı
 
-- **Miktar:** 1 adet
-- **Satır toplamı:** 134,64 TL
+- **Miktar:** 2 adet (önceki kayıt 1 + yeni sipariş 1)
+- **Kayıtlı satır toplamları:** 134,64 TL + 127,86 TL = 262,50 TL
 - **Teslim durumu:** Belirtilmedi.
 
 ## BERO kullanım adayı
