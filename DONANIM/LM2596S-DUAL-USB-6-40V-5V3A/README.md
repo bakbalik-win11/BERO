@@ -3,7 +3,7 @@
 - **Miktar:** 4 adet
 - **Paylaşılan tutar:** 272,76 TL
 - **Kaynak:** Kullanıcının paylaştığı sipariş listesi
-- **Teslim durumu:** Kullanıcı sipariş ekranında bu grubun teslim edildiğini bildirdi.
+- **Teslim durumu:** Bu ürün satırları teslim edildi ibaresinden sonra ayrı listelenmiş; teslim durumu belirtilmedi.
 
 ## BERO kullanım / amaç
 DC hattan 5 V yardımcı besleme; sürekli akım, ısınma, ripple ve USB çıkışlarının toplam kapasitesi ölçülecek.
