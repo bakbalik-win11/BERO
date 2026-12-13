@@ -2,8 +2,8 @@
 
 - **Tedarikçi:** Robotistan
 - **Ürün sayfası:** https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti
-- **Miktar:** 1 adet
-- **Satır toplamı:** 353,59 TL
+- **Miktar:** 2 adet (önceki kayıt 1 + yeni sipariş 1)
+- **Kayıtlı satır toplamları:** 353,59 TL + 397,80 TL = 751,39 TL
 - **Teslim durumu:** Paylaşılan sipariş metninde belirtilmemiş.
 
 ## BERO kullanım adayı
