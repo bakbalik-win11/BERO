@@ -1,7 +1,7 @@
 # TCA9548A I2C Multiplexer Kartı
 
-- **Miktar:** 1 adet
-- **Satır toplamı:** 59,24 TL
+- **Miktar:** 3 adet (önceki kayıt 1 + yeni sipariş 2)
+- **Kayıtlı satır toplamları:** 59,24 TL + 117,12 TL = 176,36 TL
 - **Teslim durumu:** Belirtilmedi.
 
 ## BERO kullanım adayı
