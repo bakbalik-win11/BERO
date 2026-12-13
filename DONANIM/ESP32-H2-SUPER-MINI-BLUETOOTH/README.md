@@ -2,9 +2,9 @@
 
 - **Tedarikçi:** Direnc.net
 - **Ürün sayfası:** https://www.direnc.net/esp32-h2-super-mini-bluetooth-board
-- **Miktar:** 4 adet
+- **Miktar:** 5 adet (önceki kayıt 4 + bu teslimat grubunda 1)
 - **Satır toplamı:** 1.487,80 TL
-- **Teslim durumu:** Belirtilmedi.
+- **Teslim durumu:** Bu gruptaki 1 adet teslim edildi; önceki 4 adet için durum ayrıca teyit edilmedi.
 
 ## BERO kullanım adayı
 Zigbee/Thread/Bluetooth LE tabanlı düşük güç kablosuz uç birim prototipleri. BERO'da Zigbee sensör ağı ve yerel haberleşme deneyleri için aday.
