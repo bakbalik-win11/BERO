@@ -1,8 +1,8 @@
 # ESP32-C3 Super Mini Genişletme Kartı
 
-- **Miktar:** 5 adet
+- **Miktar:** 6 adet (önceki kayıt 5 + bu teslimat grubunda 1)
 - **Sipariş:** MT1108503779
-- **Durum:** Teslim edildi (kullanıcı sipariş ekranı)
+- **Durum:** Önceki 5 adet ve bu gruptaki 1 adet teslim edildi.
 - **Satır toplamı:** 814,80 TL
 
 ## BERO kullanım adayı
