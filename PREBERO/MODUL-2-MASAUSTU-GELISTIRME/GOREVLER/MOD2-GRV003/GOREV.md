@@ -504,3 +504,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
   1. SCT013 100 A / 1 V sensörünün iki mevcut direnci sökülerek tek 390 Ω dirençle 5–6 A / 1 V hedefi için modifikasyonu ve fiziksel doğrulaması.
   2. İkinci SCT013 100 A / 1 V sensörünün iki mevcut direnci sökülerek tek 120 Ω dirençle 15 A / 1 V hedefi için modifikasyonu ve fiziksel doğrulaması.
 - **Durum:** ZMCT206-1500 sensör deneyi TAMAMLANDI / OK. MOD2-GRV003 ana görevi yalnız yukarıdaki iki SCT013 fiziksel testi nedeniyle AÇIK.
+
+
+## 2026-12-15 — SCT-05/06 adayı fiziksel direnç modifikasyonu bildirimi
+
+- **Kullanıcı bildirimi:** Bir SCT013 100 A / 1 V sensör kartında mevcut 220 Ω (işaret: 2200) ve 22 Ω (işaret: 22R0) SMD dirençlerin söküldüğü ve yerlerine tek 390 Ω direnç takıldığı bildirildi.
+- **Hedef konfigürasyon:** SCT-05/06, 5–6 A / 1 V.
+- **Önceki fotoğraf:** 2026-12-15 tarihinde sohbette paylaşılan yakın plan fotoğrafta 2200 ve 22R0 işaretli iki eski direnç hâlâ kart üzerinde görünür. Bu nedenle fotoğraf modifikasyon öncesi görüntü olarak sınıflandırıldı; montaj sonrası kanıt değildir.
+- **Kanıt durumu:** Fiziksel değişiklik kullanıcı beyanına dayalıdır. İşlem sonrası kart fotoğrafı, direnç ölçümü, lehim/pad kontrolü ve elektriksel çıkış ölçümü henüz arşivlenmedi.
+- **Güvenlik ve test kapısı:** Primer akım uygulanmadan önce sekonder/burden yolunun sürekliliği ve bağlantı güvenliği enerjisiz durumda doğrulanmalı; CT sekonderi primer akım varken açık devre bırakılmamalıdır. Sonra uygun izolasyonlu ve kontrollü test düzeneğinde bilinen primer akımlarda sekonder Vrms ölçülmelidir.
+- **Kabul durumu:** 5–6 A / 1 V hedefi henüz doğrulanmadı. Bu kayıt yalnızca fiziksel modifikasyonun kullanıcı tarafından bildirildiğini kaydeder; sensörün hedef aralıkta çalıştığı veya BERO ölçüm zincirine kabul edildiği anlamına gelmez.
+- **Sonraki adım:** Modifikasyon sonrası kart fotoğrafını, enerjisiz direnç/continuity kontrolünü ve kontrollü akım basamaklarındaki primer referans akımı + sekonder Vrms sonuçlarını ekle.
