@@ -1,6 +1,6 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-12. Bu özet, depoda bulunan açık görev ve teknik kayıtlara ek olarak kullanıcının 2026-12-12 tarihinde bildirdiği SCT013 100 A / 1 V direnç modifikasyonu üretim planını içerir. Fiziksel modifikasyon ve elektriksel doğrulama henüz yapılmamıştır.
+> **Son depo durum kaydı:** 2026-12-15. Kullanıcı 2026-12-15 tarihinde SCT-05/06 adayı üzerinde 220 Ω ve 22 Ω dirençlerin sökülerek tek 390 Ω direnç takıldığını bildirdi. Elektriksel hedef doğrulaması henüz yapılmamıştır. Bu özet, depoda bulunan açık görev ve teknik kayıtlara ek olarak kullanıcının 2026-12-12 tarihinde bildirdiği SCT013 100 A / 1 V direnç modifikasyonu üretim planını içerir. Fiziksel modifikasyon ve elektriksel doğrulama henüz yapılmamıştır.
 
 ## Aktif çalışma noktası
 
@@ -12,7 +12,7 @@
 
 ## Açık işler ve bilinen sonraki adımlar
 
-1. İki SCT013 100 A / 1 V sensörü, mevcut 220 Ω ve 22 Ω SMD dirençleri birlikte söküp tek dirençle değiştirerek uyarlamak: 390 Ω ile 5–6 A / 1 V hedefli SCT-05/06; 120 Ω ile 15 A / 1 V hedefli SCT-15. Ardından güvenli elektriksel test ve hedef doğrulaması yapmak.
+1. İlk SCT013 100 A / 1 V sensörde 220 Ω + 22 Ω yerine tek 390 Ω takıldığı kullanıcı tarafından bildirildi; işlem sonrası görsel ve elektriksel doğrulama bekleniyor. 5–6 A / 1 V hedefini doğrula. İkinci sensörde 120 Ω ile 15 A / 1 V modifikasyonu ve testini gerçekleştir.
 2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
 3. ZMCT103C için entegre/pad işlevini ve ADC giriş koşullarını doğrulayıp ham ESP32 ADC örneklemesi yapmak.
 4. ZMCT116A ve ZMCT206-1500 akım trafolarını üretici pinout'u ve ADS1115 giriş uyumluluğu doğrulandıktan sonra mevcut BERO kodu + ADS1115 ile ayrı ayrı ham sinyal testine almak.
@@ -25,7 +25,7 @@
 - Fotoğrafta mevcut dirençler 2200 = 220 Ω ve 22R0 = 22 Ω olarak okundu.
 - SCT-05/06 üretim adayı: 390 Ω, 1206, ¼ W; hedef 5–6 A / 1 V.
 - SCT-15 üretim adayı: 120 Ω, 1206, ¼ W; hedef 15 A / 1 V.
-- Bu direnç değerleri ve hedefler kullanıcı tarafından belirlenen üretim planıdır; elektriksel testle henüz doğrulanmadı. Fiziksel modifikasyon yapılmadı.
+- 2026-12-15 güncellemesi: Kullanıcı, bir SCT013 100 A / 1 V kartında 220 Ω ve 22 Ω dirençleri sökerek tek 390 Ω direnç taktığını bildirdi. Bu, kullanıcı bildirimiyle fiziksel modifikasyonun yapıldığı anlamına gelir; 5–6 A / 1 V çıkış hedefi henüz ölçümle doğrulanmadı. Paylaşılan fotoğraf eski iki direnci hâlâ kart üzerinde gösterdiğinden işlem sonrası fotoğraf kanıtı değildir.
 - Ayrıntılı iş sırası, güvenlik kontrolleri ve kabul ölçütleri: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2a-açık-üretim-işi--sct013-100-a-1-v-sensörlerin-direnç-değişimiyle-uyarlanması).
 
 ## MOD2-GRV003 — açık ek sensör deneyi: ZMCT116A ve ZMCT206-1500 (2026-12-12)
