@@ -528,3 +528,15 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Teknik karar:** Kullanıcı tanımlı düşük akım algılama kriteri sağlandı; 5A/1V prototip deneyi BAŞARILI/KAPALI. Katsayı değiştirilmedi; kalibrasyon ve doğruluk iddiası yoktur. 5–6 A / 1 V tam ölçek hedefi ayrıca doğrulanmış değildir.
 - **Arşiv:** YAML, ham CSV, seçilmiş gerçek ESPHome log satırları ve yorumlu kapanış raporu MOD2-GRV003 KOD/LOG/RAPOR klasörlerine kaydedildi.
 - **Kalan SCT işi:** 120 Ω ile 15 A / 1 V hedefli ikinci sensör deneyi.
+
+
+## 2C. Yeni alt deney — SCT013 120 Ω / 15–16 A hedefli prototip (2026-12-16)
+
+- **Durum:** AÇIK — yarın yapılacak fiziksel deney için plan oluşturuldu; henüz modifikasyon veya test yapılmadı.
+- **Başlangıç sensörü:** SCT013 100 A / 1 V. Mevcut 220 Ω + 22 Ω dirençler sökülerek tek 120 Ω, 1206, ¼ W direnç takılması planlanıyor.
+- **Hedef:** Yaklaşık 15–16 A kullanım aralığı adayı. Direnç oranından çıkan 16,25–19,5 A teorik kestirim, 390 Ω prototipin 5–6 A varsayımına dayanır; doğrulanmış sensör aralığı değildir.
+- **Test yükü:** Ütü (rezistif yük); PZEM ve ZMCT206-1500 ile karşılaştırma.
+- **Kontroller:** Düşükten yükseğe kademeli test; ADS1115 clipping/doyum, geçerlilik, örnek sayısı/SPS, I²C/timeout, burden/kart ısınması ve veri sürekliliği.
+- **Güvenlik:** CT sekonderi primer akımı varken açık bırakılmayacak; tek yalıtılmış iletken kelepçelenecek; ADS1115 giriş sınırları aşılmayacak; şebeke tarafında uygun izolasyon/koruma kullanılacak.
+- **YAML/kalibrasyon:** Deney öncesi mevcut çalışan YAML ve V1.6 katsayıları değiştirilmeyecek. Pin/bağlantı eşlemesi fiziksel olarak doğrulanmadan varsayılmayacak.
+- **Ayrıntılı açılış planı:** [120 Ω SCT013 deney raporu](RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
