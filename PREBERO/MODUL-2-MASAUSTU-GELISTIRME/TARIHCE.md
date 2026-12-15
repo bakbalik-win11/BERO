@@ -465,3 +465,13 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Ürün ayrımı:** Modül 2 laboratuvar ve ortak referans platformu olarak devam eder. Çamaşır makinesi Modül 3, bulaşık makinesi Modül 4 ürün hedefidir. Ses ve titreşim sensörleri bu ürünlere yönelik ayrı geliştirme kollarında ele alınacaktır.
 - **Kanıt sınırı:** Referans klasörüne derlenmiş olduğu kullanıcı tarafından teyit edilen 0.3 FINAL açıklama revizyonunun kopyası alındı. 0.4 boşta PF/polarite revizyonu ayrı tarihsel aday olarak korunur; bu kayıt 0.4'ün derleme/runtime doğrulamasını ileri sürmez.
 - **İlgili kayıt:** [M2-REF-01 README](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md); [YAML](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml); [0.3 derleme raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKIM-KATSAYI-TEST-0.3-FINAL-DERLEME-KAYDI.md); [yük testi raporu](GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-BERO-FINAL-TEST-78-96-FAZ-SONUCLARI.md).
+
+
+### 2026-12-15 — MOD2-GRV003 — SCT013 5A/1V düşük akım algılama deneyi kapanışı
+
+- **Çalışma / deneme:** 100 A / 1 V SCT013 kartındaki 220 Ω + 22 Ω dirençler yerine tek 390 Ω direnç takılmış prototip, ESP32D2 + ADS1115 + ESPHome + Home Assistant zincirinde düşük akım algılama için denendi.
+- **Gözlenen sonuç:** Kullanıcının yüklediği HA CSV'sinde BERO Irms için 181 sayısal kayıt vardır; ortalama 0,027526 A, minimum 0,022342 A, maksimum 0,032617 A ve son kayıt 0,030662 A'dır. Kullanıcı pens ampermetrede yaklaşık 0,023 A gözlemlediğini ayrıca bildirdi.
+- **Edinilen tecrübe:** İlk ESPHome log kesitinde Irms=0 görünmesi tek başına ham akım sinyali yokluğu değildir; firmware'deki 5 VA no-load eşiği yayınlanan Irms'i sıfırlayabilir. Daha sonraki HA history verisi tekrarlı sıfırdan farklı akım yayınını gösterdi.
+- **Teknik karar:** Kullanıcının “ölçümün görmesi bile başarı” kabul ölçütü sağlandığı için 5A/1V düşük akım algılama deneyi BAŞARILI/KAPALI. Katsayı değiştirilmedi. Bu karar doğruluk/kalibrasyon veya 5–6 A / 1 V tam ölçek çıkış onayı değildir.
+- **İlgili kayıtlar:** MOD2-GRV003/KOD/SCT013-5A-1V-KALIBRASYON-TEST-0.1/esp32d2.yaml; LOG/SCT013-5A-1V/2026-12-15-history-201340.csv; LOG/SCT013-5A-1V/2026-12-15-ESP32D2-OTA-LOG-OZETI.txt; RAPOR/2026-12-15-SCT013-5A-1V-DUSUK-AKIM-ALGILAMA-KAPANIS.md.
+- **Kalan iş:** 120 Ω ile 15 A / 1 V hedefli SCT013 modifikasyon deneyi.
