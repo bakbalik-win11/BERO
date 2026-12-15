@@ -475,3 +475,13 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Teknik karar:** Kullanıcının “ölçümün görmesi bile başarı” kabul ölçütü sağlandığı için 5A/1V düşük akım algılama deneyi BAŞARILI/KAPALI. Katsayı değiştirilmedi. Bu karar doğruluk/kalibrasyon veya 5–6 A / 1 V tam ölçek çıkış onayı değildir.
 - **İlgili kayıtlar:** MOD2-GRV003/KOD/SCT013-5A-1V-KALIBRASYON-TEST-0.1/esp32d2.yaml; LOG/SCT013-5A-1V/2026-12-15-history-201340.csv; LOG/SCT013-5A-1V/2026-12-15-ESP32D2-OTA-LOG-OZETI.txt; RAPOR/2026-12-15-SCT013-5A-1V-DUSUK-AKIM-ALGILAMA-KAPANIS.md.
 - **Kalan iş:** 120 Ω ile 15 A / 1 V hedefli SCT013 modifikasyon deneyi.
+
+
+### 2026-12-15 — MOD2-GRV003 — SCT013 120 Ω / 15–16 A hedefli deney açılışı
+
+- 390 Ω ile modifiye edilen 5A/1V prototipin düşük akım algılama deneyi önceki kapanış raporuyla KAPALI olarak korunur; bu deney yeniden açılmamıştır.
+- Yeni ve ayrı bir alt deney, 2026-12-16 tarihinde yapılmak üzere AÇIK duruma getirildi. Bir SCT013 100A/1V üzerinde mevcut 220 Ω + 22 Ω dirençler yerine tek 120 Ω, 1206, ¼ W direnç takılması planlanıyor.
+- Hedef 15–16 A sınıfı prototiptir; direnç oranından elde edilen 16,25–19,5 A ön hesabı yalnız teorik kestirimdir ve 390 Ω prototipin 5–6 A hedefinin doğrulanmış olduğu anlamına gelmez.
+- Ütü rezistif yüküyle kademeli test; PZEM ve ZMCT206-1500 karşılaştırması; ADS1115 clipping/doyum, ölçüm sürekliliği ve burden/kart ısınması kontrolü planlandı.
+- Henüz fiziksel modifikasyon, test, YAML derleme/yükleme, gerçek log veya CSV yoktur. Gerçek kanıtlar testten sonra eklenecektir.
+- Açılış raporu: [SCT013 120 Ω / 15–16 A hedefli deney](GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
