@@ -1,6 +1,6 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-15. Kullanıcı 2026-12-15 tarihinde SCT-05/06 adayı üzerinde 220 Ω ve 22 Ω dirençlerin sökülerek tek 390 Ω direnç takıldığını bildirdi. Elektriksel hedef doğrulaması henüz yapılmamıştır. Bu özet, depoda bulunan açık görev ve teknik kayıtlara ek olarak kullanıcının 2026-12-12 tarihinde bildirdiği SCT013 100 A / 1 V direnç modifikasyonu üretim planını içerir. Fiziksel modifikasyon ve elektriksel doğrulama henüz yapılmamıştır.
+> **Son depo durum kaydı:** 2026-12-15. 390 Ω ile modifiye edilen SCT013 5A/1V prototipinde BERO zinciriyle yaklaşık 0,030 A seviyesinde tekrarlı akım ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney kapatıldı. Bu, 5–6 A / 1 V tam ölçek çıkışı veya kalibrasyon doğrulaması değildir. MOD2-GRV003 içinde kalan SCT modifikasyon deneyi 120 Ω ile 15 A / 1 V hedefidir.
 
 ## Aktif çalışma noktası
 
