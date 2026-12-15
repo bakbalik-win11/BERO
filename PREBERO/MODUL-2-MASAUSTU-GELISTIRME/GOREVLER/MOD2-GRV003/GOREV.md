@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi
 
 - **Açılış tarihi:** 2026-12-05
-- **Durum:** AÇIK — MOD2-GRV003 kapsamında yalnızca iki SCT013 modifikasyonunun fiziksel testleri kaldı: 5–6 A / 1 V hedefli 390 Ω modifikasyonu ve 15 A / 1 V hedefli 120 Ω modifikasyonu. **ZMCT206-1500 karşılaştırmalı sensör deneyi 2026-12-13 tarihinde tamamlandı ve OK kabul edildi (bkz. bölüm 33). AKIM-KATSAYI-TEST-0.2 alt çalışması 2026-12-05 tarihinde tamamlanıp kapatıldı.**
+- **Durum:** AÇIK — 390 Ω ile modifiye edilen 5A/1V prototipin düşük akım algılama deneyi 2026-12-15 tarihinde kullanıcının kabul ölçütüne göre BAŞARILI/KAPALI. MOD2-GRV003 kapsamında kalan SCT modifikasyon işi 120 Ω ile 15 A / 1 V hedefli ikinci sensör deneyidir. **ZMCT206-1500 karşılaştırmalı sensör deneyi 2026-12-13 tarihinde tamamlandı ve OK kabul edildi (bkz. bölüm 33). AKIM-KATSAYI-TEST-0.2 alt çalışması 2026-12-05 tarihinde tamamlanıp kapatıldı.**
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
 - **İlgili donanım:** Daha önceki ölçüm kayıtlarında YHDC SCT013-030 (30 A / 1 V) kullanılmıştır. Yeni sensör üretim çalışmasının başlangıç donanımı YHDC SCT013 100 A / 1 V'tur. ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı da görev kapsamındadır.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
@@ -24,6 +24,8 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 ## 2A. Açık üretim işi — SCT013 100 A / 1 V sensörlerin direnç değişimiyle uyarlanması
 
 ### Kullanıcının bildirdiği üretim yaklaşımı
+
+**Güncel durum (2026-12-15):** 390 Ω modifikasyonlu ilk sensörün düşük akım algılama deneyi kapatıldı. BERO ESP32D2 + ADS1115 + HA zinciriyle yaklaşık 0,030 A seviyesinde tekrarlı ölçüm alındı. Bu kapanış, kullanıcının algılama kriterine göredir; 5–6 A / 1 V tam ölçek çıkışı veya 1 V RMS hedefi doğrulanmış değildir. Ayrıntı: [5A/1V düşük akım algılama kapanış raporu](RAPOR/2026-12-15-SCT013-5A-1V-DUSUK-AKIM-ALGILAMA-KAPANIS.md).
 
 - Türkiye'de hazır 5 A ve 15 A / 1 V SCT sensör bulunmadığı için bu aralıklar BERO çalışması kapsamında mevcut SCT013 100 A / 1 V sensörlerden üretilecektir.
 - Başlangıç sensörünün çekirdeği ve sarım sayısı korunacaktır; kullanıcı, üreticinin de aynı sarım sayısına sahip sensörlerde aralığı direnç değiştirerek oluşturduğunu belirtmiştir.
@@ -515,3 +517,14 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Güvenlik ve test kapısı:** Primer akım uygulanmadan önce sekonder/burden yolunun sürekliliği ve bağlantı güvenliği enerjisiz durumda doğrulanmalı; CT sekonderi primer akım varken açık devre bırakılmamalıdır. Sonra uygun izolasyonlu ve kontrollü test düzeneğinde bilinen primer akımlarda sekonder Vrms ölçülmelidir.
 - **Kabul durumu:** 5–6 A / 1 V hedefi henüz doğrulanmadı. Bu kayıt yalnızca fiziksel modifikasyonun kullanıcı tarafından bildirildiğini kaydeder; sensörün hedef aralıkta çalıştığı veya BERO ölçüm zincirine kabul edildiği anlamına gelmez.
 - **Sonraki adım:** Modifikasyon sonrası kart fotoğrafını, enerjisiz direnç/continuity kontrolünü ve kontrollü akım basamaklarındaki primer referans akımı + sekonder Vrms sonuçlarını ekle.
+
+
+## 2026-12-15 — SCT013 5A/1V düşük akım algılama deneyi KAPATILDI
+
+- Kullanıcı, 390 Ω modifiye sensörle yaklaşık 0,030 A seviyesinde ölçüm alınmasını deneyin başarı ölçütü olarak belirledi; doğruluk/kalibrasyon aramadığını açıkça bildirdi.
+- Home Assistant CSV'sinde BERO 5A/1V Irms entity'si 181 sayısal kayıt üretti; ortalama 0,027526 A, aralık 0,022342–0,032617 A, son kayıt 0,030662 A.
+- Kullanıcının ayrıca bildirdiği pens ampermetre gözlemi yaklaşık 0,023 A'dır. CSV'de PZEM akımı yalnız bir kez güncellendiğinden referans kalibrasyonu yapılmadı.
+- ESPHome 2026.11.3 logunda ESP32 rev3.1, API bağlantısı ve ölçüm döngüsü görüldü. İlk log kesitinde 5 VA no-load eşiği nedeniyle Irms=0,0000 A yayınlandı; daha sonraki HA CSV'si tekrarlı sıfırdan farklı akım kayıtları gösterdi.
+- **Teknik karar:** Kullanıcı tanımlı düşük akım algılama kriteri sağlandı; 5A/1V prototip deneyi BAŞARILI/KAPALI. Katsayı değiştirilmedi; kalibrasyon ve doğruluk iddiası yoktur. 5–6 A / 1 V tam ölçek hedefi ayrıca doğrulanmış değildir.
+- **Arşiv:** YAML, ham CSV, seçilmiş gerçek ESPHome log satırları ve yorumlu kapanış raporu MOD2-GRV003 KOD/LOG/RAPOR klasörlerine kaydedildi.
+- **Kalan SCT işi:** 120 Ω ile 15 A / 1 V hedefli ikinci sensör deneyi.
