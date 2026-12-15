@@ -1,0 +1,17 @@
+# ESP32D2 — SCT013 5A/1V test logu (seçilmiş gerçek satırlar)
+# Kaynak: Kullanıcının 2026-12-15 tarihinde yüklediği Yapıştırılan metin(20261215-170010).txt
+# Saat dilimi: Türkiye yerel saati (+03:00)
+
+INFO ESPHome 2026.11.3
+INFO Successfully connected to esp32d2 @ 192.168.0.82
+INFO Successful handshake with esp32d2
+[19:59:22.552][I][app:163]: ESPHome version 2026.11.3 compiled on 2026-12-15 19:55:53 +0300
+[19:59:22.552][I][app:170]: ESP32 Chip: ESP32 rev3.1, 2 core(s)
+[19:59:23.363][I][bero_power:761]: N=54 SPS=268.9 Vrms=229.30V Irms=0.0000A Pcons=0.00W Psign=-0.64W Praw=0.00W S=0.00VA PFphase=0.404 PFraw=0.227 PF_VALID=0
+[19:59:23.364][S][sensor]: 'BERO Irms Katsayi 5.3831' >> 0.000 A
+[19:59:24.363][I][bero_power:761]: N=55 SPS=270.5 Vrms=228.47V Irms=0.0000A Pcons=0.00W Psign=-0.45W Praw=0.00W S=0.00VA PFphase=0.364 PFraw=0.198 PF_VALID=0
+
+# Yorum:
+# Bu başlangıç log kesitinde yayınlanan Irms 0.000 A'dır. Kodda 5 VA no-load eşiği
+# bulunur; bu nedenle sıfır Irms ham SCT RMS'in sıfır olduğunu kanıtlamaz.
+# Sonraki Home Assistant CSV'sinde 181 adet sıfırdan farklı Irms kaydı vardır.
