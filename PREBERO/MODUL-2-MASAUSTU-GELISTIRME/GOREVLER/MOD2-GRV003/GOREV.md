@@ -49,7 +49,7 @@ Bu görev bir yazılım yeniden kalibrasyon görevi değildir. İlk aşamada sen
 
 - Her sensörün seri/ayırt edici etiketi, orijinal 100 A / 1 V bilgisi, sökülen dirençler, takılan direnç, kartın önce/sonra fotoğrafları ve ölçüm noktaları kaydedilecek.
 - Her test noktasında primer akım referansı, sekonder Vrms, frekans, ölçüm cihazı/kademe, süre ve sıcaklık/gözlem notu tutulacak.
-- **Kabul ölçütü:** SCT-05/06 için hedeflenen 5–6 A primer akımda yaklaşık 1 V RMS; SCT-15 için hedeflenen 15 A primer akımda yaklaşık 1 V RMS çıkışın ölçümle gösterilmesi. Ara akım noktalarıyla doğrusallık ve tekrarlanabilirlik de kontrol edilecek.
+- **Orijinal teknik kabul ölçütü:** SCT-05/06 için hedeflenen 5–6 A primer akımda yaklaşık 1 V RMS; SCT-15 için hedeflenen 15 A primer akımda yaklaşık 1 V RMS çıkışın ölçülmesiydi. **2026-12-15 kullanıcı kararı:** 390 Ω prototipin düşük akım algılama deneyi, yaklaşık 0,030 A'da tekrarlı ölçüm görüldüğü için daha dar kullanıcı kabul ölçütüyle kapatıldı. Bu kapanış orijinal 1 V tam ölçek/lineerlik kabulünün yerine geçmez; bu karakterizasyon yapılmamıştır.
 - Bu kayıt bir üretim planıdır. Modifikasyon, elektriksel test, hedef aralık doğrulaması ve BERO ile karşılaştırma henüz tamamlanmış olarak kabul edilmez.
 
 ## 2B. Tarihsel karşılaştırmalı sensör deneyi planı — ZMCT116A ve ZMCT206-1500
