@@ -12,7 +12,7 @@
 
 ## Açık işler ve bilinen sonraki adımlar
 
-1. İlk SCT013 100 A / 1 V sensörde 220 Ω + 22 Ω yerine tek 390 Ω takıldığı kullanıcı tarafından bildirildi; işlem sonrası görsel ve elektriksel doğrulama bekleniyor. 5–6 A / 1 V hedefini doğrula. İkinci sensörde 120 Ω ile 15 A / 1 V modifikasyonu ve testini gerçekleştir.
+1. 390 Ω modifiye SCT013 5A/1V prototipiyle yaklaşık 0,030 A seviyesinde tekrarlı BERO ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney 2026-12-15 tarihinde kapatıldı. 5–6 A / 1 V tam ölçek hedefi doğrulanmış değildir. Ayrıntı: MOD2-GRV003 kapanış raporu. 2. İkinci SCT013 100 A / 1 V sensörde 120 Ω ile 15 A / 1 V hedefli modifikasyon ve testi.
 2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
 3. ZMCT103C için entegre/pad işlevini ve ADC giriş koşullarını doğrulayıp ham ESP32 ADC örneklemesi yapmak.
 4. ZMCT116A ve ZMCT206-1500 akım trafolarını üretici pinout'u ve ADS1115 giriş uyumluluğu doğrulandıktan sonra mevcut BERO kodu + ADS1115 ile ayrı ayrı ham sinyal testine almak.
@@ -40,7 +40,7 @@
 ## Son tamamlanan alt çalışma
 
 - **AKIM-KATSAYI-TEST-0.2:** K=27.0829 A/V bağımsız akım ölçer alt çalışması kapatılmıştır.
-- **Ana görev:** MOD2-GRV003 bu kapanış nedeniyle tamamlanmış sayılmaz; SCT013 100 A / 1 V sensörlerden direnç değişimiyle 5–6 A / 1 V ve 15 A / 1 V sensör üretimi, ZMCT103C araştırması ve ZMCT116A/ZMCT206-1500 mevcut kod + ADS1115 deneyleri açık kalır.
+- **Ana görev:** MOD2-GRV003 açık kalır; 5A/1V düşük akım algılama deneyi kullanıcı ölçütüne göre kapatılmıştır. 15 A / 1 V hedefli 120 Ω SCT modifikasyonu kalan SCT işidir. ZMCT206-1500 deneyi daha önce OK kabul edilmiştir.
 - **Ayrıntılı kayıt:** [Kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 
 ## Korunan referans ve kararlar
@@ -851,3 +851,13 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - **Sonraki adım:** 0.4 derleme + tam log; cihaz runtime; boşta ve 5 VA eşik çevresi HA kaydı; SCT A0/A1 mevcut polarite teyidi.
 - **Durum:** Kod depoda; cihaz doğrulaması bekliyor. MOD2-GRV003 AÇIK.
 - **Rapor:** [2026-12-06 0.4 boşta PF ve SCT polarite kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-06-AKTIF-GUC-PF-TEST-0.4-BOS-PF-SIFIR-SON-KOD.md).
+
+
+## 2026-12-15 — SCT013 5A/1V düşük akım algılama deneyi kapatıldı
+
+- 390 Ω modifiye SCT013 sensörle BERO zincirinde yaklaşık 30 mA seviyesinde tekrarlı ölçüm alındı.
+- HA CSV: 181 BERO Irms kaydı; ortalama 27,53 mA; min/max 22,34/32,62 mA; son kayıt 30,66 mA.
+- Kullanıcı bu aşamada doğruluk değil, ölçümün görünmesini başarı kriteri olarak belirledi. Deney bu kullanıcı kabul ölçütüne göre başarılı/kapatıldı.
+- Katsayıya dokunulmadı. 5–6 A / 1 V tam ölçek çıkışı ve doğruluk kalibrasyonu doğrulanmış değildir.
+- YAML, ham CSV, gerçek log örneği ve yorumlu rapor MOD2-GRV003 klasörüne kaydedildi.
+- MOD2-GRV003 içindeki kalan SCT deneyi 120 Ω ile 15 A / 1 V hedefidir.
