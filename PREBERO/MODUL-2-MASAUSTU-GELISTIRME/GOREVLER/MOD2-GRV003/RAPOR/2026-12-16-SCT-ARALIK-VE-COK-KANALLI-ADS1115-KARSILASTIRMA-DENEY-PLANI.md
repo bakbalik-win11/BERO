@@ -123,3 +123,37 @@ Kullanıcının önerisiyle ilk fiziksel deney, aynı yükte tek sensör ve iki 
 ### Sınır
 
 Bu ilk A/B deneyi iki ayrı ADS1115 ile iki sensörün eşzamanlı çalışmasını sınar. Tek ADS1115 üzerindeki iki MUX kanalının etkisini tek başına kanıtlamaz; MUX deneyi ayrı aşama olarak kalır. Henüz fiziksel test yapılmadı.
+
+
+
+## 11. Kullanıcı tarafından netleştirilen ilk MUX deneyi — iki adet 5A/1V SCT, tek ADS1115
+
+Önceki iki-ADS1115 A/B taslağından ayrı olarak, kullanıcı ilk fiziksel denemede **tek ADS1115 üzerinde iki diferansiyel giriş çiftini** kullanmayı istedi. Bu düzen ilk MUX deneyi olarak kaydedildi.
+
+### Sensör kimlikleri ve bağlantı
+
+- İki sensör fiziksel olarak **SCT-5A-1** ve **SCT-5A-2** şeklinde etiketlenecek.
+- **SCT-5A-1:** ADS1115 A0 (+) ve A1 (−) diferansiyel çifti.
+- **SCT-5A-2:** ADS1115 A2 (+) ve A3 (−) diferansiyel çifti.
+- İki sensör aynı tek yalıtılmış primer iletkeni ölçecek; faz ve nötr birlikte sensörlerden geçirilmez.
+- Her SCT'nin sekonder/burden devresi bağımsız kalacak; sekonderler birbirine bağlanmayacak.
+- Bu düzen **tek ADS1115 ve iki MUX kanalıdır**; iki ayrı ADS1115 deneyi değildir.
+
+### Ölçüm sırası
+
+1. **SCT-5A-1 tekil baz çizgisi:** yalnız A0–A1 kanalı okunur.
+2. **SCT-5A-2 tekil baz çizgisi:** yalnız A2–A3 kanalı okunur.
+3. **İki kanal etkin:** A0–A1 ve A2–A3 dönüşümlü taranır.
+4. Her aşamada aynı sabit yük, PZEM referansı, aynı PGA/data-rate ve aynı RMS pencere/scheduler mümkün olduğunca korunur. Her aşama için en az 120 ölçüm penceresi hedeflenir.
+
+### Analiz ve kanıt sınırı
+
+- Her sensörün çift kanal çalışmasındaki sonucu kendi tekil baz çizgisiyle karşılaştırılır.
+- Kanal başına gerçek SPS ve örnek sayısı, pencere süresi, MUX geçişinden sonraki ilk örnek/settling davranışı, RMS std/MAD, geçerli pencere oranı, clipping, I2C hata/timeout ve PZEM'e zaman eşleştirilmiş fark kaydedilir.
+- ADS1115 MUX kanalları eşzamanlı örneklenmez; A0–A1 ve A2–A3 dönüşümlü okunur. Zaman farkı loglanmalıdır.
+- Bu test, tek ADS1115 üzerinde iki MUX kanalının etkisini doğrudan araştırır. Önceki iki-ADS1115 A/B planı ayrı bir sonraki deney olarak korunur.
+- **Durum:** Bağlantı ve test planı kaydedildi; fiziksel bağlantı, YAML değişikliği, derleme/yükleme, runtime logu ve CSV henüz yapılmadı. Sonuç/başarı iddiası yoktur.
+
+### Güvenlik notu
+
+CT sekonder/burden yolu primer akımı varken açık devre bırakılmaz. Sensör/ADC bağlantıları güvenli ve enerjisiz durumda değiştirilir. ADS1115 giriş gerilimi besleme rayları ve seçilen PGA aralığı içinde tutulur.
