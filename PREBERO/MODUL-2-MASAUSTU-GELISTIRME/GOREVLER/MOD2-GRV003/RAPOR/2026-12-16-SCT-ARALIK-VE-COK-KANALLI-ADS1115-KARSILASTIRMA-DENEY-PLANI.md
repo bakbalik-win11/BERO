@@ -1,0 +1,94 @@
+# SCT akım aralığı ve çok kanallı ADS1115 karşılaştırma deneyi
+
+- **Tarih:** 2026-12-16
+- **Görev:** MOD2-GRV003
+- **Durum:** AÇIK — deney planı; henüz uygulanmadı.
+- **Amaç:** SCT013 5A/1V, 15A/1V, 30A/1V ve 100A/1V sınıflarının düşük yükteki ölçüm davranışını karşılaştırmak; ayrıca iki kanallı ölçümün/kanal taramasının ölçüme olası olumsuz etkisini deneyle araştırmak.
+- **Kullanıcı gözlemi/hipotezi:** BERO'nun mevcut ölçüm zinciri 30A/1V sensörle de düşük yükleri okuyabilmiş olabilir; 5A hassasiyetinin pratikte gerekli olup olmadığı belirsizdir. Kullanıcı, iki kanallı okumanın ölçümü bozabileceği yönünde sezgisel tereddüt bildirmiştir. Bu bir hipotezdir; henüz bozulma gözlenmiş veya kanıtlanmış değildir.
+
+## 1. Deney soruları
+
+1. 5A, 15A, 30A ve 100A SCT seçenekleri aynı düşük yükte ölçülebilir ve tekrarlanabilir sinyal üretiyor mu?
+2. 5A sensörün düşük akımda sağladığı fark, BERO'nun kullanım amacı açısından anlamlı mı?
+3. Tek ADS1115 üzerinde kanal/MUX taraması, tek kanal okumasına kıyasla örnekleme hızı, RMS saçılması, geçerli pencere oranı veya ölçüm sürekliliğini etkiliyor mu?
+4. İki ayrı ADS1115 kullanıldığında iki kanalın sonuçları tek-ADC ve tek-kanal baz çizgisine göre değişiyor mu?
+5. Gözlenen fark sensörden/dirençten mi, ADS1115'ten mi, kanal taramasından/zamanlamadan mı kaynaklanıyor?
+
+## 2. Yük noktaları
+
+Önce 25 W ve 100 W akkor flamanlı ampullerle düşük akım karşılaştırması yapılması önerilir. 230 V varsayımıyla nominal akımlar yaklaşık:
+- 25 W: 0,109 A
+- 100 W: 0,435 A
+
+Bunlar yalnız nominal tahmindir; gerçek akım her testte PZEM ile kaydedilecektir. Ampul direnci çalışma sıcaklığına bağlı olduğundan watt etiketi tek başına gerçek akımı belirlemez.
+
+## 3. Sensör karşılaştırması — tek ölçüm zinciri
+
+- Sensör adayları: SCT013 5A/1V (390 Ω prototip), 15A/1V hedefli (120 Ω prototip), mevcut 30A/1V ve orijinal 100A/1V.
+- ESP32, ADS1115, PGA, SPS/data-rate, RMS penceresi, yazılım ve bağlantı düzeni sabit tutulur.
+- Her sensör aynı tek iletken ve aynı yük koşulunda, sırayla denenir. Sensör değişimi yalnız güvenli ve enerjisiz durumda; sekonder burden sürekliliği korunacak şekilde yapılır.
+- Her yük noktasında ham RMS/Irms, örnek sayısı, efektif SPS, ölçüm penceresi, geçerlilik, clipping, I2C hata/timeout, PZEM akımı ve gözlem notu kaydedilir.
+- Önce 25 W, sonra 100 W; uygun görülürse daha yüksek akkor yük basamakları eklenir.
+- Sensörler arası katsayı farkı baştan hata sayılmaz. Amaç düşük akım sinyalinin görünürlüğü, saçılması ve tekrar edilebilirliğini kıyaslamaktır.
+
+## 4. Çok kanallı okuma etkisi — birbirinden ayrılacak üç konfigürasyon
+
+### A. Tek ADC / tek kanal baz çizgisi
+- Bir ADS1115 ile yalnız bir ölçüm kanalı etkin.
+- Sabit yük ve sabit sensör/analog bağlantı.
+- En az 120 ölçüm penceresi; ham okuma aralığı, N, SPS, pencere süresi, RMS, geçerli pencere oranı ve I2C sayaçları kaydedilir.
+
+### B. Tek ADS1115 / iki MUX kanalı
+- Aynı ADS1115 üzerinde iki giriş kanalı dönüşümlü okunur.
+- Kanal başına gerçek okuma hızı, kanal değiştirme sonrası ilk örneklerin davranışı, yerleşme/settling, pencere başına örnek sayısı ve iki kanalın zaman farkı kaydedilir.
+- Tek kanal baz çizgisiyle aynı yük, aynı PGA, data-rate, scheduler ve mümkün olduğunca aynı analog sinyal koşulları korunur.
+- İki kanalın aynı anda örneklendiği varsayılmaz; ADS1115 MUX dönüşümlü çalıştığı için gerçek zaman ayrımı ölçülür.
+
+### C. İki ayrı ADS1115 / iki ölçüm kanalı
+- Aynı ESP32 üzerinde iki ADS1115, ayrı ve doğrulanmış I2C adresleriyle kullanılır.
+- Her ADS1115 kendi sensör/analog giriş yolunu okur. Her CT'nin kendi uygun burden devresi bulunur.
+- İki CT aynı tek yalıtılmış primer iletkeni ölçebilir; CT sekonderleri birbirine bağlanmaz.
+- Tek ADC baz çizgisi ve tek ADS1115 iki-MUX testiyle karşılaştırılır.
+- I2C toplam trafik, kanal başına SPS, okuma gecikmesi, pencere senkronizasyonu ve hata sayaçları izlenir.
+
+## 5. Karşılaştırma yöntemi
+
+- Önce tek kanal baz çizgisi alınır.
+- Aynı sensör ve aynı sabit yükle tek ADS1115 iki-MUX testi yapılır.
+- Ardından iki ADS1115 testi yapılır.
+- Mümkünse iki kanallı düzende iki CT aynı tek iletkeni ölçer; sensörlerin kendi katsayıları/dirençleri farklı olabileceği için mutlak eşitlik beklenmez. Her kanalın kendi tek-kanal baz çizgisiyle farkı ve PZEM'e göre davranışı kıyaslanır.
+- Sonuçlar yalnız korelasyonla değil; bias, RMS farkı, saçılma (standart sapma veya MAD), geçerli pencere oranı, N/SPS, clipping ve I2C hatalarıyla birlikte değerlendirilir.
+- PZEM daha seyrek güncelleniyorsa yakın zaman eşleştirme penceresi açıkça belirtilir; eşzamanlı olmayan örnekler eşzamanlıymış gibi kullanılmaz.
+
+## 6. Ölçülecek olası iki-kanal olumsuz etkileri
+
+- Kanal başına SPS düşmesi.
+- 200 ms gibi sabit pencerede örnek sayısının azalması.
+- MUX değişiminden sonraki ilk örnekte settling/önceki kanal etkisi.
+- RMS saçılmasının veya yük geçişlerine duyarlılığın artması.
+- Pencere başlangıç aralığının uzaması veya düzensizleşmesi.
+- I2C timeout/hata artışı ve geçersiz pencere oranı.
+- İki kanalın zaman damgaları arasındaki farkın artması.
+- Tek kanala göre ölçüm bias'ı veya düşük akımda görünürlük değişimi.
+
+Bunların hiçbiri şimdiden gerçekleşmiş kabul edilmez; ölçümle sınanacak başlıklardır.
+
+## 7. Sabit tutulacaklar ve deney disiplini
+
+- ESP32 modeli/kimliği, firmware sürümü, ADS1115 modeli/adresi, PGA, data-rate, RMS penceresi, scheduler, analog bağlantı ve sensör konumu kaydedilir.
+- Yazılım katsayısı ve V1.6 modeli sensör karşılaştırması sırasında değiştirilmez; ham RMS ayrıca saklanır.
+- Kalibrasyon yapılacaksa her ölçüm zinciri ayrı kalibre edilir ve bu işlem karşılaştırma deneyinden ayrı işaretlenir.
+- Test sırası ve yük değişim zamanları kaydedilir.
+- Gerçek ESPHome logu, HA CSV ve yorumlu analiz olmadan başarılı/başarısız hükmü verilmez.
+
+## 8. Güvenlik
+
+- CT yalnız tek bir yalıtılmış iletkeni çevreler; faz ve nötr birlikte geçirilmez.
+- Primer akımı varken hiçbir CT sekonder/burden yolu açık devre bırakılmaz.
+- Sensör/ADC bağlantısı değiştirilirken uygun güvenli prosedür uygulanır.
+- ADS1115 girişleri seçilen besleme ve PGA sınırları içinde tutulur.
+- Şebeke ölçümünde izolasyon ve koruma koşulları sağlanmadan bağlantı/ölçüm yapılmaz; osiloskop toprak klipsi şebeke/primer tarafına bağlanmaz.
+
+## 9. Başlangıç durumu ve kanıt sınırı
+
+Bu rapor yalnızca deney planıdır. 25 W/100 W yük karşılaştırması, dört sensörlü ölçüm, tek ADS1115 MUX testi ve çift ADS1115 testi henüz yapılmadı. İki kanallı okumanın ölçümü bozduğu yönünde sonuç yoktur. Kullanıcının tereddüdü deney hipotezi olarak kaydedilmiştir. Henüz yeni YAML, runtime logu, CSV veya kalibrasyon sonucu yoktur.
