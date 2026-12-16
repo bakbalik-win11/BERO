@@ -92,3 +92,34 @@ Bunların hiçbiri şimdiden gerçekleşmiş kabul edilmez; ölçümle sınanaca
 ## 9. Başlangıç durumu ve kanıt sınırı
 
 Bu rapor yalnızca deney planıdır. 25 W/100 W yük karşılaştırması, dört sensörlü ölçüm, tek ADS1115 MUX testi ve çift ADS1115 testi henüz yapılmadı. İki kanallı okumanın ölçümü bozduğu yönünde sonuç yoktur. Kullanıcının tereddüdü deney hipotezi olarak kaydedilmiştir. Henüz yeni YAML, runtime logu, CSV veya kalibrasyon sonucu yoktur.
+
+
+## 10. Öncelikli ilk karşılaştırma — tek 5A sensör / çift 5A sensör
+
+Kullanıcının önerisiyle ilk fiziksel deney, aynı yükte tek sensör ve iki sensörlü eşzamanlı ölçüm karşılaştırması olarak daraltıldı.
+
+### Düzenek
+
+- Aynı 5A/1V SCT013 modelinden iki sensör kullanılacak.
+- İki sensör de aynı tek yalıtılmış primer iletkeni çevreleyecek; faz ve nötr birlikte çevrelenmeyecek.
+- Her SCT kendi sekonder/burden devresine ve kendi ADS1115 giriş yoluna bağlanacak. Sekonderler birbirine bağlanmayacak.
+- Tercih edilen ilk kurulum: her sensör ayrı ADS1115 üzerinde, aynı ESP32 tarafından okunur; ADS adresleri ve I2C bağlantıları fiziksel olarak doğrulanır.
+- PZEM aynı yükü bağımsız referans olarak izleyecek.
+
+### Ölçüm sırası
+
+1. **A1 baz çizgisi:** Yalnız Sensör A + ADS1115-A etkin; sabit yükte en az 120 pencere.
+2. **B1 baz çizgisi:** Yalnız Sensör B + ADS1115-B etkin; aynı yükte en az 120 pencere.
+3. **AB eşzamanlı:** İki sensör ve iki ADS1115 birlikte etkin; aynı yükte en az 120 pencere.
+4. Mümkünse A ve B sensörlerinin tek başına/çift çalıştığı test sırası tekrarlanır; sensörler arası farkın sabit olup olmadığı kontrol edilir.
+
+### Analiz
+
+- Her sensörün kendi tekil baz çizgisi ile çift çalışma sırasındaki değeri karşılaştırılır.
+- Ham RMS, hesaplanan Irms, örnek sayısı, SPS, pencere başlangıç aralığı, RMS saçılması (std/MAD), geçerli pencere oranı, clipping, I2C hata/timeout ve PZEM'e zaman eşleştirilmiş fark raporlanır.
+- İki sensörün ham sayıları birebir aynı olmak zorunda değildir; sensör toleransı ve analog yol farkı ayrı tutulur. Esas soru, her kanalın kendi baz çizgisine göre çift çalışma sırasında bozulup bozulmadığıdır.
+- Çift çalışma farkı görülürse kaynağı doğrudan “iki kanal bozuyor” diye etiketlenmez; I2C yükü, scheduler, ADC conversion hızı, analog bağlantı, sensör farkı ve zaman eşlemesi ayrıştırılır.
+
+### Sınır
+
+Bu ilk A/B deneyi iki ayrı ADS1115 ile iki sensörün eşzamanlı çalışmasını sınar. Tek ADS1115 üzerindeki iki MUX kanalının etkisini tek başına kanıtlamaz; MUX deneyi ayrı aşama olarak kalır. Henüz fiziksel test yapılmadı.
