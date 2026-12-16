@@ -84,3 +84,24 @@ Sökülecek Modül 3'ten kalan, yalnızca PZEM ölçümlerini Home Assistant'a a
 ESP32D1 üzerinde ESPHome `pzemac` bileşeniyle başarılı okuma logu alınmıştır. Örnek ölçüm: 230,2 V, 0,028 A, 1,50 W, 10386 Wh, 50,0 Hz ve güç faktörü 0,23. Sonraki örneklerde de değerler tekrar okunmuştur. Bu, UART/Modbus haberleşmesinin çalıştığını gösterir; ölçüm doğruluğu bağımsız referansla henüz kalibre edilmiş değildir.
 
 **Durum:** Ortak PZEM-004T kaydı. BERO'daki fiziksel modülün kesin varyantı/CT modeli ve ölçüm doğruluğu ayrıca doğrulanmalıdır.
+
+## Kullanıcı tarafından sağlanan üretici kılavuzu — PZEM-004 V3.0
+
+**Kaynak dosya:** `PZEM-004打印说明书(英文版）.doc` (kullanıcı tarafından 2026-12-16 tarihinde sağlandı).
+
+Bu kılavuzdaki ürün tipi **PZEM-004 (V3.0)** olarak belirtilmiştir. Teknik özellikler:
+
+- AC çalışma/ölçüm gerilimi: **80–260 V AC**
+- Akım test aralığı: **0–100 A**
+- Anma gücü: **100 A / 22.000 W**
+- Frekans: **45–65 Hz**
+- Belirtilen ölçüm doğruluk sınıfı: **1.0**
+- Ölçülen parametreler: gerilim, akım, aktif güç ve enerji
+- Seri arayüz: kart üzerinde TTL; USB veya RS232 bağlantısı için uygun TTL dönüştürücü gerekir.
+- Kılavuz, akım ölçümünün 10 mA'dan başladığını; ancak mA düzeyinde hassasiyet gereken düşük güçlü yükler için bu yüksek güçlü modülün önerilmediğini belirtir.
+- Enerji sayacı çözünürlüğü 1 Wh, güç gösterimi/ölçümü başlangıcı 1 W olarak açıklanmıştır.
+
+**Önemli model ayrımı:** Bu yüklenen belge 100 A sınıfındaki PZEM-004 V3.0 dokümanıdır. Depoda ayrıca kayıtlı **PZEM-014 (0–10 A, dahili şönt, RS485 Modbus)** cihazının kılavuzu değildir. İki cihazın akım aralığı ve haberleşme arayüzü birbirine karıştırılmamalıdır.
+
+**Arşiv notu:** Bu kayda, kullanıcı kılavuzundan teknik özellik özeti aktarılmıştır. Yüklenen özgün `.doc` dosyasının ikili içeriği bu GitHub metin dosyasına eklenmemiştir. Kılavuzdaki değerler BERO üzerindeki fiziksel cihazın etiket/revizyon kontrolünün yerine geçmez.
+
