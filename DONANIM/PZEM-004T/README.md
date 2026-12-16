@@ -105,3 +105,15 @@ Bu kılavuzdaki ürün tipi **PZEM-004 (V3.0)** olarak belirtilmiştir. Teknik �
 
 **Arşiv notu:** Bu kayda, kullanıcı kılavuzundan teknik özellik özeti aktarılmıştır. Yüklenen özgün `.doc` dosyasının ikili içeriği bu GitHub metin dosyasına eklenmemiştir. Kılavuzdaki değerler BERO üzerindeki fiziksel cihazın etiket/revizyon kontrolünün yerine geçmez.
 
+## BERO'daki aktif ana giriş ölçüm cihazı — kullanıcı teyidi
+
+Kullanıcı, 2026-12-16 tarihinde yüklediği `PZEM-004打印说明书(英文版）.doc` belgesinin BERO'da hâlihazırda ölçüm yayınlayan PZEM cihazına ait olduğunu doğruladı.
+
+- **Kullanım yeri:** Ana giriş ölçüm noktası; Home Assistant'a ölçüm verisi yayınlıyor.
+- **Kullanıcı tarafından sağlanan kılavuzdaki varyant:** PZEM-004 V3.0, 0–100 A, 22 kW.
+- **Ölçüm:** AC gerilim, akım, aktif güç ve enerji; kılavuz ayrıca frekans ve güç faktörü ölçümünü de ürün işlevleri arasında sayar.
+- **Arayüz:** TTL seri haberleşme; USB/RS232 için uygun TTL dönüştürücü gerekir.
+- **Kullanım planı:** Ana girişte aynı faz iletkenini izleyen SCT013-100A/1V ile akım karşılaştırması yapılması; ileride ev ve atölye kollarının toplamını kontrol etmek için ana referans olarak kullanılması.
+
+**Sınır:** Kılavuz 100 A varyantını tanımlar ve kullanıcı cihazın bu kılavuza ait olduğunu teyit etmiştir. Fiziksel kart etiketi/CT oranı ve mevcut kurulumun elektriksel izolasyon ayrıntıları ayrıca sahada doğrulanmalıdır. Kılavuzdaki doğruluk sınıfı 1.0, BERO'da bağımsız kalibrasyon yapıldığı anlamına gelmez.
+
