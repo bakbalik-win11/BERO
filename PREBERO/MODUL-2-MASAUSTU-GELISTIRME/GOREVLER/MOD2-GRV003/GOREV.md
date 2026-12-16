@@ -591,3 +591,9 @@ Kullanıcının önceki gözleminde 5A/1V hedefli SCT013 ütü yükünde BERO'ya
 - PGA aralığının aşılması ile ADS1115 pinlerinin mutlak giriş sınırları ayrı kavramlar olarak ele alınacak.
 - **Durum:** Plan aşamasında; gerçek ölçüm, YAML, derleme/yükleme, log ve CSV yok. ADC sınırı aşımı henüz kanıtlanmadı.
 - Ayrıntı: [SCT aralıkları ve çok kanallı ADS1115 deney planı](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
+
+
+
+### 35A. Ütü testinde UNI-T multimetre ile doğrudan jack ölçümü
+
+Kullanıcı, üçüncü deneyde yeni UNI-T multimetrenin doğrudan kullanılmasını netleştirdi. SCT jack çıkışındaki AC gerilimi, BERO/ADS1115 ham verisiyle aynı ütü yükü koşulunda karşılaştırılacak. Kullanıcının beklentisi, 390 Ω burden ile 5A/1V hedefli prototipin ütü yükünde 1 V AC RMS üzerinde çıkış verebileceği yönündedir; bu bir hipotezdir, ölçüm sonucu değildir. UNI-T'nin AC V kademesi, true-RMS/frekans özellikleri ve uygun CAT sınıfı doğrulanacak. CT burden yolu akım varken açık bırakılmayacak. Henüz fiziksel ölçüm/log/CSV yoktur.
