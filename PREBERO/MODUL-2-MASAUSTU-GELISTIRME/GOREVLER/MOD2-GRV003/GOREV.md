@@ -563,3 +563,18 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - Her aşamada en az 120 pencere hedeflenecek. Her sensörün tekil baz çizgisi, çift çalışmadaki kendi kanal verisiyle karşılaştırılacak.
 - Bu ilk test iki ayrı ADS1115'in birlikte çalışmasını inceler; tek ADS1115 MUX etkisi ayrı test olarak kalır.
 - **Durum:** Deney tasarımına öncelik verildi; henüz fiziksel bağlantı veya ölçüm yok.
+
+
+
+## 34. Öncelikli ilk MUX deneyi — tek ADS1115, iki adet 5A/1V SCT
+
+Kullanıcı ilk fiziksel denemeyi tek ADS1115 üzerinde iki adet 5A/1V sensörle yapmayı netleştirdi:
+- Sensörler fiziksel olarak SCT-5A-1 ve SCT-5A-2 diye etiketlenecek.
+- SCT-5A-1, ADS1115 A0–A1 diferansiyel girişine; SCT-5A-2, A2–A3 diferansiyel girişine bağlanacak.
+- Önce yalnız A0–A1, sonra yalnız A2–A3 tekil baz çizgisi alınacak; son aşamada iki kanal MUX üzerinden dönüşümlü okunacak.
+- İki CT aynı tek yalıtılmış primer iletkeni ölçecek. Sekonder/burden devreleri birbirinden bağımsız olacak; CT sekonderleri birleştirilmeyecek.
+- PZEM referans olacak; sabit yük ve aynı ADC/PGA/data-rate/RMS penceresi korunacak. Her aşama için en az 120 pencere hedeflenecek.
+- Kanal başına SPS/N, MUX geçişi sonrası settling, RMS std/MAD, geçerli pencere oranı, clipping, I2C hata/timeout ve PZEM zaman eşleşmesi değerlendirilecek.
+- Bu düzen tek ADS1115 / iki MUX kanalıdır; iki ayrı ADS1115 A/B deneyi ayrı sonraki aşama olarak korunur.
+- **Durum:** Yalnız plan kaydedildi. Fiziksel bağlantı, YAML, derleme/yükleme, gerçek log ve CSV henüz yok; sonuç/başarı iddiası yok.
+- Ayrıntı: [2026-12-16 SCT aralıkları ve çok kanallı ADS1115 deney planı](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
