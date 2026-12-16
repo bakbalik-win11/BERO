@@ -157,3 +157,33 @@ Bu ilk A/B deneyi iki ayrı ADS1115 ile iki sensörün eşzamanlı çalışması
 ### Güvenlik notu
 
 CT sekonder/burden yolu primer akımı varken açık devre bırakılmaz. Sensör/ADC bağlantıları güvenli ve enerjisiz durumda değiştirilir. ADS1115 giriş gerilimi besleme rayları ve seçilen PGA aralığı içinde tutulur.
+
+
+
+## 12. Eksik deney — 5A/1V SCT ütü yükünde ölçüm vermeme / ADS1115 giriş sınırı
+
+Kullanıcının daha önceki gözlemine göre 5A/1V hedefli SCT013, ütü yükünde BERO'ya geçerli ölçüm vermemiştir. Bu durumun nedeni henüz bilinmemektedir. Yeni multimetreyle jack çıkışı ve ADS1115 ham verisi birlikte incelenecektir.
+
+### Deney sorusu
+
+Ütü yükünde 5A/1V SCT'nin çıkış gerilimi ADS1115'in seçilmiş PGA aralığını veya girişin izin verilen elektriksel sınırlarını aşıyor mu; yoksa geçersizlik yazılım/örnekleme/bağlantı kaynaklı mı?
+
+### Ölçülecekler
+
+- PZEM ve uygun ölçüm cihazıyla gerçek primer akımı.
+- SCT jack uçlarında, burden devresi bağlıyken AC çıkış gerilimi (multimetrenin AC bant genişliği ve doğruluğu dikkate alınarak).
+- ADS1115 ham diferansiyel min/max ve RMS; PGA ayarı, besleme, data-rate, N/SPS, pencere süresi.
+- ADC clipping/saturation göstergesi, I2C hata/timeout, geçerli pencere oranı ve BERO Irms yayın durumu.
+- Yazılım geçerlilik koşulları ve eşiklerin ham ADC verisine etkisi.
+
+### Yorumlama
+
+- PGA full-scale aralığının aşılması ADC kodunun tavana/tabana dayanmasına yol açabilir; ancak ADS1115 pinlerinin mutlak sınırları PGA ayarından ayrı değerlendirilir.
+- Ölçümün yayınlanmaması tek başına ADC doyumunu kanıtlamaz. N yetersizliği, I2C hatası, pencere geçersizliği, clipping koruması veya yazılım eşiği de incelenir.
+- Jack AC gerilimi ile ADS1115 ham değeri aynı anda/aynı yük koşulunda karşılaştırılır; multimetrenin true-RMS ve frekans özellikleri not edilir.
+
+### Güvenlik ve sınır
+
+CT sekonder/burden yolu primer akımı varken açık devre bırakılmaz. Multimetre uygun CAT sınıfında ve doğru giriş/kademede kullanılmalıdır. Şebeke ölçüm bağlantıları güvenli ve izole düzenek dışında değiştirilmez. Deney öncesi/sonrası ADS girişleri seçilen besleme raylarının mutlak sınırları içinde tutulmalıdır.
+
+**Durum:** Plan aşamasında. Yeni multimetreyle ölçüm, YAML/diagnostic güncellemesi, derleme, runtime logu ve CSV henüz yoktur. ADS1115 sınırının aşıldığı doğrulanmış değildir.
