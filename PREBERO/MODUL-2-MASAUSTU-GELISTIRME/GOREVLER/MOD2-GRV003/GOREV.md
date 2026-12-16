@@ -540,3 +540,16 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Güvenlik:** CT sekonderi primer akımı varken açık bırakılmayacak; tek yalıtılmış iletken kelepçelenecek; ADS1115 giriş sınırları aşılmayacak; şebeke tarafında uygun izolasyon/koruma kullanılacak.
 - **YAML/kalibrasyon:** Deney öncesi mevcut çalışan YAML ve V1.6 katsayıları değiştirilmeyecek. Pin/bağlantı eşlemesi fiziksel olarak doğrulanmadan varsayılmayacak.
 - **Ayrıntılı açılış planı:** [120 Ω SCT013 deney raporu](RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
+
+
+## 2C. Yeni deney planı — SCT akım aralıkları ve çok kanallı ADS1115 etkisi (2026-12-16)
+
+- **Amaç:** 5A/1V, 15A/1V, 30A/1V ve 100A/1V SCT seçeneklerinin düşük yükteki davranışını karşılaştırmak; tek kanal, tek ADS1115 üzerinde iki MUX kanalı ve iki ayrı ADS1115 kullanılan düzenlerin etkisini ayrı ayrı ölçmek.
+- **Kullanıcı hipotezi:** 5A hassasiyetinin BERO için zorunlu olmayabileceği; 30A/1V ile de düşük yüklerin okunabildiği düşünülüyor. Kullanıcının iki kanallı okumanın ölçümü bozabileceğine dair tereddüdü var. Bu yalnız test hipotezidir; bozulma henüz kanıtlanmadı.
+- **Yük noktaları:** 25 W ve 100 W akkor ampul. 230 V varsayımıyla nominal akımlar sırasıyla yaklaşık 0,109 A ve 0,435 A; gerçek akım her koşuda PZEM ile kaydedilecek.
+- **Sensör A/B:** Aynı ESP32 + ADS1115 + yazılım + PGA + SPS + RMS penceresiyle sensörler sırayla denenir; ham RMS, Irms, N, SPS, geçerlilik, clipping ve PZEM kaydedilir.
+- **Kanal etkisi A/B/C:** (A) tek ADS1115 tek kanal baz çizgisi; (B) aynı ADS1115 üzerinde iki MUX kanalının dönüşümlü okunması; (C) aynı ESP32 üzerinde iki ayrı ADS1115 ile iki kanal. Bu üç konfigürasyon birbirine karıştırılmaz.
+- **İzlenecek etkiler:** Kanal başına SPS ve N düşüşü, MUX settling, pencere aralığı, RMS saçılması, bias, zaman damgası farkı, geçerli pencere oranı, I2C hata/timeout ve clipping.
+- **Karar ilkesi:** Korelasyon tek başına yeterli değildir. Bias, saçılma, örnekleme, geçerli pencere oranı ve zaman eşleşmesi birlikte değerlendirilir. Her kanalın kendi ölçüm zinciri ve kalibrasyonu ayrı tutulur.
+- **Durum:** Plan depoya eklendi; fiziksel test, YAML, derleme, runtime ve CSV henüz yoktur. İki kanalın ölçümü bozduğu sonucu çıkarılmamıştır.
+- **Ayrıntılı plan:** [SCT aralıkları ve çok kanallı ADS1115 karşılaştırma deneyi](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
