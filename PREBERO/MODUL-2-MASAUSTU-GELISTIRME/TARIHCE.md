@@ -520,3 +520,13 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Bu deney tek ADS1115 / iki MUX kanalını sınar. İki ayrı ADS1115 ile eşzamanlı A/B testi ayrı aşama olarak korunur.
 - **Durum:** Yalnız plan güncellendi; fiziksel deney, YAML, runtime logu ve CSV yoktur. Sonuç iddiası yoktur.
 - Ayrıntı: `GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md`.
+
+
+
+### 2026-12-16 — MOD2-GRV003 — 5A/1V SCT ütü yükü / ADS1115 sınır araştırması eklendi
+
+- Önceki gözlem: 5A/1V hedefli SCT013 ütü yükünde BERO'ya geçerli ölçüm vermedi. Neden henüz bilinmiyor.
+- Yeni multimetreyle burden bağlıyken jack AC çıkışı; PZEM ile primer akımı; ADS1115 ham min/max/RMS, PGA, N/SPS, clipping, I2C hata/timeout ve yazılım geçerlilik koşulları karşılaştırılacak.
+- PGA full-scale aşımı, ADS1115 pin mutlak sınırları ve yazılımın ölçümü geçersiz sayması birbirinden ayrılacak. Ölçüm yayınlanmaması tek başına ADC doyum kanıtı sayılmayacak.
+- **Durum:** Yalnız deney planı kaydedildi. Fiziksel ölçüm, YAML, derleme/yükleme, gerçek runtime logu ve CSV henüz yok.
+- Ayrıntı: `GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md`.
