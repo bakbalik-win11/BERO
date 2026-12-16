@@ -485,3 +485,14 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Ütü rezistif yüküyle kademeli test; PZEM ve ZMCT206-1500 karşılaştırması; ADS1115 clipping/doyum, ölçüm sürekliliği ve burden/kart ısınması kontrolü planlandı.
 - Henüz fiziksel modifikasyon, test, YAML derleme/yükleme, gerçek log veya CSV yoktur. Gerçek kanıtlar testten sonra eklenecektir.
 - Açılış raporu: [SCT013 120 Ω / 15–16 A hedefli deney](GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
+
+
+### 2026-12-16 — MOD2-GRV003 — SCT aralıkları ve çok kanallı ADS1115 deney planı
+
+- 5A/1V, 15A/1V, 30A/1V ve 100A/1V SCT sensörlerinin 25 W ve 100 W akkor yüklerde karşılaştırılması planlandı. 230 V varsayımıyla nominal akımlar yaklaşık 0,109 A ve 0,435 A; gerçek değer PZEM ile kaydedilecek.
+- Kullanıcının 5A hassasiyetinin BERO için zorunlu olmayabileceği ve 30A/1V sensörün de düşük yükleri okuyabildiği yönündeki gözlemi deney hipotezi olarak kaydedildi.
+- Kullanıcının iki kanallı okumanın ölçümü bozabileceğine dair tereddüdü ayrıca kaydedildi; henüz böyle bir bozulma gözlenmiş/kanıtlanmış değildir.
+- Üç düzen ayrı karşılaştırılacak: (A) tek ADS1115/tek kanal baz çizgisi, (B) tek ADS1115 üzerinde iki MUX kanalını dönüşümlü okuma, (C) aynı ESP32 üzerinde iki ayrı ADS1115.
+- Kanal başına SPS/N, MUX settling, RMS saçılması, bias, zaman eşleşmesi, geçerli pencere oranı, clipping ve I2C hata/timeout ölçülecek. Korelasyon tek başına kabul ölçütü olmayacak.
+- **Durum:** Yalnız plan oluşturuldu; fiziksel test, YAML, runtime logu ve CSV yok. Sonuç veya bozulma iddiası yok.
+- **Ayrıntılı plan:** [SCT aralıkları ve çok kanallı ADS1115 karşılaştırma deneyi](GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
