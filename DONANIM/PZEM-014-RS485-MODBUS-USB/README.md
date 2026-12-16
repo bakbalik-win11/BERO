@@ -57,3 +57,32 @@ Kılavuzda 0x04 Input Register okuma, 0x03 Holding Register okuma, 0x06 tek regi
 7. Ölçümleri uygun referans cihazla karşılaştır.
 
 **Doğrulama durumu:** Ürün sayfası ve PZEM-014/016 kılavuzu incelendi. BERO'daki cihaz revizyonu ve adaptörün pinout/izolasyon bilgisi fiziksel olarak doğrulanmadı.
+
+## Kullanıcı tarafından sağlanan üretici kılavuzu — PZEM-014/016
+
+**Kaynak dosya:** `PZEM014.pdf` (kullanıcı tarafından 2026-12-16 tarihinde sağlandı).
+
+Kılavuz PZEM-014 ve PZEM-016 modellerini birlikte açıklar; PZEM-014 için aşağıdaki değerleri verir:
+
+- **Akım aralığı:** 0–10 A; dahili şönt.
+- **Başlangıç akımı:** 0,01 A.
+- **Akım çözünürlüğü:** 0,001 A; üretici beyanı ±0,5%.
+- **Gerilim:** 80–260 V AC; 0,1 V çözünürlük; ±0,5%.
+- **Aktif güç:** 0–2,3 kW; 0,1 W çözünürlük; ±0,5%.
+- **Güç faktörü:** 0,00–1,00; 0,01 çözünürlük.
+- **Frekans:** 45–65 Hz; 0,1 Hz çözünürlük.
+- **Aktif enerji:** 0–9999,99 kWh; 1 Wh çözünürlük.
+- **Haberleşme:** RS485, Modbus-RTU; 9600 baud, 8 data bit, no parity, 1 stop bit (9600 8N1).
+- **Çalışma sıcaklığı:** -20…+60 °C (kılavuzun son sayfası).
+
+**Model ayrımı:** Aynı kılavuzda PZEM-016, 0–100 A harici akım trafolu model olarak tanımlanır. Bu donanım klasöründeki cihaz PZEM-014, 10 A dahili şöntlü modeldir.
+
+## BERO kullanım planı — çamaşır makinesi masaüstü prototipi
+
+- **Planlanan görev:** Çamaşır makinesi prototipinde AC gerilim, akım, aktif güç, güç faktörü, frekans ve enerji için RS485 referans ölçer olarak değerlendirmek.
+- **Karşılaştırma adayı:** Aynı tek faz iletkenini izleyen BERO SCT013-30A/1V ölçüm zinciri.
+- **Mevcut saha referansı:** Önceki çamaşır makinesi ısıtma evresi kaydında PZEM akımı yaklaşık **8,28 A**, BERO SCT013-30A/1V yaklaşık **8,17 A** olarak raporlanmıştı. Bu kayıt PZEM-014'ün bu prototipte fiziksel olarak devreye alındığını veya onunla ölçüm yapıldığını kanıtlamaz.
+- **Kapasite notu:** 8,28 A, PZEM-014'ün 10 A ölçüm üst sınırına yakındır. Isıtma evresinin kararlı akımı bu aralıkta olsa bile motor geçişleri/kalkış ve diğer çalışma anları ayrıca izlenmelidir. Cihazı 10 A üzerinde kullanıma uygun varsaymayın; üst sınıra yaklaşan testler uygun harici koruma ve kapalı, güvenli test düzeneği içinde yapılmalıdır.
+
+**Durum:** Üretici kılavuzu incelendi ve teknik bilgi olarak arşivlendi. Çamaşır makinesi prototipinde kullanım bir plan/aday kararıdır; PZEM-014 ile fiziksel test, BERO haberleşme kodu ve çalışma logu henüz bu kayda eklenmemiştir. USB–RS485 adaptörünün pinout ve galvanik izolasyon durumu da fiziksel olarak doğrulanmalıdır.
+
