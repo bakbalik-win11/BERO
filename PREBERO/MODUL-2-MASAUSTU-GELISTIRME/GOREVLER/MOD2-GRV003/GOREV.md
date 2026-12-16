@@ -553,3 +553,13 @@ Başarı yalnızca bir ekranda değer görülmesiyle kabul edilmez. Aynı yük k
 - **Karar ilkesi:** Korelasyon tek başına yeterli değildir. Bias, saçılma, örnekleme, geçerli pencere oranı ve zaman eşleşmesi birlikte değerlendirilir. Her kanalın kendi ölçüm zinciri ve kalibrasyonu ayrı tutulur.
 - **Durum:** Plan depoya eklendi; fiziksel test, YAML, derleme, runtime ve CSV henüz yoktur. İki kanalın ölçümü bozduğu sonucu çıkarılmamıştır.
 - **Ayrıntılı plan:** [SCT aralıkları ve çok kanallı ADS1115 karşılaştırma deneyi](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
+
+
+### 2D. İlk öncelikli A/B — aynı yükte tek ve çift 5A/1V sensör
+
+- Kullanıcı önerisiyle ilk karşılaştırma 5A/1V aynı model iki SCT013 üzerinden yapılacak.
+- **A1:** yalnız Sensör A + ADS1115-A; **B1:** yalnız Sensör B + ADS1115-B; **AB:** iki sensör ve iki ADS1115 aynı anda. Her aşamada aynı sabit yük ve PZEM referansı kullanılacak.
+- İki CT aynı tek yalıtılmış primer iletkeni çevreleyecek; her sensörün sekonder/burden devresi ve ADC yolu ayrı olacak. Sekonderler birbirine bağlanmayacak.
+- Her aşamada en az 120 pencere hedeflenecek. Her sensörün tekil baz çizgisi, çift çalışmadaki kendi kanal verisiyle karşılaştırılacak.
+- Bu ilk test iki ayrı ADS1115'in birlikte çalışmasını inceler; tek ADS1115 MUX etkisi ayrı test olarak kalır.
+- **Durum:** Deney tasarımına öncelik verildi; henüz fiziksel bağlantı veya ölçüm yok.
