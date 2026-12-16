@@ -530,3 +530,12 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - PGA full-scale aşımı, ADS1115 pin mutlak sınırları ve yazılımın ölçümü geçersiz sayması birbirinden ayrılacak. Ölçüm yayınlanmaması tek başına ADC doyum kanıtı sayılmayacak.
 - **Durum:** Yalnız deney planı kaydedildi. Fiziksel ölçüm, YAML, derleme/yükleme, gerçek runtime logu ve CSV henüz yok.
 - Ayrıntı: `GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md`.
+
+
+
+### 2026-12-16 — MOD2-GRV003 — ütü testinde UNI-T ile doğrudan jack ölçümü
+
+- Üçüncü deneyde yeni UNI-T multimetre doğrudan SCT jack çıkışındaki AC gerilimi ölçecek; sonuç aynı yük koşulundaki ADS1115 ham ölçümüyle karşılaştırılacak.
+- 390 Ω burden ile 5A/1V hedefli prototipte ütü yükünde 1 V AC RMS üzeri çıkış olabileceği kullanıcı beklentisi/hipotezi olarak kaydedildi; henüz ölçülmüş veya doğrulanmış değildir.
+- Multimetrenin AC V kademesi, true-RMS/frekans özellikleri ve CAT sınıfı dikkate alınacak. CT sekonder/burden yolu primer akımı varken açık bırakılmayacak.
+- **Durum:** Yöntem ve beklenti kaydı güncellendi; fiziksel test, gerçek log ve CSV henüz yok.
