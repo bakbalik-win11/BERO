@@ -507,3 +507,16 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Bu ilk deney iki ayrı ADS1115'in eşzamanlı çalışmasını sınar; tek ADS1115 MUX etkisini tek başına kanıtlamaz.
 - **Durum:** Yalnız deney sırası netleştirildi; fiziksel test ve gerçek log/CSV henüz yok.
 - **Ayrıntı:** [SCT aralıkları ve çok kanallı ADS1115 karşılaştırma deneyi](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
+
+
+
+### 2026-12-16 — MOD2-GRV003 — ilk tek-ADS1115 MUX deneyi netleştirildi
+
+- Kullanıcı ilk fiziksel denemeyi tek ADS1115 üzerinde iki adet 5A/1V SCT013 ile yapmayı seçti.
+- Sensörler SCT-5A-1 ve SCT-5A-2 olarak etiketlenecek. İlk sensör ADS1115 A0–A1, ikinci sensör A2–A3 diferansiyel çiftine bağlanacak.
+- Önce her sensör ayrı kanal olarak tek başına ölçülecek; ardından iki kanal MUX üzerinden dönüşümlü okunacak.
+- İki CT aynı tek yalıtılmış primer iletkeni ölçecek; sekonder/burden devreleri bağımsız kalacak ve sekonderler birleştirilmeyecek.
+- PZEM referans olacak. Kanal başına SPS/N, MUX settling, RMS saçılması, geçerli pencere, clipping, I2C hata/timeout ve zaman eşleşmesi incelenecek.
+- Bu deney tek ADS1115 / iki MUX kanalını sınar. İki ayrı ADS1115 ile eşzamanlı A/B testi ayrı aşama olarak korunur.
+- **Durum:** Yalnız plan güncellendi; fiziksel deney, YAML, runtime logu ve CSV yoktur. Sonuç iddiası yoktur.
+- Ayrıntı: `GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md`.
