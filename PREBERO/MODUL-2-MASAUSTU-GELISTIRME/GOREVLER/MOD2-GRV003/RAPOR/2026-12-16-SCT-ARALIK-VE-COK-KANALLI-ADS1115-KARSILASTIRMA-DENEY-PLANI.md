@@ -187,3 +187,13 @@ Kullanıcının daha önceki gözlemine göre 5A/1V hedefli SCT013, ütü yükü
 CT sekonder/burden yolu primer akımı varken açık devre bırakılmaz. Multimetre uygun CAT sınıfında ve doğru giriş/kademede kullanılmalıdır. Şebeke ölçüm bağlantıları güvenli ve izole düzenek dışında değiştirilmez. Deney öncesi/sonrası ADS girişleri seçilen besleme raylarının mutlak sınırları içinde tutulmalıdır.
 
 **Durum:** Plan aşamasında. Yeni multimetreyle ölçüm, YAML/diagnostic güncellemesi, derleme, runtime logu ve CSV henüz yoktur. ADS1115 sınırının aşıldığı doğrulanmış değildir.
+
+
+
+### 12A. Ütü testinde doğrudan UNI-T ölçümü — kullanıcı tarafından netleştirildi
+
+- Üçüncü deneyde yeni UNI-T multimetre doğrudan SCT jack çıkışına bağlanarak ölçüm alınacak; jack AC gerilimi, BERO/ADS1115 ölçümüyle aynı yük koşulunda karşılaştırılacak.
+- Beklenti/hipotez: 100A/1V SCT013'ün 390 Ω burden ile 5A/1V hedefli prototipe dönüştürülmesi, aynı primer akımında sekonder AC gerilimini yükseltmiş olabilir. Ütü yükünde jack çıkışının 1 V AC RMS üzerinde olması olasıdır; bu henüz ölçülmüş değildir.
+- UNI-T'nin AC ölçüm kademesi, true-RMS özelliği ve frekans bant genişliği not edilecek. Multimetrenin ölçüm aralığı ve doğruluğu 50 Hz dalga biçimine uygun olmalıdır.
+- **Güvenlik:** UNI-T doğru AC V girişinde ve uygun CAT sınıfında kullanılacak; akım giriş soketine takılı kabloyla gerilim ölçülmeyecek. Burden/CT sekonderi primer akımı varken açık devre bırakılmayacak.
+- Bu ekleme yalnız test yöntemini ve kullanıcı beklentisini kaydeder; 1 V üstü çıkış veya ADS1115 clipping sonucu henüz doğrulanmış değildir.
