@@ -578,3 +578,16 @@ Kullanıcı ilk fiziksel denemeyi tek ADS1115 üzerinde iki adet 5A/1V sensörle
 - Bu düzen tek ADS1115 / iki MUX kanalıdır; iki ayrı ADS1115 A/B deneyi ayrı sonraki aşama olarak korunur.
 - **Durum:** Yalnız plan kaydedildi. Fiziksel bağlantı, YAML, derleme/yükleme, gerçek log ve CSV henüz yok; sonuç/başarı iddiası yok.
 - Ayrıntı: [2026-12-16 SCT aralıkları ve çok kanallı ADS1115 deney planı](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
+
+
+
+## 35. Eksik deney — 5A/1V SCT ütü yükünde ölçüm vermeme ve ADS1115 sınırı
+
+Kullanıcının önceki gözleminde 5A/1V hedefli SCT013 ütü yükünde BERO'ya geçerli ölçüm vermemiştir. Yeni multimetreyle bu durum araştırılacak:
+- PZEM ile gerçek primer akımı kaydedilecek.
+- Burden bağlıyken SCT jack AC çıkışı ölçülecek.
+- ADS1115 ham diferansiyel min/max/RMS, PGA, besleme, data-rate, N/SPS, clipping ve I2C hata/timeout izlenecek.
+- Geçersiz ölçümün ADC doyumu, yazılım geçerlilik kontrolü, örnek sayısı veya bağlantı kaynaklı olup olmadığı ayrıştırılacak.
+- PGA aralığının aşılması ile ADS1115 pinlerinin mutlak giriş sınırları ayrı kavramlar olarak ele alınacak.
+- **Durum:** Plan aşamasında; gerçek ölçüm, YAML, derleme/yükleme, log ve CSV yok. ADC sınırı aşımı henüz kanıtlanmadı.
+- Ayrıntı: [SCT aralıkları ve çok kanallı ADS1115 deney planı](RAPOR/2026-12-16-SCT-ARALIK-VE-COK-KANALLI-ADS1115-KARSILASTIRMA-DENEY-PLANI.md).
