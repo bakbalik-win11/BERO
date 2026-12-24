@@ -873,3 +873,13 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - Ütü rezistif yüküyle kademeli test ve PZEM/ZMCT206-1500 karşılaştırması yapılacak. ADS1115 clipping, veri sürekliliği ve direnç/kart ısınması izlenecek.
 - Bu kayıt yalnız planı açar; fiziksel işlem, derleme, runtime ve ölçüm sonucu henüz yoktur.
 - Ayrıntı: [120 Ω deney açılış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
+
+
+## 2026-12-24 — Yeni görev: MOD2-GRV004 ESP32-S3 RS485/WLED LED kontrol
+
+- Kullanıcı, PREBERO yazılım/haberleşme deneyleri için 2 adet Waveshare ESP32-S3-RS485-WLED kartı alma yönünde karar bildirdi.
+- Kart başına iki LED veri çıkışı üzerinden toplam dört bağımsız LED veri çıkışı hedefleniyor; bu kapasite henüz fiziksel testle doğrulanmadı.
+- İlk aşamada oda LED şeritleri, tavan profilleri ve saha LED güç kaynakları alınmayacak. Wi-Fi kapalı RS485/Modbus kontrolü, iki kartın aynı hatta adreslenmesi ve dört çıkışın bağımsızlığı masaüstünde araştırılacak.
+- Satın alma/teslim alma durumu henüz doğrulanmadı; sipariş verilmiş gibi kaydedilmedi.
+- Görev: [MOD2-GRV004](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV004/GOREV.md).
+- **Durum:** Görev planı açıldı; donanım, firmware, derleme ve fiziksel test bekliyor.
