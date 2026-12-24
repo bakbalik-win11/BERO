@@ -539,3 +539,13 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - 390 Ω burden ile 5A/1V hedefli prototipte ütü yükünde 1 V AC RMS üzeri çıkış olabileceği kullanıcı beklentisi/hipotezi olarak kaydedildi; henüz ölçülmüş veya doğrulanmış değildir.
 - Multimetrenin AC V kademesi, true-RMS/frekans özellikleri ve CAT sınıfı dikkate alınacak. CT sekonder/burden yolu primer akımı varken açık bırakılmayacak.
 - **Durum:** Yöntem ve beklenti kaydı güncellendi; fiziksel test, gerçek log ve CSV henüz yok.
+
+
+### 2026-12-24 — MOD2-GRV004 — ESP32-S3 RS485/WLED çok kanallı LED kontrol görevi açıldı
+
+- **Çalışma / karar:** Kullanıcı, PREBERO yazılım ve haberleşme deneyleri için 2 adet Waveshare ESP32-S3-RS485-WLED kartı alma yönünde karar verdi. Kart başına iki LED veri çıkışı bulunduğundan toplam dört bağımsız LED veri çıkışı hedefleniyor.
+- **Gözlenen sonuç:** Henüz kart satın alma, teslim alma, firmware yükleme, RS485 haberleşmesi veya LED çıkışı fiziksel olarak doğrulanmadı.
+- **Edinilen tecrübe:** İlk aşamada oda LED şeritleri, tavan profilleri ve saha güç kaynakları satın alınmayacak. Önce kartlar masaüstünde incelenecek; Wi-Fi kapalı RS485 kontrolü ve dört çıkışın bağımsızlığı test edilecek.
+- **Teknik karar:** Çalışma MOD2-GRV004 olarak açıldı. İki kartın Modbus RTU slave olarak aynı RS485 hattında denenmesi, animasyonların kart üzerinde yerel çalışması ve Home Assistant/PC tarafının master olması araştırılacak. Standart WLED'in hazır Modbus/RS485 desteği olduğu varsayılmayacak.
+- **İlgili kayıt:** `GOREVLER/MOD2-GRV004/GOREV.md`.
+- **Durum:** Plan ve görev kaydı açıldı; donanım ve deney sonuçları bekleniyor.
