@@ -44,3 +44,6 @@ Her test raporu deney amacını, test edilen kod sürümünü, donanım/bağlant
 - **Durum:** Referans konfigürasyonu donduruldu. Akım/gerilim/güç/PF katsayıları rutin deneyler sırasında değiştirilmez.
 - **Kayıt:** [M2-REF-01 teknik tanımı ve YAML](REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md).
 - **Ürün ayrımı:** Çamaşır makinesi Modül 3, bulaşık makinesi Modül 4 ürün hedefidir. Ses/titreşim geliştirmeleri önce Modül 2'de ayrı deney kollarında yürütülür.
+
+
+- [MOD2-GRV004 — ESP32-S3 RS485/WLED çok kanallı LED kontrol araştırması](GOREVLER/MOD2-GRV004/GOREV.md) — 2 adet Waveshare ESP32-S3-RS485-WLED kartı, toplam 4 bağımsız LED veri çıkışı hedefi; önce PREBERO'da Wi-Fi'siz RS485/Modbus ve yazılım testleri. Oda LED şeritleri ve saha güç kaynakları BERO aşamasına bırakıldı. Donanım tedariki ve test henüz doğrulanmadı.
