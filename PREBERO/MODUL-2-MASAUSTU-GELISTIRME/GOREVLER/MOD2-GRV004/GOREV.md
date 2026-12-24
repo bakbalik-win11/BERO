@@ -133,3 +133,15 @@ Başarılı kod, gerçek log ve yorumuyla GitHub'da saklanacaktır. Fiziksel tes
 - İlk sonraki adım: iki kartın satın alma/teslim durumunu teyit etmek ve ürün revizyonu/üretici örnek dosyalarını arşivlemek.
 - Kartlar geldiğinde D01 ile başlanacak; D01 kapanmadan D02'ye geçilmeyecek.
 - BERO saha aydınlatmasına geçiş, PREBERO yazılım ve haberleşme testlerinin kabulünden sonra ayrı karar olarak verilecek.
+
+
+## 10. Kullanıcının tedarik stratejisi kararı — 2026-12-24
+
+Bu kartların satın alma gerekçesi yalnızca dört LED veri çıkışı değildir. Öncelikli gerekçe, Türkiye'de hazır ürün olarak bulunabilen, RS485 tabanlı ve BERO'nun diğer Modbus cihazlarıyla aynı fiziksel haberleşme mimarisinde kullanılabilecek bir kontrol donanımını olası gelecekteki ithalat/gümrük kısıtları ve tedarik belirsizliği artmadan temin etmektir.
+
+- Satın alma değerlendirmesinde Türkiye içi stok/tedarik edilebilirlik, ürünün tam SKU'su, yerel garanti/iade ve tekrar tedarik olanağı ayrıca izlenecek.
+- Kullanıcının hedefi, RS485'i BERO için ortak saha haberleşme omurgası olarak kullanmaktır. Waveshare kartının izole RS485 fiziksel arayüzü bu hedefle uyumludur.
+- RS485 fiziksel arayüzü, tek başına Modbus RTU uyumluluğu anlamına gelmez. Kart üzerinde Modbus RTU slave uygulaması veya uygun firmware entegrasyonu geliştirilecek ve test edilecektir.
+- İlk parti 2 adet karttır. İki kartın aynı ürün revizyonundan olması ve mümkünse aynı yerel tedarikçiden alınması tercih edilir.
+- Güncel web kontrolünde Direnc.net'te SKU 35580 için 1.737,93 TL KDV dahil fiyat listelenmiştir; anlık stok teyidi yapılmamıştır. SAMM Market ürün sayfası 1.740,67 TL gösterirken "Stokta Yok" durumundadır. Bu fiyatlar anlık ve değişebilir; sipariş öncesi satıcıdan iki adet fiziksel stok, teslim süresi, fatura/garanti ve ürün revizyonu teyit edilmelidir.
+- Bu kayıt bir tedarik gerekçesi ve kontrol listesidir; sipariş verildiği veya iki kartın rezerve edildiği anlamına gelmez.
