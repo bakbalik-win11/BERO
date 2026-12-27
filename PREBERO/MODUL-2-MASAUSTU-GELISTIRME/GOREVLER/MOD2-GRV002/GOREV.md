@@ -620,3 +620,46 @@ MOD2-GRV002 kapsamında RN-SCT-VI-PF-0.3 tabanından ayrı kod deney serisi aç�
 
 **Güncel devam noktası:** Önce STEP-02 ile PZEM V/I/P/PF telemetrisinin birkaç dakika HA history'ye tekrar eden kayıtlar olarak alındığını doğrula. Ardından STEP-03'te ADS1115 V/I dönüşüm zamanları tanılanacak. STEP-01 YAML kullanıcı bildirimiyle ESPHome'da derlenip OTA ile çalıştırılmıştır; doğruluk doğrulanmamıştır.
 
+
+
+## 2026-12-27 — Yeni sabit akkor test yükü: E14 / 7 W nominal
+
+Kullanıcının 27.12.2026 tarihli Home Assistant history CSV'si ve ürün bilgisiyle yeni bir sabit akkor yük test envanterine eklendi. Bu yük, daha önce kayıtlarda bulunan 42 W, 57 W ve 100 W (ayrıca MOD2-GRV001 geçmişinde 150 W) akkor/rezistif yük noktalarından ayrı bir düşük güç noktasıdır.
+
+### Donanım kimliği ve ürün bilgisi
+- **Test yükü kimliği:** `BERO-HW-LOAD-INC-007`
+- **Ürün:** tek-iş Tuz Lambası Ampulü, şeffaf
+- **Tip:** akkor flamanlı ampul; E14 duy; C9 1/2 şekil
+- **Nominal etiket gücü:** 7 W
+- **Satın alınan miktar:** 2 adet
+- **Testteki rolü:** düşük güçlü, sabit ve tekrarlanabilir akkor referans yükü
+- **Ölçüm düzeneği:** MOD2-BENCH-01 / ESP32D2 BERO ölçümü; PZEM-REF-WROOM-01 karşılaştırma referansı
+
+### 27.12.2026 gerçek ölçüm özeti
+Kaynak dosya: kullanıcı tarafından sağlanan `history - 2026-12-27T202027.487.csv` (1.780 satır; entity_id, state, last_changed). Sıfır olmayan ve yükün kararlı olduğu bölümdeki önceki CSV değerlendirmesi:
+
+| Ölçüm | Ortalama |
+|---|---:|
+| PZEM aktif güç | 9.657 W |
+| BERO ESP32D2 aktif güç | 9.542 W |
+| PZEM akım | 43.5 mA |
+| BERO akım | 42.5 mA |
+| PZEM gerilim | 224.56 V |
+| PZEM PF | 0.981 |
+| BERO PF | 0.9966 |
+
+BERO aktif güç ortalaması PZEM'den 0.115 W (yaklaşık %1.19) düşüktür. Bu sonuç yalnızca bu yükte ve bu kayıt penceresinde iki ölçüm yolunun yakınlığını gösterir; sensörün tüm aralıkta kalibrasyonını veya PZEM'in mutlak doğruluğunu kanıtlamaz.
+
+### Mevcut akkor yük noktalarıyla ilişki
+
+| Yük noktası | Kayıt durumu / kullanım |
+|---|---|
+| 7 W nominal E14 akkor | Yeni düşük güç sabit yük; 27.12.2026 HA verisi mevcut |
+| 42 W | Önceki Modül 2 deneylerinde kayıtlı |
+| 57 W | Önceki Modül 2 deneylerinde kayıtlı |
+| 100 W | Önceki sabit/dimmerli akkor deneylerinde kayıtlı; deney koşulları birbirinden ayrı tutulur |
+| 150 W | MOD2-GRV001 tarihsel deney noktasında kayıtlı |
+
+Nominal ürün gücü ile ölçülen elektriksel aktif güç birbirinin yerine kullanılmaz. Yeni ampul 7 W nominal olarak envantere girer; bu kayıtta ölçülen çalışma gücü yaklaşık 9.5–9.7 W bandındadır. Fark, tekrar ölçüm ve fiziksel çalışma koşulları incelenmeden kalibrasyon hatası veya ürün arızası olarak sınıflandırılmaz.
+
+**Kanıt ve sınır:** Ürün ekran görüntüsü ürün tipini/nominal etiketi destekler; HA CSV ölçüm kanıtıdır. CSV ham veri olarak kullanıcı kaynağında korunmuştur; bu committe CSV dosyasının kendisi depoya kopyalanmamıştır. Gerçek ESPHome logu ayrıca sağlanmadığı için log örneği uydurulmamıştır. Bu kayıt bir test yükü envanter güncellemesidir; yeni sensör katsayısı, PF algoritması veya firmware değişikliği değildir.
