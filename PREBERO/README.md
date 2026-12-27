@@ -315,3 +315,10 @@ Bu depo, BERO çalışmalarının kalıcı ve denetlenebilir proje hafızasıdı
 - Görev `GOREV.md` dosyaları görev kapsamı, açık adımlar, bağımlılıklar, sonuç ve sonraki adımın kaynağıdır.
 - YAML/kod, gerçek log, ham veri ve rapor kendi görev ve sürüm alanında tutulur; üst seviye dosyalar bunlara bağlantı verir.
 - Depo durum özeti güncellendiğinde son kayıt tarihi belirtilir. Eski kayıtların güncel fiziksel durumu temsil ettiği varsayılmaz; kullanıcıdan gelen yeni bilgiyle uzlaştırılır.
+
+
+## Merkezi RS485 ve dağıtık durum mimarisi
+
+Bero'nun P4 merkezli haberleşme, bölgesel ekranların yerel mantığı, mikro modüllerin kalıcı durum kaydı, P4 yedekleme/olay kuyruğu ve HA senkronizasyonu kararı [BERO merkezi RS485 ve dağıtık durum mimarisi](BERO-MERKEZI-RS485-VE-DAGITIK-DURUM-MIMARISI.md) dosyasında kaydedilmiştir. Belge sistem blok diyagramı, mesaj akışı ve enerji geri dönüş akış şemalarını içerir.
+
+**Durum:** Mimari tasarım kararı kaydedildi; Waveshare çalışma modu, donanım ayrıntıları ve saha testleri henüz doğrulanmadı.
