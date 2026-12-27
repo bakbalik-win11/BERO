@@ -698,4 +698,11 @@ Bu deneyde yeni bir katsayı veya denklem türetilmemiştir. Mevcut BERO kodu ve
 Bu sonuç, iki farklı yük seviyesinde mevcut ölçüm zincirinin çalıştığını gösteren deney gözlemidir; tek başına aralıktaki her noktada doğruluk/lineerlik sertifikasyonu değildir. Firmware, katsayılar ve denklem aynen korunmuştur.
 
 
+### 5 A sınıfı sensörle yaklaşık 7 A okuma gözlemi
+
+Kullanıcı, 1500 W doğrudan rezistif yük deneyinde yaklaşık **6,95–7 A** akımın mevcut **5 A sınıfı sensör** ile de başarıyla okunduğunu bildirdi. Bu, mevcut kod/denklemle elde edilmiş bir deney gözlemidir; sensörün 7 A sürekli çalışmaya uygun olduğunu, bu akımda doğruluğunu koruduğunu veya aşırı akım güvenlik payı bulunduğunu göstermez. Sensörün üretici aşırı akım sınırı, analog ön uç doyumu ve termal davranışı ayrıca doğrulanmadan daha yüksek güçlü yük testine geçilmez.
+
+Bu nedenle kayıt, “5 A sınıfı sensörle yaklaşık 7 A okuma gözlendi” şeklinde tutulur; sensörün nominal 5 A sınıfı değiştirilmez ve bu gözlem bir güvenli çalışma derecesi olarak yorumlanmaz.
+
+
 Ham CSV bu commit kapsamında GitHub'a yüklenmedi; raporda kaynak dosya adı ve türetilmiş kararlı pencere değerleri saklandı.
