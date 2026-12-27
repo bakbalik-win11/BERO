@@ -663,3 +663,47 @@ BERO aktif güç ortalaması PZEM'den 0.115 W (yaklaşık %1.19) düşüktür. B
 Nominal ürün gücü ile ölçülen elektriksel aktif güç birbirinin yerine kullanılmaz. Yeni ampul 7 W nominal olarak envantere girer; bu kayıtta ölçülen çalışma gücü yaklaşık 9.5–9.7 W bandındadır. Fark, tekrar ölçüm ve fiziksel çalışma koşulları incelenmeden kalibrasyon hatası veya ürün arızası olarak sınıflandırılmaz.
 
 **Kanıt ve sınır:** Ürün ekran görüntüsü ürün tipini/nominal etiketi destekler; HA CSV ölçüm kanıtıdır. Ham CSV, [2026-12-27 Home Assistant history — 7 W E14 sabit akkor yük](LOG/AKKOR-SABIT-YUK/2026-12-27-HISTORY-7W-E14.csv) adıyla depoya arşivlendi (1.781 satır). Gerçek ESPHome runtime logu ayrıca sağlanmadığı için log örneği uydurulmamıştır. Bu kayıt bir test yükü envanter güncellemesidir; yeni sensör katsayısı, PF algoritması veya firmware değişikliği değildir.
+
+
+## 2026-12-27 — Yeni yüksek akım sabit test yükü: 1500 W rezistif cihaz
+
+Kullanıcının ürün açıklaması ve 27.12.2026 Home Assistant history kaydıyla yeni yük envantere eklendi.
+
+### Donanım kimliği ve sınıfı
+- **Test yükü kimliği:** `BERO-HW-LOAD-INC-008`
+- **Nominal sınıf:** 1500 W
+- **Yük tipi:** Doğrudan rezistif; elektronik kontrol/devre bulunmuyor.
+- **Kullanıcı bildirimi:** Yaklaşık 7 A çalışma akımı.
+- **Test rolü:** Yüksek akımda sabit/kararlı dirençli yük noktası.
+- **Karşılaştırma:** ESP32D2 BERO akım ölçümü ve ZMCT206-1500 ölçümü; PZEM-REF-WROOM-01 referans.
+
+### 27.12.2026 ölçüm özeti
+Kaynak CSV: `history - 2026-12-27T203946.754.csv` (1.087 satır). Yük geçişleri dışarıda bırakılarak 23:15:36–23:16:06 yerel zamanındaki kararlı yüksek akım penceresi değerlendirildi.
+
+| Ölçüm | Ortalama |
+|---|---:|
+| PZEM gerilim | 226,08 V |
+| PZEM akım | 6,9854 A |
+| BERO ESP32D2 akım | 6,9486 A |
+| ZMCT206-1500 akım | 7,1137 A |
+| PZEM aktif güç | 1.579,3 W |
+| BERO ESP32D2 aktif güç | 1.566,7 W |
+
+Ürün nominal 1500 W sınıfındadır; ölçülen aktif güç yaklaşık 1.579 W'tır. Nominal değer ölçülen değer olarak kullanılmaz.
+
+### ESP32D2 için tek katsayılı akım düzeltme adayı
+Aynı CSV'deki düşük (23:15:00–23:15:30) ve yüksek (23:15:36–23:16:06) kararlı pencerelerin BERO/PZEM akım ortalamaları kullanılarak tek çarpanlı en küçük kareler katsayısı hesaplandı:
+
+- Düşük nokta: PZEM 0,0444286 A; BERO 0,0431785 A.
+- Yüksek nokta: PZEM 6,9854000 A; BERO 6,9485642 A.
+- **Tek katsayı adayı:** `K_I = 1.005302` (yaklaşık `1.0053`).
+- **Tek denklem:** `I_BERO_düzeltilmiş = I_BERO × 1.0053`.
+- Gözlenen BERO akım aralığı yaklaşık 0,04–6,96 A'dır.
+
+Bu, iki kararlı çalışma noktasına dayalı deneysel bir düzeltme adayıdır. Ara akım seviyelerinde bağımsız kararlı nokta bu CSV'de bulunmadığından tüm aralıkta doğrusallık kanıtlanmış değildir. PZEM karşılaştırma referansıdır; mutlak laboratuvar standardı değildir. Örnekleme/yayın periyotları farklıdır.
+
+**Önemli:** Katsayı firmware'e uygulanmadı. M2-REF-01, mevcut firmware ve ZMCT206-1500 için daha önce kabul edilmiş 25,47 A/V katsayısı değiştirilmedi. Bu kayıt yalnızca ESP32D2 BERO akım kanalı için tek katsayılı adaydır.
+
+- [1500 W rezistif yük ve tek katsayı doğrulama raporu](RAPOR/2026-12-27-1500W-REZISTIF-YUK-TEK-KATSAYI-DOGRULAMA.md)
+
+Ham CSV bu commit kapsamında GitHub'a yüklenmedi; raporda kaynak dosya adı ve türetilmiş kararlı pencere değerleri saklandı.
