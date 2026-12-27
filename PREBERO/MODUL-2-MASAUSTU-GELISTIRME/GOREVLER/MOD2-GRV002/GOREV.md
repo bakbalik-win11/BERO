@@ -691,19 +691,11 @@ Kaynak CSV: `history - 2026-12-27T203946.754.csv` (1.087 satır). Yük geçişle
 
 Ürün nominal 1500 W sınıfındadır; ölçülen aktif güç yaklaşık 1.579 W'tır. Nominal değer ölçülen değer olarak kullanılmaz.
 
-### ESP32D2 için tek katsayılı akım düzeltme adayı
-Aynı CSV'deki düşük (23:15:00–23:15:30) ve yüksek (23:15:36–23:16:06) kararlı pencerelerin BERO/PZEM akım ortalamaları kullanılarak tek çarpanlı en küçük kareler katsayısı hesaplandı:
+### Ölçüm aralığına ilişkin gözlem
 
-- Düşük nokta: PZEM 0,0444286 A; BERO 0,0431785 A.
-- Yüksek nokta: PZEM 6,9854000 A; BERO 6,9485642 A.
-- **Tek katsayı adayı:** `K_I = 1.005302` (yaklaşık `1.0053`).
-- **Tek denklem:** `I_BERO_düzeltilmiş = I_BERO × 1.0053`.
-- Gözlenen BERO akım aralığı yaklaşık 0,04–6,96 A'dır.
+Bu deneyde yeni bir katsayı veya denklem türetilmemiştir. Mevcut BERO kodu ve mevcut ölçüm denklemi değiştirilmeden, daha önceki düşük akım testiyle birlikte yaklaşık **0,04 A–6,95 A** aralığında tutarlı ölçüm alınabildiği gözlenmiştir. 7 W sınıfı akkor yük düşük akım ucunu, bu 1500 W rezistif yük ise yüksek akım ucunu temsil eder.
 
-Bu, iki kararlı çalışma noktasına dayalı deneysel bir düzeltme adayıdır. Ara akım seviyelerinde bağımsız kararlı nokta bu CSV'de bulunmadığından tüm aralıkta doğrusallık kanıtlanmış değildir. PZEM karşılaştırma referansıdır; mutlak laboratuvar standardı değildir. Örnekleme/yayın periyotları farklıdır.
+Bu sonuç, iki farklı yük seviyesinde mevcut ölçüm zincirinin çalıştığını gösteren deney gözlemidir; tek başına aralıktaki her noktada doğruluk/lineerlik sertifikasyonu değildir. Firmware, katsayılar ve denklem aynen korunmuştur.
 
-**Önemli:** Katsayı firmware'e uygulanmadı. M2-REF-01, mevcut firmware ve ZMCT206-1500 için daha önce kabul edilmiş 25,47 A/V katsayısı değiştirilmedi. Bu kayıt yalnızca ESP32D2 BERO akım kanalı için tek katsayılı adaydır.
-
-- [1500 W rezistif yük ve tek katsayı doğrulama raporu](RAPOR/2026-12-27-1500W-REZISTIF-YUK-TEK-KATSAYI-DOGRULAMA.md)
 
 Ham CSV bu commit kapsamında GitHub'a yüklenmedi; raporda kaynak dosya adı ve türetilmiş kararlı pencere değerleri saklandı.
