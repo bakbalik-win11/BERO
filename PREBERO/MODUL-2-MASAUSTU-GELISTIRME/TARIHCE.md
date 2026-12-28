@@ -604,3 +604,14 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Teknik karar:** Ana pano 100A/1V; fırın/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; eldeki 3 adet 5A/1V özel masaüstü/hassas deneylerde tutulur.
 - **Sınırlama:** Faz/harmonik ve tüm akım aralığı lineerlik/doğruluk karakterizasyonu tamamlanmadı. YAML/firmware değiştirilmedi.
 - **İlgili kayıt:** [Aynı ESP32 + ADS1115 ham RMS portföy raporu](GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
+
+
+### 2026-12-28 — MOD2-GRV006 — SCT013 düşük akım ham RMS karşılaştırma deney raporu
+
+- **Çalışma / deneme:** Aynı ESP32D2 + ADS1115 + BERO yazılım zinciriyle 5A/1V, 15A/1V, 30A/1V ve 100A/1V sensörler sırayla karşılaştırıldı; amper kalibrasyon katsayısı kullanılmadan ham RMS gerilimi değerlendirildi.
+- **Gözlenen sonuç:** 10 W / yaklaşık 0,045 A noktasında sırasıyla 8,127 mV, 2,476 mV, 1,573 mV ve 0,580 mV ölçüldü. 100A sensör tekrarında ve 0,120 A / 0,4725 A ek noktalarında ham RMS sonuçları kaydedildi.
+- **Teori ve burden:** 30A sensör tek 82 Ω; 100A sensör 22 Ω // 2200 Ω = 21,78 Ω. 5A/390 Ω ve 15A/120 Ω eşleştirmeleri fiziksel teyit değil, matematiksel tahmin olarak işaretlendi. Nominal 1V oranı teorik referansla karşılaştırıldı; burden tek başına tam kalibrasyon kanıtı sayılmadı.
+- **Edinilen tecrübe:** Aynı ADC/ESP32 zincirinin korunması sensör kıyasını anlamlı kıldı. 100A sensörün nominal kapasitesi yüksek olsa da test edilen düşük ev yüklerinde ölçülebilir ve tekrar edilebilir ham sinyal verdi.
+- **Teknik karar:** Ana pano 100A/1V; fırın/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; mevcut üç adet 5A/1V özel masaüstü/hassas deneyler için korunur.
+- **Kanıt sınırı:** Faz/harmonik, tüm akım aralığı lineerlik ve tam kalibrasyon tamamlanmadı. CSV dosyaları bu raporda dosya adıyla izlenebilir olarak anıldı ancak GitHub'a yüklenmedi; seri log/ham ADC count kaydı mevcut değil.
+- **İlgili kayıtlar:** [Ayrıntılı deney raporu](GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-MOD2-GRV006-DENEY-RAPORU-SCT013-DUSUK-AKIM-HAM-RMS.md); [ham RMS sonuç özeti](GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
