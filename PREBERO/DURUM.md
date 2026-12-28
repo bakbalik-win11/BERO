@@ -883,3 +883,13 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - Satın alma/teslim alma durumu henüz doğrulanmadı; sipariş verilmiş gibi kaydedilmedi.
 - Görev: [MOD2-GRV004](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV004/GOREV.md).
 - **Durum:** Görev planı açıldı; donanım, firmware, derleme ve fiziksel test bekliyor.
+
+
+## MOD2-GRV003 — 2026-12-28 SCT013 5A/1V ve 15A/1V ara deney sonucu
+
+- UT61E+ AC RMS ölçümlerinde aynı akımda 5A/1V prototipin çıkışı 15A/1V prototipin yaklaşık 3 katıdır; 13,90 A noktasında 2,240 V / 0,751 V (oran 2,984).
+- Kullanıcı yaklaşık 10 W civarında iki sensörün de ADS1115 ile doğru okunduğunu bildirdi. Ham ADC log/CSV henüz eklenmedi.
+- ±2,048 V diferansiyel PGA aralığı için sinüs varsayımıyla yapılan tepe hesabı, 5A sensörde yüksek akımda aralık aşımı olasılığını destekliyor; clipping henüz ham count ile doğrulanmadı. A0/A1 pin common-mode/absolute limit kontrolü açık.
+- **Ara karar:** 15A/1V genel akım ölçümü için ana aday; 5A/1V düşük akım için zorunlu görünmüyor. Nihai donanım/kalibrasyon onayı değil.
+- Ayrıntılı rapor: [2026-12-28 SCT013 5A/15A UT61E+ ve ADS1115 aralık raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
+- Bu oturumda kod/YAML değişmedi; gerçek runtime log, ham ADC CSV veya derleme çıktısı paylaşılmadı. MOD2-GRV003 açık.
