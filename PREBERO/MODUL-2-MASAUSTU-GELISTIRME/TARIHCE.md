@@ -582,3 +582,14 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Durum:** Yalnız deney planı ve görev kaydı açıldı. Donanım bağlantısı, YAML/firmware, derleme, fiziksel test ve gerçek log henüz yok.
 - **Görev:** `GOREVLER/MOD2-GRV005/GOREV.md`.
 - **Plan raporu:** `GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md`.
+
+
+### 2026-12-28 — MOD2-GRV006 — SCT013 sensör portföyü karşılaştırma serisi açıldı
+
+- Kullanıcı kararıyla 15A/1V, 30A/1V ve 100A sınıfı sensörlerin ikili karşılaştırma serisi ayrı görev olarak açıldı.
+- Deney sırası: GRV006-A 30A/1V ↔ 15A/1V; GRV006-B 100A sınıfı ↔ 15A/1V; GRV006-C 100A sınıfı ↔ 30A/1V.
+- 30A/1V donanım referansında SCT013-030 nominal 30 A / 1 V olarak kayıtlıdır. Bu nominal oran kalibrasyon sonucu değildir.
+- 100A sensörün tam model kodu, çıkış tipi/oranı ve burden yapısı henüz doğrulanmadı; 100A/1V olduğu varsayılmayacak. GRV006-B/C, bu bilgiler ve analog giriş güvenliği doğrulanana kadar bekler.
+- Her karşılaştırma ayrı ESP32 + ADS1115 zincirleriyle aynı kararlı yükte yapılacak; PZEM her koşulda yeniden referans alınacak. Ham ADC, RMS, örnekleme, geçerli pencere, clipping, I2C hata/timeout, ham CSV ve gerçek log gereksinimleri görev dosyasında tanımlandı.
+- **Durum:** Görev ve deney matrisi açıldı; fiziksel test, YAML, derleme, firmware, runtime logu ve CSV henüz yok.
+- **Görev:** [MOD2-GRV006](GOREVLER/MOD2-GRV006/GOREV.md).
