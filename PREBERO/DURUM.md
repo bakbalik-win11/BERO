@@ -1,12 +1,12 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-15. 5A/1V düşük akım deneyi kapalıdır; 2026-12-16 için 120 Ω ile 15–16 A hedefli yeni SCT013 deneyi açılmıştır (yalnız plan, fiziksel test henüz yapılmadı). 390 Ω ile modifiye edilen SCT013 5A/1V prototipinde BERO zinciriyle yaklaşık 0,030 A seviyesinde tekrarlı akım ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney kapatıldı. Bu, 5–6 A / 1 V tam ölçek çıkışı veya kalibrasyon doğrulaması değildir. MOD2-GRV003 içinde kalan SCT modifikasyon deneyi 120 Ω ile 15 A / 1 V hedefidir.
+> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003, kullanıcının kararıyla SCT013 5A/1V–15A/1V ve ADS1115 aralık karakterizasyonu hedefi karşılandığı için kapatıldı. 5A/1V düşük akım deneyi kapalıdır; 2026-12-16 için 120 Ω ile 15–16 A hedefli yeni SCT013 deneyi açılmıştır (yalnız plan, fiziksel test henüz yapılmadı). 390 Ω ile modifiye edilen SCT013 5A/1V prototipinde BERO zinciriyle yaklaşık 0,030 A seviyesinde tekrarlı akım ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney kapatıldı. Bu, 5–6 A / 1 V tam ölçek çıkışı veya kalibrasyon doğrulaması değildir. MOD2-GRV003 içinde kalan SCT modifikasyon deneyi 120 Ω ile 15 A / 1 V hedefidir.
 
 ## Aktif çalışma noktası
 
 - **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
-- **Depoda kayıtlı aktif görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md).
-- **Ana görev durumu:** AÇIK.
+- **Son kapanan görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md) — KAPALI (2026-12-28).
+- **Ana görev durumu:** MOD2-GRV003 KAPALI.
 - **Son tamamlanan alt çalışma:** AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer çalışması; kapanış kaydı 2026-12-05.
 - **Korunan referans:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md) ve [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
 
@@ -21,7 +21,7 @@
 4. ZMCT116A ve ZMCT206-1500 akım trafolarını üretici pinout'u ve ADS1115 giriş uyumluluğu doğrulandıktan sonra mevcut BERO kodu + ADS1115 ile ayrı ayrı ham sinyal testine almak.
 5. Bu deneylerin gerçek YAML/kod, log, ham veri ve rapor bağlantılarını ilgili görev klasörüne eklemek.
 
-## MOD2-GRV003 — açık SCT sensör üretim işi (2026-12-12)
+## MOD2-GRV003 — tarihsel SCT sensör geliştirme kaydı (görev 2026-12-28 tarihinde kapatıldı)
 
 - Başlangıç sensörü: SCT013 100 A / 1 V. Kullanıcı, hazır 5 A ve 15 A / 1 V ürünleri Türkiye'de bulamadığı için bu aralıkları mevcut sensörleri modifiye ederek üreteceklerini bildirdi.
 - Kullanıcının belirttiği yöntem: çekirdek ve sarım sayısı korunacak; kart üzerindeki iki mevcut SMD direnç birlikte sökülerek yerine tek direnç takılacak.
@@ -31,7 +31,7 @@
 - 2026-12-15 güncellemesi: Kullanıcı, bir SCT013 100 A / 1 V kartında 220 Ω ve 22 Ω dirençleri sökerek tek 390 Ω direnç taktığını bildirdi. Bu, kullanıcı bildirimiyle fiziksel modifikasyonun yapıldığı anlamına gelir; 5–6 A / 1 V çıkış hedefi henüz ölçümle doğrulanmadı. Paylaşılan fotoğraf eski iki direnci hâlâ kart üzerinde gösterdiğinden işlem sonrası fotoğraf kanıtı değildir.
 - Ayrıntılı iş sırası, güvenlik kontrolleri ve kabul ölçütleri: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2a-açık-üretim-işi--sct013-100-a-1-v-sensörlerin-direnç-değişimiyle-uyarlanması).
 
-## MOD2-GRV003 — açık ek sensör deneyi: ZMCT116A ve ZMCT206-1500 (2026-12-12)
+## MOD2-GRV003 — tarihsel ek sensör deneyi kaydı (görev 2026-12-28 tarihinde kapatıldı)
 
 - Kullanıcı, aynı sensör geliştirme çalışması kapsamında ZMCT116A ve ZMCT206-1500 akım trafolarını da deneyeceğini bildirdi.
 - Kullanıcının belirttiği test platformu mevcut BERO akım ölçüm kodu ve mevcut ADS1115 donanımıdır.
@@ -39,6 +39,10 @@
 - Üretici pinout'u, sekonder/burden yapısı ve ADS1115 analog giriş uyumluluğu doğrulanmadan bağlantı yapılmayacak.
 - Deney planı açık; bu iki model için henüz bağlantı, ham ADC ölçümü, kod çalıştırma veya fiziksel test sonucu yok.
 - Ayrıntılı kontrol listesi: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2b-açık-karşılaştırmalı-sensör-deneyi--zmct116a-ve-zmct206-1500).
+
+## Son tamamlanan çalışma
+
+- **MOD2-GRV003:** 2026-12-28 tarihinde kullanıcı kararıyla kapatıldı. SCT013 5A/1V ve 15A/1V UT61E+ RMS karşılaştırması, ADS1115 diferansiyel aralık değerlendirmesi ve yaklaşık 10 W düşük yük okuma gözlemi deneyin karar üretme amacını karşıladı. Ham ADC clipping ve A0/A1 ortak-mod/pin güvenliği ölçümleri yapılmadı; kapanış şartı değildi. Ayrıntı: [kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
 
 ## Son tamamlanan alt çalışma
 
@@ -893,3 +897,11 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - **Ara karar:** 15A/1V genel akım ölçümü için ana aday; 5A/1V düşük akım için zorunlu görünmüyor. Nihai donanım/kalibrasyon onayı değil.
 - Ayrıntılı rapor: [2026-12-28 SCT013 5A/15A UT61E+ ve ADS1115 aralık raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
 - Bu oturumda kod/YAML değişmedi; gerçek runtime log, ham ADC CSV veya derleme çıktısı paylaşılmadı. MOD2-GRV003 açık.
+
+
+## 2026-12-28 — MOD2-GRV003 kapanışı
+
+- Kullanıcı kararıyla SCT013 5A/1V–15A/1V karşılaştırma ve ADS1115 aralık karakterizasyonu hedefi karşılandığı için MOD2-GRV003 kapatıldı.
+- Ham ADC clipping logu ve A0/A1 pin güvenliği ayrı ölçümü yapılmadı; bu eksikler deney kapanışını engellemez. İhtiyaç doğarsa yeni ve bağımsız görev olarak ele alınır.
+- YAML/firmware değiştirilmedi; gerçek runtime logu veya ham ADC CSV'si uydurulmadı.
+- Kapanış raporu: `MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md`.
