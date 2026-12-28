@@ -127,5 +127,5 @@ Düşük akım noktalarını okunabilir göstermek için 0–2 A yatay eksen ara
 **İlgili kayıtlar:**
 - [MOD2-GRV003 görev kaydı](../GOREV.md)
 - [SCT013 5A/15A iki ESP karşılaştırma deney açılış raporu](2026-12-28-SCT013-5A-15A-IKI-ESP-KARSILASTIRMA-DENEY-ACILIS.md)
-- [SCT013 15A donanım referansı](../../../../../../DONANIM/SCT013-15A/README.md)
+- [SCT013 15A donanım referansı](../../../../../DONANIM/SCT013-15A/README.md)
 - [13A seviyesi 15A katsayı analizi](2026-12-28-SCT013-15A-K17_47-13A-TEST-ANALIZI.md)
