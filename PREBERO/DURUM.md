@@ -915,3 +915,8 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - ADS1115 MUX kullandığı için A0-A1 ve A2-A3 gerçek eşzamanlı örneklenmez; bu ayrım görev planına açıkça yazıldı.
 - Önceki hedef yükler 27,40 W / 0,111 A; 44,50 W / 0,195 A; 100 W / 0,473 A; 1520 W / 6,827 A; 13,90 A yüksek basamak olarak listelendi. Her basamakta PZEM akımı yeniden ölçülecek. 5A sensör nominal sınırını aşan yükler güvenlik koşulları sağlanmadan uygulanmayacak.
 - Henüz donanım bağlantısı, YAML/firmware, derleme veya fiziksel ölçüm yapılmadı. Gerçek log/sonuç yok; plan raporu: `MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md`.
+
+
+### MOD2-GRV005 — 2026-12-28 deney sırası netleştirildi
+
+Yarın uygulanacak sıra kullanıcı tarafından belirlendi: (1) SCT013 5A/1V ve 15A/1V sensörleri iki ayrı ESP32+ADS1115 zincirine bağlayıp aynı yüklerde ölçmek; (2) sensörleri tek ESP32+ADS1115 üzerinde A0-A1 ve A2-A3 diferansiyel kanallarına bağlayıp aynı yükleri tekrarlamak. Her iki aşamada PZEM akımı/gücü referans olarak kaydedilecek. Bu gece 15A sensörle çoklu yükte katsayı belirleme çalışması yapıldığı kullanıcı tarafından bildirildi; ham tablo henüz görev dosyasına eklenmedi. Yarın iki mimarinin sonuçları ham ADC, RMS gerilim/akım, SPS, geçerli pencere oranı ve hata sayaçlarıyla karşılaştırılacak. Henüz yarınki deney çalıştırılmadı; sonuç/log yok.
