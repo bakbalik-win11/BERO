@@ -1,6 +1,6 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003, kullanıcının kararıyla SCT013 5A/1V–15A/1V ve ADS1115 aralık karakterizasyonu hedefi karşılandığı için kapatıldı. 5A/1V düşük akım deneyi kapalıdır; 2026-12-16 için 120 Ω ile 15–16 A hedefli yeni SCT013 deneyi açılmıştır (yalnız plan, fiziksel test henüz yapılmadı). 390 Ω ile modifiye edilen SCT013 5A/1V prototipinde BERO zinciriyle yaklaşık 0,030 A seviyesinde tekrarlı akım ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney kapatıldı. Bu, 5–6 A / 1 V tam ölçek çıkışı veya kalibrasyon doğrulaması değildir. MOD2-GRV003 içinde kalan SCT modifikasyon deneyi 120 Ω ile 15 A / 1 V hedefidir.
+> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003, SCT013 5A/1V–15A/1V karşılaştırması ve ADS1115 aralık karakterizasyonunun asıl amacı karşılaması üzerine kullanıcı kararıyla kapatıldı. Önceki 390 Ω düşük akım algılama alt deneyi ve ZMCT206-1500 karşılaştırması kendi kayıtlarında kapalıdır. Bu görev kapsamında yeni YAML/firmware değişikliği yapılmadı.
 
 ## Aktif çalışma noktası
 
@@ -12,10 +12,10 @@
 
 ## Açık işler ve bilinen sonraki adımlar
 
-- **Yeni deney (2026-12-16):** SCT013 100A/1V üzerinde 220 Ω + 22 Ω yerine tek 120 Ω, 1206, ¼ W direnç takılarak 15–16 A hedefli prototip denenecek. Ütü yüküyle kademeli test, PZEM/ZMCT206-1500 karşılaştırması, ADS1115 clipping ve ısınma kontrolü yapılacak. Henüz fiziksel işlem/test yok. [Deney açılış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-16-SCT013-120R-15A-HEDEFLI-DENEY-ACILIS.md).
+- MOD2-GRV003 altındaki 120 Ω / 15 A hedefli çalışma, 2026-12-28 görev kapanışıyla tarihsel kayda alınmıştır; bu satır yeni açık iş değildir.
 
 
-1. 390 Ω modifiye SCT013 5A/1V prototipiyle yaklaşık 0,030 A seviyesinde tekrarlı BERO ölçümü alındı; kullanıcının algılama odaklı kabul ölçütüne göre deney 2026-12-15 tarihinde kapatıldı. 5–6 A / 1 V tam ölçek hedefi doğrulanmış değildir. Ayrıntı: MOD2-GRV003 kapanış raporu. 2. 120 Ω ile 15–16 A hedefli SCT013 prototip deneyini 2026-12-16 tarihinde gerçekleştir; sonuçları raporla.
+1. MOD2-GRV003 kapanış raporunu ve görev kaydını referans al; kapalı görevi yeniden açma kararı verilmedikçe yeni test planlama.
 2. ZMCT103C kartındaki entegre/parça işlevi ve ölçüm padlerinin belirlenmesi.
 3. ZMCT103C için entegre/pad işlevini ve ADC giriş koşullarını doğrulayıp ham ESP32 ADC örneklemesi yapmak.
 4. ZMCT116A ve ZMCT206-1500 akım trafolarını üretici pinout'u ve ADS1115 giriş uyumluluğu doğrulandıktan sonra mevcut BERO kodu + ADS1115 ile ayrı ayrı ham sinyal testine almak.
