@@ -561,3 +561,12 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Ara teknik karar:** 15A/1V sensör, aynı akımda daha düşük gerilim ve daha fazla ADS1115 headroom sağladığı için BERO genel akım ölçümünde ana adaydır. 5A sensörün düşük akımda zorunlu olmadığına dair kullanıcı gözlemi var. Nihai donanım/kalibrasyon onayı verilmedi; MOD2-GRV003 açık kalır.
 - Bu oturumda YAML/firmware değiştirilmedi; gerçek ESPHome runtime logu, ham ADC CSV'si veya derleme çıktısı alınmadı. Sahte log oluşturulmadı.
 - **Ayrıntılı rapor:** [SCT013 5A/15A UT61E+ ve ADS1115 aralık ara deney raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
+
+
+### 2026-12-28 — MOD2-GRV003 — SCT013 5A/1V–15A/1V ve ADS1115 aralık deneyi KAPATILDI
+
+- Kullanıcı kararıyla MOD2-GRV003 görevi kapatıldı. Deneyin asıl amacı, 5A/1V sensörün yüksek akımda ADS1115 üzerinden neden okuma üretmediğini açıklamaktı; UT61E+ AC RMS ölçümleri ve yaklaşık 10 W seviyesinde iki sensörün de ADS1115 ile okunduğuna ilişkin kullanıcı gözlemi bu amacı pratik karar için karşıladı.
+- 13,90 A noktasında 5A sensör 2,240 V RMS, 15A sensör 0,751 V RMS ölçüldü. Sinüs varsayımıyla 5A sensörün tahmini tepe değeri 3,168 V olup ±2,048 V diferansiyel PGA aralığını aşar; 15A sensörün tahmini tepe değeri 1,062 V'tur. Bu, yüksek akımda 5A sensörün okuma sorunu için güçlü açıklamadır; ham ADC clipping loguyla doğrudan kanıtlanmış değildir.
+- Ham ADC count/min-max clipping kaydı ve A0/A1 pinlerinin GND'ye göre ayrı güvenlik ölçümü yapılmadı. Kullanıcı, hobi deneyi kapsamında bu ek doğrulamaları kapanış şartı olmaktan çıkardı. Gerektiğinde ayrı görev açılır.
+- Bu oturumda YAML/firmware değiştirilmedi; gerçek runtime logu veya ham ADC CSV'si üretilmedi. Sahte kanıt eklenmedi.
+- **Kapanış raporu:** `GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md`.
