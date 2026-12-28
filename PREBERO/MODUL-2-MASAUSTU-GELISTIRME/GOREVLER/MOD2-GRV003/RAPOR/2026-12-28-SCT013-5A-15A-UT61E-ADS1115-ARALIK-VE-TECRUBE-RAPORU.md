@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT013 5A/1V ve 15A/1V karşılaştırması: UT61E+ ölçümleri ve ADS1115 aralık değerlendirmesi
 
 - **Tarih:** 2026-12-28
-- **Durum:** KAPANIŞ RAPORU — Kullanıcının 2026-12-28 tarihli kararıyla deney kapatılmıştır. — kullanıcı tarafından bildirilen fiziksel ölçümler ve ADS1115 düşük yük gözlemi kaydedildi. Ham ADS1115 sayım dökümü, osiloskop dalga kaydı ve bu oturuma ait ESPHome runtime logu paylaşılmadı.
+- **Durum:** KAPANIŞ RAPORU — Kullanıcının 2026-12-28 tarihli kararıyla deney kapatılmıştır. Kullanıcı tarafından bildirilen fiziksel ölçümler ve ADS1115 düşük yük gözlemi kaydedilmiştir. Ham ADS1115 sayım dökümü, osiloskop dalga kaydı ve bu oturuma ait ESPHome runtime logu paylaşılmamıştır.
 - **Amaç:** 5A/1V ve 15A/1V SCT013 sensörlerin aynı primer akımındaki çıkışlarını karşılaştırmak; düşük yükte iki sensörün de BERO/ADS1115 zincirinde okunabildiği kullanıcı gözlemini kaydetmek; 5A sensörde yüksek akımda ADS1115 diferansiyel PGA aralığına takılma olasılığını değerlendirmek.
 - **Önemli ölçüm ayrımı:** UT61E+ ile verilen AC gerilim ölçümleri, SCT çıkışındaki fiziksel AC RMS gerilim ölçümleridir. Bu ölçümler alınırken ESP32 ve ADS1115 ölçüm zinciri kullanılmadı. ADS1115 ile yaklaşık 10 W civarında iki sensörün de doğru okunduğu bilgisi ayrı bir kullanıcı runtime gözlemidir; bu oturumda ham ADC logu/CSV ile bağımsız yeniden analiz edilmedi.
 
