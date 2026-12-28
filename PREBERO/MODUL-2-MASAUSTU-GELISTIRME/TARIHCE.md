@@ -570,3 +570,15 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Ham ADC count/min-max clipping kaydı ve A0/A1 pinlerinin GND'ye göre ayrı güvenlik ölçümü yapılmadı. Kullanıcı, hobi deneyi kapsamında bu ek doğrulamaları kapanış şartı olmaktan çıkardı. Gerektiğinde ayrı görev açılır.
 - Bu oturumda YAML/firmware değiştirilmedi; gerçek runtime logu veya ham ADC CSV'si üretilmedi. Sahte kanıt eklenmedi.
 - **Kapanış raporu:** `GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md`.
+
+
+### 2026-12-28 — MOD2-GRV005 açıldı — ADS1115 çift kanal / iki ESP32 karşılaştırması
+
+- Kullanıcı, SCT013 5A/1V ve 15A/1V sensörleri tek ESP32+ADS1115 üzerinde A0-A1 ve A2-A3 diferansiyel kanallarına bağlayıp aynı yüklerde okumayı; ardından sensörleri ayrı ayrı ve iki ESP32+ADS1115 ile aynı anda ölçerek değer bozulmasının kanal çoklama/zamanlama kaynaklı olup olmadığını belirlemeyi istedi.
+- Deney üç düzene ayrıldı: A) tek ESP+tek ADS üzerinde iki kanalın ardışık taranması, B) tek sensör/tek kanal referans ölçümleri, C) iki ESP+iki ADS ile aynı yükte bağımsız ölçümler.
+- ADS1115 tek ADC çekirdeği ve MUX kullandığı için A0-A1 ile A2-A3 aynı anda örneklenmez. Bu nokta deney planında özellikle belirtildi.
+- Önceki hedef yükler: 27,40 W / 0,111 A; 44,50 W / 0,195 A; 100 W / 0,473 A; 1520 W / 6,827 A; 13,90 A yüksek basamak. Her basamakta PZEM akımı yeniden kaydedilecek. 5A sensör nominal akım sınırını aşan basamaklar güvenli koşullar sağlanmadan uygulanmayacak.
+- Ham signed ADC count min/max, kanal başına SPS, dönüşüm zamanları, PGA/MUX, RMS, clipping, I2C hata ve timeout sayaçları log gereksinimi olarak tanımlandı.
+- **Durum:** Yalnız deney planı ve görev kaydı açıldı. Donanım bağlantısı, YAML/firmware, derleme, fiziksel test ve gerçek log henüz yok.
+- **Görev:** `GOREVLER/MOD2-GRV005/GOREV.md`.
+- **Plan raporu:** `GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md`.
