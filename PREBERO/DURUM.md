@@ -1,18 +1,18 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. Yeni açık deney MOD2-GRV005: SCT013 5A/1V ve 15A/1V sensörlerin tek ADS1115 üzerinde A0-A1/A2-A3 ardışık okunması, tek kanal referansı ve iki ayrı ESP32+ADS1115 düzeninin aynı yüklerde karşılaştırılması. Yalnız deney planı oluşturuldu; donanım testi ve kod henüz yapılmadı.
+> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. MOD2-GRV005 (5A/15A ve ADS1115 mimarisi) ile yeni MOD2-GRV006 (30A/15A, 100A/15A, 100A/30A sensör karşılaştırmaları) açık planlardır. Fiziksel test, YAML/firmware ve yeni ölçüm sonuçları henüz yoktur.
 
 ## Aktif çalışma noktası
 
 - **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
-- **Aktif deney:** [MOD2-GRV005 — ADS1115 çift kanal ve ESP32 örnekleme etkileşimi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/GOREV.md) — AÇIK (yalnız plan).
+- **Aktif deney:** [MOD2-GRV005 — ADS1115 çift kanal ve ESP32 örnekleme etkileşimi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/GOREV.md) — AÇIK (yalnız plan).\n- **Yeni sensör karşılaştırma serisi:** [MOD2-GRV006 — SCT013 sensör portföyü](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/GOREV.md) — PLANLANDI (30A/15A, 100A/15A, 100A/30A).
 - **Son kapanan görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md) — KAPALI (2026-12-28).
 - **Son tamamlanan alt çalışma:** AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer çalışması; kapanış kaydı 2026-12-05.
 - **Korunan referans:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md) ve [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
 
 ## Açık işler ve bilinen sonraki adımlar
 
-- **MOD2-GRV005:** Önce iki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; sonra ayrı deney YAML'ı hazırla. İlk fiziksel test güvenli düşük yükte yapılacak. [Deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md).
+- **MOD2-GRV005:** Önce iki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; 15A katsayısı/ham verisini depoya al; sonra ayrı deney YAML'larını hazırla. İlk fiziksel test güvenli düşük yükte yapılacak. [Deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md).\n- **MOD2-GRV006:** Önce GRV006-A (30A/1V ↔ 15A/1V) yürütülecek. 100A sensörün tam model/çıkış/burden bilgisi doğrulanmadan GRV006-B/C bağlantısı yapılmayacak. [Görev](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/GOREV.md).
 - MOD2-GRV003 altındaki 120 Ω / 15 A hedefli çalışma, 2026-12-28 görev kapanışıyla tarihsel kayda alınmıştır; yeni açık iş değildir.
 
 
@@ -41,14 +41,14 @@
 - Deney planı açık; bu iki model için henüz bağlantı, ham ADC ölçümü, kod çalıştırma veya fiziksel test sonucu yok.
 - Ayrıntılı kontrol listesi: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2b-açık-karşılaştırmalı-sensör-deneyi--zmct116a-ve-zmct206-1500).
 
-## Son tamamlanan çalışma
+## Takip senkronizasyonu ve açık görevler\n\n- MOD2-GRV002: PF/ZMPT101B ve bağımsız PF geliştirme kolu AÇIK; ZMPT101B güvenli ön kontrolü ve sonraki deney basamakları bekliyor.\n- MOD2-GRV004: ESP32-S3 RS485/WLED araştırması AÇIK; kartların tedarik/teslim ve fiziksel test durumu doğrulanmalı.\n- GitHub Issue #19, MOD2-GRV003 altında açık kalmış ve 5A/15A karşılaştırmasını takip ediyor. MOD2-GRV003 kapalı olduğundan issue kapsamı MOD2-GRV005'e taşınarak senkronize edilmelidir; bu işlem henüz yapılmadı.\n\n## Son tamamlanan çalışma
 
 - **MOD2-GRV003:** 2026-12-28 tarihinde kullanıcı kararıyla kapatıldı. SCT013 5A/1V ve 15A/1V UT61E+ RMS karşılaştırması, ADS1115 diferansiyel aralık değerlendirmesi ve yaklaşık 10 W düşük yük okuma gözlemi deneyin karar üretme amacını karşıladı. Ham ADC clipping ve A0/A1 ortak-mod/pin güvenliği ölçümleri yapılmadı; kapanış şartı değildi. Ayrıntı: [kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
 
 ## Son tamamlanan alt çalışma
 
 - **AKIM-KATSAYI-TEST-0.2:** K=27.0829 A/V bağımsız akım ölçer alt çalışması kapatılmıştır.
-- **Ana görev:** MOD2-GRV003 açık kalır; 5A/1V düşük akım algılama deneyi kullanıcı ölçütüne göre kapatılmıştır. 15 A / 1 V hedefli 120 Ω SCT modifikasyonu kalan SCT işidir. ZMCT206-1500 deneyi daha önce OK kabul edilmiştir.
+- **Tarihsel not:** Bu eski alt bölüm, 2026-12-28 tarihli görev kapanışı öncesindeki durumu yansıtır; güncel görev durumu yukarıdaki MOD2-GRV003 kapanış kaydıdır.
 - **Ayrıntılı kayıt:** [Kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 
 ## Korunan referans ve kararlar
