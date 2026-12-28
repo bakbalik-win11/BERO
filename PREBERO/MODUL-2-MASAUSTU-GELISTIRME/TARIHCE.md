@@ -593,3 +593,14 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - Her karşılaştırma ayrı ESP32 + ADS1115 zincirleriyle aynı kararlı yükte yapılacak; PZEM her koşulda yeniden referans alınacak. Ham ADC, RMS, örnekleme, geçerli pencere, clipping, I2C hata/timeout, ham CSV ve gerçek log gereksinimleri görev dosyasında tanımlandı.
 - **Durum:** Görev ve deney matrisi açıldı; fiziksel test, YAML, derleme, firmware, runtime logu ve CSV henüz yok.
 - **Görev:** [MOD2-GRV006](GOREVLER/MOD2-GRV006/GOREV.md).
+
+
+### 2026-12-28 — MOD2-GRV006 — Aynı ESP32 + ADS1115 ile SCT013 ham RMS portföy karşılaştırması
+
+- **Çalışma / deneme:** 5A/1V, 15A/1V, 30A/1V ve 100A/1V sensörler aynı ESP32D2 + aynı ADS1115 + aynı BERO yazılım zincirinde sırayla okundu. Ölçüt ham RMS gerilimidir; amper kalibrasyon katsayısı kullanılmadı. PZEM akım/gücü referans alındı.
+- **Gözlenen sonuç:** Yaklaşık 10 W / 0,045 A noktasında ham RMS: 5A 8,127 mV; 15A 2,476 mV; 30A 1,573 mV; 100A yaklaşık 0,580 mV. 100A sensörün tekrarlı 10 W, 0,120 A ve 0,4725 A CSV sonuçları raporda istatistiklerle yer alır.
+- **Burden bilgisi:** Kullanıcının fiziksel incelemesine göre 30A tek 82 Ω; 100A 22 Ω // 2200 Ω paralel, eşdeğer 21,78 Ω. 5A 390 Ω ve 15A 120 Ω eşlemesi yalnız önceki matematiksel tahmindir.
+- **Edinilen tecrübe:** 100A nominal sensör de düşük ev yüklerinde ölçülebilir ve tekrarlanabilir ham sinyal üretebilir. Aynı ADC/ESP32 zincirinin sabit tutulması sensörleri karşılaştırmayı anlamlı kıldı. Nominal oran teorisi ölçümlerin mertebesini genel olarak destekler; tam kalibrasyon doğruluğu kanıtlanmış değildir.
+- **Teknik karar:** Ana pano 100A/1V; fırın/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; eldeki 3 adet 5A/1V özel masaüstü/hassas deneylerde tutulur.
+- **Sınırlama:** Faz/harmonik ve tüm akım aralığı lineerlik/doğruluk karakterizasyonu tamamlanmadı. YAML/firmware değiştirilmedi.
+- **İlgili kayıt:** [Aynı ESP32 + ADS1115 ham RMS portföy raporu](GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
