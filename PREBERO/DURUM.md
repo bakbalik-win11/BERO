@@ -1,18 +1,18 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. MOD2-GRV005 (5A/15A ve ADS1115 mimarisi) ile yeni MOD2-GRV006 (30A/15A, 100A/15A, 100A/30A sensör karşılaştırmaları) açık planlardır. Fiziksel test, YAML/firmware ve yeni ölçüm sonuçları henüz yoktur.
+> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. MOD2-GRV005 eski 5A/15A iki-ESP/iki-ADS mimari planı olarak açık kalır. MOD2-GRV006 kapsamında aynı ESP32 + aynı ADS1115 üzerinde 5A/15A/30A/100A sensörlerin sırayla ham RMS karşılaştırması yapıldı; ilk kullanım standardı belirlendi. Ayrıntı: [ham RMS portföy raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
 
 ## Aktif çalışma noktası
 
 - **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
-- **Aktif deney:** [MOD2-GRV005 — ADS1115 çift kanal ve ESP32 örnekleme etkileşimi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/GOREV.md) — AÇIK (yalnız plan).\n- **Yeni sensör karşılaştırma serisi:** [MOD2-GRV006 — SCT013 sensör portföyü](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/GOREV.md) — PLANLANDI (30A/15A, 100A/15A, 100A/30A).
+- **Aktif deney:** [MOD2-GRV005 — ADS1115 çift kanal ve ESP32 örnekleme etkileşimi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/GOREV.md) — AÇIK (yalnız plan).\n- **Yeni sensör karşılaştırma serisi:** [MOD2-GRV006 — SCT013 sensör portföyü](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/GOREV.md) — AÇIK; ilk aynı-zincir ham RMS karşılaştırması ve kullanım kararı kaydedildi.
 - **Son kapanan görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md) — KAPALI (2026-12-28).
 - **Son tamamlanan alt çalışma:** AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer çalışması; kapanış kaydı 2026-12-05.
 - **Korunan referans:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md) ve [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
 
 ## Açık işler ve bilinen sonraki adımlar
 
-- **MOD2-GRV005:** Önce iki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; 15A katsayısı/ham verisini depoya al; sonra ayrı deney YAML'larını hazırla. İlk fiziksel test güvenli düşük yükte yapılacak. [Deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md).\n- **MOD2-GRV006:** Önce GRV006-A (30A/1V ↔ 15A/1V) yürütülecek. 100A sensörün tam model/çıkış/burden bilgisi doğrulanmadan GRV006-B/C bağlantısı yapılmayacak. [Görev](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/GOREV.md).
+- **MOD2-GRV005:** Önce iki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; 15A katsayısı/ham verisini depoya al; sonra ayrı deney YAML'larını hazırla. İlk fiziksel test güvenli düşük yükte yapılacak. [Deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md).\n- **MOD2-GRV006:** İlk karşılaştırma tamamlandı: aynı ESP32 + aynı ADS1115 zincirinde sensörler sırayla test edildi. Kullanım kararı: ana pano 100A/1V, fırın/yüksek güçlü hatlar 30A/1V, standart ev hatları 15A/1V, özel masaüstü ölçümleri mevcut 3 adet 5A/1V. Sonraki aşama tüm aralıkta doğruluk/lineerlik ve güvenlik doğrulamalarıdır. [Rapor](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
 - MOD2-GRV003 altındaki 120 Ω / 15 A hedefli çalışma, 2026-12-28 görev kapanışıyla tarihsel kayda alınmıştır; yeni açık iş değildir.
 
 
@@ -41,7 +41,16 @@
 - Deney planı açık; bu iki model için henüz bağlantı, ham ADC ölçümü, kod çalıştırma veya fiziksel test sonucu yok.
 - Ayrıntılı kontrol listesi: [MOD2-GRV003 görev kaydı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md#2b-açık-karşılaştırmalı-sensör-deneyi--zmct116a-ve-zmct206-1500).
 
-## Takip senkronizasyonu ve açık görevler\n\n- MOD2-GRV002: PF/ZMPT101B ve bağımsız PF geliştirme kolu AÇIK; ZMPT101B güvenli ön kontrolü ve sonraki deney basamakları bekliyor.\n- MOD2-GRV004: ESP32-S3 RS485/WLED araştırması AÇIK; kartların tedarik/teslim ve fiziksel test durumu doğrulanmalı.\n- GitHub Issue #19, MOD2-GRV003 altında açık kalmış ve 5A/15A karşılaştırmasını takip ediyor. MOD2-GRV003 kapalı olduğundan issue kapsamı MOD2-GRV005'e taşınarak senkronize edilmelidir; bu işlem henüz yapılmadı.\n\n## Son tamamlanan çalışma
+## Takip senkronizasyonu ve açık görevler\n\n- MOD2-GRV002: PF/ZMPT101B ve bağımsız PF geliştirme kolu AÇIK; ZMPT101B güvenli ön kontrolü ve sonraki deney basamakları bekliyor.\n- MOD2-GRV004: ESP32-S3 RS485/WLED araştırması AÇIK; kartların tedarik/teslim ve fiziksel test durumu doğrulanmalı.\n- GitHub Issue #19, MOD2-GRV003 altında açık kalmış ve 5A/15A karşılaştırmasını takip ediyor. MOD2-GRV003 kapalı olduğundan issue kapsamı MOD2-GRV005'e taşınarak senkronize edilmelidir; bu işlem henüz yapılmadı.\n\n## 2026-12-28 — MOD2-GRV006 ilk ham RMS karşılaştırması ve sensör kullanım kararı
+
+- Aynı ESP32D2 + aynı ADS1115 + aynı BERO ham RMS zinciri kullanılarak 5A/1V, 15A/1V, 30A/1V ve 100A/1V sensörler sırayla karşılaştırıldı. Amper katsayısı kullanılmadı; PZEM referansı ve ham RMS gerilimi esas alındı.
+- 10 W / yaklaşık 0,045 A seviyesinde 5A: 8,127 mV; 15A: 2,476 mV; 30A: 1,573 mV; 100A: yaklaşık 0,580 mV. 100A sensör ayrıca yaklaşık 0,120 A ve 0,4725 A noktalarında sırasıyla 1,160 mV ve 4,519 mV ortalama verdi; 10 W tekrarı iki ayrı CSV'de benzer medyan üretti.
+- Kullanıcı tarafından fiziksel incelenen burden düzenleri: 30A tek 82 Ω; 100A 22 Ω // 2200 Ω = 21,78 Ω. 5A/390 Ω ve 15A/120 Ω değerleri önceki matematiksel tahmin olarak işaretlendi; fiziksel doğrulama sayılmadı.
+- **Kullanım kararı:** Ana pano 100A/1V; fırın ve yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; eldeki 3 adet 5A/1V özel masaüstü/hassas deneyler için korunacak.
+- Bu, ham RMS karşılaştırması ve ilk kullanım standardıdır; tam kalibrasyon, faz/harmonik, tüm aralık lineerliği ve güvenlik doğrulamalarının tamamlandığı anlamına gelmez. YAML/firmware değiştirilmedi.
+- **Rapor:** [SCT013 aynı ESP32 + ADS1115 ham RMS portföy raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
+
+## Son tamamlanan çalışma
 
 - **MOD2-GRV003:** 2026-12-28 tarihinde kullanıcı kararıyla kapatıldı. SCT013 5A/1V ve 15A/1V UT61E+ RMS karşılaştırması, ADS1115 diferansiyel aralık değerlendirmesi ve yaklaşık 10 W düşük yük okuma gözlemi deneyin karar üretme amacını karşıladı. Ham ADC clipping ve A0/A1 ortak-mod/pin güvenliği ölçümleri yapılmadı; kapanış şartı değildi. Ayrıntı: [kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
 
