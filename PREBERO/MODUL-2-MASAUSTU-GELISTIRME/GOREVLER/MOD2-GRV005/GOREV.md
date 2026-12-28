@@ -68,3 +68,36 @@
 - **Yapılmayan:** Donanım bağlantısı, YAML/firmware, derleme, yükleme, runtime logu ve fiziksel ölçüm.
 - **Sonraki adım:** İki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; ardından ayrı deney YAML'ı hazırla. İlk test güvenli düşük yükte yapılır.
 - **Kapanış:** A/B/C düzenlerinde gerçek loglar ve yük bazlı karşılaştırma tamamlanıp kullanıcı kararı alındığında.
+
+
+## 7. Kullanıcının deney sırası kararı — 2026-12-28 (yarın uygulanacak plan)
+
+Kullanıcı, bu gece 15A/1V sensörle birden fazla yükte okuma alıp katsayı belirleme çalışmasının yapıldığını bildirdi. Bu geceki katsayı çalışmasının ham ölçüm tablosu bu görev dosyasına henüz aktarılmadı; yarınki deneyde 15A sensörün bu gece belirlenen katsayısı ve ham verileri referans olarak kullanılacaksa önce kayıt altına alınmalıdır.
+
+### Aşama 1 — İki ayrı ESP32 ile bağımsız ölçüm
+- ESP32-1 + ADS1115: SCT013 5A/1V.
+- ESP32-2 + ADS1115: SCT013 15A/1V.
+- Aynı yük basamakları uygulanır; her basamakta PZEM akımı/gücü kaydedilir.
+- İki sistem mümkün olduğunca aynı zaman aralığında ölçüm alır. Yerel zaman damgaları, örnek sayıları ve ölçüm pencereleri loglanır.
+- Her ESP için ham ADC count, diferansiyel gerilim RMS, hesaplanan akım RMS, PGA, SPS, clipping, I2C hata/timeout ve geçerli pencere oranı kaydedilir.
+
+### Aşama 2 — Tek ESP32 ile iki sensör
+- SCT013 5A/1V: ADS1115 A0-A1.
+- SCT013 15A/1V: ADS1115 A2-A3.
+- Aynı yük basamakları tekrar uygulanır ve PZEM referansı her basamakta yeniden kaydedilir.
+- ADS1115 MUX nedeniyle iki kanalın eşzamanlı değil ardışık örneklendiği dikkate alınır.
+- Kanal tarama sırası, dönüşüm süreleri, kanal başına efektif SPS ve ham ADC verileri ayrı loglanır.
+
+### Karşılaştırma yaklaşımı
+- Sensör bazında iki ESP düzenindeki sonuç, tek ESP düzenindeki aynı sensör sonucuyla karşılaştırılır.
+- PZEM akımı her tekrar için referanstır; önceki turdaki PZEM değeri yeni ölçümün yerine kullanılmaz.
+- Katsayılar sabitlenmeden önce ham RMS gerilim ve PZEM akımı karşılaştırılır. Bu gece belirlenen 15A katsayısı test sırasında değiştirilmez; katsayı farklılığı ile okuma mimarisi etkisi birbirine karıştırılmaz.
+- Aynı yük noktasındaki yüzde fark, tekrar saçılımı, örnekleme hızı, geçerli pencere oranı ve hata/clipping sayaçları raporlanır.
+
+### Uygulama güvenliği ve test kapsamı
+- İlk test güvenli düşük yükte başlatılır; yük basamakları kontrollü artırılır.
+- 5A sensör nominal akımının üstündeki yüklerde sürekli çalıştırılmaz. Yüksek akım adımları, uygun test düzeneği ve güvenlik koşulları teyit edilmeden uygulanmaz.
+- CT sekonder/burden bağlantısı primer akımı varken açık bırakılmaz; bağlantı değişimi akım kesilip sistem enerjisiz hale getirildikten sonra yapılır.
+- PZEM aynı yükte her iki aşamada da ölçüm referansı olarak kullanılacaktır.
+
+**Durum:** Bu bölüm yarın uygulanacak kullanıcı onaylı test sırasını kaydeder. Henüz bu aşamalar çalıştırılmadı; gerçek log veya sonuç yoktur.
