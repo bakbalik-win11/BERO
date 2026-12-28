@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT013 5A/1V ve 15A/1V karşılaştırması: UT61E+ ölçümleri ve ADS1115 aralık değerlendirmesi
 
 - **Tarih:** 2026-12-28
-- **Durum:** ARA DENEY RAPORU — kullanıcı tarafından bildirilen fiziksel ölçümler ve ADS1115 düşük yük gözlemi kaydedildi. Ham ADS1115 sayım dökümü, osiloskop dalga kaydı ve bu oturuma ait ESPHome runtime logu paylaşılmadı.
+- **Durum:** KAPANIŞ RAPORU — Kullanıcının 2026-12-28 tarihli kararıyla deney kapatılmıştır. — kullanıcı tarafından bildirilen fiziksel ölçümler ve ADS1115 düşük yük gözlemi kaydedildi. Ham ADS1115 sayım dökümü, osiloskop dalga kaydı ve bu oturuma ait ESPHome runtime logu paylaşılmadı.
 - **Amaç:** 5A/1V ve 15A/1V SCT013 sensörlerin aynı primer akımındaki çıkışlarını karşılaştırmak; düşük yükte iki sensörün de BERO/ADS1115 zincirinde okunabildiği kullanıcı gözlemini kaydetmek; 5A sensörde yüksek akımda ADS1115 diferansiyel PGA aralığına takılma olasılığını değerlendirmek.
 - **Önemli ölçüm ayrımı:** UT61E+ ile verilen AC gerilim ölçümleri, SCT çıkışındaki fiziksel AC RMS gerilim ölçümleridir. Bu ölçümler alınırken ESP32 ve ADS1115 ölçüm zinciri kullanılmadı. ADS1115 ile yaklaşık 10 W civarında iki sensörün de doğru okunduğu bilgisi ayrı bir kullanıcı runtime gözlemidir; bu oturumda ham ADC logu/CSV ile bağımsız yeniden analiz edilmedi.
 
@@ -122,10 +122,15 @@ Düşük akım noktalarını okunabilir göstermek için 0–2 A yatay eksen ara
 
 **Ara sonuç:** Düşük yükte her iki sensörün de kullanılabilir olduğu kullanıcı tarafından gözlendi. Aynı akımda 15A sensör yaklaşık üçte bir çıkış gerilimi üreterek ADS1115'e daha fazla diferansiyel headroom bırakıyor. 5A sensörün yüksek akımda ADS1115 ±2.048 V diferansiyel aralığına takılması güçlü bir olasılık; henüz ham ADC verisiyle kesinleştirilmedi.
 
-**Karar:** 15A/1V sensör BERO için ana aday olarak değerlendirilecek; 5A/1V sensör düşük akım algılamada zorunlu görünmüyor. Bu karar nihai kalibrasyon veya yüksek akım güvenlik onayı değildir. MOD2-GRV003 açık kalır.
+**Kapanış kararı (2026-12-28):** Kullanıcının açık talimatıyla bu deney ve MOD2-GRV003 görevi KAPATILDI. Deneyin asıl amacı, 5A/1V sensörün yüksek akımda ADS1115 üzerinden neden okuma üretmediğini açıklamaktı; UT61E+ AC RMS ölçümleri ve yaklaşık 10 W seviyesinde iki sensörün de ADS1115 ile okunduğuna ilişkin kullanıcı gözlemi pratik karar için yeterli kabul edildi. Ham ADC clipping logu ve A0/A1 pinlerinin GND'ye göre ayrı güvenlik ölçümü kapanış şartı olmaktan çıkarıldı; bunlar gerekirse ayrı görev olur. 15A/1V sensör daha fazla diferansiyel headroom sağlayan ana aday olarak kalır. Bu kapanış nihai kalibrasyon, sertifikalı güvenlik onayı veya firmware değişikliği değildir.
 
 **İlgili kayıtlar:**
 - [MOD2-GRV003 görev kaydı](../GOREV.md)
 - [SCT013 5A/15A iki ESP karşılaştırma deney açılış raporu](2026-12-28-SCT013-5A-15A-IKI-ESP-KARSILASTIRMA-DENEY-ACILIS.md)
 - [SCT013 15A donanım referansı](../../../../../DONANIM/SCT013-15A/README.md)
 - [13A seviyesi 15A katsayı analizi](2026-12-28-SCT013-15A-K17_47-13A-TEST-ANALIZI.md)
+
+
+## 11. Kapanış notu
+
+Bu çalışma, hobi amaçlı karakterizasyonun hedefi karşılaması nedeniyle ek laboratuvar doğrulaması beklenmeden kapatılmıştır. Ham ADC clipping kanıtının ve A0/A1 pin güvenliği ölçümünün bulunmaması açıkça kayıtlıdır; bunlar deneyin başarısız olduğu anlamına gelmez ve bu kapanış kararını geri almaz. Bu oturumda YAML/firmware değiştirilmemiş, gerçek runtime logu veya ham ADC CSV'si üretilmemiştir.
