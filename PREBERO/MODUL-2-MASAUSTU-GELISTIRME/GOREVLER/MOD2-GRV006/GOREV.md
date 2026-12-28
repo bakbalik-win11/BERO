@@ -14,7 +14,7 @@ Kullanıcı tarafından fiziksel incelenen burden düzenleri: 30A tek 82 Ω; 100
 
 **İlk BERO kullanım standardı:** ana pano 100A/1V; mutfak fırını/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; eldeki 3 adet 5A/1V özel masaüstü/hassas deneylerde korunur.
 
-Ayrıntılı istatistik, nominal teori kıyası ve sınırlamalar: [2026-12-28 ham RMS portföy raporu](RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
+Ayrıntılı istatistik, nominal teori kıyası ve sınırlamalar: [2026-12-28 ham RMS portföy raporu](RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md). Deneyin amacı, yöntemi, teori kıyası, burden değerlendirmesi ve nihai kararı içeren [ayrıntılı deney raporu](RAPOR/2026-12-28-MOD2-GRV006-DENEY-RAPORU-SCT013-DUSUK-AKIM-HAM-RMS.md).
 
 ## 1. Deney serisi ve sırası
 
