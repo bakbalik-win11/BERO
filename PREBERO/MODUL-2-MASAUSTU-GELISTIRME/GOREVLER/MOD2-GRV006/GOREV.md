@@ -1,10 +1,20 @@
 # MOD2-GRV006 — SCT013 sensör portföyü karşılaştırma deneyleri
 
 - **Açılış tarihi:** 2026-12-28
-- **Durum:** PLANLANDI — deney kapsamı açıldı; fiziksel test ve ölçüm yok.
+- **Durum:** AÇIK — ilk aynı-zincir ham RMS karşılaştırması tamamlandı ve kullanım standardı belirlendi; kapsamlı kalibrasyon/lineerlik doğrulamaları açık.
 - **Bağlı görev:** MOD2-GRV005 (5A/1V–15A/1V ve ADS1115 örnekleme mimarisi). GRV005 sonuçları bu görevdeki sensör karşılaştırmalarına başlangıç referansı olabilir; ancak yeni testlerde her koşul yeniden ölçülür.
 - **Amaç:** BERO sensör portföyündeki 15A/1V, 30A/1V ve 100A sınıfı sensörleri aynı yük koşullarında karşılaştırmak; düşük/orta akım algılama, lineerlik, tekrarlanabilirlik, ADC headroom ve kullanım aralığı açısından uygun sensör adaylarını belirlemek.
 - **Koruma:** MOD2-GRV003 kapalıdır ve yeniden açılmaz. M2-REF-01 ile mevcut çalışan YAML'lar değiştirilmez. Her sensör/deney için ayrı kopya, log, ham veri ve rapor tutulur.
+
+## 0. Tamamlanan ilk karşılaştırma — aynı ESP32 + aynı ADS1115
+
+5A/1V, 15A/1V, 30A/1V ve 100A/1V sensörler aynı ESP32D2 + ADS1115 + BERO ölçüm zincirine sırayla bağlanarak karşılaştırıldı. Karşılaştırma büyüklüğü ham RMS gerilimi; amper katsayısı kullanılmadı. 10 W / yaklaşık 0,045 A sonuçları: 5A 8,127 mV; 15A 2,476 mV; 30A 1,573 mV; 100A yaklaşık 0,580 mV. 100A için 0,120 A ve 0,4725 A ek CSV noktaları da analiz edildi.
+
+Kullanıcı tarafından fiziksel incelenen burden düzenleri: 30A tek 82 Ω; 100A 22 Ω // 2200 Ω = 21,78 Ω. 5A/390 Ω ve 15A/120 Ω değerleri fiziksel doğrulama değil, önceki matematiksel tahmindir.
+
+**İlk BERO kullanım standardı:** ana pano 100A/1V; mutfak fırını/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; eldeki 3 adet 5A/1V özel masaüstü/hassas deneylerde korunur.
+
+Ayrıntılı istatistik, nominal teori kıyası ve sınırlamalar: [2026-12-28 ham RMS portföy raporu](RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
 
 ## 1. Deney serisi ve sırası
 
@@ -58,7 +68,17 @@
 
 ## 5. Açılış durumu ve ilk sonraki adım
 
-- **Açılan:** Üç ikili karşılaştırmanın görev kapsamı ve deney sırası.
-- **Henüz yapılmayan:** 100A sensör kimliğinin/çıkış oranının teyidi; fiziksel bağlantı; YAML; derleme; firmware yükleme; runtime; CSV; kalibrasyon ve karşılaştırma.
-- **İlk uygulanacak deney:** GRV006-A (30A/1V ↔ 15A/1V). Ön koşul, GRV005'teki 5A/15A mimari deneyinin mevcut durumunun ve 15A sensörün bu gece alınan katsayı/ham verisinin kayda geçirilmesidir.
+- **Yapılan:** Aynı ESP32 + aynı ADS1115 ile dört sensörün sırayla ham RMS karşılaştırması; 100A sensör için 0,045 A, 0,120 A ve 0,4725 A CSV analizi; ilk kullanım standardı.
+- **Henüz yapılmayan:** Tüm akım aralığında kalibrasyon/lineerlik, faz/harmonik etkisi, yüksüz gürültü tabanının ayrıntılı karakterizasyonu ve güvenlik kontrolleri.
+- **İlk sonraki iş:** Aynı zincirle farklı akım/yük noktalarında 15A ve 30A sensörleri karşılaştırmak; 100A sensörün 10 W alt sınır davranışını yüksüz taban ve tekrarlarla izlemek. Ayrı ESP32/ADS mimari deneyi istenirse GRV005 altında ayrıca yürütülür.
 - **Kabul:** Her iki sensör için aynı yük koşullarında tekrarlanabilir ham RMS ve Irms kayıtları, PZEM referansı, gerçek log/CSV ve sınırlamaları açıklayan rapor bulunmadan deney kapatılmaz.
+
+
+## 6. Kullanıcı tarafından kararlaştırılan BERO sensör yerleşimi
+
+- Ana pano: 100A/1V.
+- Mutfak fırını ve benzeri yüksek güçlü özel hatlar: 30A/1V.
+- Diğer standart ev hatları: 15A/1V.
+- Özel masaüstü/hassas deneyler: mevcut 3 adet 5A/1V.
+
+Bu yerleşim ilk kullanım standardıdır; sensör seçimi her hattın gerçek maksimum akımına ve güvenli montajına göre ayrıca kontrol edilir. 5A sensörün özel kullanımda avantaj sağlamadığı durumda 15A/1V ile değiştirilmesi değerlendirilebilir.
