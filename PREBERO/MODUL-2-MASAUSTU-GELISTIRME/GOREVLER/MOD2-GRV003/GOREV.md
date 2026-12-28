@@ -1,7 +1,7 @@
 # MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi
 
 - **Açılış tarihi:** 2026-12-05
-- **Durum:** AÇIK — 390 Ω ile modifiye edilen 5A/1V prototipin düşük akım algılama deneyi 2026-12-15 tarihinde kullanıcının kabul ölçütüne göre BAŞARILI/KAPALI. MOD2-GRV003 kapsamında kalan SCT modifikasyon işi 120 Ω ile 15 A / 1 V hedefli ikinci sensör deneyidir. **ZMCT206-1500 karşılaştırmalı sensör deneyi 2026-12-13 tarihinde tamamlandı ve OK kabul edildi (bkz. bölüm 33). AKIM-KATSAYI-TEST-0.2 alt çalışması 2026-12-05 tarihinde tamamlanıp kapatıldı.**
+- **Durum:** KAPALI — Kullanıcının 2026-12-28 tarihli kararıyla MOD2-GRV003 kapsamındaki SCT013 5A/1V–15A/1V karşılaştırma ve ADS1115 aralık karakterizasyonu tamamlanmış kabul edilmiştir. Deneyin amacı, yüksek akımda 5A sensörün neden BERO/ADS1115 zincirinde okuma üretmediğini açıklamaktı; UT61E+ RMS ölçümleri ve yaklaşık 10 W seviyesinde iki sensörün de ADS1115 ile okunduğuna ilişkin kullanıcı gözlemi bu amacı pratik karar için karşılamıştır. Ham ADC clipping ve A0/A1 pinlerinin GND'ye göre ayrı güvenlik doğrulaması kapanış şartı değildir; gerektiğinde bağımsız yeni görev açılır. Önceki alt deneyler kendi kayıtlarında kapalıdır. **ZMCT206-1500 karşılaştırmalı sensör deneyi 2026-12-13 tarihinde tamamlandı ve OK kabul edildi (bkz. bölüm 33). AKIM-KATSAYI-TEST-0.2 alt çalışması 2026-12-05 tarihinde tamamlanıp kapatıldı.**
 - **Geliştirme alanı:** PREBERO / Modül 2 – Masaüstü Geliştirme Laboratuvarı.
 - **İlgili donanım:** Daha önceki ölçüm kayıtlarında YHDC SCT013-030 (30 A / 1 V) kullanılmıştır. Yeni sensör üretim çalışmasının başlangıç donanımı YHDC SCT013 100 A / 1 V'tur. ADS1115, ESP32D2, FNIRSI 2D15P, UNI-T UT61E+ ve PZEM karşılaştırma cihazı da görev kapsamındadır.
 - **Önceki referans:** MOD2-GRV001 V1.6 akım modeli ve mevcut SCT ölçüm kayıtları korunur; bu görev bunların üzerine yazmaz.
@@ -597,3 +597,16 @@ Kullanıcının önceki gözleminde 5A/1V hedefli SCT013 ütü yükünde BERO'ya
 ### 35A. Ütü testinde UNI-T multimetre ile doğrudan jack ölçümü
 
 Kullanıcı, üçüncü deneyde yeni UNI-T multimetrenin doğrudan kullanılmasını netleştirdi. SCT jack çıkışındaki AC gerilimi, BERO/ADS1115 ham verisiyle aynı ütü yükü koşulunda karşılaştırılacak. Kullanıcının beklentisi, 390 Ω burden ile 5A/1V hedefli prototipin ütü yükünde 1 V AC RMS üzerinde çıkış verebileceği yönündedir; bu bir hipotezdir, ölçüm sonucu değildir. UNI-T'nin AC V kademesi, true-RMS/frekans özellikleri ve uygun CAT sınıfı doğrulanacak. CT burden yolu akım varken açık bırakılmayacak. Henüz fiziksel ölçüm/log/CSV yoktur.
+
+
+## 34. Deney kapanışı — SCT013 5A/1V ve 15A/1V / ADS1115 aralık karakterizasyonu
+
+- **Kapanış tarihi:** 2026-12-28
+- **Karar:** Kullanıcının açık talimatıyla MOD2-GRV003 KAPATILDI.
+- **Deneyin asıl amacı:** 5A/1V sensörün yüksek akımda BERO/ADS1115 üzerinden neden geçerli okuma üretmediğini açıklamak ve 15A/1V sensörle karşılaştırmaktı.
+- **Sonuç:** Aynı akımda iki sensörün UT61E+ ile ölçülen AC RMS çıkış oranı nominal yaklaşık 3:1 beklentisiyle uyumludur. 13,90 A'da 5A sensör 2,240 V RMS, 15A sensör 0,751 V RMS üretmiştir. Sinüs varsayımıyla 5A sensörün tahmini tepe değeri 3,168 V olup mevcut ±2,048 V diferansiyel PGA aralığını aşar; 15A sensörün tahmini tepe değeri 1,062 V'tur. Bu, 5A sensörün yüksek akımda okunmamasını açıklayan güçlü teknik gerekçedir.
+- **Düşük yük sonucu:** Kullanıcı, yaklaşık 10 W civarında her iki sensörün de ADS1115 üzerinden doğru okunduğunu bildirmiştir. Bu bilgi kullanıcı gözlemi olarak korunur; ham ADC CSV/runtime logu ile yeniden doğrulanmış değildir.
+- **Kapanış gerekçesi:** Deneyin karar üretme amacı karşılanmıştır. Hobi karakterizasyonu kapsamında ek laboratuvar kanıtı istenmeden çalışma kapatılmıştır.
+- **Kapsam dışı / yapılmadı:** Ham ADS1115 count/min-max ile clipping'in doğrudan gösterilmesi, A0/A1 pinlerinin GND'ye göre ayrı dalga biçimi/güvenlik kontrolü ve gerçek runtime log/CSV üretimi yapılmamıştır. Bunlar kapanışı engellemez; ihtiyaç doğarsa yeni görev olarak açılır.
+- **Teknik sınır:** Bu kapanış, 5A sensörün nominal sınır üstü sürekli kullanımını onaylamaz; yeni kalibrasyon katsayısı veya firmware/YAML değişikliği de içermez. 15A sensörün ana aday olması tasarım yönelimi olarak korunur, nihai kalibrasyon sertifikası değildir.
+- **Ayrıntılı ölçüm raporu:** [2026-12-28 SCT013 5A/15A UT61E+ ve ADS1115 aralık raporu](RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
