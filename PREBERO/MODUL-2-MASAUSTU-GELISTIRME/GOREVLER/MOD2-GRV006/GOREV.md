@@ -16,7 +16,7 @@
 
 ### GRV006-B — SCT013 100A sınıfı ↔ 15A/1V
 - Önce 100A sensörün tam model kodu, etiket bilgisi, çıkış tipi (1 V veya mA), dahili/harici burden yapısı, pinout ve nominal oranı doğrulanır.
-- 100A sensörün çıkış oranı şu an bu görev açılışında **BİLİNMİYOR**; 100A/1V olduğu varsayılmayacak.
+- 100A sensörün nominal çıkış oranı **100A/1V** olarak kullanıcı tarafından bildirildi. Bu bilgi üretici/etiket doğrulaması ve burden/pinout kontrolünün yerine geçmez.
 - Elektriksel uyumluluk ve güvenli burden yolu doğrulanmadan ADS1115/ESP32 bağlantısı veya yük testi yapılmaz.
 - Uygunluk onayından sonra iki ayrı ESP32 + ADS1115 ile aynı yükte karşılaştırılır.
 
