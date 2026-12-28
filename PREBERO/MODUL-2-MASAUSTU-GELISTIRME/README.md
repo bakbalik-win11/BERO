@@ -47,3 +47,6 @@ Her test raporu deney amacını, test edilen kod sürümünü, donanım/bağlant
 
 
 - [MOD2-GRV004 — ESP32-S3 RS485/WLED çok kanallı LED kontrol araştırması](GOREVLER/MOD2-GRV004/GOREV.md) — 2 adet Waveshare ESP32-S3-RS485-WLED kartı, toplam 4 bağımsız LED veri çıkışı hedefi; önce PREBERO'da Wi-Fi'siz RS485/Modbus ve yazılım testleri. Oda LED şeritleri ve saha güç kaynakları BERO aşamasına bırakıldı. Donanım tedariki ve test henüz doğrulanmadı.
+
+- [MOD2-GRV005 — ADS1115 çift kanal / iki ESP32 karşılaştırması](GOREVLER/MOD2-GRV005/GOREV.md) — 5A/1V ve 15A/1V için tek ADS MUX, tek kanal ve iki bağımsız ESP32 düzenleri.
+- [MOD2-GRV006 — SCT013 sensör portföyü karşılaştırmaları](GOREVLER/MOD2-GRV006/GOREV.md) — 30A/1V ↔ 15A/1V, 100A sınıfı ↔ 15A/1V ve 100A sınıfı ↔ 30A/1V; 100A çıkış oranı doğrulama bekliyor.
