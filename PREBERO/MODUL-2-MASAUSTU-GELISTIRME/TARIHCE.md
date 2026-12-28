@@ -549,3 +549,15 @@ Hata ayıklama sırası: SCT analog faz gecikmesi ve polarite; ADS1115 conversio
 - **Teknik karar:** Çalışma MOD2-GRV004 olarak açıldı. İki kartın Modbus RTU slave olarak aynı RS485 hattında denenmesi, animasyonların kart üzerinde yerel çalışması ve Home Assistant/PC tarafının master olması araştırılacak. Standart WLED'in hazır Modbus/RS485 desteği olduğu varsayılmayacak.
 - **İlgili kayıt:** `GOREVLER/MOD2-GRV004/GOREV.md`.
 - **Durum:** Plan ve görev kaydı açıldı; donanım ve deney sonuçları bekleniyor.
+
+
+### 2026-12-28 — MOD2-GRV003 — SCT013 5A/1V ve 15A/1V UT61E+ / ADS1115 aralık ara deneyi
+
+- Aynı yüklerde PZEM akımı ve UT61E+ AC RMS çıkış gerilimi kullanıcı tarafından kaydedildi: 0,111 A'da 5A=19,17 mV / 15A=6,34 mV; 0,195 A'da 33,02 / 11,09 mV; 0,473 A'da 81,06 / 26,82 mV; 6,827 A'da 1,1826 / 0,3913 V; 13,90 A'da 2,240 / 0,751 V.
+- 13,90 A noktasında 5A/15A çıkış oranı yaklaşık 2,984:1 olup nominal 3:1 oranıyla uyumludur.
+- Kullanıcı, yaklaşık 10 W civarında iki sensörün de ADS1115 ile doğru okunduğunu bildirdi. Bu oturumda ham ADC CSV/runtime log paylaşılmadığı için kullanıcı gözlemi olarak kaydedildi; bağımsız log doğrulaması değildir.
+- Sinüs varsayımıyla 6,827 A / 5A sensör 1,672 V tepe; 13,90 A / 5A sensör 3,168 V tepe; 13,90 A / 15A sensör 1,062 V tepe hesaplandı. ±2,048 V PGA diferansiyel aralığına göre 5A sensörün yüksek akımda clipping yaşaması güçlü olasılıktır; ham ADC verisiyle henüz kanıtlanmadı. A0/A1 pinlerinin GND'ye göre güvenliği ayrıca doğrulanmalıdır.
+- Düşük akım grafiği 0–2 A ekseninde teorik doğrular ve 0,111 / 0,195 / 0,473 A ölçüm noktalarıyla hazırlandı; 6,827 ve 13,90 A noktaları düşük akım grafiğinden çıkarıldı, rapor tablosunda korundu.
+- **Ara teknik karar:** 15A/1V sensör, aynı akımda daha düşük gerilim ve daha fazla ADS1115 headroom sağladığı için BERO genel akım ölçümünde ana adaydır. 5A sensörün düşük akımda zorunlu olmadığına dair kullanıcı gözlemi var. Nihai donanım/kalibrasyon onayı verilmedi; MOD2-GRV003 açık kalır.
+- Bu oturumda YAML/firmware değiştirilmedi; gerçek ESPHome runtime logu, ham ADC CSV'si veya derleme çıktısı alınmadı. Sahte log oluşturulmadı.
+- **Ayrıntılı rapor:** [SCT013 5A/15A UT61E+ ve ADS1115 aralık ara deney raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md).
