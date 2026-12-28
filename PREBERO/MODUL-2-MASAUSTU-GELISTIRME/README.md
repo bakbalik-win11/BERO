@@ -50,3 +50,8 @@ Her test raporu deney amacını, test edilen kod sürümünü, donanım/bağlant
 
 - [MOD2-GRV005 — ADS1115 çift kanal / iki ESP32 karşılaştırması](GOREVLER/MOD2-GRV005/GOREV.md) — 5A/1V ve 15A/1V için tek ADS MUX, tek kanal ve iki bağımsız ESP32 düzenleri.
 - [MOD2-GRV006 — SCT013 sensör portföyü karşılaştırmaları](GOREVLER/MOD2-GRV006/GOREV.md) — 30A/1V ↔ 15A/1V, 100A sınıfı ↔ 15A/1V ve 100A sınıfı ↔ 30A/1V; 100A çıkış oranı doğrulama bekliyor.
+
+
+## 2026-12-28 — SCT013 sensör portföyü ilk kullanım standardı
+
+Aynı ESP32 + aynı ADS1115 üzerinde sensörler sırayla test edilerek ham RMS karşılaştırması yapıldı. İlk BERO yerleşim kararı: ana pano 100A/1V; mutfak fırını/yüksek güçlü özel hatlar 30A/1V; standart ev hatları 15A/1V; mevcut 3 adet 5A/1V özel masaüstü/hassas deneyler için korunur. Ölçüm amper katsayısıyla değil ham RMS gerilimiyle karşılaştırıldı. Burden bilgileri ve ölçüm sınırlamaları için [MOD2-GRV006 raporuna](GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md) bakınız.
