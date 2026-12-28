@@ -1,18 +1,19 @@
 # BERO / PREBERO — Kontrollü güncel durum
 
-> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003, SCT013 5A/1V–15A/1V karşılaştırması ve ADS1115 aralık karakterizasyonunun asıl amacı karşılaması üzerine kullanıcı kararıyla kapatıldı. Önceki 390 Ω düşük akım algılama alt deneyi ve ZMCT206-1500 karşılaştırması kendi kayıtlarında kapalıdır. Bu görev kapsamında yeni YAML/firmware değişikliği yapılmadı.
+> **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. Yeni açık deney MOD2-GRV005: SCT013 5A/1V ve 15A/1V sensörlerin tek ADS1115 üzerinde A0-A1/A2-A3 ardışık okunması, tek kanal referansı ve iki ayrı ESP32+ADS1115 düzeninin aynı yüklerde karşılaştırılması. Yalnız deney planı oluşturuldu; donanım testi ve kod henüz yapılmadı.
 
 ## Aktif çalışma noktası
 
 - **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
+- **Aktif deney:** [MOD2-GRV005 — ADS1115 çift kanal ve ESP32 örnekleme etkileşimi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/GOREV.md) — AÇIK (yalnız plan).
 - **Son kapanan görev:** [MOD2-GRV003 — SCT akım aralığı ve sinyal kalitesi](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/GOREV.md) — KAPALI (2026-12-28).
-- **Ana görev durumu:** MOD2-GRV003 KAPALI.
 - **Son tamamlanan alt çalışma:** AKIM-KATSAYI-TEST-0.2 bağımsız akım ölçer çalışması; kapanış kaydı 2026-12-05.
 - **Korunan referans:** [M2-REF-01 teknik tanımı](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/README.md) ve [referans YAML](MODUL-2-MASAUSTU-GELISTIRME/REFERANS/M2-REF-01-BERO-MASAUSTU-ENERJI-OLCUM/esp32d2.yaml).
 
 ## Açık işler ve bilinen sonraki adımlar
 
-- MOD2-GRV003 altındaki 120 Ω / 15 A hedefli çalışma, 2026-12-28 görev kapanışıyla tarihsel kayda alınmıştır; bu satır yeni açık iş değildir.
+- **MOD2-GRV005:** Önce iki ADS1115 modülünün I2C adreslerini, ESP32 kartlarını ve gerçek kablo bağlantılarını doğrula; sonra ayrı deney YAML'ı hazırla. İlk fiziksel test güvenli düşük yükte yapılacak. [Deney planı](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md).
+- MOD2-GRV003 altındaki 120 Ω / 15 A hedefli çalışma, 2026-12-28 görev kapanışıyla tarihsel kayda alınmıştır; yeni açık iş değildir.
 
 
 1. MOD2-GRV003 kapanış raporunu ve görev kaydını referans al; kapalı görevi yeniden açma kararı verilmedikçe yeni test planlama.
@@ -92,7 +93,7 @@
 - **Özet kapsam:** 2/3 LED, LED+vantilatör, vantilatör kademeleri ve ısı tabancası yükleri; PZEM akım bantlarına göre toplam 500 kayıt. Akım bantlarının bağıl hataları: -1,88%, +0,94%, -0,96%, +2,25%, -4,78%, +0,95%, -2,75%.
 - **PF:** Kullanıcının verdiği 21:54–22:14 zaman çizelgesi ve akım bandına göre PF ortalama/aralıkları kapanış raporuna eklendi. PF bu akım kodunun çıktısı değildir; PZEM referans bağlamıdır.
 - **Karar:** `K=27.0829 A/V` korunacak; katsayı arayışı durduruldu. Akım ölçer alt çalışması tamamlandı. PF/faz/güç algoritması tamamlandı olarak işaretlenmedi.
-- **Ana görev:** MOD2-GRV003 açık kalır; 5 A/15 A SCT fiziksel konfigürasyon testleri ve ZMCT103C araştırması bu kapanışın dışındadır.
+- **Tarihsel not:** Bu bölüm 2026-12-05 tarihli durum kaydıdır; MOD2-GRV003 daha sonra 2026-12-28 tarihinde kapatılmıştır.
 - **Ayrıntılı rapor:** [AKIM-KATSAYI-TEST-0.2 kapanış raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-05-AKIM-KATSAYI-TEST-0.2-YARIN-DENEY-PLANI.md).
 
 ## MOD2-GRV003 — AKIM-KATSAYI-TEST-0.2 ilk runtime sonucu (2026-12-05)
@@ -905,3 +906,12 @@ Hata ayıklama önceliği: SCT analog faz gecikmesi/polaritesi → ADS1115 conve
 - Ham ADC clipping logu ve A0/A1 pin güvenliği ayrı ölçümü yapılmadı; bu eksikler deney kapanışını engellemez. İhtiyaç doğarsa yeni ve bağımsız görev olarak ele alınır.
 - YAML/firmware değiştirilmedi; gerçek runtime logu veya ham ADC CSV'si uydurulmadı.
 - Kapanış raporu: `MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV003/RAPOR/2026-12-28-SCT013-5A-15A-UT61E-ADS1115-ARALIK-VE-TECRUBE-RAPORU.md`.
+
+
+## 2026-12-28 — MOD2-GRV005 açılışı: ADS1115 çift kanal / iki ESP32 karşılaştırması
+
+- Kullanıcı, 5A/1V ve 15A/1V sensörleri tek ESP32+ADS1115 üzerinde A0-A1 ve A2-A3 olarak bağlayıp aynı yüklerde birlikte okumayı; ardından sensörleri tek tek ve iki ayrı ESP32+ADS1115 ile aynı anda ölçerek kanal çoklama/örnekleme etkisini belirlemeyi istedi.
+- A/B/C düzenleri tanımlandı: A tek ESP+tek ADS iki diferansiyel kanalın ardışık taranması; B tek sensör/tek kanal referansı; C iki ESP+iki ADS ile aynı yükte bağımsız ölçüm.
+- ADS1115 MUX kullandığı için A0-A1 ve A2-A3 gerçek eşzamanlı örneklenmez; bu ayrım görev planına açıkça yazıldı.
+- Önceki hedef yükler 27,40 W / 0,111 A; 44,50 W / 0,195 A; 100 W / 0,473 A; 1520 W / 6,827 A; 13,90 A yüksek basamak olarak listelendi. Her basamakta PZEM akımı yeniden ölçülecek. 5A sensör nominal sınırını aşan yükler güvenlik koşulları sağlanmadan uygulanmayacak.
+- Henüz donanım bağlantısı, YAML/firmware, derleme veya fiziksel ölçüm yapılmadı. Gerçek log/sonuç yok; plan raporu: `MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV005/RAPOR/2026-12-28-ADS1115-CIFT-KANAL-ESP32-KARSILASTIRMA-DENEY-PLANI.md`.
