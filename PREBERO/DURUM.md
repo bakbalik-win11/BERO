@@ -2,6 +2,17 @@
 
 > **Son depo durum kaydı:** 2026-12-28. MOD2-GRV003 kapalıdır. MOD2-GRV005 eski 5A/15A iki-ESP/iki-ADS mimari planı olarak açık kalır. MOD2-GRV006 kapsamında aynı ESP32 + aynı ADS1115 üzerinde 5A/15A/30A/100A sensörlerin sırayla ham RMS karşılaştırması yapıldı; ilk kullanım standardı belirlendi. Ayrıntı: [ham RMS portföy raporu](MODUL-2-MASAUSTU-GELISTIRME/GOREVLER/MOD2-GRV006/RAPOR/2026-12-28-SCT013-AYNI-ESP32-ADS1115-HAM-RMS-PORTFOY-SONUCLARI.md).
 
+## 2026-12-30 — MODÜL 6 açıldı: Sistem platformu, HA geçişi ve BERO Core
+
+- Yeni modül: [MODÜL 6 — Sistem Platformu ve BERO Core](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/README.md). Modül hazırlık aşamasındadır; fiziksel kurulum veya servis testi yapılmış değildir.
+- [MOD6-GRV001](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV001/GOREV.md): 2 GB Pi 4 + orijinal ekranlı kasa + UGREEN içindeki 256 GB Surface SSD ile ikinci HA kurulumu. Argon'daki mevcut HA korunacak.
+- [MOD6-GRV002](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV002/GOREV.md): Waveshare USB–RS485 adaptörüyle bağımsız Modbus RTU laboratuvar testi. Mevcut P4 tek-master saha mimarisine ikinci master olarak bağlanmayacak.
+- [MOD6-GRV003](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV003/GOREV.md): Argon Pi 4 8 GB + Longline SSD'nin BERO Core'a dönüşümü; HA-2 doğrulama kapısına bağlı ve beklemede.
+- [MOD6-GRV004](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV004/GOREV.md): ekran/terminal konum, amaç ve mimari rol kaydı.
+- [BERO Core hedef mimarisi](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/MIMARI/BERO-CORE-HEDEF-MIMARISI.md) ve [DONANIM ekran/terminal rol planı](../DONANIM/BERO-EKRAN-VE-TERMINAL-ROL-PLANI.md) oluşturuldu.
+- **Donanım teyidi:** Argon SSD HA host çıktısında Longline SSD, seri 30110378100031, 256.060.514.304 byte olarak tanımlandı. USB–RS485 Waveshare adaptörünün yonga/port bilgisi henüz test edilmedi.
+- **Sonraki adım:** MOD6-GRV001 kapsamında 2 GB Pi 4'ün HAOS kurulum yöntemi, SD kart ve UGREEN SSD hedef kimliğini kontrol et; Argon diskine dokunma.
+
 ## Aktif çalışma noktası
 
 - **Depoda kayıtlı aktif modül:** Modül 2 — Masaüstü Geliştirme Laboratuvarı.
