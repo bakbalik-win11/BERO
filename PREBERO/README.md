@@ -22,6 +22,7 @@ PREBERO bir modül ve görev yapısıdır. Her modülün hedefi, görevleri ve �
 
 1. Modül 1 – Şebeke Karakterini Koruyan Bias
 2. Modül 2 – Masaüstü Geliştirme Laboratuvarı (klasör: MODUL-2-MASAUSTU-GELISTIRME)
+3. Modül 6 – Sistem Platformu ve BERO Core (klasör: MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE)
 
 
 ## Destek ve referans birimleri
