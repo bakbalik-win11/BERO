@@ -1,32 +1,37 @@
-# BERO — Ekran ve Terminal Envanteri / Rol Planı
+# BERO — Ekran ve Terminal Donanım Envanteri
 
 - **Kayıt tarihi:** 2026-12-30
-- **Durum:** Kullanıcı bildirimi + hedef rol planı; fiziksel konum/montaj ve entegrasyon testleri bekliyor.
-- **Amaç:** Ekranların yalnız modelini değil, BERO mimarisindeki rolünü, planlanan fiziksel konumunu ve kullanım amacını da donanım kayıtlarında birlikte izlemek.
+- **Durum:** Donanım envanteri; roller, kullanım amaçları ve fiziksel konumlar KARARLAŞTIRILMADI.
+- **Amaç:** Kullanıcının elindeki ekranlı kartları ve terminalleri donanım varlığı olarak kaydetmek. Bu dosya herhangi bir cihaza kesin kullanım veya oda ataması yapmaz.
 
-## Envanter ve rol eşlemesi
+## Envanter
 
-| Donanım | Miktar / durum | Planlanan konum | Amaç | Mimari rol |
-|---|---|---|---|---|
-| Waveshare ESP32-S3-Touch-LCD-4.3 | Kullanıcı envanterinde | Mutfak | Mutfak kontrol ve durum ekranı | Bölgesel HMI |
-| Waveshare ESP32-S3-Touch-LCD-4.3B-BOX | Kullanıcı envanterinde | Yatak başı | Saat, oda durumu, hızlı kontrol | Bölgesel HMI |
-| Waveshare ESP32-S3-Touch-LCD-7 | Kullanıcı envanterinde | Oturma odası | Ana oda kontrol/görselleştirme paneli | Bölgesel HMI |
-| Waveshare ESP32-P4-WIFI6-Touch-LCD-7B | 1 adet satın alındı bildirildi; çalıştırılmadı | İlk aşamada laboratuvar/geliştirme masası | P4 yazılım, haberleşme ve büyük panel denemeleri | P4 platformu; master/gateway rolü test ve mimari uyum incelemesine bağlı |
-| M5Stack Dial v1.1 | Kullanıcı envanterinde | Taşınabilir, kullanıcının yanında | Hızlı kontrol, rotary encoder, durum bildirimi | Kişisel taşınabilir HMI; sesli asistan değil |
-| Raspberry Pi 4 2 GB, orijinal ekranlı kasa | Mevcut donanım | Laboratuvar/kurulum masası | HA kurulumu ve RS485 test istasyonu | Linux test hostu; oda HMI'si olarak atanmadı |
+| Donanım | Miktar / durum | Donanım sınıfı | Envanter notu |
+|---|---|---|---|
+| Waveshare ESP32-S3-Touch-LCD-4.3 | Kullanıcı envanterinde | ESP32-S3 dokunmatik ekranlı geliştirme kartı | Tam varyant, revizyon ve aksesuarlar gerektiğinde teyit edilecek |
+| Waveshare ESP32-S3-Touch-LCD-4.3B-BOX | Kullanıcı envanterinde | Kutu içinde ESP32-S3 dokunmatik ekranlı kart | Tam varyant ve kutu içeriği gerektiğinde teyit edilecek |
+| Waveshare ESP32-S3-Touch-LCD-7 | Kullanıcı envanterinde | ESP32-S3 dokunmatik ekranlı geliştirme kartı | Tam varyant ve revizyon gerektiğinde teyit edilecek |
+| Waveshare ESP32-P4-WIFI6-Touch-LCD-7B | 1 adet satın alındı bildirildi; henüz çalıştırılmadı | ESP32-P4 tabanlı dokunmatik ekranlı geliştirme platformu | Fiziksel açılış ve donanım testi bekliyor |
+| M5Stack Dial v1.1 | Kullanıcı envanterinde | Döner enkoderli küçük ekranlı terminal | Mikrofon ve hoparlör bulunmadığı mevcut envanter notudur; harici ses ekleme kararı yok |
+| Raspberry Pi 4 2 GB, orijinal ekranlı kasa | Mevcut | Tek kart bilgisayar ve ekranlı kasa | MOD6-GRV001 HA/test platformu; kalıcı BERO HMI rolü atanmadı |
 
-## Mimari ayrım
+## Rol, konum ve mimari karar ilkesi
 
-- Bölgesel S3 ekranlar oda bağlamına göre arayüz ve yerel kullanıcı etkileşimi sağlar.
-- P4 7B, S3 ekranlarla aynı sınıfta değildir. Mevcut [merkezi RS485 ve dağıtık durum mimarisi](../PREBERO/BERO-MERKEZI-RS485-VE-DAGITIK-DURUM-MIMARISI.md) P4'ü tek RS485 master/koordinatör olarak tanımlar. P4'ün fiili rolü bu mimariyle çelişmeyecek şekilde korunacak; BERO Core ile görev paylaşımı ayrıca netleştirilecek.
-- M5Stack Dial'da dahili mikrofon/hoparlör bulunmadığı kullanıcı tarafından bildirilen teknik envanter notudur; sesli kullanım ayrı harici donanım gerektirir.
-- HA bir ekran/veri kaynağı olabilir ancak BERO Core ve temel saha kontrolü HA'ya bağımlı tasarlanmayacaktır.
+- Yukarıdaki cihazların hiçbiri için mutfak, yatak odası, oturma odası, laboratuvar veya taşınabilir kullanım gibi kesin fiziksel konum kararı verilmemiştir.
+- Hiçbir cihaza kesin HMI, ana panel, oda paneli, sesli asistan, gateway veya RS485 master rolü atanmış değildir.
+- Donanım özellikleri, yazılım kabiliyetleri ve mevcut mimariyle uyumları incelenirken bu envanter referans alınabilir. Ancak olası kullanım fikirleri, kullanıcı onayı olmadan karar veya envanter gerçeği olarak yazılmamalıdır.
+- Gelecekte rol/konum kararı verilirse ayrı bir karar kaydı oluşturulmalı; bu donanım envanteri yalnız doğrulanmış donanım bilgilerini tutmalıdır.
+- P4 platformunun RS485 rolü mevcut [merkezi RS485 ve dağıtık durum mimarisi](../PREBERO/BERO-MERKEZI-RS485-VE-DAGITIK-DURUM-MIMARISI.md) ile birlikte ele alınmalıdır. Mevcut mimari belgesindeki tek-master kararı, ayrıca karar alınmadan değiştirilmez.
+- BERO Core ve Home Assistant arasındaki bağımsızlık ilkesi ekran seçimi/rolüyle karıştırılmamalıdır.
 
-## Yerleşim kesinliği
+## Açık donanım doğrulamaları
 
-Konumlar hedef yerleşimdir; fiziksel montaj noktaları, güç beslemesi, kablo güzergâhı, ağ ve ses koşulları sahada teyit edilmeden kesin kurulum olarak işaretlenmez.
+1. Her cihazın tam model/revizyon ve kutu içeriğini gerektiğinde doğrula.
+2. Ekran çözünürlüğü, dokunmatik denetleyici, güç gereksinimi, ağ ve ses donanımını üretici dokümanı/gerçek cihaz üzerinden kaydet.
+3. P4 7B'nin gerçek donanım ve arayüzlerini ilk açılışta doğrula.
+4. M5Stack Dial v1.1 üzerindeki kullanılabilir çevre birimi ve GPIO durumunu pin eşlemesi yapmadan varsayma.
 
 ## Kaynak / takip
 
-- [PREBERO Modül 6 — ekran ve terminal rol görevi](../PREBERO/MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV004/GOREV.md)
+- [PREBERO Modül 6 — ekran donanım envanteri görevi](../PREBERO/MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV004/GOREV.md)
 - [BERO Core hedef mimarisi](../PREBERO/MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/MIMARI/BERO-CORE-HEDEF-MIMARISI.md)
