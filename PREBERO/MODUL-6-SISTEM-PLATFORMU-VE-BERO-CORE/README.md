@@ -26,7 +26,7 @@ Son güncelleme: 2026-12-30. Dayanak: kullanıcıyla kararlaştırılan donanım
 | MOD6-GRV001 | 2 GB Pi 4 üzerinde yeni HA kurulumu ve geçiş doğrulaması | AÇIK / plan | [GOREV.md](GOREVLER/MOD6-GRV001/GOREV.md) |
 | MOD6-GRV002 | USB–RS485 adaptörüyle Modbus RTU laboratuvar testleri | AÇIK / plan | [GOREV.md](GOREVLER/MOD6-GRV002/GOREV.md) |
 | MOD6-GRV003 | Argon Pi 4 8 GB üzerinde BERO Core dönüşümü | BEKLEMEDE / HA geçiş kapısına bağlı | [GOREV.md](GOREVLER/MOD6-GRV003/GOREV.md) |
-| MOD6-GRV004 | Ekran ve terminal yerleşimi/amaçlarının donanım envanterine bağlanması | AÇIK / plan | [GOREV.md](GOREVLER/MOD6-GRV004/GOREV.md) |
+| MOD6-GRV004 | Ekran ve terminal donanım envanteri; rol/konum kararı yok | AÇIK / envanter | [GOREV.md](GOREVLER/MOD6-GRV004/GOREV.md) |\n| MOD6-GRV005 | ESP32-S3 SuperMini ile tekli sesli asistan prototipi | AÇIK / donanım teyidi bekliyor | [GOREV.md](GOREVLER/MOD6-GRV005/GOREV.md) |
 
 ## Donanım ve veri ilişkileri
 
