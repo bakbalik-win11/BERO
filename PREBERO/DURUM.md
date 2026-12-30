@@ -8,6 +8,17 @@
 - [MOD6-GRV001](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV001/GOREV.md): 2 GB Pi 4 + orijinal ekranlı kasa + UGREEN içindeki 256 GB Surface SSD ile ikinci HA kurulumu. Argon'daki mevcut HA korunacak.
 - [MOD6-GRV002](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV002/GOREV.md): Waveshare USB–RS485 adaptörüyle bağımsız Modbus RTU laboratuvar testi. Mevcut P4 tek-master saha mimarisine ikinci master olarak bağlanmayacak.
 - [MOD6-GRV003](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV003/GOREV.md): Argon Pi 4 8 GB + Longline SSD'nin BERO Core'a dönüşümü; HA-2 doğrulama kapısına bağlı ve beklemede.
+- [MOD6-GRV004](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV004/GOREV.md): ekran ve terminal donanım envanteri; oda/konum/işlev kararı verilmedi.
+- [MOD6-GRV005](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV005/GOREV.md): ESP32-S3 SuperMini + INMP441 + MAX98357A aday bileşenleriyle tekli sesli asistan prototipi. Kart varyantı, bellek ve GPIO doğrulaması bekleniyor; henüz YAML veya fiziksel test yok.
+- [BERO Core hedef mimarisi](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/MIMARI/BERO-CORE-HEDEF-MIMARISI.md) ve [DONANIM ekran/terminal envanteri](../DONANIM/BERO-EKRAN-VE-TERMINAL-ROL-PLANI.md) oluşturuldu.
+- **Donanım teyidi:** Argon SSD HA host çıktısında Longline SSD, seri 30110378100031, 256.060.514.304 byte olarak tanımlandı. USB–RS485 Waveshare adaptörünün yonga/port bilgisi henüz test edilmedi.
+- **Sonraki adım:** MOD6-GRV001 kapsamında 2 GB Pi 4'ün HAOS kurulum yöntemi, SD kart ve UGREEN SSD hedef kimliğini kontrol et; Argon diskine dokunma.
+
+
+- Yeni modül: [MODÜL 6 — Sistem Platformu ve BERO Core](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/README.md). Modül hazırlık aşamasındadır; fiziksel kurulum veya servis testi yapılmış değildir.
+- [MOD6-GRV001](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV001/GOREV.md): 2 GB Pi 4 + orijinal ekranlı kasa + UGREEN içindeki 256 GB Surface SSD ile ikinci HA kurulumu. Argon'daki mevcut HA korunacak.
+- [MOD6-GRV002](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV002/GOREV.md): Waveshare USB–RS485 adaptörüyle bağımsız Modbus RTU laboratuvar testi. Mevcut P4 tek-master saha mimarisine ikinci master olarak bağlanmayacak.
+- [MOD6-GRV003](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV003/GOREV.md): Argon Pi 4 8 GB + Longline SSD'nin BERO Core'a dönüşümü; HA-2 doğrulama kapısına bağlı ve beklemede.
 - [MOD6-GRV004](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/GOREVLER/MOD6-GRV004/GOREV.md): ekran/terminal konum, amaç ve mimari rol kaydı.
 - [BERO Core hedef mimarisi](MODUL-6-SISTEM-PLATFORMU-VE-BERO-CORE/MIMARI/BERO-CORE-HEDEF-MIMARISI.md) ve [DONANIM ekran/terminal rol planı](../DONANIM/BERO-EKRAN-VE-TERMINAL-ROL-PLANI.md) oluşturuldu.
 - **Donanım teyidi:** Argon SSD HA host çıktısında Longline SSD, seri 30110378100031, 256.060.514.304 byte olarak tanımlandı. USB–RS485 Waveshare adaptörünün yonga/port bilgisi henüz test edilmedi.
