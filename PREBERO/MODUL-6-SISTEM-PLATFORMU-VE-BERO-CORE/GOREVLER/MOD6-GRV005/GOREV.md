@@ -104,3 +104,16 @@ Henüz gerçek donanım logu, derleme çıktısı veya fiziksel test sonucu yokt
 ## Sonraki somut adım
 
 Kullanılacak ESP32-S3 SuperMini kartın ön/arka fotoğrafı ve üzerindeki modül yazısı alınacak. Bu bilgiyle kart varyantı, bellek ve güvenli GPIO haritası kesinleştirilmeden YAML yazılmayacak.
+
+## Teknik kaynaklar
+
+- ESPHome Voice Assistant: https://esphome.io/components/voice_assistant/index.html
+  - Mikrofon sesini Home Assistant Assist'e aktarır; ses ve voice bileşenlerinin RAM/CPU tüketimi yüksektir.
+- ESPHome I²S Audio: https://esphome.io/components/i2s_audio/
+  - I²S aynı port üzerinde varsayılan olarak eşzamanlı mikrofon + hoparlör çalıştırmaz; full-duplex için açık yapılandırma ve uyumlu format gerekir.
+- ESPHome I²S Microphone: https://esphome.io/components/microphone/i2s_audio/
+- ESPHome I²S Speaker: https://esphome.io/components/speaker/i2s_audio/
+- ESPHome Micro Wake Word: https://esphome.io/components/micro_wake_word/
+  - Model belleği PSRAM mevcutsa varsayılan olarak PSRAM'de ayrılabilir; PSRAM yoksa dahili RAM kullanımı ve kapasite sınırı ayrıca değerlendirilmelidir.
+
+Bu bağlantılar yazılım kabiliyetlerini açıklar; belirli SuperMini kartının GPIO veya bellek özelliklerini doğrulamaz.
